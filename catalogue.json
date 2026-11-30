@@ -417,6 +417,37 @@
    "publie": true
   },
   {
+   "id": "porc-mise-bas-video",
+   "type": "video",
+   "titre": "Truie : réussir la mise bas et les premiers jours",
+   "desc": "Préparer la case de mise bas, surveiller la truie, aider les porcelets à téter et éviter les écrasements.",
+   "duree": 2,
+   "taille": 2395857,
+   "url": "https://azizyou2005.github.io/b2a-smart-farming/formations/videos/porc-mise-bas.mp4",
+   "ordre": 4,
+   "especes": [
+    "porc"
+   ],
+   "semDe": null,
+   "semA": null,
+   "publie": true
+  },
+  {
+   "id": "porc-mise-bas-pdf",
+   "type": "pdf",
+   "titre": "Fiche : Truie : réussir la mise bas et les premiers jours",
+   "desc": "Préparer la case de mise bas, surveiller la truie, aider les porcelets à téter et éviter les écrasements.",
+   "taille": 72239,
+   "url": "https://azizyou2005.github.io/b2a-smart-farming/formations/pdf/porc-mise-bas.pdf",
+   "ordre": 5,
+   "especes": [
+    "porc"
+   ],
+   "semDe": null,
+   "semA": null,
+   "publie": true
+  },
+  {
    "id": "biosecurite-7-regles-video",
    "type": "video",
    "titre": "Biosécurité : 7 règles pour protéger votre élevage",
