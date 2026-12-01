@@ -280,3 +280,9 @@ L'APK du site était signé avec la clé d'envoi, l'application du Play Store av
 - La page Installer propose « Installer depuis Google Play » au lieu de l'APK.
 - L'APK n'est plus publié sur le site ; il reste dans la « Release » GitHub pour les tests seulement (à ne pas distribuer).
 - Qui a encore l'ancien APK : vérifier e-mail et mot de passe dans Réglages, désinstaller, puis installer depuis Google Play.
+
+## Prévision des pondeuses en début de ponte (version 60.38)
+Le bilan prévu d'un lot de pondeuses en montée de ponte (ex. 19-20 semaines) affichait une grosse perte : la ponte réelle des 7 derniers jours, encore basse, était comparée à la courbe type et ce rapport (bloqué à 0,5) était appliqué aux 60 semaines de ponte. Résultat : environ moitié moins d'œufs que la réalité.
+- Avant le pic de ponte (23 semaines pour les poules, 9 pour les cailles), une ponte basse décale maintenant la courbe type de quelques semaines (4 au plus) au lieu de la diviser par deux.
+- Après le pic, la ponte réelle sert toujours de coefficient pour le reste du cycle.
+- « Ventes d'œufs » affiche le prix du plateau (ex. 2 360 plateaux à 2 600 F) et non plus le prix de l'œuf à côté des plateaux.

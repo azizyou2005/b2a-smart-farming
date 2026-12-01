@@ -642,7 +642,7 @@ const money=v=>(v<0?"- ":"")+fmt(Math.abs(v))+" F";
 const fdLong=iso=>new Date(iso+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"});
 function invLabel(v){return v.ratio>=1?"Investissement de départ":`Investissement : part de ce lot (${fmt(v.years,1)} an sur ${fmt(v.du)} ans d'utilisation, total ${fmt(v.total)} F)`}
 function bilanLines(l,s,f,base){const lines=[];const recO=f.rec+base.fut.oeufs,eggsAll=f.eggs+base.eggs;
-  if(isLayer(l))lines.push([`Ventes d'œufs (${fmt(eggsAll)} œufs, ${fmt(eggsAll/30)} plateaux à ${fmt(Number(l.prixOeuf)||0)} F)`,recO,""]);
+  if(isLayer(l))lines.push([`Ventes d'œufs (${fmt(eggsAll)} œufs, ${fmt(eggsAll/30)} plateaux à ${fmt((Number(l.prixOeuf)||0)*30)} F)`,recO,""]);
   if(isDairy(l))lines.push([`Ventes de lait (${fmt(eggsAll)} litres à ${fmt(Number(l.prixOeuf)||0)} F)`,recO,""]);
   lines.push([Number(l.prixKg)&&base.wEnd?`${sp(l).sale} (${fmt(base.birds)} × ${fmt(base.wEnd,base.wEnd<10?2:0)} kg à ${fmt(Number(l.prixKg))} F/kg)`:`${sp(l).sale} (${fmt(base.birds)} × ${fmt(Number(l.prixFin)||0)} F)`,base.fut.reforme,""]);
   const totR=recO+base.fut.reforme;lines.push(["Total recettes",totR,"b"]);
@@ -1039,7 +1039,14 @@ function project(l,s,f,factor,paAlt){
   const mNorm=l.mortPrev!=null&&l.mortPrev!==""?Number(l.mortPrev)/100:(P.mort||0.1)/100;
   const mr=s.alive>0?recentMort(s):null;const mRecent=mr==null?mNorm:Math.min(0.01,Math.max(0.0005,mr));const m=mRecent;
   const r0=f.daysSince!=null?f.daysSince%7:0;
-  let k=1;if(isLayer(l)&&s.ponte7!=null&&stdPonte(a0,l)>=30)k=Math.min(1.15,Math.max(0.5,s.ponte7/stdPonte(a0,l)));
+  /* pondeuses : en montée de ponte (avant le pic), une ponte encore basse veut dire un démarrage un peu tardif,
+     pas un lot qui pondra moitié moins toute sa vie → on décale la courbe type (retard en semaines, 4 au plus).
+     Après le pic seulement, la ponte réelle sert de coefficient pour le reste du cycle.
+     (avant : un rapport mesuré à 19-20 semaines était appliqué aux 60 semaines de ponte → œufs et bénéfice sous-estimés de moitié) */
+  let k=1,lag=0;if(isLayer(l)&&s.ponte7!=null&&stdPonte(a0,l)>=30){const pk=isQuail(l)?9:23;
+    if(a0>=pk)k=Math.min(1.15,Math.max(0.5,s.ponte7/stdPonte(a0,l)));
+    else{let x=a0;for(let t=layAge(l);t<=a0;t+=0.25){if(stdPonte(t,l)>=s.ponte7){x=t;break}}
+      lag=Math.min(4,Math.max(0,a0-x))}}
   if(isDairy(l)&&s.lait7!=null&&P.lait)k=Math.min(1.6,Math.max(0.3,s.lait7/P.lait));
   let kw=1;if(s.poids!=null&&s.poidsDate&&daysBetween(s.poidsDate,today())<=30){const aW=(Number(l.ageArrivee)||0)+(l.arrivee?daysBetween(l.arrivee,s.poidsDate)/7:0);const sw=stdWeight(l,aW);if(sw)kw=Math.min(1.3,Math.max(0.6,s.poids/1000/sw))}
   const sf=hasProd(l)?1:factor;
@@ -1052,12 +1059,12 @@ function project(l,s,f,factor,paAlt){
        réellement aujourd'hui (avant : la ration d'aujourd'hui restait figée jusqu'à la fin du cycle, aliment sous-estimé) */
     const g0=stdFeed(l,a0),kf=s.gpj7!=null&&g0>0?Math.min(1.5,Math.max(0.5,s.gpj7/g0)):1;
     const g=(w>=layAge(l)&&s.ageW>=layAge(l)&&s.gpj7!=null&&isPoultry(l)&&!isBroiler(l))?s.gpj7:(s.gpj7!=null&&!isPoultry(l)?(g0>0?stdFeed(l,w)*kf:s.gpj7):stdFeed(l,w));
-    let e=0;if(isLayer(l))e=birds*Math.min(98,stdPonte(w,l)*k*factor)/100*7*fr;else if(isDairy(l))e=birds*P.lait*k*factor*7*fr;eggs+=e;
+    let e=0;if(isLayer(l))e=birds*Math.min(98,stdPonte(w-lag,l)*k*factor)/100*7*fr;else if(isDairy(l))e=birds*P.lait*k*factor*7*fr;eggs+=e;
     const kg=birds*g*7/1000*fr;fut.oeufs+=e*pv;fut.alimentKg+=kg;fut.aliment+=kg*pa;fut.charges+=ch*fr;
     solde+=e*pv-kg*pa-ch*fr;birds*=(1-mw*fr);
     if(a0+i+1>end){wEnd=(stdWeight(l,w)||0)*kw*sf;const unit=Number(l.prixKg)?wEnd*Number(l.prixKg):(Number(l.prixFin)||0)*sf;const r=birds*unit;fut.reforme+=r;solde+=r}
     pts.push({w:i,solde});if(be==null&&solde>=0)be=i;}
-  return {pts,be,final:solde,eggs,birds,end,m,mNorm,mRecent,k,kw,wEnd,fut,weeks:Math.max(0,end-a0)};
+  return {pts,be,final:solde,eggs,birds,end,m,mNorm,mRecent,k,lag,kw,wEnd,fut,weeks:Math.max(0,end-a0)};
 }
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 const fdl=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
@@ -1155,7 +1162,7 @@ D.append(el("p","note",`L'aliment représente ${fmt(alF/(alF+f.dep.invest+f.dep.
   if(Number(l.prixAlimentAlt))sc.push([`Aliment maison à ${fmt(Number(l.prixAlimentAlt))} F/kg`,project(l,s,f,1,Number(l.prixAlimentAlt))]);
   sc.forEach(([n,p])=>{const tr=el("tr");if(p===base)tr.style.fontWeight="700";const c=el("td","n",money(p.final));c.style.color=p.final<0?"var(--bad)":"var(--ok)";tr.append(el("td",null,n),el("td",null,beText(p)),c);tb.append(tr)});
   t.append(tb);w.append(t);D.append(w);
-  D.append(el("p","note",`Hypothèses : ${isLayer(l)?`courbe de ponte type ajustée à votre ponte réelle (×${fmt(base.k,2)}), tous les œufs vendus, `:isDairy(l)?`lait ≈ ${fmt(sp(l).lait*base.k,1)} L/tête/jour, tout le lait vendu, `:`courbe de croissance type${base.kw!==1?` ajustée à vos pesées (×${fmt(base.kw,2)})`:""}, `}${Number(l.prixKg)?"vente au poids, ":""}mortalité ${fmt(base.mNorm*100,2)} %/semaine, aliment ${s.gpj7!=null?"selon vos saisies":"selon les besoins types de l'espèce"}, charges mensuelles constantes. L'aliment maison ne s'applique qu'à l'aliment restant à acheter.`));
+  D.append(el("p","note",`Hypothèses : ${isLayer(l)?`${base.lag>0?`courbe de ponte type décalée de ${fmt(base.lag,1)} semaine(s) d'après votre ponte réelle`:`courbe de ponte type ajustée à votre ponte réelle (×${fmt(base.k,2)})`}, tous les œufs vendus, `:isDairy(l)?`lait ≈ ${fmt(sp(l).lait*base.k,1)} L/tête/jour, tout le lait vendu, `:`courbe de croissance type${base.kw!==1?` ajustée à vos pesées (×${fmt(base.kw,2)})`:""}, `}${Number(l.prixKg)?"vente au poids, ":""}mortalité ${fmt(base.mNorm*100,2)} %/semaine, aliment ${s.gpj7!=null?"selon vos saisies":"selon les besoins types de l'espèce"}, charges mensuelles constantes. L'aliment maison ne s'applique qu'à l'aliment restant à acheter.`));
   if(base.mRecent!==base.mNorm)D.append(el("p","note",`Les 4 prochaines semaines suivent la mortalité réelle de vos saisies : ${fmt(base.mRecent*100,2)} %/semaine.`));
   if(f.inv.total&&f.inv.ratio<1)D.append(el("p","note",`Investissement réparti sur ${fmt(f.inv.du)} ans d'utilisation : ce lot en porte ${fmt(f.inv.part)} F sur ${fmt(f.inv.total)} F.`));
   if(window.B2A&&!(window.B2A.IA_URL&&window.B2A.ia().info))return;

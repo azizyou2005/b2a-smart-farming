@@ -1,6 +1,6 @@
 {
   "name": "b2a-smart-farming",
-  "version": "60.37",
+  "version": "60.38",
   "private": true,
   "description": "B2A Smart Farming - application d'élevage hors ligne",
   "scripts": {
