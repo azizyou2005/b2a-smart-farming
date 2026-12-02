@@ -184,7 +184,8 @@ function detail(D,l){const H=el("div","detail-head");const bk=el("button","back"
   t.append(el("div","note",[cName(l),l.variete,l.parcelle,isTree(l)?(l.datePlantation?"planté le "+fdl(l.datePlantation):null):(l.dateSemis?"semé le "+fdl(l.dateSemis):null)].filter(Boolean).join(" · ")));h.append(t);
   const bx=el("div","btnrow");const sh=el("button","btn small ghost","Partager");sh.type="button";sh.onclick=()=>share(l);bx.append(sh);
   if(A.can()){const e=el("button","btn small ghost","Modifier");e.type="button";e.onclick=()=>form(l);bx.append(e)}h.append(bx);H.append(h);
-  const st=el("div","subtabs");[["resume","Résumé"],["travaux","Travaux"],["argent","Rentabilité"]].forEach(([k,lb])=>{const b=el("button",null,lb);b.type="button";b.setAttribute("aria-pressed",tab===k);b.onclick=()=>{tab=k;opOpen=false;A.renderDetail()};st.append(b)});
+  const money=!B.can||B.can("argent");if(!money&&tab==="argent")tab="resume";
+  const st=el("div","subtabs");[["resume","Résumé"],["travaux","Travaux"],...(money?[["argent","Rentabilité"]]:[])].forEach(([k,lb])=>{const b=el("button",null,lb);b.type="button";b.setAttribute("aria-pressed",tab===k);b.onclick=()=>{tab=k;opOpen=false;A.renderDetail()};st.append(b)});
   H.append(st);D.append(H);
   if(tab==="resume")resume(D,l);else if(tab==="travaux")travaux(D,l);else argent(D,l)}
 
@@ -289,7 +290,7 @@ function argent(D,l){const M=money(l);const K=el("div","kpis");
 /* ---------- 6. partage WhatsApp ---------- */
 function share(l){const M=money(l);const st=stage(l);const tr=s=>window.__tr?window.__tr(s):s;
   const L=["B2A Smart Farming",tr("Lot de culture")+" : "+l.nom,[cName(l),l.variete,isTree(l)?fmt(trees(l))+" "+tr("arbres"):surfLbl(l)].filter(Boolean).join(" · "),tr("Stade")+" : "+tr(st.lbl),
-    tr(`Production attendue : ${fmt(M.exp)} kg`),tr(`Récolté : ${fmt(M.harvested)} kg`),tr(`Dépensé : ${fmt(M.spent)} F`),tr(`Bénéfice prévu : ${fmt(M.planProfit)} F`)];
+    tr(`Production attendue : ${fmt(M.exp)} kg`),tr(`Récolté : ${fmt(M.harvested)} kg`),...(B.can("argent")?[tr(`Dépensé : ${fmt(M.spent)} F`),tr(`Bénéfice prévu : ${fmt(M.planProfit)} F`)]:[])];
   const next=A.programme(l).filter(p=>!p.done&&p.date>=today()).slice(0,3);if(next.length){L.push("",tr("À faire")+" :");next.forEach(p=>L.push("- "+fds(p.date)+" : "+tr(p.nom)))}
   const txt=L.join("\n");if(navigator.share)navigator.share({title:"B2A Smart Farming",text:txt}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}
 

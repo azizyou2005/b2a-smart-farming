@@ -234,6 +234,43 @@ test("personnel : salaires, paie et évaluations réservés au propriétaire ; t
   await assertFails(as("vendeur").doc("farms/ABCDE12345/taches/t1").get());
 });
 
+test("droits des employés : factures, caisse et prévisions seulement pour le propriétaire et les employés avec le droit « argent »", async () => {
+  await setup(async db => {
+    await db.doc("inscriptions/carol").set({ prenom: "c", nom: "X", ville: "O", pays: "BF", elevage: "V", taille: "", statut: "approuve" });
+    await db.doc("farms/ABCDE12345").set({ owner: "alice", approbation: false });
+    await db.doc("farms/ABCDE12345/members/alice").set({ name: "A", role: "proprietaire", statut: "actif" });
+    await db.doc("farms/ABCDE12345/members/bob").set({ name: "B", role: "employe", statut: "actif" });
+    await db.doc("farms/ABCDE12345/members/carol").set({ name: "C", role: "employe", statut: "actif", perms: { argent: true } });
+    await db.doc("farms/ABCDE12345/factures/f1").set({ total: 50000 });
+    await db.doc("farms/ABCDE12345/depenses/d1").set({ montant: 20000 });
+    await db.doc("farms/ABCDE12345/previsions/l1").set({ r: {} });
+    await db.doc("farms/ABCDE12345/lots/l1").set({ nom: "Lot" });
+    await db.doc("farms/OLDFARM123/members/bob").set({ name: "B", role: "employe", statut: "actif" });
+    await db.doc("farms/OLDFARM123/factures/f1").set({ total: 1 });
+  });
+  // propriétaire : tout
+  for (const c of ["factures/f1", "depenses/d1", "previsions/l1"]) await assertSucceeds(as("alice").doc("farms/ABCDE12345/" + c).get());
+  // employé sans le droit (valeur par défaut) : ni lecture ni écriture de l'argent, mais le travail du jour reste possible
+  for (const c of ["factures/f1", "depenses/d1", "previsions/l1"]) await assertFails(as("bob").doc("farms/ABCDE12345/" + c).get());
+  await assertFails(as("bob").collection("farms/ABCDE12345/factures").get());
+  await assertFails(as("bob").doc("farms/ABCDE12345/depenses/d2").set({ montant: 1 }));
+  await assertSucceeds(as("bob").doc("farms/ABCDE12345/lots/l1").get());
+  // l'employé ne peut pas se donner le droit lui-même
+  await assertFails(as("bob").doc("farms/ABCDE12345/members/bob").update({ perms: { argent: true } }));
+  // employé avec le droit « argent »
+  await assertSucceeds(as("carol").doc("farms/ABCDE12345/factures/f1").get());
+  await assertSucceeds(as("carol").doc("farms/ABCDE12345/depenses/d2").set({ montant: 1 }));
+  // le propriétaire donne puis retire le droit
+  await assertSucceeds(as("alice").doc("farms/ABCDE12345/members/bob").update({ perms: { argent: true } }));
+  await assertSucceeds(as("bob").doc("farms/ABCDE12345/factures/f1").get());
+  await assertSucceeds(as("alice").doc("farms/ABCDE12345/members/bob").update({ perms: { argent: false } }));
+  await assertFails(as("bob").doc("farms/ABCDE12345/factures/f1").get());
+  // ferme sans propriétaire (ancienne version) : les membres actifs gardent l'accès
+  await assertSucceeds(as("bob").doc("farms/OLDFARM123/factures/f1").get());
+  // personne d'autre
+  await assertFails(as("vendeur").doc("farms/ABCDE12345/factures/f1").get());
+});
+
 test("statistiques nationales : résumé anonyme par l'éleveur, rapports lus seulement par le ministère autorisé", async () => {
   await setup(async db => { await db.doc("ministere_acces/mini").set({ nom: "DGSV" }); });
   const { serverTimestamp } = await import("firebase/firestore");

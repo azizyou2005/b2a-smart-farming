@@ -60,7 +60,8 @@ service cloud.firestore {
 
     // ---------- Fermes partagées ----------
     // farms/<code> : { owner: identifiant Firebase du téléphone propriétaire, approbation: true/false }
-    // farms/<code>/members/<uid> : { name, dev, role: 'proprietaire'|'employe', statut: 'actif'|'attente'|'retire', vu, creeLe }
+    // farms/<code>/members/<uid> : { name, dev, role: 'proprietaire'|'employe', statut: 'actif'|'attente'|'retire', vu, creeLe,
+    //                               perms: { argent, saisie, … : true|false } (droits choisis par le propriétaire) }
     // Une ferme sans document farms/<code> (créée avant le système de propriétaire) : il faut au moins être inscrit
     // dans son équipe (members/<uid> actif) pour lire ou écrire ses données ; l'application propose d'en devenir propriétaire.
     function validCode(farm) { return farm.matches('^[A-Z0-9]{10}$'); }
@@ -109,8 +110,17 @@ service cloud.firestore {
     // Il n'existe aucune règle pour lister "farms" : personne ne peut voir la liste des fermes ni leurs codes.
     match /farms/{farm}/{col}/{doc} {
       allow read, write: if canUse(farm)
-        && col in ['lots', 'saisies', 'soins', 'analyses', 'previsions', 'formules', 'factures', 'reglages', 'contacts', 'depenses', 'couveuses', 'couvees', 'mesures',
+        && col in ['lots', 'saisies', 'soins', 'analyses', 'formules', 'reglages', 'contacts', 'couveuses', 'couvees', 'mesures',
                    'personnel', 'presences', 'taches'];
+    }
+
+    // Argent de la ferme (factures, cahier de caisse, prévisions financières) : le propriétaire, et les employés à qui
+    // il a donné le droit « argent » (members/<uid>.perms.argent == true ; par défaut un employé ne l'a pas).
+    // Ferme sans propriétaire (ancienne version) : les membres actifs, comme pour les autres données.
+    function canMoney(farm) { return canUse(farm) && (isOwner(farm) || !hasOwner(farm)
+      || get(/databases/$(database)/documents/farms/$(farm)/members/$(request.auth.uid)).data.get('perms', {}).get('argent', false) == true); }
+    match /farms/{farm}/{mcol}/{doc} {
+      allow read, write: if mcol in ['factures', 'depenses', 'previsions'] && canMoney(farm);
     }
 
     // Ressources humaines privées (salaires, paie, évaluations) : seulement le propriétaire de la ferme.

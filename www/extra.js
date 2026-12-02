@@ -182,6 +182,8 @@ function renderOwner(box){
     const nm=el("strong",null,(m.name||"Sans nom")+(m.id===T.uid?" (vous)":""));nm.setAttribute("data-notr","");
     li.append(nm,el("span","note",m.role==="proprietaire"?"Propriétaire":"Employé"),el("span","note",ST_TXT[m.statut]||""));
     if(m.vu){const v=el("span","note",m.vu);v.setAttribute("data-notr","");li.append(el("span","note","Vu le"),v)}
+    /* droits de l'employé : ce qu'il voit dans l'application (droits.js) */
+    if(m.id!==T.uid&&m.role!=="proprietaire"&&m.statut!=="retire"&&B.droitsBtn)B.droitsBtn(li,m,fsP);
     const act=(t,s,ghost)=>{const b=el("button","btn small"+(ghost?" ghost":""),t);b.type="button";
       b.onclick=async()=>{if(s==="retire"&&b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer : retirer";return}
         b.disabled=true;try{await (await fsP()).doc("farms/"+B.farm+"/members/"+m.id).update({statut:s})}catch(e){b.disabled=false}};li.append(b)};

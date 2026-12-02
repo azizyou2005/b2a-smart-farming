@@ -142,9 +142,20 @@ async function makeCloud(cfg,code){
   const wrapCol=(col,n)=>{const Q=q(n,null,null,col);return new Proxy(col,{get(t,k){
       if(k==="doc")return (...a)=>wrapDoc(t.doc(...a),n);
       if(k in Q)return Q[k];const v=t[k];return typeof v==="function"?v.bind(t):v}})};
-  return {kind:"cloud",collection:n=>wrapCol(fs.collection(base+"/"+n),n),doc:p=>{const i=p.indexOf("/");return wrapDoc(fs.doc(base+"/"+p),p.slice(0,i))},
+  /* parties « argent » (factures, cahier de caisse, prévisions financières) : un employé sans le droit « argent »
+     ne les lit pas (les règles Firebase le refusent aussi) ; l'application reçoit une liste vide au lieu d'une erreur. */
+  const noMoney=n=>MONEY.has(n)&&!can("argent");
+  return {kind:"cloud",collection:n=>noMoney(n)?emptyCol(n):wrapCol(fs.collection(base+"/"+n),n),
+    doc:p=>{const i=p.indexOf("/");const n=p.slice(0,i);return noMoney(n)?emptyDoc(p.slice(i+1)):wrapDoc(fs.doc(base+"/"+p),n)},
     resync:()=>{Object.keys(localStorage).filter(k=>k.startsWith("b2a-sync-"+code+"-")).forEach(k=>lsSet(k,null))}};
 }
+/* collection fermée pour ce téléphone : vide en lecture, refusée en écriture */
+const denied=()=>Promise.reject({code:"permission-denied"});
+const emptySnap={docs:[],size:0,empty:true,metadata:{fromCache:false}};
+function emptyDoc(id){return {id,get:async()=>({id,exists:false,data:()=>null}),set:denied,update:denied,delete:denied,
+  onSnapshot(a){const next=typeof a==="function"?a:a&&a.next;setTimeout(()=>{try{next&&next({id,exists:false,data:()=>null,metadata:{}})}catch(e){console.error(e)}},0);return()=>{}}}}
+function emptyCol(n){const Q={where:()=>Q,orderBy:()=>Q,limit:()=>Q,get:async()=>emptySnap,doc:id=>emptyDoc(id||newId()),add:denied,
+  onSnapshot(a){const next=typeof a==="function"?a:a&&a.next;setTimeout(()=>{try{next&&next(emptySnap)}catch(e){console.error(e)}},0);return()=>{}}};return Q}
 const today=()=>new Date().toISOString().slice(0,10);
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
 
@@ -152,10 +163,37 @@ const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>re
    farms/<code>               : { owner: identifiant Firebase du propriétaire, approbation: true/false }
    farms/<code>/members/<uid> : { name, dev, role: proprietaire|employe, statut: actif|attente|retire, vu }
    Une ferme sans document "farms/<code>" (créée avant cette version) reste ouverte à tous ceux qui ont le code. */
-const TEAM={uid:null,owner:null,approbation:false,role:null,statut:null,list:[]};
+const TEAM={uid:null,owner:null,approbation:false,role:null,statut:null,perms:null,list:[]};
+
+/* ---------- droits de chaque employé (choisis par le propriétaire, Réglages > Partager avec l'équipe) ----------
+   farms/<code>/members/<uid>.perms = { clé: true|false }. Clé absente : valeur par défaut ci-dessous.
+   Le propriétaire, une ferme sans propriétaire et l'application sans ferme partagée voient tout. */
+const PERMS=[
+ ["argent","Argent et rentabilité","Ventes, factures, cahier de caisse, bilan de l'année, rentabilité des lots, prix et simulation",false],
+ ["saisie","Saisie du jour","Œufs, morts, aliment et eau du jour",true],
+ ["calendrier","Calendrier des soins","Vaccins, traitements et rappels",true],
+ ["diagnostic","Photo IA et guide santé","Signes de maladie, causes probables, analyse photo",true],
+ ["formules","Formules d'aliment","Fabriquer l'aliment et calculer son coût",true],
+ ["couvoir","Couvoir","Couveuses, couvées et vente des poussins",true],
+ ["poulailler","Poulailler connecté","Aliment, eau, lumière, ventilation et alertes à distance",true],
+ ["cameras","Caméras de la ferme","Voir les caméras en direct",true],
+ ["personnel","Personnel et équipe","Ses tâches du jour",true],
+ ["marche","Marché B2A","Acheter et vendre œufs, volailles, aliment, matériel",true],
+ ["services","Vétérinaires et services","Trouver un vétérinaire ou un technicien",true]];
+const MONEY=new Set(["factures","depenses","previsions"]);
+/* onglet de l'application → droit nécessaire */
+const TAB_PERM={ventes:"argent",saisie:"saisie",calendrier:"calendrier",diagnostic:"diagnostic",formules:"formules",couvoir:"couvoir",
+  poulailler:"poulailler",personnel:"personnel",marche:"marche"};
+const tabOk=t=>!TAB_PERM[t]||can(TAB_PERM[t]);
+const permDefault=k=>{const p=PERMS.find(x=>x[0]===k);return p?p[3]:true};
+/* droits d'un membre (pour l'écran du propriétaire) */
+const permsOf=m=>{const o={},p=(m&&m.perms)||{};PERMS.forEach(([k,,,d])=>{o[k]=typeof p[k]==="boolean"?p[k]:d});return o};
+function can(k){if(!CFG||!farm)return true;const r=TEAM.role;if(r==="proprietaire"||r==="libre")return true;
+  const p=TEAM.perms||{};return typeof p[k]==="boolean"?p[k]:permDefault(k)}
 async function joinFarm(cfg,code){
   const KEY="b2a-team-"+code;let saved=null;try{saved=JSON.parse(lsGet(KEY)||"null")}catch(e){}
-  const apply=t=>{Object.assign(TEAM,{uid:t.uid,owner:t.owner,approbation:!!t.approbation,role:t.role,statut:t.statut})};
+  const apply=t=>{Object.assign(TEAM,{uid:t.uid,owner:t.owner,approbation:!!t.approbation,role:t.role,statut:t.statut,perms:t.perms||null})};
+  const pj=p=>JSON.stringify(p||null);
   const run=async()=>{
     const u=await ensureUser(cfg);const fs=firebase.firestore();
     const fRef=fs.doc("farms/"+code),mRef=fs.doc("farms/"+code+"/members/"+u.uid);
@@ -169,13 +207,15 @@ async function joinFarm(cfg,code){
       /* il faut être inscrit dans l'équipe avant de lire les données de la ferme */
       await withTimeout(mRef.set(m),15000).catch(()=>{});
     }else{const up={vu:today(),dev:me};if(name&&name!==m.name)up.name=name;mRef.update(up).catch(()=>{})}
-    const t={uid:u.uid,owner:f?f.owner:null,approbation:!!(f&&f.approbation),role:isOwn?"proprietaire":(f?"employe":"libre"),statut:isOwn?"actif":m.statut};
-    const changed=saved&&(saved.statut!==t.statut||saved.role!==t.role);
+    const t={uid:u.uid,owner:f?f.owner:null,approbation:!!(f&&f.approbation),role:isOwn?"proprietaire":(f?"employe":"libre"),statut:isOwn?"actif":m.statut,
+      perms:isOwn?null:(m.perms||null)};
+    const changed=saved&&(saved.statut!==t.statut||saved.role!==t.role||pj(saved.perms)!==pj(t.perms));
     apply(t);lsSet(KEY,JSON.stringify(t));
     if(changed)location.reload();
-    /* quand le propriétaire accepte ou retire ce téléphone, l'application se recharge */
-    mRef.onSnapshot(s=>{if(!s.exists||s.metadata.fromCache||isOwn)return;const st=(s.data()||{}).statut;
-      if(st&&st!==TEAM.statut){TEAM.statut=st;lsSet(KEY,JSON.stringify({...t,statut:st}));location.reload()}},()=>{});
+    /* quand le propriétaire accepte, retire ce téléphone ou change ses droits, l'application se recharge */
+    mRef.onSnapshot(s=>{if(!s.exists||s.metadata.fromCache||isOwn)return;const d=s.data()||{},st=d.statut,pm=d.perms||null;
+      if((st&&st!==TEAM.statut)||pj(pm)!==pj(TEAM.perms)){TEAM.statut=st||TEAM.statut;TEAM.perms=pm;
+        lsSet(KEY,JSON.stringify({...t,statut:TEAM.statut,perms:pm}));location.reload()}},()=>{});
     fRef.onSnapshot(s=>{if(s.metadata.fromCache)return;const d=s.exists?s.data():null;TEAM.owner=d?d.owner:null;TEAM.approbation=!!(d&&d.approbation);
       window.dispatchEvent(new CustomEvent("b2a-team"))},()=>{});
     window.dispatchEvent(new CustomEvent("b2a-team"));
@@ -244,7 +284,7 @@ const SAMPLE={
 };
 
 /* ---------- interface commune ---------- */
-window.B2A={me,farm,CFG,IA_URL,COLS,lsGet,lsSet,newId,getDb,makeLocal,makeCloud,loadFirebase,ensureUser,members,team:TEAM,
+window.B2A={me,farm,CFG,IA_URL,COLS,lsGet,lsSet,newId,getDb,makeLocal,makeCloud,loadFirebase,ensureUser,members,team:TEAM,can,PERMS,permsOf,tabOk,TAB_PERM,
   LS_NAME,LS_FARM,
   ia:()=>({code:iaCode,info:iaInfo}),
   iaVerify:async code=>{const d=await iaCall("/verifier",{code});iaCode=code;iaInfo={nom:d.nom,restant:d.restant};iaSave();return iaInfo},

@@ -283,10 +283,10 @@ function lotReport(l,s){
   if(s.ageW)P(`Âge : ${s.ageW} semaines`);
   P(`Morts sur 7 jours : ${fmt(s.morts7)}`);
   if(A.isLayer(l)){if(s.ponte7!=null)P(`Ponte moyenne sur 7 jours : ${fmt(s.ponte7,1)} %`);P(`Œufs sur 7 jours : ${fmt(s.oeufs7)} (${fmt(s.oeufs7/30,1)} plateaux)`);
-    if(s.coutOeuf!=null)P(`Coût de l'aliment par œuf : ${fmt(s.coutOeuf,1)} F`)}
+    if(B.can("argent")&&s.coutOeuf!=null)P(`Coût de l'aliment par œuf : ${fmt(s.coutOeuf,1)} F`)}
   if(A.isDairy(l)&&s.lait7!=null)P(`Lait moyen : ${fmt(s.lait7,1)} L par tête et par jour`);
   if(s.poids!=null)P(`Poids moyen : ${fmt(s.poids)} ${A.isLayer(l)||/poul|pintade|caille|canard|dinde/i.test(l.espece||"")?"g":"kg"}`);
-  if(s.marge7!=null)P(`Marge sur 7 jours (ventes moins aliment) : ${fmt(s.marge7)} F`);
+  if(B.can("argent")&&s.marge7!=null)P(`Marge sur 7 jours (ventes moins aliment) : ${fmt(s.marge7)} F`);
   L.push("");const al=A.allAlerts(l,s).filter(a=>a[0]==="bad"||a[0]==="warn");
   if(al.length){P("Alertes :");al.slice(0,6).forEach(a=>L.push("- "+tr(a[1])))}else P("Aucune alerte.");
   L.push("");L.push(tr("Envoyé avec B2A Smart Farming")+" · "+APP_URL);

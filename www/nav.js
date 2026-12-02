@@ -69,8 +69,9 @@ const ACT={
  "@reglages":()=>{if(gear)gear.click()}};
 CATS.forEach(c=>{const its=c.items.filter(([id])=>id[0]==="@"?(id==="@reglages"?!!gear:id==="@bilan"?!!tab("ventes"):id==="@cameras"?!!window.B2A_CAMS:!!window.B2A_SERVICES):!!tab(id));if(!its.length)return;
   const g=el("section","np-cat");g.dataset.cat=c.k;const h=el("div","np-cat-h");h.append(el("b",null,c.t));if(c.d)h.append(el("small",null,c.d));g.append(h);
-  its.forEach(([id,title,desc])=>{if(id[0]==="@"){g.append(item(ICON[id],title,desc,ACT[id]));return}
-    const tb=tab(id);const svg=tb.querySelector("svg");g.append(item(svg?svg.outerHTML:"",title,desc,()=>tb.click(),id))});
+  its.forEach(([id,title,desc])=>{let b;if(id[0]==="@")b=item(ICON[id],title,desc,ACT[id]);
+    else{const tb=tab(id);const svg=tb.querySelector("svg");b=item(svg?svg.outerHTML:"",title,desc,()=>tb.click(),id)}
+    b.dataset.p=id;g.append(b)});
   list.append(g)});
 let lastFocus=null;
 let curCat=null;
@@ -91,7 +92,7 @@ const sync=()=>{CATS.forEach(c=>{const on=c.items.some(([id])=>id[0]!=="@"&&id!=
 const mo=new MutationObserver(sync);allIds.forEach(id=>{const b=$("tab-"+id);if(b)mo.observe(b,{attributes:true,attributeFilter:["aria-selected"]})});sync();
 
 const css=el("style");css.textContent=`
-nav.tabs.nav5{grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.tabs.nav5{grid-template-columns:repeat(var(--navn,5),minmax(0,1fr))}
 nav.tabs.nav5 button{font-size:12px;line-height:1.15;padding:7px 2px;min-height:58px}
 nav.tabs.nav5 button svg{width:25px;height:25px}
 nav.tabs.nav5 .nav-more,nav.tabs.nav5 .nav-cat{display:none}

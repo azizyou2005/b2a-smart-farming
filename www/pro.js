@@ -619,7 +619,7 @@ B.lotTabs=(B.lotTabs||[]).concat([
   {k:"formation",label:"Formation",render:renderFormation},
   {k:"controle",label:"Contrôle",render:renderControle,show:l=>!(A.isCrop&&A.isCrop(l))},
   {k:"veto",label:"Vétérinaire",render:renderVeto,show:l=>!(A.isCrop&&A.isCrop(l))},
-  {k:"prix",label:"Prix du marché",render:renderPrix,show:l=>!(A.isCrop&&A.isCrop(l))}
+  {k:"prix",label:"Prix du marché",render:renderPrix,show:l=>!(A.isCrop&&A.isCrop(l))&&(!B.can||B.can("argent"))}
 ]);
 /* clé des boutons d'onglet (pour savoir lequel est ouvert) */
 new MutationObserver(()=>{const st=document.querySelector("#lotdetail .subtabs");if(!st)return;const ks=["resume","argent","saisies",...B.lotTabs.map(x=>x.k)];

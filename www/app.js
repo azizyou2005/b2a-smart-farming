@@ -19,7 +19,7 @@ const names={};
 
 /* ---------- tabs ---------- */
 const TABS=["tableau","saisie","calendrier","formules","ventes","personnel","couvoir","poulailler","marche","diagnostic"];
-function show(t){const chg=$("v-"+t)&&$("v-"+t).hidden;TABS.forEach(x=>{$("v-"+x).hidden=x!==t;$("tab-"+x).setAttribute("aria-selected",x===t)});if(t==="formules")setTimeout(()=>{try{renderFormules()}catch(e){}},0);if(t==="personnel")setTimeout(()=>{try{window.renderPersonnel&&window.renderPersonnel()}catch(e){}},0);if(t==="couvoir")setTimeout(()=>{try{window.renderCouvoir&&window.renderCouvoir()}catch(e){}},0);if(t==="ventes")setTimeout(()=>{try{fillVLots();renderVentes()}catch(e){}},0);if(chg)try{window.scrollTo(0,0)}catch(e){}try{history.replaceState(null,"","#"+t)}catch(e){}window.scrollTo(0,0)}
+function show(t){if(window.B2A&&window.B2A.tabOk&&!window.B2A.tabOk(t))t="tableau";const chg=$("v-"+t)&&$("v-"+t).hidden;TABS.forEach(x=>{$("v-"+x).hidden=x!==t;$("tab-"+x).setAttribute("aria-selected",x===t)});if(t==="formules")setTimeout(()=>{try{renderFormules()}catch(e){}},0);if(t==="personnel")setTimeout(()=>{try{window.renderPersonnel&&window.renderPersonnel()}catch(e){}},0);if(t==="couvoir")setTimeout(()=>{try{window.renderCouvoir&&window.renderCouvoir()}catch(e){}},0);if(t==="ventes")setTimeout(()=>{try{fillVLots();renderVentes()}catch(e){}},0);if(chg)try{window.scrollTo(0,0)}catch(e){}try{history.replaceState(null,"","#"+t)}catch(e){}window.scrollTo(0,0)}
 function goHome(){try{formOpen=false;detailOpen=false}catch(e){}$("lotform-card").hidden=true;show("tableau");try{renderLots()}catch(e){}window.scrollTo(0,0)}
 TABS.forEach(t=>$("tab-"+t).onclick=()=>t==="tableau"?goHome():show(t));
 {const lg=document.querySelector(".band .ic");if(lg){lg.style.cursor="pointer";lg.setAttribute("role","button");lg.setAttribute("tabindex","0");lg.setAttribute("aria-label","Retour à l'accueil");lg.onclick=goHome;lg.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();goHome()}}}}
@@ -667,12 +667,13 @@ async function pdfLot(l){const s=stats(l),f=finance(l,s),base=project(l,s,f,1),l
   {const R=lotSales(l);if(R.fs.length){const ff=finance(l,s);const reel=R.enc-ff.depTot;pdfH(P,"Ventes réelles");
     pdfT(P,["Indicateur","Valeur"],[["Ventes facturées",`${fmt(R.tot)} F (${R.fs.length} facture(s))`],["Encaissé",fmt(R.enc)+" F"],["Reste à encaisser",fmt(R.reste)+" F"],["Solde réel (encaissé − dépenses)",money(reel)]],{columnStyles:{0:{cellWidth:70}}})}}
   const A=allAlerts(l,s);if(A.length){pdfH(P,"Alertes");A.forEach(a=>pdfP(P,"- "+a[1],{color:a[0]==="bad"?[179,55,42]:a[0]==="warn"?[140,95,6]:INK}));P.y+=3}
-  if(Number(l.prixAliment)){const B=bilanLines(l,s,f,base);pdfH(P,"Bilan prévu du cycle complet");
+  const argentOk=!window.B2A.can||window.B2A.can("argent");
+  if(argentOk&&Number(l.prixAliment)){const B=bilanLines(l,s,f,base);pdfH(P,"Bilan prévu du cycle complet");
     pdfT(P,["Poste","Montant"],B.lines.map(([a,v])=>[a,money(v)]),Object.assign({columnStyles:{1:{halign:"right",cellWidth:40}}},boldRows(B.lines)));
     const what=isLayer(l)?"ponte":isDairy(l)?"lait":"croissance";
     pdfT(P,["Scénario","Début du bénéfice","Bénéfice net du cycle"],[[`Prudent (${what} -10 %)`,low],["Probable",base],[`Favorable (${what} +5 %)`,high]].map(([n,p])=>[n,beText(p),money(p.final)]),{columnStyles:{2:{halign:"right"}}});
     pdfP(P,"Hypothèses : courbes types de l'espèce ajustées à vos saisies, charges mensuelles constantes. Estimation indicative.",{size:8.5,color:MUTED});P.y+=2}
-  const r=formulaForLot(l,s);if(r){pdfH(P,"Formule d'aliment conseillée");pdfP(P,`${r.titre}. Besoin ≈ ${fmt(r.daily,1)} kg par jour, soit ${fmt(r.week)} kg par semaine.`);
+  const r=formulaForLot(l,s);if(r&&argentOk){pdfH(P,"Formule d'aliment conseillée");pdfP(P,`${r.titre}. Besoin ≈ ${fmt(r.daily,1)} kg par jour, soit ${fmt(r.week)} kg par semaine.`);
     pdfT(P,["Ingrédient","%","kg pour 1 semaine","Prix (F/kg)","Coût (F)"],Object.entries(r.f).map(([k,v])=>[ING[k].n,fmt(v,2),fmt(v*r.week/100,1),fmt(pIng(k)),fmt(v/100*r.week*pIng(k))]).concat([["Fabrication et sacs","","",fmt(pFab()),fmt(pFab()*r.week)],["Transport","","",fmt(pTrans()),fmt(pTrans()*r.week)],["Total","100",fmt(r.week),fmt(formCost(r.f)),fmt(formCost(r.f)*r.week)]]),{columnStyles:{1:{halign:"right"},2:{halign:"right"},3:{halign:"right"},4:{halign:"right"}}});
     pdfP(P,r.fo.d,{size:9,color:MUTED});P.y+=2}
   const prog=programme(l).filter(p=>!p.done&&daysBetween(today(),p.date)<=60);if(prog.length){pdfH(P,"Soins en retard et à venir (60 jours)");
@@ -1238,7 +1239,8 @@ async function renderDetail(){
    if(canWrite){const e=el("button","btn small ghost","Modifier");e.type="button";e.onclick=()=>openLotForm(l);bx.append(e)}h.append(bx);
    try{window.B2A.onDetail&&window.B2A.onDetail(bx,l,s)}catch(e){console.error(e)}}
   H.append(h);
-  const st=el("div","subtabs");[["resume","Résumé"],["argent","Rentabilité"],["saisies","Saisies"],...(window.B2A.lotTabs||[]).filter(x=>!x.show||x.show(l)).map(x=>[x.k,x.label])].forEach(([k,lb])=>{const b=el("button",null,lb);b.type="button";b.setAttribute("aria-pressed",detTab===k);b.onclick=()=>{detTab=k;renderDetail()};st.append(b)});
+  const money=!window.B2A.can||window.B2A.can("argent");if(!money&&detTab==="argent")detTab="resume";
+  const st=el("div","subtabs");[["resume","Résumé"],...(money?[["argent","Rentabilité"]]:[]),["saisies","Saisies"],...(window.B2A.lotTabs||[]).filter(x=>!x.show||x.show(l)).map(x=>[x.k,x.label])].forEach(([k,lb])=>{const b=el("button",null,lb);b.type="button";b.dataset.k=k;b.setAttribute("aria-pressed",detTab===k);b.onclick=()=>{detTab=k;renderDetail()};st.append(b)});
   H.append(st);D.append(H);
 
   if(detTab==="resume"){
@@ -1255,8 +1257,8 @@ async function renderDetail(){
     K.append(kpi("Aliment",s.gpj7!=null?fmt(s.gpj7)+" g":"—",s.gpj7!=null?`par sujet et par jour · ≈ ${fmt(s.gpj7*7/1000,2)} kg par semaine`:"par sujet et par jour (7 j)"));
     {const ra=ration(l,s);if(ra)K.append(kpi("Ration conseillée",fmt(ra.kg,1)+" kg / jour",`pour ${fmt(ra.n)} sujets · ${fmtG(ra.g)} par sujet`+(ra.ws?(ra.f>1?` · rattrapage +${fmt((ra.f-1)*100)} %`:ra.f<1?` · réduite ${fmt((1-ra.f)*100)} %`:" · selon le poids pesé"):" · selon l'âge (pesez pour l'ajuster)"),ra.ws&&ra.f>1?"down":null))}
     const fs=feedStock(l,s);if(fs)K.append(kpi("Stock d'aliment",fmt(Math.max(0,fs.stock))+" kg",fs.days<=0?"rupture : commander":`≈ ${fmt(fs.days)} jours · commander avant le ${fs.order.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}`,fs.days<=7?"down":null));
-    if(s.coutOeuf!=null)K.append(kpi("Coût aliment / œuf",fmt(s.coutOeuf,1)+" F","moyenne 7 j"));
-    if(s.marge7!=null)K.append(kpi("Marge sur aliment 7 j",fmt(s.marge7)+" F",s.marge7>=0?"ventes − aliment":"perte : à analyser",s.marge7>=0?"up":"down"));
+    if(money&&s.coutOeuf!=null)K.append(kpi("Coût aliment / œuf",fmt(s.coutOeuf,1)+" F","moyenne 7 j"));
+    if(money&&s.marge7!=null)K.append(kpi("Marge sur aliment 7 j",fmt(s.marge7)+" F",s.marge7>=0?"ventes − aliment":"perte : à analyser",s.marge7>=0?"up":"down"));
     if(isDairy(l))K.append(kpi("Lait moy. 7 j",s.lait7!=null?fmt(s.lait7,2)+" L":"—",`par tête et par jour · standard ≈ ${fmt(sp(l).lait,1)} L`));
     if(s.poids!=null){const sw=stdWeight(l,s.ageW);K.append(kpi("Poids moyen",fmtW(l,s.poids),(sw?"standard ≈ "+fmtW(l,sw*1000):"dernière pesée")+(s.gmq!=null?" · +"+fmtW(l,s.gmq)+"/jour":""),sw?(s.poids/1000>=sw*0.95?"up":"down"):null))}
     D.append(K);
@@ -1288,7 +1290,7 @@ async function renderDetail(){
     const la=analyses.filter(a=>a.lotId===l.id).slice(0,3);
     if(la.length){D.append(el("h3","sec","Diagnostics photo du lot"));const Hh=el("div","hist");la.forEach(a=>Hh.append(histBtn(a)));D.append(Hh)}
   }
-  if(detTab==="argent")renderFinance(D,l,s);
+  if(detTab==="argent"&&money)renderFinance(D,l,s);
   if(detTab==="saisies"){
     if(canWrite){const b=el("button","btn","+ Saisie du jour");b.type="button";b.style.justifySelf="start";b.onclick=()=>{show("saisie");$("s-lot").value=l.id;$("s-date").value=today();loadSaisie()};D.append(b)}
     if(!s.rows.length)D.append(el("p","note","Aucune saisie pour ce lot."));
