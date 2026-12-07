@@ -4,6 +4,10 @@ name: Règles Firebase (comparer et publier)
 # « non » : affiche seulement les différences entre les règles en ligne et celles du dépôt.
 # « oui » : teste les règles avec l'émulateur puis les publie (Firestore et Storage).
 on:
+  # Publication automatique quand les règles changent sur main (après les tests)
+  push:
+    branches: [main]
+    paths: ['firestore.rules', 'storage.rules', 'outils/regles_firebase.py', '.github/workflows/regles.yml']
   workflow_dispatch:
     inputs:
       publier:
@@ -18,12 +22,12 @@ permissions:
 
 jobs:
   tests:
-    if: inputs.publier == 'oui'
+    if: github.event_name == 'push' || inputs.publier == 'oui'
     uses: ./.github/workflows/tests.yml
 
   regles:
     needs: [tests]
-    if: always() && (inputs.publier == 'non' || needs.tests.result == 'success')
+    if: always() && (needs.tests.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.publier == 'non'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -31,5 +35,5 @@ jobs:
       - name: Comparer (et publier si demandé)
         env:
           SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          PUBLIER: ${{ inputs.publier }}
+          PUBLIER: ${{ github.event_name == 'push' && 'oui' || inputs.publier }}
         run: python3 outils/regles_firebase.py
