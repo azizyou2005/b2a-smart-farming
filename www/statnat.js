@@ -104,7 +104,7 @@ async function envoyer(force){
     if(st.ok!==true){if(st.aEffacer){await ref.delete();delete st.aEffacer;save()}return "off"}
     if(!force&&st.envoi&&Date.now()-st.envoi<20*3600e3)return "deja";
     const r=resume();const L=await lieu(fs,u.uid);
-    const cle=B.farm&&window.B2A_NOMS?await window.B2A_NOMS.sha("ferme|"+B.farm):"";
+    const cle=B.farm&&window.B2A_NOMS?await window.B2A_NOMS.cleFerme(B.farm):"";
     await ref.set({pays:String(L.pays||"").slice(0,60),ville:String(L.ville||"").slice(0,60),province:String(st.province||"").slice(0,60),cle,
       especes:r.especes,cultures:r.cultures,nbLots:r.nbLots,majLe:firebase.firestore.FieldValue.serverTimestamp(),version:VERSION});
     st.envoi=Date.now();save();return "ok"}

@@ -4,3 +4,4 @@ android/
 *.jks
 ANDROID_KEYSTORE_B64.txt
 cle-secrete/
+__pycache__/

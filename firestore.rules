@@ -326,7 +326,9 @@ service cloud.firestore {
       && get(/databases/$(database)/documents/pro_fermes/$(c)).data.finLe > request.time
       && (c == 'u_' + request.auth.uid || canUse(c)); }
     match /pro_fermes/{cle} {
-      allow read: if approved() || isAdmin();
+      // lecture d'un abonnement précis seulement (la clé est souvent le code de la ferme) : jamais la liste, sauf B2A
+      allow get: if approved() || isAdmin();
+      allow list: if isAdmin();
       allow write: if isAdmin();
     }
     // Paiements de l'abonnement Pro : déclarés par l'utilisateur (référence Orange Money / Moov Money), validés par B2A.
@@ -482,6 +484,23 @@ service cloud.firestore {
         && txt(request.resource.data.get('langue',''), 5) && txt(request.resource.data.get('ecran',''), 30)
         && request.resource.data.get('nb', 1) is int && request.resource.data.get('nb', 1) <= 100;
       allow read, delete: if isAdmin();
+    }
+
+    // ---------- B2A Elettrico: utenti registrati (incollare dentro "match /databases/{database}/documents {") ----------
+    // Usa le funzioni isAdmin() e txt() già presenti nelle regole di B2A Smart Farming.
+    match /elettrico_utenti/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.stato == 'attivo'
+        && request.resource.data.keys().hasOnly(['nome','cognome','citta','paese','professione','azienda','stato','creatoIl','vistoIl','piattaforma','lingua','versione','email'])
+        && txt(request.resource.data.nome, 60) && txt(request.resource.data.cognome, 60)
+        && txt(request.resource.data.citta, 60) && txt(request.resource.data.paese, 60)
+        && txt(request.resource.data.professione, 60) && txt(request.resource.data.azienda, 60)
+        && (!('email' in request.resource.data) || request.resource.data.email == request.auth.token.email);
+      allow update: if isAdmin() || (request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vistoIl','versione','piattaforma','email'])
+        && (!('email' in request.resource.data) || request.resource.data.email == request.auth.token.email));
+      allow delete: if isAdmin() || (request.auth != null && request.auth.uid == uid);
     }
   }
 }

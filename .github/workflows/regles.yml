@@ -1,0 +1,35 @@
+name: Règles Firebase (comparer et publier)
+
+# Lancé à la main (Actions > Règles Firebase > Run workflow).
+# « non » : affiche seulement les différences entre les règles en ligne et celles du dépôt.
+# « oui » : teste les règles avec l'émulateur puis les publie (Firestore et Storage).
+on:
+  workflow_dispatch:
+    inputs:
+      publier:
+        description: "Publier les règles ? (non = seulement comparer)"
+        default: "non"
+        required: true
+        type: choice
+        options: ["non", "oui"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: inputs.publier == 'oui'
+    uses: ./.github/workflows/tests.yml
+
+  regles:
+    needs: [tests]
+    if: always() && (inputs.publier == 'non' || needs.tests.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install -q google-auth requests
+      - name: Comparer (et publier si demandé)
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PUBLIER: ${{ inputs.publier }}
+        run: python3 outils/regles_firebase.py

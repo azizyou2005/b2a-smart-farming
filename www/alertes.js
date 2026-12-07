@@ -173,7 +173,7 @@ async function charger(){if(lecture||!dispo()||!navigator.onLine)return;lecture=
 async function envoyerFile(){const F=rd(LS_FILE)||[];if(!F.length||!dispo()||!navigator.onLine)return "attente";
   let res="ok";const rest=[];
   for(const r of F){try{const s=await store();const id=s.uid+"_"+r.jour+"_"+r.groupe;
-      const cle=B.farm&&window.B2A_NOMS?await window.B2A_NOMS.sha("ferme|"+B.farm):"";
+      const cle=B.farm&&window.B2A_NOMS?await window.B2A_NOMS.cleFerme(B.farm):"";
       const doc={pays:r.pays,province:r.province,ville:r.ville,groupe:r.groupe,maladie:r.maladie,malades:r.malades,morts:r.morts,jour:r.jour,auteur:s.uid,cle,
         creeLe:firebase.firestore.FieldValue.serverTimestamp(),version:VERSION};if(r.geo)doc.geo=r.geo;
       await s.fs.doc("alertes_zone/"+id).set(doc);const M=rd(LS_MINE)||[];const i=M.findIndex(m=>m.id===id||m.tmp===r.tmp);

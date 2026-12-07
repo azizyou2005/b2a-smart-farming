@@ -29,5 +29,10 @@ function check(d){const p=norm(d.prenom),n=norm(d.nom),v=norm(d.ville);
 const cleNom=d=>[norm(d.prenom),norm(d.nom)].join(" ").split(" ").filter(Boolean).sort().join(" ")+"|"+norm(d.ville)+"|"+norm(d.pays);
 async function sha(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("b2a|"+s));
   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,32)}catch(e){return ""}}
-window.B2A_NOMS={norm,check,cleNom,sha};
+/* clé anonyme d'une ferme (alertes, statistiques) : hachage lent PBKDF2, pour qu'on ne puisse pas retrouver le code de la ferme */
+const CF={};async function cleFerme(code){if(!code)return "";if(CF[code])return CF[code];try{const e=new TextEncoder();
+  const k=await crypto.subtle.importKey("raw",e.encode("ferme|"+code),"PBKDF2",false,["deriveBits"]);
+  const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:e.encode("b2a-ferme-anonyme-v2"),iterations:200000},k,128);
+  return CF[code]=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return ""}}
+window.B2A_NOMS={norm,check,cleNom,sha,cleFerme};
 })();

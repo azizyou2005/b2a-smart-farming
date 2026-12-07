@@ -335,3 +335,25 @@ test("alertes sanitaires de zone : signalement anonyme par un inscrit, lu par le
   await assertSucceeds(as("x", ADMIN).doc("alertes_zone/bob_2026-11-23_porc").delete());
   await assertSucceeds(as("alice").doc("alertes_zone/alice_2026-11-23_volaille").delete());
 });
+
+test("version Pro : un inscrit lit son abonnement, mais jamais la liste (elle contient des codes de ferme)", async () => {
+  const { Timestamp } = await import("firebase/firestore");
+  await setup(async db => {
+    await db.doc("pro_fermes/ABCDEFGH23").set({ finLe: Timestamp.fromMillis(Date.now() + 30 * 864e5), formule: "m1" });
+  });
+  await assertSucceeds(as("alice").doc("pro_fermes/ABCDEFGH23").get());
+  await assertFails(as("alice").collection("pro_fermes").get());
+  await assertFails(anon().doc("pro_fermes/ABCDEFGH23").get());
+  await assertSucceeds(as("x", ADMIN).collection("pro_fermes").get());
+  await assertFails(as("alice").doc("pro_fermes/ABCDEFGH23").set({ finLe: Timestamp.fromMillis(Date.now() + 864e5), formule: "m1" }));
+});
+
+test("B2A Smart Electrical : chacun crée et lit seulement sa propre inscription", async () => {
+  await setup();
+  const u = { nome: "Ada", cognome: "B", citta: "Milano", paese: "IT", professione: "Elettricista", azienda: "", stato: "attivo" };
+  await assertSucceeds(as("alice").doc("elettrico_utenti/alice").set(u));
+  await assertFails(as("bob").doc("elettrico_utenti/alice").get());
+  await assertFails(as("bob").doc("elettrico_utenti/bob").set({ ...u, stato: "admin" }));
+  await assertFails(as("bob").collection("elettrico_utenti").get());
+  await assertSucceeds(as("x", ADMIN).collection("elettrico_utenti").get());
+});

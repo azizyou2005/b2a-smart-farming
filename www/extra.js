@@ -149,7 +149,7 @@ function renderSet(){
     const c=el("button","btn small","Créer une ferme et y envoyer mes données");c.type="button";
     c.onclick=async()=>{if(!navigator.onLine){st.textContent="Il faut internet pour créer la ferme la première fois.";return}
       c.disabled=true;c.textContent="Création…";const local=B.makeLocal();
-      const code=Array.from({length:10},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
+      const code=Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x&31]).join("");
       try{const cloud=await B.makeCloud(B.CFG,code);const u=await B.ensureUser(B.CFG);const fs=firebase.firestore();
         /* le téléphone qui crée la ferme en devient le propriétaire */
         /* si les nouvelles règles Firebase ne sont pas encore publiées, la ferme est créée sans propriétaire (comme avant) */
