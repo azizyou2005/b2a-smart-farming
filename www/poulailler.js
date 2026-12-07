@@ -493,7 +493,7 @@ function toast(t){if(document.getElementById("p3"))return;   /* vue 3D ouverte :
 async function notifier(titre,texte){
   const C=window.Capacitor;const LN=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.LocalNotifications;if(!LN)return;
   try{const p=await LN.checkPermissions();if(p.display!=="granted")await LN.requestPermissions();
-    await LN.schedule({notifications:[{id:Date.now()%2147483647,title:titre,body:texte}]})}catch(e){}}
+    await LN.schedule({notifications:[{isExactNotification:false,id:Date.now()%2147483647,title:titre,body:texte}]})}catch(e){}}
 function renderAlertes(){
   const list=[];Object.entries(ALARMES).forEach(([k,a])=>{if(data[k]&&pertinente(k))list.push({k,n:a[0],t:a[1],x:a[2]})});
   if(horsLigne&&Date.now()-horsLigne>(demo?15e3:3e5))list.push({k:"horsLigne",n:3,t:"Dispositif injoignable",x:"Vérifier le routeur 4G, le VPN et l'alimentation à la ferme"});

@@ -193,7 +193,7 @@ async function notifier(){const C=rd(LS_CACHE);if(!C||!animaux().length)return;c
   const g=neuf[0];const titre=window.__tr?window.__tr(tr("Alerte maladie dans votre zone")):tr("Alerte maladie dans votre zone");
   const t=s=>window.__tr?window.__tr(s):s;const corps=t(malName(g.groupe,g.maladie))+" · "+t(GRC[g.groupe]||GR[g.groupe])+" · "+t(tr("{0} fermes de votre zone signalent cette maladie",fmt(g.nb)));
   try{const Cap=window.Capacitor;const LN=Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()&&Cap.Plugins&&Cap.Plugins.LocalNotifications;
-    if(LN){const p=await LN.checkPermissions().catch(()=>null);if(p&&p.display==="granted")await LN.schedule({notifications:[{id:95000000+Math.floor(Math.random()*999999),title:titre,body:corps,schedule:{at:new Date(Date.now()+1500),allowWhileIdle:true},extra:{tab:"tableau"}}]})}
+    if(LN){const p=await LN.checkPermissions().catch(()=>null);if(p&&p.display==="granted")await LN.schedule({notifications:[{isExactNotification:false,id:95000000+Math.floor(Math.random()*999999),title:titre,body:corps,schedule:{at:new Date(Date.now()+1500),allowWhileIdle:true},extra:{tab:"tableau"}}]})}
     else if("Notification" in window&&Notification.permission==="granted"){const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
       const o={body:corps,icon:"icons/icon-192.png",badge:"icons/icon-192.png",tag:"b2a-az-"+g.groupe+g.maladie,data:{tab:"tableau"}};if(reg&&reg.showNotification)await reg.showNotification(titre,o);else new Notification(titre,o)}}catch(e){}
   neuf.forEach(x=>{deja[x.groupe+"|"+x.maladie]=x.dernier});wr(LS_NOTIF,deja)}

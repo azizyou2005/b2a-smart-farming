@@ -467,7 +467,7 @@ const R={
     const sa=this.saisieAt();if(sa)list.push({id:97,title:tr("Saisie du jour")+" · B2A Smart Farming",body:tr("Pensez à noter la saisie du jour : œufs, morts, aliment."),schedule:{at:sa,allowWhileIdle:true},extra:{tab:"saisie"}});
     const ea=this.eggsLots();if(ea.length)list.unshift({id:96,title:tr("Ramassage des œufs")+" · B2A Smart Farming",body:tr("C'est l'heure de ramasser les œufs.")+" "+ea.map(l=>l.nom||"").filter(Boolean).join(" · "),
       schedule:{on:{hour:this.eggsHour(),minute:0},allowWhileIdle:true},extra:{tab:"saisie"}});
-    const L2=list.slice(0,60);if(L2.length)await LN.schedule({notifications:L2});return L2.length},
+    const L2=list.slice(0,60);if(L2.length)await LN.schedule({notifications:L2.map(n=>({...n,isExactNotification:false}))});return L2.length},
   /* ramassage des œufs : rappel chaque jour pour les lots de pondeuses en ponte (18 semaines et plus) */
   eggsOn:()=>B.lsGet("b2a-rem-oeufs")!=="0",eggsHour:()=>{const h=Number(B.lsGet("b2a-rem-oeufs-h"));return h>=5&&h<=20?h:10},
   eggsLots(){if(!this.eggsOn())return [];return A.lots().filter(l=>{if(!A.isLayer(l)||A.isCrop(l))return false;try{const s=A.stats(l);return s.ageW>=(A.layAge?A.layAge(l):18)&&(s.alive==null||s.alive>0)}catch(e){return false}})},
@@ -509,7 +509,7 @@ const permOk=()=>B.lsGet("b2a-perm")==="1"||R.on()||(!isNative()&&"Notification"
 async function notifyNow(title,body,tab,id){if(!marcheOn())return false;
   try{const LN=plug("LocalNotifications");
     if(LN){const p=await LN.checkPermissions().catch(()=>null);if(!p||p.display!=="granted")return false;
-      await LN.schedule({notifications:[{id:id||(1000000000+Date.now()%100000000),title,body,schedule:{at:new Date(Date.now()+1000),allowWhileIdle:true},extra:{tab:tab||""}}]});return true}
+      await LN.schedule({notifications:[{isExactNotification:false,id:id||(1000000000+Date.now()%100000000),title,body,schedule:{at:new Date(Date.now()+1000),allowWhileIdle:true},extra:{tab:tab||""}}]});return true}
     if(!("Notification" in window)||Notification.permission!=="granted")return false;
     const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();const o={body,icon:"icons/icon-192.png",badge:"icons/icon-192.png",tag:"b2a-"+(id||Date.now()),data:{tab:tab||""}};
     if(reg&&reg.showNotification)await reg.showNotification(title,o);else new Notification(title,o);return true}catch(e){console.warn(e);return false}}
@@ -577,7 +577,7 @@ if($("p-zoom")){
     if(await R.perm()){B.lsSet("b2a-notif-m",null);m.textContent="Notifications du Marché activées.";m.className="msg ok"}else $("p-rm").checked=false;renderRemStatus()};
   $("p-rh").onchange=async()=>{B.lsSet("b2a-rem-h",$("p-rh").value);B.lsSet("b2a-rem-last",null);lastCount=await R.schedule().catch(()=>null);renderRemStatus()};
   $("p-rtest").onclick=async()=>{const LN=plug("LocalNotifications");const body=tr("Rappel de test : les rappels fonctionnent.");
-    try{if(LN)await LN.schedule({notifications:[{id:98,title:"B2A Smart Farming",body,schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]});
+    try{if(LN)await LN.schedule({notifications:[{isExactNotification:false,id:98,title:"B2A Smart Farming",body,schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]});
       else{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification)await reg.showNotification("B2A Smart Farming",{body,icon:"icons/icon-192.png"});else new Notification("B2A Smart Farming",{body})}}catch(e){}};
   $("p-sendapp").onclick=()=>share("B2A Smart Farming",appMessage());
   $("p-copy").onclick=async()=>{try{await navigator.clipboard.writeText(appMessage());$("p-smsg").textContent="Lien copié."}catch(e){window.prompt("",APP_URL)}};
