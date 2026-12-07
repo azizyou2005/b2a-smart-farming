@@ -447,24 +447,55 @@ function lpSolve(c,A,b,t){
 const OPT_FIX=["premix","sel"];
 /* ruminants : l'énergie n'est pas calculée, on garde au moins 30 % de céréales et de mélasse */
 const OPT_ENERGIE=["mais","sorgho","mil","melasse"];
-function optimiseFormule(){
+/* listes de noms traduits un par un (le texte entre « » est traduit en bloc) */
+const trList=a=>a.map(x=>window.__tr?window.__tr(x):x).join(", ");
+/* noms lisibles des objectifs nutritionnels */
+const NUT_N={pb:"protéines",em:"énergie",ed:"énergie digestible",ca:"calcium",lys:"lysine",met:"méthionine",pd:"phosphore disponible",p:"phosphore"};
+/* fOff : ingrédients mis à 0 = non disponibles ; ils restent dans le tableau à 0 % et l'optimisation ne les utilise pas.
+   Les objectifs nutritionnels sont « souples » : s'ils ne peuvent pas tous être atteints, on s'en approche le plus possible
+   et on indique lesquels manquent (au lieu de refuser le calcul). */
+function optimiseFormule(extra){
   const L=ingLim(fKey),b=fBase()||{c:{}},C=b.c||{};
-  const keys=Object.keys(fCur).filter(k=>ING[k]&&k in L);if(!keys.length)return {err:"vide"};
-  const A=[],rhs=[],ty=[];const row=f=>keys.map(f);
+  /* extra : on autorise aussi les autres ingrédients conseillés pour l'espèce (sauf ceux marqués non disponibles) */
+  const keys=[...new Set([...Object.keys(fCur),...(extra?Object.keys(L):[])])].filter(k=>ING[k]&&k in L&&!fOff.has(k));if(!keys.length)return {err:"vide"};
+  const nk=keys.length,A=[],rhs=[],ty=[],cost=keys.map(k=>pIng(k)),soft=[];
+  const row=f=>keys.map(f);
   A.push(row(()=>1));rhs.push(100);ty.push(0);
   keys.forEach((k,j)=>{const r=keys.map(()=>0);r[j]=1;if(OPT_FIX.includes(k)){A.push(r);rhs.push(fCur[k]||(b.f||{})[k]||0);ty.push(0)}else{A.push(r);rhs.push(L[k]);ty.push(-1)}});
+  /* chaque objectif a une variable d'écart très chère : elle ne sert que si l'objectif est impossible */
+  const addSoft=(coef,rh,t,nut,rel)=>{const i=A.length;A.push(coef);rhs.push(rh);ty.push(t);soft.push({i,t,nut,rel})};
   for(const [n,rg] of Object.entries(C)){if(!rg)continue;const w=(rg[1]-rg[0])*0.1;
-    A.push(row(k=>(ING[k][n]||0)/100));rhs.push(rg[0]+w);ty.push(1);
-    A.push(row(k=>(ING[k][n]||0)/100));rhs.push(rg[1]-w);ty.push(-1)}
-  if(SP_GRP[fKey]==="rum"){A.push(row(k=>(ING[k].ca||0)-1.5*(ING[k].p||0)));rhs.push(0);ty.push(1);
-    A.push(row(k=>OPT_ENERGIE.includes(k)?1:0));rhs.push(30);ty.push(1)}
-  const x=lpSolve(keys.map(k=>pIng(k)),A,rhs,ty);if(!x)return {err:"impossible"};
+    addSoft(row(k=>(ING[k][n]||0)/100),rg[0]+w,1,n,Math.max(Math.abs(rg[1]),1e-3));
+    addSoft(row(k=>(ING[k][n]||0)/100),rg[1]-w,-1,n,Math.max(Math.abs(rg[1]),1e-3))}
+  if(SP_GRP[fKey]==="rum"){addSoft(row(k=>(ING[k].ca||0)-1.5*(ING[k].p||0)),0,1,"ca",1);
+    addSoft(row(k=>OPT_ENERGIE.includes(k)?1:0),30,1,"em",30)}
+  soft.forEach((sv,j)=>{A.forEach((r,i)=>r.push(i===sv.i?(sv.t===1?1:-1):0));cost.push(1e7/sv.rel)});
+  const x=lpSolve(cost,A,rhs,ty);if(!x)return {err:"impossible"};
+  const manque=[...new Set(soft.filter((sv,j)=>x[nk+j]>1e-6*sv.rel+1e-9).map(sv=>sv.nut))].map(n=>NUT_N[n]||n);
   /* arrondi à 0,01 % puis total ramené à 100 % sur le plus gros ingrédient qui a encore de la marge */
   const f={};keys.forEach((k,j)=>{f[k]=Math.round(x[j]*100)/100});
   const d=Math.round((100-Object.values(f).reduce((a,v)=>a+v,0))*100)/100;
   const main=keys.filter(k=>!OPT_FIX.includes(k)&&f[k]+d>=0&&f[k]+d<=L[k]+1e-9).sort((a,c)=>f[c]-f[a])[0];
-  if(main)f[main]=Math.round((f[main]+d)*100)/100;return {f}}
+  if(main)f[main]=Math.round((f[main]+d)*100)/100;
+  /* les ingrédients non disponibles restent visibles à 0 % */
+  const out={};Object.keys(fCur).forEach(k=>{out[k]=fOff.has(k)?0:(f[k]??fCur[k])});const ajout=[];Object.keys(f).forEach(k=>{if(!(k in out)&&f[k]>0){out[k]=f[k];ajout.push(ingN(k))}});
+  return {f:out,manque,ajout}}
+/* propose des ingrédients à ajouter quand un objectif ne peut pas être atteint */
+function suggestIng(manque){const L=ingLim(fKey);const want=manque.includes("protéines")||manque.includes("lysine")||manque.includes("méthionine")?"pb":manque.includes("calcium")?"ca":manque.includes("énergie")?"em":"pb";
+  return Object.keys(L).filter(k=>ING[k]&&!(k in fCur)&&(ING[k][want]||0)>0).sort((a,c)=>(ING[c][want]||0)-(ING[a][want]||0)).slice(0,3).map(ingN)}
+/* recalcul automatique quand un ingrédient passe à 0 (non disponible) ou est retiré */
+function autoRecalc(nom){const msg=$("f-optmsg");if(!Object.keys(fCur).some(k=>!fOff.has(k)))return;const avant=formCost(fCur);
+  let r=optimiseFormule(false);
+  /* objectifs impossibles avec le tableau : on cherche des remplaçants parmi les ingrédients conseillés pour l'espèce */
+  if(r.err||r.manque.length){const r2=optimiseFormule(true);if(!r2.err&&(r.err||r2.manque.length<r.manque.length))r=r2}
+  if(r.err){renderFormTable();if(msg){msg.className="msg err";msg.textContent=`« ${nom} » n'est pas disponible, mais la formule n'a pas pu être recalculée avec les ingrédients restants. Ajoutez un autre ingrédient.`}return}
+  fCur=r.f;renderFormTable();if(!msg)return;const apres=formCost(fCur);
+  const aj=()=>{if((r.ajout||[]).length)msg.append(" ",el("span",null,`Ingrédients ajoutés pour remplacer : « ${trList(r.ajout)} » (mettez-les à 0 si vous ne les avez pas).`))};
+  if(r.manque.length){msg.className="msg err";
+    msg.textContent=`« ${nom} » n'est pas disponible : formule recalculée automatiquement (total 100 %, ${fmt(apres)} F/kg). Avec les ingrédients disponibles, ces objectifs ne sont pas atteints : « ${trList(r.manque)} ».`;aj()}
+  else{msg.className="msg good";msg.textContent=`« ${nom} » n'est pas disponible : formule recalculée automatiquement. Tous les objectifs sont respectés, total 100 %, ${fmt(apres)} F/kg (avant : ${fmt(avant)} F/kg).`;aj()}}
 /* état de l'onglet */
+let fOff=new Set();
 let fMode="animal",fKey="pondeuse",fId="ponte",fCur={},fQty=100,fLot="",fCult="mais",fSurf=1,fUnit="ha",fArbres=100,fAgeArbre=6;
 let fNb=0,fAge=null,fAgeU="sem",fDays=0;
 const DUR={7:"1 semaine",14:"2 semaines",30:"1 mois",90:"3 mois"};
@@ -476,7 +507,7 @@ function fOptions(){const sel=$("f-phase");sel.innerHTML="";const g1=document.cr
   if(![...sel.options].some(o=>o.value===fId))fId=(FORM[fKey]||[{}])[0].id;sel.value=fId}
 function fBase(){if(fId.startsWith("m:")){const m=mesFormules.find(x=>"m:"+x.id===fId);if(!m)return null;const ref=formAt(m.sp,fAgeW()??0)||{};return {t:m.nom,c:ref.c||{},g:ref.g,d:"Formule enregistrée par "+(names[m.by]||"vous")+".",f:m.f,mine:m}}
   return (FORM[fKey]||[]).find(x=>x.id===fId)}
-function fLoad(){const b=fBase();fCur=b?{...b.f}:{};const om=$("f-optmsg");if(om){om.className="note";om.textContent="Utilise les ingrédients du tableau et vos prix. Ajoutez d'abord les ingrédients que vous avez."}renderFormTable()}
+function fLoad(){const b=fBase();fCur=b?{...b.f}:{};fOff=new Set();const om=$("f-optmsg");if(om){om.className="note";om.textContent="Utilise les ingrédients du tableau et vos prix. Ajoutez d'abord les ingrédients que vous avez."}renderFormTable()}
 /* âge saisi, converti en semaines */
 function fAgeW(){if(fAge==null||!(fAge>=0))return null;return fAgeU==="mois"?fAge*52/12:fAge}
 /* besoin journalier en kg pour le lot choisi ou pour le nombre d'animaux saisi */
@@ -523,12 +554,15 @@ function renderFormTable(){
   const tb=$("f-body");tb.innerHTML="";const b=fBase()||{c:{},d:""};const L=ingLim(fKey);
   Object.entries(fCur).forEach(([k,v])=>{const tr=el("tr");tr.append(el("td",null,ingN(k)));
     const tdp=el("td","n"),ip=el("input");ip.type="number";ip.step="0.05";ip.min="0";ip.value=v;ip.setAttribute("aria-label","Pourcentage "+ingN(k));
-    ip.oninput=()=>{fCur[k]=N(ip.value)||0;renderFormTotals()};tdp.append(ip);tr.append(tdp);
+    ip.oninput=()=>{fCur[k]=N(ip.value)||0;renderFormTotals()};
+    /* à la validation : 0 = ingrédient non disponible → la formule se recalcule toute seule */
+    ip.onchange=()=>{const z=!(N(ip.value)>0);if(z){fCur[k]=0;fOff.add(k);autoRecalc(ingN(k))}else fOff.delete(k)};
+    if(fOff.has(k))tr.classList.add("off");tdp.append(ip);tr.append(tdp);
     tr.append(el("td","n kg"));
     const tdx=el("td","n"),ix=el("input");ix.type="number";ix.min="0";ix.value=pIng(k);ix.setAttribute("aria-label","Prix par kg "+ingN(k));
     ix.oninput=()=>{prixIng[k]=N(ix.value)||0;renderFormTotals();savePrix()};tdx.append(ix);tr.append(tdx);
     tr.append(el("td","n cost"));
-    const tdd=el("td"),bd=el("button","btn small ghost","×");bd.type="button";bd.setAttribute("aria-label","Retirer "+ingN(k));bd.onclick=()=>{delete fCur[k];renderFormTable()};tdd.append(bd);tr.append(tdd);
+    const tdd=el("td"),bd=el("button","btn small ghost","×");bd.type="button";bd.setAttribute("aria-label","Retirer "+ingN(k));bd.onclick=()=>{const was=(fCur[k]||0)>0;delete fCur[k];fOff.delete(k);if(was)autoRecalc(ingN(k));else renderFormTable()};tdd.append(bd);tr.append(tdd);
     tr.dataset.k=k;tb.append(tr)});
   const add=$("f-add");add.innerHTML="";const oo=el("option",null,"Ajouter un ingrédient…");oo.value="";add.append(oo);
   Object.keys(L).filter(k=>ING[k]&&!(k in fCur)).forEach(k=>{const o=el("option",null,ING[k].n);o.value=k;add.append(o)});
@@ -578,7 +612,9 @@ $("f-add").onchange=()=>{const k=$("f-add").value;if(k){fCur[k]=0;renderFormTabl
 $("f-reset").onclick=fLoad;
 if($("f-opt"))$("f-opt").onclick=()=>{const msg=$("f-optmsg");const avant=formCost(fCur);const r=optimiseFormule();
   if(r.err){msg.className="msg err";msg.textContent="Impossible de respecter tous les objectifs avec ces ingrédients. Ajoutez un ingrédient (par exemple une source de protéines, de calcium ou de phosphore), puis réessayez.";return}
-  fCur=r.f;renderFormTable();const apres=formCost(fCur);msg.className="msg good";
+  fCur=r.f;renderFormTable();const apres=formCost(fCur);
+  if(r.manque.length){const sug=suggestIng(r.manque);msg.className="msg err";msg.textContent=`Formule la plus proche possible avec vos ingrédients : ${fmt(apres)} F/kg. Objectifs non atteints : « ${trList(r.manque)} ».`;if(sug.length)msg.append(" ",el("span",null,`Ajoutez par exemple : « ${trList(sug)} ».`));return}
+  msg.className="msg good";
   msg.textContent=`Formule la moins chère avec vos ingrédients et vos prix : ${fmt(apres)} F/kg (avant : ${fmt(avant)} F/kg). Vérifiez qu'elle vous convient avant de l'enregistrer.`};
 $("f-save").onclick=async()=>{const nom=$("f-nom").value.trim();if(!nom){$("f-msg").textContent="Donnez un nom à votre formule.";$("f-msg").className="msg err";return}
   if(!db){$("f-msg").textContent="Enregistrement indisponible ici.";return}
