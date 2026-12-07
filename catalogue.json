@@ -159,6 +159,39 @@
    "publie": true
   },
   {
+   "id": "petitsrum-deparasitage-video",
+   "type": "video",
+   "titre": "Déparasiter moutons et chèvres au bon moment",
+   "desc": "Reconnaître les animaux parasités, choisir les bons moments, peser avant de traiter et limiter les vers au pâturage.",
+   "duree": 2,
+   "taille": 2431147,
+   "url": "https://azizyou2005.github.io/b2a-smart-farming/formations/videos/petitsrum-deparasitage.mp4",
+   "ordre": 4,
+   "especes": [
+    "petitsrum",
+    "chevrelait"
+   ],
+   "semDe": null,
+   "semA": null,
+   "publie": true
+  },
+  {
+   "id": "petitsrum-deparasitage-pdf",
+   "type": "pdf",
+   "titre": "Fiche : Déparasiter moutons et chèvres au bon moment",
+   "desc": "Reconnaître les animaux parasités, choisir les bons moments, peser avant de traiter et limiter les vers au pâturage.",
+   "taille": 72675,
+   "url": "https://azizyou2005.github.io/b2a-smart-farming/formations/pdf/petitsrum-deparasitage.pdf",
+   "ordre": 5,
+   "especes": [
+    "petitsrum",
+    "chevrelait"
+   ],
+   "semDe": null,
+   "semA": null,
+   "publie": true
+  },
+  {
    "id": "tilapia-bassin-video",
    "type": "video",
    "titre": "Élever le tilapia en bassin",
