@@ -2,7 +2,7 @@
  "version": 1,
  "devise": "XOF",
  "pays": "Burkina Faso",
- "maj": "2026-12-06T05:50Z",
+ "maj": "2026-12-13T09:49Z",
  "produits": [
   {
    "id": "oeufs-plateau",
@@ -1127,21 +1127,12 @@
   },
   {
    "produit": "arachide-decortiquee",
-   "prix": 575,
-   "source": "Prix plancher bord champ 2026 (gouvernement), Agratime",
-   "url": "https://agratime.com/burkina-faso-des-prix-planchers-fixes-pour-11-produits-agricoles-en-2026/",
+   "prix": 705,
+   "source": "Mansa Markets (données PAM/WFP, médiane nationale 30 marchés, arachide décortiquée au détail au 15/10/2026, le kg)",
+   "url": "https://www.mansamarkets.com/commodities/groundnuts/burkina-faso",
    "ville": "Burkina Faso",
-   "type": "officiel",
-   "date": "2026-03-17"
-  },
-  {
-   "produit": "arachide-decortiquee",
-   "prix": 575,
-   "source": "Mousso News : prix plancher bord champ 2026 (gouvernement), arachide décortiquée, le kg",
-   "url": "https://www.moussonews.com/burkina-le-prix-plancher-de-loignon-fixe-a-165-fcfa-le-kg-135-fcfa-pour-le-mais/",
-   "ville": "Burkina Faso",
-   "type": "officiel",
-   "date": "2026-03-17"
+   "type": "boutique",
+   "date": "2026-10-15"
   },
   {
    "produit": "boeuf",
@@ -1606,15 +1597,6 @@
   {
    "produit": "mais",
    "prix": 12000,
-   "source": "SONAGESS, prix social (6 000 F le sac de 50 kg, converti en 100 kg)",
-   "url": "https://www.ouestinfo.bf/burkina-faso-la-sonagess-met-en-vente-du-mais-du-mil-du-sorgho-et-du-riz-a-prix-social/",
-   "ville": "Burkina Faso",
-   "type": "officiel",
-   "date": "2026-06-11"
-  },
-  {
-   "produit": "mais",
-   "prix": 12000,
    "source": "SONAGESS, vente à prix social (6 000 F le sac de 50 kg, converti en 100 kg), Burkina Média",
    "url": "https://burkinamedia.com/ouagadougou-la-sonagess-met-en-vente-du-mais-a-6-000-f-cfa-et-du-riz-local-a-10-000-f-cfa/",
    "ville": "Ouagadougou",
@@ -1629,6 +1611,15 @@
    "ville": "Ouagadougou",
    "type": "officiel",
    "date": "2026-08-25"
+  },
+  {
+   "produit": "mais",
+   "prix": 19600,
+   "source": "Mansa Markets (données PAM/WFP, médiane nationale 54 marchés, maïs blanc 196 F/kg au 15/10/2026, converti en sac de 100 kg)",
+   "url": "https://www.mansamarkets.com/commodities/maize/burkina-faso",
+   "ville": "Burkina Faso",
+   "type": "boutique",
+   "date": "2026-10-15"
   },
   {
    "produit": "mais",
@@ -1749,12 +1740,12 @@
   },
   {
    "produit": "mil",
-   "prix": 25000,
-   "source": "SONAGESS, prix social (12 500 F le sac de 50 kg, converti en 100 kg)",
-   "url": "https://www.ouestinfo.bf/burkina-faso-la-sonagess-met-en-vente-du-mais-du-mil-du-sorgho-et-du-riz-a-prix-social/",
+   "prix": 32700,
+   "source": "Mansa Markets (données PAM/WFP, médiane nationale 60 marchés, 327 F/kg au 15/10/2026, converti en sac de 100 kg)",
+   "url": "https://www.mansamarkets.com/commodities/millet/burkina-faso",
    "ville": "Burkina Faso",
-   "type": "officiel",
-   "date": "2026-06-11"
+   "type": "boutique",
+   "date": "2026-10-15"
   },
   {
    "produit": "mil",
@@ -1827,6 +1818,15 @@
    "ville": "Burkina Faso",
    "type": "presse",
    "date": "2026-08-22"
+  },
+  {
+   "produit": "niebe",
+   "prix": 428,
+   "source": "Mansa Markets (données PAM/WFP, médiane nationale 62 marchés, 427,5 F/kg au 15/10/2026, arrondi)",
+   "url": "https://www.mansamarkets.com/commodities/beans/burkina-faso",
+   "ville": "Burkina Faso",
+   "type": "boutique",
+   "date": "2026-10-15"
   },
   {
    "produit": "niebe",
@@ -2318,15 +2318,6 @@
   {
    "produit": "riz",
    "prix": 20000,
-   "source": "SONAGESS, prix social (10 000 F le sac de 25 kg, converti en 50 kg)",
-   "url": "https://www.ouestinfo.bf/burkina-faso-la-sonagess-met-en-vente-du-mais-du-mil-du-sorgho-et-du-riz-a-prix-social/",
-   "ville": "Burkina Faso",
-   "type": "officiel",
-   "date": "2026-06-11"
-  },
-  {
-   "produit": "riz",
-   "prix": 20000,
    "source": "SONAGESS, vente à prix social (10 000 F le sac de 25 kg, converti en 50 kg), Burkina Média",
    "url": "https://burkinamedia.com/ouagadougou-la-sonagess-met-en-vente-du-mais-a-6-000-f-cfa-et-du-riz-local-a-10-000-f-cfa/",
    "ville": "Ouagadougou",
@@ -2401,6 +2392,16 @@
    "ville": "Ouagadougou",
    "type": "officiel",
    "date": "2026-08-25"
+  },
+  {
+   "produit": "riz",
+   "prix": 19250,
+   "source": "Mansa Markets (données PAM/WFP, médiane nationale 41 marchés, riz local 385 F/kg au 15/10/2026, converti en sac de 50 kg)",
+   "url": "https://www.mansamarkets.com/commodities/rice/burkina-faso",
+   "ville": "Burkina Faso",
+   "type": "boutique",
+   "date": "2026-10-15",
+   "variante": "local"
   },
   {
    "produit": "riz",
@@ -2619,12 +2620,12 @@
   },
   {
    "produit": "sorgho",
-   "prix": 20000,
-   "source": "SONAGESS, prix social (10 000 F le sac de 50 kg, converti en 100 kg)",
-   "url": "https://www.ouestinfo.bf/burkina-faso-la-sonagess-met-en-vente-du-mais-du-mil-du-sorgho-et-du-riz-a-prix-social/",
+   "prix": 23700,
+   "source": "Mansa Markets (données PAM/WFP, médiane nationale 60 marchés, sorgho blanc 237 F/kg au 15/10/2026, converti en sac de 100 kg)",
+   "url": "https://www.mansamarkets.com/commodities/sorghum/burkina-faso",
    "ville": "Burkina Faso",
-   "type": "officiel",
-   "date": "2026-06-11"
+   "type": "boutique",
+   "date": "2026-10-15"
   },
   {
    "produit": "sorgho",
@@ -2825,6 +2826,11 @@
     "date": "2026-12-06",
     "med": 3000,
     "n": 8
+   },
+   {
+    "date": "2026-12-13",
+    "med": 3000,
+    "n": 8
    }
   ],
   "pondeuse-reforme": [
@@ -2890,6 +2896,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 3500,
+    "n": 1
+   },
+   {
+    "date": "2026-12-13",
     "med": 3500,
     "n": 1
    }
@@ -2959,6 +2970,11 @@
     "date": "2026-12-06",
     "med": 2500,
     "n": 8
+   },
+   {
+    "date": "2026-12-13",
+    "med": 2500,
+    "n": 8
    }
   ],
   "poulet-local": [
@@ -3024,6 +3040,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 3000,
+    "n": 13
+   },
+   {
+    "date": "2026-12-13",
     "med": 3000,
     "n": 13
    }
@@ -3093,6 +3114,11 @@
     "date": "2026-12-06",
     "med": 35000,
     "n": 7
+   },
+   {
+    "date": "2026-12-13",
+    "med": 35000,
+    "n": 7
    }
   ],
   "lapin": [
@@ -3158,6 +3184,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 6000,
+    "n": 5
+   },
+   {
+    "date": "2026-12-13",
     "med": 6000,
     "n": 5
    }
@@ -3227,6 +3258,11 @@
     "date": "2026-12-06",
     "med": 165000,
     "n": 5
+   },
+   {
+    "date": "2026-12-13",
+    "med": 165000,
+    "n": 5
    }
   ],
   "chevre": [
@@ -3292,6 +3328,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 42500,
+    "n": 2
+   },
+   {
+    "date": "2026-12-13",
     "med": 42500,
     "n": 2
    }
@@ -3361,6 +3402,11 @@
     "date": "2026-12-06",
     "med": 400000,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 400000,
+    "n": 1
    }
   ],
   "poussin-chair": [
@@ -3426,6 +3472,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 750,
+    "n": 2
+   },
+   {
+    "date": "2026-12-13",
     "med": 750,
     "n": 2
    }
@@ -3495,6 +3546,11 @@
     "date": "2026-12-06",
     "med": 750,
     "n": 7
+   },
+   {
+    "date": "2026-12-13",
+    "med": 750,
+    "n": 7
    }
   ],
   "pintadeau": [
@@ -3560,6 +3616,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 600,
+    "n": 2
+   },
+   {
+    "date": "2026-12-13",
     "med": 600,
     "n": 2
    }
@@ -3629,6 +3690,11 @@
     "date": "2026-12-06",
     "med": 3700,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 3700,
+    "n": 1
    }
   ],
   "viande-boeuf": [
@@ -3694,6 +3760,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 4000,
+    "n": 3
+   },
+   {
+    "date": "2026-12-13",
     "med": 4000,
     "n": 3
    }
@@ -3763,6 +3834,11 @@
     "date": "2026-12-06",
     "med": 1174,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 1174,
+    "n": 1
    }
   ],
   "mais": [
@@ -3830,6 +3906,11 @@
     "date": "2026-12-06",
     "med": 12000,
     "n": 5
+   },
+   {
+    "date": "2026-12-13",
+    "med": 18300,
+    "n": 5
    }
   ],
   "aliment-ponte": [
@@ -3895,6 +3976,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 18850,
+    "n": 4
+   },
+   {
+    "date": "2026-12-13",
     "med": 18850,
     "n": 4
    }
@@ -3964,6 +4050,11 @@
     "date": "2026-12-06",
     "med": 19000,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 19000,
+    "n": 1
    }
   ],
   "aliment-betail": [
@@ -4029,6 +4120,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 12500,
+    "n": 1
+   },
+   {
+    "date": "2026-12-13",
     "med": 12500,
     "n": 1
    }
@@ -4098,6 +4194,11 @@
     "date": "2026-12-06",
     "med": 7000,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 7000,
+    "n": 1
    }
   ],
   "couveuse": [
@@ -4163,6 +4264,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 82500,
+    "n": 8
+   },
+   {
+    "date": "2026-12-13",
     "med": 82500,
     "n": 8
    }
@@ -4232,6 +4338,11 @@
     "date": "2026-12-06",
     "med": 2500,
     "n": 7
+   },
+   {
+    "date": "2026-12-13",
+    "med": 2500,
+    "n": 7
    }
   ],
   "cage": [
@@ -4297,6 +4408,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 40000,
+    "n": 4
+   },
+   {
+    "date": "2026-12-13",
     "med": 40000,
     "n": 4
    }
@@ -4366,6 +4482,11 @@
     "date": "2026-12-06",
     "med": 15000,
     "n": 5
+   },
+   {
+    "date": "2026-12-13",
+    "med": 15000,
+    "n": 5
    }
   ],
   "plumeuse": [
@@ -4431,6 +4552,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 125000,
+    "n": 1
+   },
+   {
+    "date": "2026-12-13",
     "med": 125000,
     "n": 1
    }
@@ -4500,6 +4626,11 @@
     "date": "2026-12-06",
     "med": 2375,
     "n": 2
+   },
+   {
+    "date": "2026-12-13",
+    "med": 2375,
+    "n": 2
    }
   ],
   "mil": [
@@ -4556,6 +4687,11 @@
    {
     "date": "2026-12-06",
     "med": 28400,
+    "n": 3
+   },
+   {
+    "date": "2026-12-13",
+    "med": 29700,
     "n": 3
    }
   ],
@@ -4614,6 +4750,11 @@
     "date": "2026-12-06",
     "med": 22300,
     "n": 3
+   },
+   {
+    "date": "2026-12-13",
+    "med": 23700,
+    "n": 3
    }
   ],
   "niebe": [
@@ -4671,6 +4812,11 @@
     "date": "2026-12-06",
     "med": 426,
     "n": 3
+   },
+   {
+    "date": "2026-12-13",
+    "med": 426,
+    "n": 4
    }
   ],
   "riz": [
@@ -4726,6 +4872,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 22459,
+    "n": 14
+   },
+   {
+    "date": "2026-12-13",
     "med": 22459,
     "n": 14
    }
@@ -4785,6 +4936,11 @@
     "date": "2026-12-06",
     "med": 16500,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 16500,
+    "n": 1
    }
   ],
   "seringue": [
@@ -4840,6 +4996,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 32500,
+    "n": 1
+   },
+   {
+    "date": "2026-12-13",
     "med": 32500,
     "n": 1
    }
@@ -4899,6 +5060,11 @@
     "date": "2026-12-06",
     "med": 9250,
     "n": 2
+   },
+   {
+    "date": "2026-12-13",
+    "med": 9250,
+    "n": 2
    }
   ],
   "arachide": [
@@ -4949,6 +5115,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 360,
+    "n": 2
+   },
+   {
+    "date": "2026-12-13",
     "med": 360,
     "n": 2
    }
@@ -5003,6 +5174,11 @@
     "date": "2026-12-06",
     "med": 450,
     "n": 2
+   },
+   {
+    "date": "2026-12-13",
+    "med": 450,
+    "n": 2
    }
   ],
   "oignon": [
@@ -5053,6 +5229,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 750,
+    "n": 2
+   },
+   {
+    "date": "2026-12-13",
     "med": 750,
     "n": 2
    }
@@ -5107,6 +5288,11 @@
     "date": "2026-12-06",
     "med": 2250,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 2250,
+    "n": 1
    }
   ],
   "miel": [
@@ -5157,6 +5343,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 1000,
+    "n": 2
+   },
+   {
+    "date": "2026-12-13",
     "med": 1000,
     "n": 2
    }
@@ -5211,6 +5402,11 @@
     "date": "2026-12-06",
     "med": 600,
     "n": 3
+   },
+   {
+    "date": "2026-12-13",
+    "med": 600,
+    "n": 3
    }
   ],
   "semence-riz": [
@@ -5261,6 +5457,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 600,
+    "n": 3
+   },
+   {
+    "date": "2026-12-13",
     "med": 600,
     "n": 3
    }
@@ -5315,6 +5516,11 @@
     "date": "2026-12-06",
     "med": 900,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 900,
+    "n": 1
    }
   ],
   "semence-mil": [
@@ -5365,6 +5571,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 900,
+    "n": 1
+   },
+   {
+    "date": "2026-12-13",
     "med": 900,
     "n": 1
    }
@@ -5419,6 +5630,11 @@
     "date": "2026-12-06",
     "med": 1400,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 1400,
+    "n": 1
    }
   ],
   "semence-sesame": [
@@ -5469,6 +5685,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 1500,
+    "n": 1
+   },
+   {
+    "date": "2026-12-13",
     "med": 1500,
     "n": 1
    }
@@ -5523,6 +5744,11 @@
     "date": "2026-12-06",
     "med": 1200,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 1200,
+    "n": 1
    }
   ],
   "soja": [
@@ -5568,6 +5794,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 325,
+    "n": 2
+   },
+   {
+    "date": "2026-12-13",
     "med": 325,
     "n": 2
    }
@@ -5617,6 +5848,11 @@
     "date": "2026-12-06",
     "med": 575,
     "n": 2
+   },
+   {
+    "date": "2026-12-13",
+    "med": 705,
+    "n": 1
    }
   ],
   "cajou": [
@@ -5662,6 +5898,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 385,
+    "n": 2
+   },
+   {
+    "date": "2026-12-13",
     "med": 385,
     "n": 2
    }
@@ -5711,6 +5952,11 @@
     "date": "2026-12-06",
     "med": 95,
     "n": 2
+   },
+   {
+    "date": "2026-12-13",
+    "med": 95,
+    "n": 2
    }
   ],
   "engrais": [
@@ -5758,6 +6004,11 @@
     "date": "2026-12-06",
     "med": 17500,
     "n": 5
+   },
+   {
+    "date": "2026-12-13",
+    "med": 17500,
+    "n": 5
    }
   ],
   "gingembre": [
@@ -5798,6 +6049,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 2250,
+    "n": 3
+   },
+   {
+    "date": "2026-12-13",
     "med": 2250,
     "n": 3
    }
@@ -5842,6 +6098,11 @@
     "date": "2026-12-06",
     "med": 13250,
     "n": 2
+   },
+   {
+    "date": "2026-12-13",
+    "med": 13250,
+    "n": 2
    }
   ],
   "pomme-de-terre": [
@@ -5877,6 +6138,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 918,
+    "n": 1
+   },
+   {
+    "date": "2026-12-13",
     "med": 918,
     "n": 1
    }
@@ -5916,6 +6182,11 @@
     "date": "2026-12-06",
     "med": 310,
     "n": 3
+   },
+   {
+    "date": "2026-12-13",
+    "med": 310,
+    "n": 3
    }
   ],
   "tourteau-coton": [
@@ -5948,6 +6219,11 @@
     "date": "2026-12-06",
     "med": 17500,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 17500,
+    "n": 1
    }
   ],
   "fumure-organique": [
@@ -5973,6 +6249,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 4000,
+    "n": 1
+   },
+   {
+    "date": "2026-12-13",
     "med": 4000,
     "n": 1
    }
@@ -6002,6 +6283,11 @@
     "date": "2026-12-06",
     "med": 2500,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 2500,
+    "n": 1
    }
   ],
   "tete-mouton": [
@@ -6024,6 +6310,11 @@
     "date": "2026-12-06",
     "med": 4000,
     "n": 2
+   },
+   {
+    "date": "2026-12-13",
+    "med": 4000,
+    "n": 2
    }
   ],
   "poussin-ponte": [
@@ -6039,6 +6330,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 1100,
+    "n": 1
+   },
+   {
+    "date": "2026-12-13",
     "med": 1100,
     "n": 1
    }
@@ -6058,6 +6354,11 @@
     "date": "2026-12-06",
     "med": 165,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 165,
+    "n": 1
    }
   ],
   "vaccin-newcastle": [
@@ -6075,6 +6376,11 @@
     "date": "2026-12-06",
     "med": 2500,
     "n": 1
+   },
+   {
+    "date": "2026-12-13",
+    "med": 2500,
+    "n": 1
    }
   ],
   "porc": [
@@ -6087,6 +6393,11 @@
     "date": "2026-12-06",
     "med": 3348,
     "n": 2
+   },
+   {
+    "date": "2026-12-13",
+    "med": 3348,
+    "n": 2
    }
   ],
   "oeufs-pintade": [
@@ -6097,6 +6408,11 @@
    },
    {
     "date": "2026-12-06",
+    "med": 3750,
+    "n": 1
+   },
+   {
+    "date": "2026-12-13",
     "med": 3750,
     "n": 1
    }
