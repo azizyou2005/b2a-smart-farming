@@ -33,6 +33,39 @@
    "publie": true
   },
   {
+   "id": "bovin-maladies-video",
+   "type": "video",
+   "titre": "Bovins : reconnaître les maladies graves",
+   "desc": "Repérer tôt un bovin malade, connaître les grandes maladies d'Afrique de l'Ouest, réagir vite et vacciner à temps.",
+   "duree": 2,
+   "taille": 2610881,
+   "url": "https://azizyou2005.github.io/b2a-smart-farming/formations/videos/bovin-maladies.mp4",
+   "ordre": 4,
+   "especes": [
+    "bovin",
+    "vachelait"
+   ],
+   "semDe": null,
+   "semA": null,
+   "publie": true
+  },
+  {
+   "id": "bovin-maladies-pdf",
+   "type": "pdf",
+   "titre": "Fiche : Bovins : reconnaître les maladies graves",
+   "desc": "Repérer tôt un bovin malade, connaître les grandes maladies d'Afrique de l'Ouest, réagir vite et vacciner à temps.",
+   "taille": 72666,
+   "url": "https://azizyou2005.github.io/b2a-smart-farming/formations/pdf/bovin-maladies.pdf",
+   "ordre": 5,
+   "especes": [
+    "bovin",
+    "vachelait"
+   ],
+   "semDe": null,
+   "semA": null,
+   "publie": true
+  },
+  {
    "id": "chair-6-semaines-video",
    "type": "video",
    "titre": "Poulets de chair : réussir une bande en 6 semaines",
