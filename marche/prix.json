@@ -2,7 +2,7 @@
  "version": 1,
  "devise": "XOF",
  "pays": "Burkina Faso",
- "maj": "2026-12-19T06:00Z",
+ "maj": "2026-12-20T05:54Z",
  "produits": [
   {
    "id": "oeufs-plateau",
@@ -1050,6 +1050,43 @@
     "pintades",
     "plateau"
    ]
+  },
+  {
+   "id": "poisson-chat",
+   "cat": "viande",
+   "unite": "kg",
+   "nom": {
+    "fr": "Poisson-chat (silure) frais",
+    "en": "Fresh catfish",
+    "it": "Pesce gatto fresco",
+    "es": "Bagre fresco"
+   },
+   "mots": [
+    "poisson",
+    "chat",
+    "silure",
+    "clarias",
+    "catfish",
+    "pisciculture"
+   ]
+  },
+  {
+   "id": "viande-mouton",
+   "cat": "viande",
+   "unite": "kg",
+   "nom": {
+    "fr": "Viande de mouton",
+    "en": "Mutton",
+    "it": "Carne di montone",
+    "es": "Carne de cordero"
+   },
+   "mots": [
+    "mouton",
+    "viande",
+    "ovin",
+    "agneau",
+    "mutton"
+   ]
   }
  ],
  "releves": [
@@ -1740,21 +1777,23 @@
   },
   {
    "produit": "miel",
-   "prix": 1000,
-   "source": "Prix plancher bord champ 2026 (communiqué gouvernemental), La Tribune du Faso",
-   "url": "https://www.latribunedufaso.net/?p=28162",
-   "ville": "Burkina Faso",
-   "type": "officiel",
-   "date": "2026-03-17"
+   "prix": 5252,
+   "source": "Selina Wamucii : prix de détail du miel naturel, bas de fourchette, le kg (déc. 2026)",
+   "url": "https://www.selinawamucii.com/fr/connaissances/prix/burkina-faso/miel-naturel/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-20",
+   "variante": "bas"
   },
   {
    "produit": "miel",
-   "prix": 1000,
-   "source": "Mousso News : prix plancher bord champ 2026 (gouvernement), miel brut, le kg",
-   "url": "https://www.moussonews.com/burkina-le-prix-plancher-de-loignon-fixe-a-165-fcfa-le-kg-135-fcfa-pour-le-mais/",
-   "ville": "Burkina Faso",
-   "type": "officiel",
-   "date": "2026-03-17"
+   "prix": 8854,
+   "source": "Selina Wamucii : prix de détail du miel naturel, haut de fourchette, le kg (déc. 2026)",
+   "url": "https://www.selinawamucii.com/fr/connaissances/prix/burkina-faso/miel-naturel/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-20",
+   "variante": "haut"
   },
   {
    "produit": "mil",
@@ -2040,6 +2079,26 @@
    "date": "2026-11-07"
   },
   {
+   "produit": "poisson-chat",
+   "prix": 2326,
+   "source": "Selina Wamucii : prix de détail du poisson-chat, bas de fourchette, le kg (déc. 2026)",
+   "url": "https://www.selinawamucii.com/fr/connaissances/prix/burkina-faso/poisson-chat/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-20",
+   "variante": "bas"
+  },
+  {
+   "produit": "poisson-chat",
+   "prix": 2803,
+   "source": "Selina Wamucii : prix de détail du poisson-chat, haut de fourchette, le kg (déc. 2026)",
+   "url": "https://www.selinawamucii.com/fr/connaissances/prix/burkina-faso/poisson-chat/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-20",
+   "variante": "haut"
+  },
+  {
    "produit": "pomme-de-terre",
    "prix": 918,
    "source": "Combien-coûte / Numbeo (pommes de terre au détail, le kg)",
@@ -2059,22 +2118,22 @@
   },
   {
    "produit": "porc",
-   "prix": 2305,
-   "source": "Selina Wamucii : prix de détail du porc, bas de fourchette, le kg (oct. 2026)",
+   "prix": 2323,
+   "source": "Selina Wamucii : prix de détail du porc, bas de fourchette, le kg (déc. 2026)",
    "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/pork/",
    "ville": "Ouagadougou",
    "type": "boutique",
-   "date": "2026-10-31",
+   "date": "2026-12-20",
    "variante": "bas"
   },
   {
    "produit": "porc",
-   "prix": 4391,
-   "source": "Selina Wamucii : prix de détail du porc, haut de fourchette, le kg (oct. 2026)",
+   "prix": 4425,
+   "source": "Selina Wamucii : prix de détail du porc, haut de fourchette, le kg (déc. 2026)",
    "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/pork/",
    "ville": "Ouagadougou",
    "type": "boutique",
-   "date": "2026-10-31",
+   "date": "2026-12-20",
    "variante": "haut"
   },
   {
@@ -2812,6 +2871,26 @@
    "ville": "Ouagadougou",
    "type": "boutique",
    "date": "2026-11-25"
+  },
+  {
+   "produit": "viande-mouton",
+   "prix": 3106,
+   "source": "Selina Wamucii : prix de détail de la viande de mouton, bas de fourchette, le kg (déc. 2026)",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/mutton/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-20",
+   "variante": "bas"
+  },
+  {
+   "produit": "viande-mouton",
+   "prix": 5254,
+   "source": "Selina Wamucii : prix de détail de la viande de mouton, haut de fourchette, le kg (déc. 2026)",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/mutton/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-20",
+   "variante": "haut"
   }
  ],
  "historique": {
@@ -2888,6 +2967,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 3000,
+    "n": 10
+   },
+   {
+    "date": "2026-12-20",
     "med": 3000,
     "n": 10
    }
@@ -2967,6 +3051,11 @@
     "date": "2026-12-19",
     "med": 3500,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 3500,
+    "n": 1
    }
   ],
   "poulet-chair": [
@@ -3042,6 +3131,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 2500,
+    "n": 8
+   },
+   {
+    "date": "2026-12-20",
     "med": 2500,
     "n": 8
    }
@@ -3121,6 +3215,11 @@
     "date": "2026-12-19",
     "med": 3000,
     "n": 13
+   },
+   {
+    "date": "2026-12-20",
+    "med": 3000,
+    "n": 13
    }
   ],
   "dinde": [
@@ -3196,6 +3295,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 35000,
+    "n": 7
+   },
+   {
+    "date": "2026-12-20",
     "med": 35000,
     "n": 7
    }
@@ -3275,6 +3379,11 @@
     "date": "2026-12-19",
     "med": 6000,
     "n": 5
+   },
+   {
+    "date": "2026-12-20",
+    "med": 6000,
+    "n": 5
    }
   ],
   "mouton": [
@@ -3350,6 +3459,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 165000,
+    "n": 5
+   },
+   {
+    "date": "2026-12-20",
     "med": 165000,
     "n": 5
    }
@@ -3429,6 +3543,11 @@
     "date": "2026-12-19",
     "med": 42500,
     "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 42500,
+    "n": 2
    }
   ],
   "boeuf": [
@@ -3504,6 +3623,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 400000,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 400000,
     "n": 1
    }
@@ -3583,6 +3707,11 @@
     "date": "2026-12-19",
     "med": 750,
     "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 750,
+    "n": 2
    }
   ],
   "poussin-local": [
@@ -3658,6 +3787,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 750,
+    "n": 7
+   },
+   {
+    "date": "2026-12-20",
     "med": 750,
     "n": 7
    }
@@ -3737,6 +3871,11 @@
     "date": "2026-12-19",
     "med": 600,
     "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 600,
+    "n": 2
    }
   ],
   "tilapia": [
@@ -3812,6 +3951,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 3700,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 3700,
     "n": 1
    }
@@ -3891,6 +4035,11 @@
     "date": "2026-12-19",
     "med": 4000,
     "n": 3
+   },
+   {
+    "date": "2026-12-20",
+    "med": 4000,
+    "n": 3
    }
   ],
   "lait": [
@@ -3966,6 +4115,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 1174,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 1174,
     "n": 1
    }
@@ -4045,6 +4199,11 @@
     "date": "2026-12-19",
     "med": 18300,
     "n": 7
+   },
+   {
+    "date": "2026-12-20",
+    "med": 18300,
+    "n": 7
    }
   ],
   "aliment-ponte": [
@@ -4120,6 +4279,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 18850,
+    "n": 4
+   },
+   {
+    "date": "2026-12-20",
     "med": 18850,
     "n": 4
    }
@@ -4199,6 +4363,11 @@
     "date": "2026-12-19",
     "med": 19000,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 19000,
+    "n": 1
    }
   ],
   "aliment-betail": [
@@ -4274,6 +4443,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 12500,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 12500,
     "n": 1
    }
@@ -4353,6 +4527,11 @@
     "date": "2026-12-19",
     "med": 7000,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 7000,
+    "n": 1
    }
   ],
   "couveuse": [
@@ -4428,6 +4607,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 82500,
+    "n": 8
+   },
+   {
+    "date": "2026-12-20",
     "med": 82500,
     "n": 8
    }
@@ -4507,6 +4691,11 @@
     "date": "2026-12-19",
     "med": 2500,
     "n": 7
+   },
+   {
+    "date": "2026-12-20",
+    "med": 2500,
+    "n": 7
    }
   ],
   "cage": [
@@ -4582,6 +4771,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 40000,
+    "n": 4
+   },
+   {
+    "date": "2026-12-20",
     "med": 40000,
     "n": 4
    }
@@ -4661,6 +4855,11 @@
     "date": "2026-12-19",
     "med": 15000,
     "n": 5
+   },
+   {
+    "date": "2026-12-20",
+    "med": 15000,
+    "n": 5
    }
   ],
   "plumeuse": [
@@ -4736,6 +4935,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 125000,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 125000,
     "n": 1
    }
@@ -4815,6 +5019,11 @@
     "date": "2026-12-19",
     "med": 2375,
     "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 2375,
+    "n": 2
    }
   ],
   "mil": [
@@ -4880,6 +5089,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 31200,
+    "n": 4
+   },
+   {
+    "date": "2026-12-20",
     "med": 31200,
     "n": 4
    }
@@ -4949,6 +5163,11 @@
     "date": "2026-12-19",
     "med": 23700,
     "n": 3
+   },
+   {
+    "date": "2026-12-20",
+    "med": 23700,
+    "n": 3
    }
   ],
   "niebe": [
@@ -5014,6 +5233,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 426,
+    "n": 4
+   },
+   {
+    "date": "2026-12-20",
     "med": 426,
     "n": 4
    }
@@ -5083,6 +5307,11 @@
     "date": "2026-12-19",
     "med": 22418,
     "n": 15
+   },
+   {
+    "date": "2026-12-20",
+    "med": 22418,
+    "n": 15
    }
   ],
   "tourteau-soja": [
@@ -5148,6 +5377,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 16500,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 16500,
     "n": 1
    }
@@ -5217,6 +5451,11 @@
     "date": "2026-12-19",
     "med": 32500,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 32500,
+    "n": 1
    }
   ],
   "thermometre": [
@@ -5284,6 +5523,11 @@
     "date": "2026-12-19",
     "med": 9250,
     "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 9250,
+    "n": 2
    }
   ],
   "arachide": [
@@ -5344,6 +5588,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 360,
+    "n": 2
+   },
+   {
+    "date": "2026-12-20",
     "med": 360,
     "n": 2
    }
@@ -5408,6 +5657,11 @@
     "date": "2026-12-19",
     "med": 450,
     "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 450,
+    "n": 2
    }
   ],
   "oignon": [
@@ -5468,6 +5722,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 750,
+    "n": 2
+   },
+   {
+    "date": "2026-12-20",
     "med": 750,
     "n": 2
    }
@@ -5532,6 +5791,11 @@
     "date": "2026-12-19",
     "med": 2250,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 2250,
+    "n": 1
    }
   ],
   "miel": [
@@ -5594,6 +5858,11 @@
     "date": "2026-12-19",
     "med": 1000,
     "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 7053,
+    "n": 2
    }
   ],
   "semence-mais": [
@@ -5654,6 +5923,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 600,
+    "n": 3
+   },
+   {
+    "date": "2026-12-20",
     "med": 600,
     "n": 3
    }
@@ -5718,6 +5992,11 @@
     "date": "2026-12-19",
     "med": 600,
     "n": 3
+   },
+   {
+    "date": "2026-12-20",
+    "med": 600,
+    "n": 3
    }
   ],
   "semence-sorgho": [
@@ -5778,6 +6057,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 900,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 900,
     "n": 1
    }
@@ -5842,6 +6126,11 @@
     "date": "2026-12-19",
     "med": 900,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 900,
+    "n": 1
    }
   ],
   "semence-arachide": [
@@ -5902,6 +6191,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 1400,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 1400,
     "n": 1
    }
@@ -5966,6 +6260,11 @@
     "date": "2026-12-19",
     "med": 1500,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 1500,
+    "n": 1
    }
   ],
   "semence-soja": [
@@ -6028,6 +6327,11 @@
     "date": "2026-12-19",
     "med": 1200,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 1200,
+    "n": 1
    }
   ],
   "soja": [
@@ -6083,6 +6387,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 325,
+    "n": 2
+   },
+   {
+    "date": "2026-12-20",
     "med": 325,
     "n": 2
    }
@@ -6142,6 +6451,11 @@
     "date": "2026-12-19",
     "med": 705,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 705,
+    "n": 1
    }
   ],
   "cajou": [
@@ -6197,6 +6511,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 385,
+    "n": 2
+   },
+   {
+    "date": "2026-12-20",
     "med": 385,
     "n": 2
    }
@@ -6256,6 +6575,11 @@
     "date": "2026-12-19",
     "med": 95,
     "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 95,
+    "n": 2
    }
   ],
   "engrais": [
@@ -6313,6 +6637,11 @@
     "date": "2026-12-19",
     "med": 17500,
     "n": 5
+   },
+   {
+    "date": "2026-12-20",
+    "med": 17500,
+    "n": 5
    }
   ],
   "gingembre": [
@@ -6363,6 +6692,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 2250,
+    "n": 3
+   },
+   {
+    "date": "2026-12-20",
     "med": 2250,
     "n": 3
    }
@@ -6417,6 +6751,11 @@
     "date": "2026-12-19",
     "med": 13250,
     "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 13250,
+    "n": 2
    }
   ],
   "pomme-de-terre": [
@@ -6462,6 +6801,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 918,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 918,
     "n": 1
    }
@@ -6511,6 +6855,11 @@
     "date": "2026-12-19",
     "med": 310,
     "n": 3
+   },
+   {
+    "date": "2026-12-20",
+    "med": 310,
+    "n": 3
    }
   ],
   "tourteau-coton": [
@@ -6553,6 +6902,11 @@
     "date": "2026-12-19",
     "med": 17500,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 17500,
+    "n": 1
    }
   ],
   "fumure-organique": [
@@ -6588,6 +6942,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 4000,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 4000,
     "n": 1
    }
@@ -6627,6 +6986,11 @@
     "date": "2026-12-19",
     "med": 2500,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 2500,
+    "n": 1
    }
   ],
   "tete-mouton": [
@@ -6659,6 +7023,11 @@
     "date": "2026-12-19",
     "med": 4000,
     "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 4000,
+    "n": 2
    }
   ],
   "poussin-ponte": [
@@ -6684,6 +7053,11 @@
    },
    {
     "date": "2026-12-19",
+    "med": 1100,
+    "n": 1
+   },
+   {
+    "date": "2026-12-20",
     "med": 1100,
     "n": 1
    }
@@ -6713,6 +7087,11 @@
     "date": "2026-12-19",
     "med": 165,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 165,
+    "n": 1
    }
   ],
   "vaccin-newcastle": [
@@ -6740,6 +7119,11 @@
     "date": "2026-12-19",
     "med": 2500,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 2500,
+    "n": 1
    }
   ],
   "porc": [
@@ -6761,6 +7145,11 @@
    {
     "date": "2026-12-19",
     "med": 3348,
+    "n": 2
+   },
+   {
+    "date": "2026-12-20",
+    "med": 3374,
     "n": 2
    }
   ],
@@ -6784,6 +7173,25 @@
     "date": "2026-12-19",
     "med": 3750,
     "n": 1
+   },
+   {
+    "date": "2026-12-20",
+    "med": 3750,
+    "n": 1
+   }
+  ],
+  "poisson-chat": [
+   {
+    "date": "2026-12-20",
+    "med": 2564,
+    "n": 2
+   }
+  ],
+  "viande-mouton": [
+   {
+    "date": "2026-12-20",
+    "med": 4180,
+    "n": 2
    }
   ]
  }
