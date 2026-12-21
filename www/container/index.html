@@ -454,6 +454,7 @@ Object.assign(D.en,{allT:'All at once',allTxt:'One single message for all {0} cl
 mArrAll:'Hello,\nthe container for shipment "{0}" has arrived in {1}.\nYou can come and collect your boxes. Please let us know when you will come.\n{2}'});
 Object.assign(D.zh,{allT:'一次发给所有人',allTxt:'给需要通知的 {0} 位客户发送同一条消息。发送前可以修改。',allWa:'WhatsApp：选择多个聊天',allWaNote:'将打开 WhatsApp：选择客户的聊天（或您的广播列表），一次发送。',allSms:'群发短信（{0}）',allMail:'群发邮件（{0}）',allCopy:'复制号码',allCopied:'号码已复制：可粘贴到 WhatsApp 广播列表',allMark:'全部标记为已通知',allMarked:'已将 {0} 位客户标记为已通知',oneByOne:'逐个发送（每位客户的包裹明细）',noNums:'没有电话号码',subjAll:'集装箱已到达 – {0}',
 mArrAll:'您好，\n货运“{0}”的集装箱已到达 {1}。\n欢迎前来提取您的包裹，请告知您来的时间。\n{2}'});
+Object.assign(D.it,{balLow:'Poco carico',balLowTxt:'L’equilibrio si controlla da 10% del peso massimo'});Object.assign(D.fr,{balLow:'Peu chargé',balLowTxt:'L’équilibre est contrôlé à partir de 10 % du poids maximum'});Object.assign(D.en,{balLow:'Lightly loaded',balLowTxt:'Balance is checked from 10% of max weight'});Object.assign(D.zh,{balLow:'装载较少',balLowTxt:'装载达到最大重量的 10% 后检查平衡'});
 Object.assign(D.it,{teamTaken:'Questa email è già dipendente di un’altra azienda o non può essere aggiunta.'});Object.assign(D.fr,{teamTaken:'Cet e-mail est déjà employé d’une autre entreprise ou ne peut pas être ajouté.'});Object.assign(D.en,{teamTaken:'This email already belongs to another company’s team or cannot be added.'});Object.assign(D.zh,{teamTaken:'该邮箱已属于其他公司的员工，或无法添加。'});
 Object.assign(D.it,{signIn:'Accedi',signUp:'Crea account',forgot:'Password dimenticata?',logout:'Esci',pwShort:'La password deve avere almeno 6 caratteri.',
 verifyMsg:'Ti abbiamo inviato un’email a {0}. Apri il link per verificare l’indirizzo, poi torna qui.',verifyOk:'Ho verificato, continua',verifyRe:'Invia di nuovo l’email',verifySent:'Email inviata.',
@@ -739,7 +740,7 @@ function render(){
 function vCarico(sh){
   if(!sh.boxes.length)return`<div class="empty"><h2>${t('noBoxes')}</h2><p class="mut">${t('noBoxesTxt')}</p><button class="p" data-go="pacchi">${t('goBoxes')}</button></div>`;
   const pl=plan(sh),C=pl.C,cvol=C.L*C.W*C.H,vp=pl.vol/cvol*100,wp=pl.kg/C.kg*100;
-  const dxp=(pl.gx-C.L/2)/C.L*100,dyp=(pl.gy-C.W/2)/C.W*100,bal=Math.abs(dxp)<=10&&Math.abs(dyp)<=10;
+  const dxp=(pl.gx-C.L/2)/C.L*100,dyp=(pl.gy-C.W/2)/C.W*100,low=wp<10,bal=low||Math.abs(dxp)<=10&&Math.abs(dyp)<=10;
   const n=STEP==null?pl.P.length:STEP,cb=n>0?pl.P[n-1]:null;
   const cli=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id));
   const sg=v=>(v>=0?'+':'')+fmt(v);
@@ -751,7 +752,7 @@ function vCarico(sh){
     <div><strong>${pl.P.length}<small class="mut" style="font-size:.5em"> / ${pl.tot}</small></strong><span>${t('loaded')}</span><div class="bar"><i style="width:${pl.tot?pl.P.length/pl.tot*100:0}%"></i></div></div>
     <div><strong>${fmt(vp)}%</strong><span>${t('volUsed',fmt(pl.vol/1e6,1),fmt(cvol/1e6,1))}</span><div class="bar"><i style="width:${Math.min(100,vp)}%"></i></div></div>
     <div><strong>${fmt(pl.kg)} kg</strong><span>${t('weight',fmt(C.kg),fmt(wp))}</span><div class="bar"><i class="${wp>95?'r':''}" style="width:${Math.min(100,wp)}%"></i></div></div>
-    <div><strong style="color:${bal?'var(--ok)':'var(--warn)'}">${bal?t('balOk'):t('balBad')}</strong><span>${t('cog',sg(dxp),sg(dyp))}</span></div>
+    <div><strong style="color:${low?'var(--mut,#64748b)':bal?'var(--ok)':'var(--warn)'}">${low?t('balLow'):bal?t('balOk'):t('balBad')}</strong><span>${low?t('balLowTxt'):t('cog',sg(dxp),sg(dyp))}</span></div>
   </div>
   <div class="panel">
     <div class="chips">${cli.map(c=>`<span style="--c:${colOf(sh,c.id)}">${esc(c.nome)}</span>`).join('')}<span class="mut" style="--c:transparent">${esc(C.n)} · ${C.L}×${C.W}×${C.H} cm</span></div>
