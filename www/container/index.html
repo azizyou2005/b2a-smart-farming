@@ -336,7 +336,7 @@ lBox:'包裹',lTel:'电话',lDest:'目的地',lCont:'内容',lW:'重量',lSize:'
 mArr:'{0} 您好，\n您的货物已到达 {1}（货运“{2}”）。\n件数：{3}\n{4}\n\n欢迎前来提货，请告知您来的时间。\nB2A High Technology Automation',
 mRec:'{0} 您好，\n我们确认您的货物已于 {1} 由 {2} 提取。\n已提包裹：{3}\n谢谢！\nB2A High Technology Automation',dest:'目的地'}
 };
-Object.assign(D.it,{qrNote:'Confermato dal cliente con scansione QR',qrGot:'✓ {0} ha confermato con il QR {1} colli su {2}',aQr:'Ricevuta confermata con il QR',aQrPart:'Ricevuta parziale confermata con il QR',qrN:'{0}/{1} colli',tConti:'Conti',nOf:'N° {0}/{1}',
+Object.assign(D.it,{fInd:'In magazzino dal',sStockDays:'Allerta pacchi in magazzino dopo (giorni)',aStock:'Pacchi in magazzino da {0} giorni',aStockSub:'{0} colli: spedire o far ritirare',moveShip:'Sposta in altro container',stockOut:'Ritirato dal magazzino',stockOutQ:'Il cliente ha ritirato i pacchi?',stockOutT:'{0}: {1} righe di pacchi vecchi verranno tolte da questa spedizione.',stockOutDone:'Pacchi tolti dal magazzino',noOtherShip:'Nessun altro container in preparazione: creane uno con +',moveT:'Sposta i pacchi di {0}',moveTxt:'{0} righe di pacchi andranno nel container scelto.',moved:'{0} righe spostate in «{1}»',nDays:'{0} gg',qrNote:'Confermato dal cliente con scansione QR',qrGot:'✓ {0} ha confermato con il QR {1} colli su {2}',aQr:'Ricevuta confermata con il QR',aQrPart:'Ricevuta parziale confermata con il QR',qrN:'{0}/{1} colli',tConti:'Conti',nOf:'N° {0}/{1}',
 fPr:'Prezzo trasporto per collo ({0})',fPrPh:'Auto: {0}',fVal:'Valore merce per collo ({0})',thPr:'Prezzo trasporto',auto:'auto',
 sCur:'Valuta',sTarM3:'Tariffa per m³',sTarKg:'Tariffa per kg',tarNote:'Se un collo non ha un prezzo, viene calcolato con la tariffa più alta tra m³ e kg.',
 billed:'Fatturato trasporto',cashed:'Incassato',due:'Da incassare',costsTot:'Costi',costsSub:'pagati {0} · da pagare {1}',margin:'Margine',marginSub:'fatturato − costi',cash:'Cassa',cashSub:'incassato − costi pagati',
@@ -352,7 +352,7 @@ mRec:'Gentile {0},\nconfermiamo il ritiro della sua merce il {1}, ritirata da {2
 hPlan:['Passo','N° collo','Cliente','Codice','Contenuto','Lunghezza cm','Larghezza cm','Altezza cm','Peso kg','Dal fondo cm','Da sinistra cm','Da terra cm','Ruotato','Fragile','Non sovrapponibile'],
 hBoxes:['Cliente','Codice','Lunghezza','Larghezza','Altezza','Peso','Quantita','Contenuto','Fragile','Sovrapponibile','Verso alto','Prezzo','Valore'],
 hConti:['Cliente','Colli','Totale','Pagato','Da pagare','Stato','Fattura'],hCosti:['Voce','Importo','Data','Pagato'],hPay:['Cliente','Data','Importo','Metodo','Note'],shConti:'Conti',shCosti:'Costi',shPay:'Pagamenti'});
-Object.assign(D.fr,{qrNote:'Confirmé par le client avec le scan QR',qrGot:'✓ {0} a confirmé par QR {1} colis sur {2}',aQr:'Réception confirmée par QR',aQrPart:'Réception partielle confirmée par QR',qrN:'{0}/{1} colis',tConti:'Comptes',nOf:'N° {0}/{1}',
+Object.assign(D.fr,{fInd:'En entrepôt depuis le',sStockDays:'Alerte colis en entrepôt après (jours)',aStock:'Colis en entrepôt depuis {0} jours',aStockSub:'{0} colis : à expédier ou à faire retirer',moveShip:'Déplacer vers un autre conteneur',stockOut:'Retiré de l’entrepôt',stockOutQ:'Le client a-t-il retiré les colis ?',stockOutT:'{0} : {1} lignes de colis anciens seront retirées de cet envoi.',stockOutDone:'Colis retirés de l’entrepôt',noOtherShip:'Aucun autre conteneur en préparation : créez-en un avec +',moveT:'Déplacer les colis de {0}',moveTxt:'{0} lignes de colis iront dans le conteneur choisi.',moved:'{0} lignes déplacées vers « {1} »',nDays:'{0} j',qrNote:'Confirmé par le client avec le scan QR',qrGot:'✓ {0} a confirmé par QR {1} colis sur {2}',aQr:'Réception confirmée par QR',aQrPart:'Réception partielle confirmée par QR',qrN:'{0}/{1} colis',tConti:'Comptes',nOf:'N° {0}/{1}',
 fPr:'Prix transport par colis ({0})',fPrPh:'Auto : {0}',fVal:'Valeur marchandise par colis ({0})',thPr:'Prix transport',auto:'auto',
 sCur:'Devise',sTarM3:'Tarif par m³',sTarKg:'Tarif par kg',tarNote:'Si un colis n’a pas de prix, il est calculé avec le tarif le plus élevé entre m³ et kg.',
 billed:'Transport facturé',cashed:'Encaissé',due:'À encaisser',costsTot:'Coûts',costsSub:'payés {0} · à payer {1}',margin:'Marge',marginSub:'facturé − coûts',cash:'Caisse',cashSub:'encaissé − coûts payés',
@@ -368,7 +368,7 @@ mRec:'Cher client {0},\nnous confirmons le retrait de votre marchandise le {1}, 
 hPlan:['Étape','N° colis','Client','Code','Contenu','Longueur cm','Largeur cm','Hauteur cm','Poids kg','Depuis le fond cm','Depuis la gauche cm','Depuis le sol cm','Tourné','Fragile','Non empilable'],
 hBoxes:['Client','Code','Longueur','Largeur','Hauteur','Poids','Quantite','Contenu','Fragile','Empilable','Haut','Prix','Valeur'],
 hConti:['Client','Colis','Total','Payé','Reste à payer','Statut','Facture'],hCosti:['Poste','Montant','Date','Payé'],hPay:['Client','Date','Montant','Mode','Notes'],shConti:'Comptes',shCosti:'Coûts',shPay:'Paiements'});
-Object.assign(D.en,{qrNote:'Confirmed by the client with a QR scan',qrGot:'✓ {0} confirmed {1} of {2} boxes by QR',aQr:'Receipt confirmed by QR',aQrPart:'Partial receipt confirmed by QR',qrN:'{0}/{1} boxes',tConti:'Accounts',nOf:'No. {0}/{1}',
+Object.assign(D.en,{fInd:'In warehouse since',sStockDays:'Alert for boxes in warehouse after (days)',aStock:'Boxes in warehouse for {0} days',aStockSub:'{0} boxes: ship them or have them collected',moveShip:'Move to another container',stockOut:'Collected from warehouse',stockOutQ:'Has the client collected the boxes?',stockOutT:'{0}: {1} rows of old boxes will be removed from this shipment.',stockOutDone:'Boxes removed from the warehouse',noOtherShip:'No other container in preparation: create one with +',moveT:'Move the boxes of {0}',moveTxt:'{0} rows of boxes will go into the chosen container.',moved:'{0} rows moved to “{1}”',nDays:'{0} d',qrNote:'Confirmed by the client with a QR scan',qrGot:'✓ {0} confirmed {1} of {2} boxes by QR',aQr:'Receipt confirmed by QR',aQrPart:'Partial receipt confirmed by QR',qrN:'{0}/{1} boxes',tConti:'Accounts',nOf:'No. {0}/{1}',
 fPr:'Shipping price per box ({0})',fPrPh:'Auto: {0}',fVal:'Goods value per box ({0})',thPr:'Shipping price',auto:'auto',
 sCur:'Currency',sTarM3:'Rate per m³',sTarKg:'Rate per kg',tarNote:'If a box has no price, it is calculated with the higher of the m³ and kg rates.',
 billed:'Shipping billed',cashed:'Collected',due:'To collect',costsTot:'Costs',costsSub:'paid {0} · to pay {1}',margin:'Margin',marginSub:'billed − costs',cash:'Cash',cashSub:'collected − paid costs',
@@ -384,7 +384,7 @@ mRec:'Dear {0},\nwe confirm the collection of your goods on {1}, collected by {2
 hPlan:['Step','Box No.','Client','Code','Contents','Length cm','Width cm','Height cm','Weight kg','From back cm','From left cm','From floor cm','Rotated','Fragile','Not stackable'],
 hBoxes:['Client','Code','Length','Width','Height','Weight','Quantity','Contents','Fragile','Stackable','This side up','Price','Value'],
 hConti:['Client','Boxes','Total','Paid','Balance due','Status','Invoice'],hCosti:['Item','Amount','Date','Paid'],hPay:['Client','Date','Amount','Method','Notes'],shConti:'Accounts',shCosti:'Costs',shPay:'Payments'});
-Object.assign(D.zh,{qrNote:'客户已扫码确认',qrGot:'✓ {0} 已扫码确认 {1}/{2} 件',aQr:'已扫码确认收货',aQrPart:'已扫码确认部分收货',qrN:'{0}/{1} 件',tConti:'账目',nOf:'第 {0}/{1} 件',
+Object.assign(D.zh,{fInd:'入库日期',sStockDays:'包裹在库多少天后提醒',aStock:'包裹已在仓库 {0} 天',aStockSub:'{0} 件：请发运或让客户提走',moveShip:'移到其他集装箱',stockOut:'已从仓库提走',stockOutQ:'客户已提走包裹吗？',stockOutT:'{0}：{1} 行旧包裹将从此货运中移除。',stockOutDone:'包裹已从仓库移除',noOtherShip:'没有其他准备中的集装箱：请用 + 新建',moveT:'移动 {0} 的包裹',moveTxt:'{0} 行包裹将移到所选集装箱。',moved:'已将 {0} 行移到“{1}”',nDays:'{0} 天',qrNote:'客户已扫码确认',qrGot:'✓ {0} 已扫码确认 {1}/{2} 件',aQr:'已扫码确认收货',aQrPart:'已扫码确认部分收货',qrN:'{0}/{1} 件',tConti:'账目',nOf:'第 {0}/{1} 件',
 fPr:'每件运费（{0}）',fPrPh:'自动：{0}',fVal:'每件货值（{0}）',thPr:'运费',auto:'自动',
 sCur:'币种',sTarM3:'每立方米运价',sTarKg:'每公斤运价',tarNote:'包裹未填运费时，按立方米和公斤运价中较高者计算。',
 billed:'应收运费',cashed:'已收款',due:'待收款',costsTot:'成本',costsSub:'已付 {0} · 待付 {1}',margin:'利润',marginSub:'应收 − 成本',cash:'现金',cashSub:'已收 − 已付成本',
@@ -415,7 +415,7 @@ lastRem:'Ultimo sollecito: {0}',sendRem:'Invia sollecito WhatsApp',updEta:'Aggio
 sDates:'Date e allerte',sEtd:'Data di partenza',sEta:'Arrivo previsto',sArr:'Arrivato il',sPickDays:'Giorni per il ritiro prima dell’allerta',sPayDue:'Scadenza pagamenti',payDueNote:'Se vuota, i pagamenti scadono all’arrivo del container.',
 stPrep:'In preparazione',stTransit:'In viaggio',stArr:'Arrivato',remNote:'Le allerte si aggiornano ogni volta che apri l’app.',
 mPayRem:'Buongiorno {0},\ngentile promemoria: resta da pagare {1} per il trasporto dei suoi colli (spedizione "{2}", fattura N° {3}).\nLa ringraziamo se può regolare al più presto.\n{4}',
-mPickRem:'Buongiorno {0},\ni suoi {1} colli sono arrivati a {2} dal {3} e la stanno aspettando.\nLa preghiamo di venire a ritirarli al più presto.\n{4}',
+mStockRem:'Buongiorno {0},\ni suoi {1} colli sono nel nostro magazzino dal {2}:\n{3}\n\nCi dica se li spediamo nel prossimo container o se preferisce venire a ritirarli.\n\n{4}',mPickRem:'Buongiorno {0},\ni suoi {1} colli sono arrivati a {2} dal {3} e la stanno aspettando.\nLa preghiamo di venire a ritirarli al più presto.\n{4}',
 mDelay:'Buongiorno {0},\nla informiamo che il container della spedizione "{1}" è in ritardo.\nNuova data di arrivo prevista: {2}.\nLa avviseremo appena arriva.\n{3}'});
 Object.assign(D.fr,{alT:'Alertes',noAl:'Aucune alerte : tout est en ordre.',alN:'{0} alertes à vérifier',
 aDelay:'Conteneur en retard de {0} jours',aEtaSub:'Arrivée prévue le {0}',aSoon:'Arrivée prévue dans {0} jours',aToday:'Arrivée prévue aujourd’hui',
@@ -424,7 +424,7 @@ lastRem:'Dernière relance : {0}',sendRem:'Envoyer une relance WhatsApp',updEta:
 sDates:'Dates et alertes',sEtd:'Date de départ',sEta:'Arrivée prévue',sArr:'Arrivé le',sPickDays:'Jours pour le retrait avant alerte',sPayDue:'Échéance des paiements',payDueNote:'Si vide, les paiements sont dus à l’arrivée du conteneur.',
 stPrep:'En préparation',stTransit:'En route',stArr:'Arrivé',remNote:'Les alertes se mettent à jour à chaque ouverture de l’application.',
 mPayRem:'Bonjour {0},\npetit rappel : il reste {1} à payer pour le transport de vos colis (envoi « {2} », facture N° {3}).\nMerci de régler dès que possible.\n{4}',
-mPickRem:'Bonjour {0},\nvos {1} colis sont arrivés à {2} depuis le {3} et vous attendent.\nMerci de venir les récupérer rapidement.\n{4}',
+mStockRem:'Bonjour {0},\nvos {1} colis sont dans notre entrepôt depuis le {2} :\n{3}\n\nDites-nous si nous les expédions dans le prochain conteneur ou si vous préférez venir les retirer.\n\n{4}',mPickRem:'Bonjour {0},\nvos {1} colis sont arrivés à {2} depuis le {3} et vous attendent.\nMerci de venir les récupérer rapidement.\n{4}',
 mDelay:'Bonjour {0},\nnous vous informons que le conteneur de l’envoi « {1} » a du retard.\nNouvelle date d’arrivée prévue : {2}.\nNous vous préviendrons dès son arrivée.\n{3}'});
 Object.assign(D.en,{alT:'Alerts',noAl:'No alerts: everything is in order.',alN:'{0} alerts to check',
 aDelay:'Container {0} days late',aEtaSub:'Expected arrival {0}',aSoon:'Arriving in {0} days',aToday:'Expected to arrive today',
@@ -433,7 +433,7 @@ lastRem:'Last reminder: {0}',sendRem:'Send WhatsApp reminder',updEta:'Update arr
 sDates:'Dates and alerts',sEtd:'Departure date',sEta:'Expected arrival',sArr:'Arrived on',sPickDays:'Days to collect before alert',sPayDue:'Payment due date',payDueNote:'If empty, payments are due when the container arrives.',
 stPrep:'Preparing',stTransit:'In transit',stArr:'Arrived',remNote:'Alerts update every time you open the app.',
 mPayRem:'Hello {0},\nfriendly reminder: {1} is still due for shipping your boxes (shipment "{2}", invoice No. {3}).\nPlease settle as soon as possible.\n{4}',
-mPickRem:'Hello {0},\nyour {1} boxes arrived in {2} on {3} and are waiting for you.\nPlease come and collect them soon.\n{4}',
+mStockRem:'Hello {0},\nyour {1} boxes have been in our warehouse since {2}:\n{3}\n\nPlease tell us whether to ship them in the next container or if you prefer to collect them.\n\n{4}',mPickRem:'Hello {0},\nyour {1} boxes arrived in {2} on {3} and are waiting for you.\nPlease come and collect them soon.\n{4}',
 mDelay:'Hello {0},\nthe container for shipment "{1}" is delayed.\nNew expected arrival date: {2}.\nWe will let you know as soon as it arrives.\n{3}'});
 Object.assign(D.zh,{alT:'提醒',noAl:'没有提醒：一切正常。',alN:'{0} 条提醒待处理',
 aDelay:'集装箱延误 {0} 天',aEtaSub:'预计到达 {0}',aSoon:'预计 {0} 天后到达',aToday:'预计今天到达',
@@ -442,7 +442,7 @@ lastRem:'上次催促：{0}',sendRem:'发送 WhatsApp 催促',updEta:'更新到�
 sDates:'日期和提醒',sEtd:'出发日期',sEta:'预计到达',sArr:'实际到达',sPickDays:'提货提醒天数',sPayDue:'付款截止日期',payDueNote:'如不填写，付款在集装箱到达时到期。',
 stPrep:'准备中',stTransit:'运输中',stArr:'已到达',remNote:'每次打开应用时提醒会自动更新。',
 mPayRem:'{0} 您好，\n温馨提醒：您的包裹运费还有 {1} 未付（货运“{2}”，发票第 {3} 号）。\n请尽快付款，谢谢。\n{4}',
-mPickRem:'{0} 您好，\n您的 {1} 件包裹已于 {3} 到达 {2}，正在等您提取。\n请尽快前来提货。\n{4}',
+mStockRem:'{0} 您好，\n您的 {1} 件包裹自 {2} 起存放在我们仓库：\n{3}\n\n请告诉我们是随下一个集装箱发运，还是您来提货。\n\n{4}',mPickRem:'{0} 您好，\n您的 {1} 件包裹已于 {3} 到达 {2}，正在等您提取。\n请尽快前来提货。\n{4}',
 mDelay:'{0} 您好，\n货运“{1}”的集装箱延误。\n新的预计到达日期：{2}。\n到货后我们会立即通知您。\n{3}'});
 const devLang=()=>{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){const k=String(l).slice(0,2).toLowerCase();if(D[k])return k}return'en'};
 Object.assign(D.it,{takePhoto:'Scatta foto',fromGallery:'Dalla galleria'});Object.assign(D.fr,{takePhoto:'Prendre une photo',fromGallery:'Depuis la galerie'});Object.assign(D.en,{takePhoto:'Take photo',fromGallery:'From gallery'});Object.assign(D.zh,{takePhoto:'拍照',fromGallery:'从相册选择'});
@@ -562,6 +562,10 @@ const payState=(sh,id)=>{const tt=cliTot(sh,id),p=cliPaid(sh,id);return tt>0&&p>
 const pD=s=>{if(!s)return null;const [y,m,d]=String(s).split('-').map(Number);return y?new Date(y,m-1,d):null};
 const d0=x=>{const d=new Date(x);d.setHours(0,0,0,0);return d};
 const days=(a,b)=>Math.round((d0(b)-d0(a))/864e5);
+const inStock=sh=>shipState(sh)==='stPrep';
+const stockAge=b=>b.ind?days(pD(b.ind),Date.now()):0;
+const stockDays=sh=>Math.max(1,num(sh.stockDays)||30);
+function migrateInd(){if(!S?.list)return;for(const sh of S.list){if(sh.sample)continue;const m=sh.boxes.filter(b=>!b.ind);if(m.length){m.forEach(b=>b.ind=today());save(sh,false)}}}
 const shipState=sh=>sh.arr?'stArr':sh.etd&&days(pD(sh.etd),Date.now())>=0?'stTransit':'stPrep';
 function alertsOf(sh){
   const A=[],now=Date.now(),cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id));
@@ -575,6 +579,10 @@ function alertsOf(sh){
       const since=days(pD(sh.arr),now);
       if(since>=pg){const q=sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);
         A.push({lv:2,k:'pick',sh,c,title:t('aPick',since),sub:c.nome+' · '+t('aPickSub',q),rem:(sh.remP||{})[c.id]})}}}
+  if(inStock(sh)){const th=stockDays(sh);
+    for(const c of cl){const old=sh.boxes.filter(b=>b.cli===c.id&&stockAge(b)>=th);if(!old.length)continue;
+      const age=Math.max(...old.map(stockAge)),q=old.reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);
+      A.push({lv:age>=th*2?3:2,k:'stock',sh,c,title:t('aStock',age),sub:c.nome+' · '+t('aStockSub',q),rem:(sh.remS||{})[c.id]})}}
   for(const c of cl){const r=sh.ric?.[c.id];if(r?.qr&&now-r.qr<48*36e5)A.push({lv:1,k:'qr',sh,c,title:r.part?t('aQrPart'):t('aQr'),sub:c.nome+' · '+t('qrN',(r.colli||[]).length,sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0))})}
   if(OWNER){const due=F(sh).payDue||sh.arr;
     if(due)for(const c of cl){const res=cliTot(sh,c.id)-cliPaid(sh,c.id);if(res<=0.5)continue;const late=days(pD(due),now);if(late<0)continue;
@@ -778,6 +786,7 @@ function vPacchi(sh){
     <label>${t('fW')}<input id="bW" type="number" min="1" step="0.1" inputmode="decimal" required value="${esc(b?.w??'')}"></label>
     <label>${t('fH')}<input id="bH" type="number" min="1" step="0.1" inputmode="decimal" required value="${esc(b?.h??'')}"></label>
     <label>${t('fKg')}<input id="bKg" type="number" min="0" step="0.1" inputmode="decimal" required value="${esc(b?.kg??'')}"></label>
+    <label>${t('fInd')}<input id="bInd" type="date" max="${today()}" value="${esc(b?.ind||today())}"></label>
     ${OWNER?`<label>${t('fPr',CURS[F(sh).cur||'XOF'])}<input id="bPr" type="number" min="0" step="any" inputmode="decimal" value="${esc((b&&PR(sh,b).pr)||'')}" placeholder="${esc(t('fPrPh',b?money(autoPr(sh,b),sh):'—'))}"></label>
     <label>${t('fVal',CURS[F(sh).cur||'XOF'])}<input id="bVal" type="number" min="0" step="any" inputmode="decimal" value="${esc((b&&PR(sh,b).val)||'')}"></label>`:''}
     <label class="full">${t('fCont')}<textarea id="bCont" rows="3" placeholder="${esc(t('fContPh'))}">${esc(b?.cont??'')}</textarea></label>
@@ -790,7 +799,7 @@ function vPacchi(sh){
   </form>
   <div class="panel">
   ${sh.boxes.length?`<table class="stack"><thead><tr><th>${t('fCod')}</th><th>${t('thCli')}</th><th>${t('thQ')}</th><th>${t('thSize')}</th><th>${t('thW')}</th>${OWNER?`<th>${t('thPr')}</th>`:''}<th>${t('thCont')}</th><th></th></tr></thead><tbody>
-  ${sh.boxes.map(x=>{const q=Math.max(1,Math.round(num(x.q))),s0=NU.st[x.id];return`<tr><td><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.ns?` <span class="tag">${t('nNs')}</span>`:''}${x.up?' <span class="tag">↑</span>':''}</td><td><span class="dot" style="--c:${colOf(sh,x.cli)}"></span>${esc(cliOf(sh,x.cli)?.nome||'?')}</td><td><b>${esc(q)}</b> · N° ${rng(s0,s0+q-1)} / ${NU.tot[x.cli]}</td><td>${esc(x.l)}×${esc(x.w)}×${esc(x.h)}</td><td>${fmt(num(x.kg),1)} kg</td>${OWNER?`<td>${money(priceOf(sh,x),sh)}${num(PR(sh,x).pr)>0?'':` <span class="tag">${t('auto')}</span>`}${q>1?`<br><span class="small mut">× ${q} = ${money(q*priceOf(sh,x),sh)}</span>`:''}</td>`:''}<td>${esc(x.cont)}${OWNER&&num(PR(sh,x).val)>0?`<br><span class="small mut">${t('goodsVal')}: ${money(num(PR(sh,x).val),sh)}</span>`:''}</td><td><div class="row"><button data-media="${esc(x.id)}">${t('photos')}${(x.photos||[]).length||(OWNER&&(PR(sh,x).fat||[]).length)?' ('+((x.photos||[]).length+(OWNER?(PR(sh,x).fat||[]).length:0))+')':''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button><button data-dbox="${esc(x.id)}">${t('del')}</button></div></td></tr>`}).join('')}
+  ${sh.boxes.map(x=>{const q=Math.max(1,Math.round(num(x.q))),s0=NU.st[x.id];return`<tr><td><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.ns?` <span class="tag">${t('nNs')}</span>`:''}${x.up?' <span class="tag">↑</span>':''}${inStock(sh)&&stockAge(x)>=stockDays(sh)?` <span class="tag ${stockAge(x)>=stockDays(sh)*2?'r':'w'}">⏳ ${t('nDays',stockAge(x))}</span>`:''}</td><td><span class="dot" style="--c:${colOf(sh,x.cli)}"></span>${esc(cliOf(sh,x.cli)?.nome||'?')}</td><td><b>${esc(q)}</b> · N° ${rng(s0,s0+q-1)} / ${NU.tot[x.cli]}</td><td>${esc(x.l)}×${esc(x.w)}×${esc(x.h)}</td><td>${fmt(num(x.kg),1)} kg</td>${OWNER?`<td>${money(priceOf(sh,x),sh)}${num(PR(sh,x).pr)>0?'':` <span class="tag">${t('auto')}</span>`}${q>1?`<br><span class="small mut">× ${q} = ${money(q*priceOf(sh,x),sh)}</span>`:''}</td>`:''}<td>${esc(x.cont)}${OWNER&&num(PR(sh,x).val)>0?`<br><span class="small mut">${t('goodsVal')}: ${money(num(PR(sh,x).val),sh)}</span>`:''}</td><td><div class="row"><button data-media="${esc(x.id)}">${t('photos')}${(x.photos||[]).length||(OWNER&&(PR(sh,x).fat||[]).length)?' ('+((x.photos||[]).length+(OWNER?(PR(sh,x).fat||[]).length:0))+')':''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button><button data-dbox="${esc(x.id)}">${t('del')}</button></div></td></tr>`}).join('')}
   </tbody></table>`:`<p class="mut" style="margin:10px">${t('noBoxYet')}</p>`}
   </div></div>
   <p class="note">${esc(t('xlsNote',t('hBoxes').join(', '),t('shCli'),t('hCli').join(', ')))}</p>`;
@@ -1004,6 +1013,24 @@ function mediaDlg(sh,b){
 }
 
 function msgPayRem(sh,c){const L=ML(sh),res=cliTot(sh,c.id)-cliPaid(sh,c.id);return tr(L,'mPayRem',c.nome,fmtML(L,res,F(sh).cur),sh.nome,invOf(sh,c).num,sign())}
+function msgStockRem(sh,c){const L=ML(sh),old=sh.boxes.filter(b=>b.cli===c.id&&stockAge(b)>=stockDays(sh)),q=old.reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0),d0=old.map(b=>b.ind).sort()[0];
+  return tr(L,'mStockRem',c.nome,q,dDay(L,d0),old.map(b=>`• ${b.cod} (${Math.max(1,Math.round(num(b.q)))}x) – ${b.cont}`).join('\n'),sign())}
+function stockOutDlg(sh,cid){const c=cliOf(sh,cid),old=sh.boxes.filter(b=>b.cli===cid&&stockAge(b)>=stockDays(sh));if(!c||!old.length)return;
+  ask(t('stockOutQ'),t('stockOutT',c.nome,old.length),t('stockOut'),()=>{const ids=new Set(old.map(b=>b.id));sh.boxes=sh.boxes.filter(b=>!ids.has(b.id));if(OWNER)for(const id of ids)delete F(sh).prices?.[id];save(sh);toast(t('stockOutDone'));render()})}
+function moveDlg(sh,cid){const c=cliOf(sh,cid),bs=sh.boxes.filter(b=>b.cli===cid);if(!c||!bs.length)return;
+  const tg=S.list.filter(x=>x.id!==sh.id&&!x.sample&&inStock(x));
+  if(!tg.length){toast(t('noOtherShip'));return}
+  openDlg(`<h3>${t('moveT',esc(c.nome))}</h3><p class="small mut">${t('moveTxt',bs.length)}</p>
+  <div style="display:grid;gap:8px">${tg.map(x=>`<button data-mv="${esc(x.id)}" style="text-align:left">${esc(x.nome)}${x.dest?' → '+esc(x.dest):''}${x.etd?' · '+t('sEtd')+' '+esc(dDay(UI,x.etd)):''}</button>`).join('')}</div>
+  <div class="row" style="margin-top:10px"><button id="mvX">${t('cancel')}</button></div>`,()=>{
+    $('mvX').onclick=closeDlg;
+    $('dlgBody').onclick=ev=>{const el=ev.target.closest('[data-mv]');if(!el)return;const to=S.list.find(x=>x.id===el.dataset.mv);if(!to)return;
+      if(!to.clients.some(x=>x.id===cid)){const cp=JSON.parse(JSON.stringify(c));delete cp.tok;to.clients.push(cp)}
+      const ids=new Set(bs.map(b=>b.id));to.boxes.push(...bs);sh.boxes=sh.boxes.filter(b=>!ids.has(b.id));
+      if(OWNER){const fs=F(sh),ft=F(to);ft.prices=ft.prices||{};for(const id of ids)if(fs.prices?.[id]){ft.prices[id]=fs.prices[id];delete fs.prices[id]}}
+      save(sh);save(to);closeDlg();toast(t('moved',bs.length,to.nome));render()};
+  });
+}
 function msgPickRem(sh,c){const L=ML(sh),q=sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);return tr(L,'mPickRem',c.nome,q,sh.dest||tr(L,'dest'),dDay(L,sh.arr),sign())}
 function msgDelay(sh,c){const L=ML(sh);return tr(L,'mDelay',c.nome,sh.nome,dDay(L,sh.eta),sign())}
 function alertsDlg(){
@@ -1016,6 +1043,7 @@ function alertsDlg(){
     if(a.k==='notif')return(c.wa?`<a href="${esc(waLink(c.wa,msgArrivo(sh,c)))}" target="_blank" rel="noopener" data-rem="avv|${id}"><button tabindex="-1">${t('waNotify')}</button></a>`:'')+tel;
     if(a.k==='pick')return wa(msgPickRem(sh,c),'pick')+tel;
     if(a.k==='pay')return wa(msgPayRem(sh,c),'pay')+tel+`<button data-apay="${id}">${t('addPay')}</button>`;
+    if(a.k==='stock')return wa(msgStockRem(sh,c),'stock')+tel+`<button data-amove="${id}">${t('moveShip')}</button><button data-aout="${id}">${t('stockOut')}</button>`;
     return''};
   openDlg(`<h3>${t('alT')}</h3>
   <div style="display:grid;gap:10px">${al.map(a=>`<div class="al" style="--c:${a.k==='qr'?'var(--ok)':col[a.lv]}"><div><b>${esc(a.title)}</b><br><span class="small">${multi?esc(a.sh.nome)+' · ':''}${esc(a.sub)}</span>${a.rem?`<br><span class="small mut">${t('lastRem',dt(a.rem))}</span>`:''}</div><div class="row">${act(a)}</div></div>`).join('')||`<p>${t('noAl')}</p>`}</div>
@@ -1026,7 +1054,10 @@ function alertsDlg(){
         if(k==='avv')markAvv(sh,cid);
         else if(k==='pick'){sh.remP=sh.remP||{};sh.remP[cid]=Date.now();save(sh,false)}
         else if(k==='pay'){const f=F(sh);f.remPay=f.remPay||{};f.remPay[cid]=Date.now();save(sh,false)}
+        else if(k==='stock'){sh.remS=sh.remS||{};sh.remS[cid]=Date.now();save(sh,false)}
         setTimeout(alertsDlg,400);return}
+      if(el=ev.target.closest('[data-amove]')){const [i,cid]=el.dataset.amove.split('|');moveDlg(S.list[+i],cid);return}
+      if(el=ev.target.closest('[data-aout]')){const [i,cid]=el.dataset.aout.split('|');stockOutDlg(S.list[+i],cid);return}
       if(el=ev.target.closest('[data-apay]')){const [i,cid]=el.dataset.apay.split('|'),sh=S.list[+i];payDlg(sh,cliOf(sh,cid));return}
       if(el=ev.target.closest('[data-aarr]')){const sh=S.list[+el.dataset.aarr];sh.arr=today();save(sh,false);toast(t('arrSaved'));alertsDlg();return}
       if(el=ev.target.closest('[data-aeta]')){etaDlg(S.list[+el.dataset.aeta]);return}
@@ -1133,6 +1164,7 @@ function shipDlg(sh,isNew){
     <label>${t('sEta')}<input id="sEta" type="date" value="${esc(s.eta||'')}"></label>
     <label>${t('sArr')}<input id="sArr" type="date" value="${esc(s.arr||'')}"></label>
     <label>${t('sPickDays')}<input id="sPick" type="number" min="1" step="1" value="${esc(s.pickDays||5)}"></label>
+    <label>${t('sStockDays')}<input id="sStock" type="number" min="1" step="1" value="${esc(s.stockDays||30)}"></label>
     ${OWNER?`<label>${t('sPayDue')}<input id="sPayDue" type="date" value="${esc(fs.payDue||'')}"></label><p class="note full">${t('payDueNote')}</p>`:''}
     <label class="full">${t('sLang')}<select id="sLang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${ML(s)===k?' selected':''}>${v}</option>`).join('')}</select></label>
     <div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="sCancel">${t('cancel')}</button>${!isNew&&S.list.length>1?`<button type="button" id="sDel">${t('delShip')}</button>`:''}</div>
@@ -1141,7 +1173,7 @@ function shipDlg(sh,isNew){
     $('sDel')&&($('sDel').onclick=()=>{closeDlg();ask(t('delShipQ'),t('delShipT',s.nome),t('del'),()=>{S.list=S.list.filter(x=>x.id!==s.id);S.cur=S.list[0].id;saveLocal();if(db)db.doc(AP('spedizioni/'+s.id)).delete().catch(()=>{});render()})});
     $('shipForm').onsubmit=e=>{e.preventDefault();
       const x=isNew?{id:uid(),clients:[],boxes:[],ric:{}}:sh;
-      Object.assign(x,{nome:$('sNome').value.trim(),dest:$('sDest').value.trim(),cont:$('sCont').value,lang:$('sLang').value,etd:$('sEtd').value,eta:$('sEta').value,arr:$('sArr').value,pickDays:Math.max(1,num($('sPick').value)||5),custom:{L:num($('sL').value),W:num($('sW').value),H:num($('sH').value),kg:num($('sKg').value)}});
+      Object.assign(x,{nome:$('sNome').value.trim(),dest:$('sDest').value.trim(),cont:$('sCont').value,lang:$('sLang').value,etd:$('sEtd').value,eta:$('sEta').value,arr:$('sArr').value,pickDays:Math.max(1,num($('sPick').value)||5),stockDays:Math.max(1,num($('sStock').value)||30),custom:{L:num($('sL').value),W:num($('sW').value),H:num($('sH').value),kg:num($('sKg').value)}});
       if(OWNER&&$('sCur'))Object.assign(F(x),{payDue:$('sPayDue')?.value||'',cur:$('sCur').value,tarM3:num($('sTarM3').value),tarKg:num($('sTarKg').value)});
       if(isNew){S.list.push(x);S.cur=x.id;TAB='clienti'}
       save(x);closeDlg();STEP=null;render()};
@@ -1237,7 +1269,7 @@ async function importFile(file){
       const l=num(pick(r,'lunghezza','longueur','length','长')),w=num(pick(r,'larghezza','largeur','width','profondita','宽')),h=num(pick(r,'altezza','hauteur','height','高'));
       if(!l&&!w&&!h)continue;
       const c=getCli(pick(r,'cliente','client','客户')),sov=pick(r,'sovrapponibile','empilable','stackable','可堆叠');
-      sh.boxes.push({id:uid(),cli:c.id,cod:String(pick(r,'codice','code','cod','编号','代码','箱号')||('IMP-'+(sh.boxes.length+1))),l,w,h,kg:num(pick(r,'peso','poids','weight','kg','重量','毛重')),q:Math.max(1,Math.round(num(pick(r,'quantita','qta','quantite','qte','quantity','qty','colli','数量','件数'))||1)),cont:String(pick(r,'contenuto','contenu','contents','content','descrizione','description','内容','品名','货物')),fr:yes(pick(r,'fragile','易碎')),ns:sov!==''&&!yes(sov),up:yes(pick(r,'versoalto','haut','thissideup','up','朝上'))});if(OWNER){const pp=PR(sh,sh.boxes[sh.boxes.length-1]);pp.pr=num(pick(r,'prezzo','prix','price','运费','价格'));pp.val=num(pick(r,'valore','valeur','value','货值'))}nb++}
+      sh.boxes.push({id:uid(),ind:today(),cli:c.id,cod:String(pick(r,'codice','code','cod','编号','代码','箱号')||('IMP-'+(sh.boxes.length+1))),l,w,h,kg:num(pick(r,'peso','poids','weight','kg','重量','毛重')),q:Math.max(1,Math.round(num(pick(r,'quantita','qta','quantite','qte','quantity','qty','colli','数量','件数'))||1)),cont:String(pick(r,'contenuto','contenu','contents','content','descrizione','description','内容','品名','货物')),fr:yes(pick(r,'fragile','易碎')),ns:sov!==''&&!yes(sov),up:yes(pick(r,'versoalto','haut','thissideup','up','朝上'))});if(OWNER){const pp=PR(sh,sh.boxes[sh.boxes.length-1]);pp.pr=num(pick(r,'prezzo','prix','price','运费','价格'));pp.val=num(pick(r,'valore','valeur','value','货值'))}nb++}
     save(sh);STEP=null;render();toast(t('imported',nb,nc));
   }catch(e){toast(t('badFile'))}
 }
@@ -1315,7 +1347,7 @@ m.addEventListener('change',e=>{if(e.target.id==='stRange')render()});
 m.addEventListener('submit',e=>{
   e.preventDefault();const sh=cur();
   if(e.target.id==='boxForm'){
-    const v={cli:$('bCli').value,cod:$('bCod').value.trim(),q:Math.max(1,Math.round(num($('bQ').value))),l:num($('bL').value),w:num($('bW').value),h:num($('bH').value),kg:num($('bKg').value),cont:$('bCont').value.trim(),fr:$('bFr').checked,ns:$('bNs').checked,up:$('bUp').checked};
+    const v={cli:$('bCli').value,cod:$('bCod').value.trim(),q:Math.max(1,Math.round(num($('bQ').value))),l:num($('bL').value),w:num($('bW').value),h:num($('bH').value),kg:num($('bKg').value),cont:$('bCont').value.trim(),fr:$('bFr').checked,ns:$('bNs').checked,up:$('bUp').checked,ind:$('bInd').value||today()};
     let bx;if(EDITBOX){bx=sh.boxes.find(x=>x.id===EDITBOX);Object.assign(bx,v)}else{bx={id:uid(),photos:[],...v};sh.boxes.push(bx)}
     if(OWNER&&$('bPr')){const pp=PR(sh,bx);pp.pr=num($('bPr').value);pp.val=num($('bVal').value)}
     const isNewBox=!EDITBOX;EDITBOX=null;save(sh);STEP=null;render();toast(t('boxSaved'));if(isNewBox&&ASSETS)mediaDlg(sh,bx);
@@ -1382,6 +1414,7 @@ function startSync(){
       for(const s of S.list)if(!ids.has(s.id)&&s.upd&&!s.sample)writeRemote(s);
       if(snap.docs.length&&S.list.some(s=>s.sample)){S.list.filter(s=>s.sample).forEach(s=>delete S.fin[s.id]);S.list=S.list.filter(s=>!s.sample);if(!S.list.find(s=>s.id===S.cur))S.cur=S.list[0].id;ch=true}}
     if(ch){saveLocal();if(idle())render()}
+    if(!snap.metadata?.fromCache)migrateInd();
     syncScans();
   },()=>{});
   if(OWNER)db.collection(AP('conti')).onSnapshot(snap=>{
@@ -1430,7 +1463,7 @@ if(fbOK){
     $('login').hidden=true;startSync();render();if(firstCo){TAB='conti';render();coDlg()}
   });
 }else{
-  render();setTimeout(()=>toast(t('localMode')),600);
+  migrateInd();render();setTimeout(()=>toast(t('localMode')),600);
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
