@@ -502,32 +502,44 @@ service cloud.firestore {
         && (!('email' in request.resource.data) || request.resource.data.email == request.auth.token.email));
       allow delete: if isAdmin() || (request.auth != null && request.auth.uid == uid);
     }
-      // ---------- B2A Smart Container (app di carico container, cartella www/container) ----------
-    // Proprietario = stessa email admin. Dipendenti = email nella lista sc_config/team (campo staff).
-    function scSigned()  { return request.auth != null && request.auth.token.email_verified == true; }
-    function scEmail()   { return request.auth.token.email.lower(); }
-    function scOwner()   { return scSigned() && scEmail() == 'azizyou2005@yahoo.fr'; }
-    function scTeamDoc() { return /databases/$(database)/documents/sc_config/team; }
-    function scStaff()   { return scSigned() && exists(scTeamDoc()) && scEmail() in get(scTeamDoc()).data.staff; }
-    function scTeam()    { return scOwner() || scStaff(); }
+    // ---------- B2A Smart Container (cartella www/container) ----------
+    // Ogni azienda: documento sc_aziende/{aid} con aid = uid del proprietario.
+    // Dipendenti: sc_membri/{email} = { aid } scritto dal proprietario. Conti solo al proprietario.
+    function scSigned()    { return request.auth != null && request.auth.token.email_verified == true; }
+    function scEmail()     { return request.auth.token.email.lower(); }
+    function scOwner(aid)  { return scSigned() && request.auth.uid == aid; }
+    function scMemDoc()    { return /databases/$(database)/documents/sc_membri/$(scEmail()); }
+    function scStaff(aid)  { return scSigned() && exists(scMemDoc()) && get(scMemDoc()).data.aid == aid; }
+    function scTeam(aid)   { return scOwner(aid) || scStaff(aid); }
 
-    // spedizioni, pacchi, clienti, consegne, foto: proprietario e dipendenti
-    match /sc_spedizioni/{id} { allow read, write: if scTeam(); }
-    match /sc_files_p/{id}    { allow read, write: if scTeam(); }
-    // conti, prezzi, pagamenti, costi, fatture dei prodotti: solo il proprietario
-    match /sc_conti/{id}      { allow read, write: if scOwner(); }
-    match /sc_files_f/{id}    { allow read, write: if scOwner(); }
-    // dati impresa: leggono i membri, scrive il proprietario; lista dipendenti: la legge chi ha un account verificato
-    match /sc_config/impresa  { allow read: if scTeam(); allow write: if scOwner(); }
-    match /sc_config/team     { allow read: if scSigned(); allow write: if scOwner(); }
-    // pagina clienti: un documento per cliente, letto solo con il codice segreto del link, mai in elenco;
+    match /sc_aziende/{aid} {
+      allow read: if scTeam(aid);
+      allow create, update: if scOwner(aid);
+      allow delete: if false;
+      // spedizioni, pacchi, clienti, consegne, foto: proprietario e dipendenti
+      match /spedizioni/{id} { allow read, write: if scTeam(aid); }
+      match /files_p/{id}    { allow read, write: if scTeam(aid); }
+      // conti, prezzi, pagamenti, costi, fatture dei prodotti: solo il proprietario
+      match /conti/{id}      { allow read, write: if scOwner(aid); }
+      match /files_f/{id}    { allow read, write: if scOwner(aid); }
+    }
+    // appartenenza dei dipendenti: la legge il dipendente stesso o il suo proprietario; mai in elenco
+    match /sc_membri/{email} {
+      allow get: if scSigned() && (scEmail() == email || resource.data.aid == request.auth.uid);
+      allow list: if false;
+      allow create: if scSigned() && email == email.lower() && request.resource.data.aid == request.auth.uid;
+      allow update: if scSigned() && resource.data.aid == request.auth.uid && request.resource.data.aid == request.auth.uid;
+      allow delete: if scSigned() && resource.data.aid == request.auth.uid;
+    }
+    // pagina clienti: un documento per cliente, letto solo col codice segreto del link, mai in elenco;
     // i dipendenti non toccano la parte economica (fin)
     match /sc_portale/{k} {
       allow get: if true;
       allow list: if false;
-      allow create: if scOwner() || (scStaff() && !('fin' in request.resource.data));
-      allow update: if scOwner() || (scStaff() && request.resource.data.get('fin', null) == resource.data.get('fin', null));
-      allow delete: if scOwner();
+      allow create: if scTeam(request.resource.data.aid) && (scOwner(request.resource.data.aid) || !('fin' in request.resource.data));
+      allow update: if scTeam(resource.data.aid) && request.resource.data.aid == resource.data.aid
+        && (scOwner(resource.data.aid) || request.resource.data.get('fin', null) == resource.data.get('fin', null));
+      allow delete: if scOwner(resource.data.aid);
     }
   }
 }

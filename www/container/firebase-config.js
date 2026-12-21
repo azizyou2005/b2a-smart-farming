@@ -7,5 +7,4 @@ window.B2A_FIREBASE = {
   messagingSenderId: "9797420984",
   appId: "1:9797420984:web:1843c4054c43a899c9714d"
 };
-// Proprietario: solo questa email vede i conti (uguale a firestore.rules, funzione scOwner)
-window.B2A_OWNER_EMAIL = "azizyou2005@yahoo.fr";
+// Ogni azienda ha il suo proprietario (chi crea l'account) e i suoi dipendenti
