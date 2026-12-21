@@ -336,7 +336,7 @@ lBox:'包裹',lTel:'电话',lDest:'目的地',lCont:'内容',lW:'重量',lSize:'
 mArr:'{0} 您好，\n您的货物已到达 {1}（货运“{2}”）。\n件数：{3}\n{4}\n\n欢迎前来提货，请告知您来的时间。\nB2A High Technology Automation',
 mRec:'{0} 您好，\n我们确认您的货物已于 {1} 由 {2} 提取。\n已提包裹：{3}\n谢谢！\nB2A High Technology Automation',dest:'目的地'}
 };
-Object.assign(D.it,{tConti:'Conti',nOf:'N° {0}/{1}',
+Object.assign(D.it,{qrNote:'Confermato dal cliente con scansione QR',qrGot:'✓ {0} ha confermato con il QR {1} colli su {2}',aQr:'Ricevuta confermata con il QR',aQrPart:'Ricevuta parziale confermata con il QR',qrN:'{0}/{1} colli',tConti:'Conti',nOf:'N° {0}/{1}',
 fPr:'Prezzo trasporto per collo ({0})',fPrPh:'Auto: {0}',fVal:'Valore merce per collo ({0})',thPr:'Prezzo trasporto',auto:'auto',
 sCur:'Valuta',sTarM3:'Tariffa per m³',sTarKg:'Tariffa per kg',tarNote:'Se un collo non ha un prezzo, viene calcolato con la tariffa più alta tra m³ e kg.',
 billed:'Fatturato trasporto',cashed:'Incassato',due:'Da incassare',costsTot:'Costi',costsSub:'pagati {0} · da pagare {1}',margin:'Margine',marginSub:'fatturato − costi',cash:'Cassa',cashSub:'incassato − costi pagati',
@@ -352,7 +352,7 @@ mRec:'Gentile {0},\nconfermiamo il ritiro della sua merce il {1}, ritirata da {2
 hPlan:['Passo','N° collo','Cliente','Codice','Contenuto','Lunghezza cm','Larghezza cm','Altezza cm','Peso kg','Dal fondo cm','Da sinistra cm','Da terra cm','Ruotato','Fragile','Non sovrapponibile'],
 hBoxes:['Cliente','Codice','Lunghezza','Larghezza','Altezza','Peso','Quantita','Contenuto','Fragile','Sovrapponibile','Verso alto','Prezzo','Valore'],
 hConti:['Cliente','Colli','Totale','Pagato','Da pagare','Stato','Fattura'],hCosti:['Voce','Importo','Data','Pagato'],hPay:['Cliente','Data','Importo','Metodo','Note'],shConti:'Conti',shCosti:'Costi',shPay:'Pagamenti'});
-Object.assign(D.fr,{tConti:'Comptes',nOf:'N° {0}/{1}',
+Object.assign(D.fr,{qrNote:'Confirmé par le client avec le scan QR',qrGot:'✓ {0} a confirmé par QR {1} colis sur {2}',aQr:'Réception confirmée par QR',aQrPart:'Réception partielle confirmée par QR',qrN:'{0}/{1} colis',tConti:'Comptes',nOf:'N° {0}/{1}',
 fPr:'Prix transport par colis ({0})',fPrPh:'Auto : {0}',fVal:'Valeur marchandise par colis ({0})',thPr:'Prix transport',auto:'auto',
 sCur:'Devise',sTarM3:'Tarif par m³',sTarKg:'Tarif par kg',tarNote:'Si un colis n’a pas de prix, il est calculé avec le tarif le plus élevé entre m³ et kg.',
 billed:'Transport facturé',cashed:'Encaissé',due:'À encaisser',costsTot:'Coûts',costsSub:'payés {0} · à payer {1}',margin:'Marge',marginSub:'facturé − coûts',cash:'Caisse',cashSub:'encaissé − coûts payés',
@@ -368,7 +368,7 @@ mRec:'Cher client {0},\nnous confirmons le retrait de votre marchandise le {1}, 
 hPlan:['Étape','N° colis','Client','Code','Contenu','Longueur cm','Largeur cm','Hauteur cm','Poids kg','Depuis le fond cm','Depuis la gauche cm','Depuis le sol cm','Tourné','Fragile','Non empilable'],
 hBoxes:['Client','Code','Longueur','Largeur','Hauteur','Poids','Quantite','Contenu','Fragile','Empilable','Haut','Prix','Valeur'],
 hConti:['Client','Colis','Total','Payé','Reste à payer','Statut','Facture'],hCosti:['Poste','Montant','Date','Payé'],hPay:['Client','Date','Montant','Mode','Notes'],shConti:'Comptes',shCosti:'Coûts',shPay:'Paiements'});
-Object.assign(D.en,{tConti:'Accounts',nOf:'No. {0}/{1}',
+Object.assign(D.en,{qrNote:'Confirmed by the client with a QR scan',qrGot:'✓ {0} confirmed {1} of {2} boxes by QR',aQr:'Receipt confirmed by QR',aQrPart:'Partial receipt confirmed by QR',qrN:'{0}/{1} boxes',tConti:'Accounts',nOf:'No. {0}/{1}',
 fPr:'Shipping price per box ({0})',fPrPh:'Auto: {0}',fVal:'Goods value per box ({0})',thPr:'Shipping price',auto:'auto',
 sCur:'Currency',sTarM3:'Rate per m³',sTarKg:'Rate per kg',tarNote:'If a box has no price, it is calculated with the higher of the m³ and kg rates.',
 billed:'Shipping billed',cashed:'Collected',due:'To collect',costsTot:'Costs',costsSub:'paid {0} · to pay {1}',margin:'Margin',marginSub:'billed − costs',cash:'Cash',cashSub:'collected − paid costs',
@@ -384,7 +384,7 @@ mRec:'Dear {0},\nwe confirm the collection of your goods on {1}, collected by {2
 hPlan:['Step','Box No.','Client','Code','Contents','Length cm','Width cm','Height cm','Weight kg','From back cm','From left cm','From floor cm','Rotated','Fragile','Not stackable'],
 hBoxes:['Client','Code','Length','Width','Height','Weight','Quantity','Contents','Fragile','Stackable','This side up','Price','Value'],
 hConti:['Client','Boxes','Total','Paid','Balance due','Status','Invoice'],hCosti:['Item','Amount','Date','Paid'],hPay:['Client','Date','Amount','Method','Notes'],shConti:'Accounts',shCosti:'Costs',shPay:'Payments'});
-Object.assign(D.zh,{tConti:'账目',nOf:'第 {0}/{1} 件',
+Object.assign(D.zh,{qrNote:'客户已扫码确认',qrGot:'✓ {0} 已扫码确认 {1}/{2} 件',aQr:'已扫码确认收货',aQrPart:'已扫码确认部分收货',qrN:'{0}/{1} 件',tConti:'账目',nOf:'第 {0}/{1} 件',
 fPr:'每件运费（{0}）',fPrPh:'自动：{0}',fVal:'每件货值（{0}）',thPr:'运费',auto:'自动',
 sCur:'币种',sTarM3:'每立方米运价',sTarKg:'每公斤运价',tarNote:'包裹未填运费时，按立方米和公斤运价中较高者计算。',
 billed:'应收运费',cashed:'已收款',due:'待收款',costsTot:'成本',costsSub:'已付 {0} · 待付 {1}',margin:'利润',marginSub:'应收 − 成本',cash:'现金',cashSub:'已收 − 已付成本',
@@ -451,25 +451,25 @@ Object.assign(D.it,{signIn:'Accedi',signUp:'Crea account',forgot:'Password dimen
 verifyMsg:'Ti abbiamo inviato un’email a {0}. Apri il link per verificare l’indirizzo, poi torna qui.',verifyOk:'Ho verificato, continua',verifyRe:'Invia di nuovo l’email',verifySent:'Email inviata.',
 notTeam:'Il tuo account ({0}) non è ancora abilitato. Chiedi al proprietario di aggiungere la tua email tra i dipendenti.',resetSent:'Ti abbiamo inviato un’email per cambiare la password.',authErr:'Accesso non riuscito: controlla email e password.',
 teamT:'Dipendenti',teamTxt:'Solo queste email possono usare l’app (senza vedere i conti). Ogni dipendente crea il suo account con la stessa email.',teamPh:'email@esempio.com',teamAdd:'Aggiungi',noTeam:'Nessun dipendente.',
-portalLink:'Link cliente',portalT:'Link per {0}',portalTxt:'Con questo link il cliente vede solo i suoi colli, lo stato del container e quanto resta da pagare.',portalCopy:'Copia link',portalWa:'Invia su WhatsApp',portalCopied:'Link copiato',
+portalLink:'Link cliente',portalT:'Link per {0}',portalTxt:'Con questo link il cliente vede solo i suoi colli, lo stato del container e quanto resta da pagare. All’arrivo scansiona il QR di ogni collo: verde se è suo, rosso se non lo è; ogni verde ti arriva come conferma di ricevuta.',portalCopy:'Copia link',portalWa:'Invia su WhatsApp',portalCopied:'Link copiato',
 mPortal:'Buongiorno {0},\necco il link per seguire i suoi colli (spedizione "{1}"):\n{2}\n\n{3}',localMode:'Modalità locale: Firebase non è ancora configurato, i dati restano su questo dispositivo.',tooBig:'File troppo grande (max 700 KB).'});
 Object.assign(D.fr,{signIn:'Se connecter',signUp:'Créer un compte',forgot:'Mot de passe oublié ?',logout:'Déconnexion',pwShort:'Le mot de passe doit contenir au moins 6 caractères.',
 verifyMsg:'Nous avons envoyé un e-mail à {0}. Ouvrez le lien pour vérifier l’adresse, puis revenez ici.',verifyOk:'J’ai vérifié, continuer',verifyRe:'Renvoyer l’e-mail',verifySent:'E-mail envoyé.',
 notTeam:'Votre compte ({0}) n’est pas encore activé. Demandez au propriétaire d’ajouter votre e-mail aux employés.',resetSent:'Nous vous avons envoyé un e-mail pour changer le mot de passe.',authErr:'Connexion impossible : vérifiez l’e-mail et le mot de passe.',
 teamT:'Employés',teamTxt:'Seules ces adresses peuvent utiliser l’application (sans voir les comptes). Chaque employé crée son compte avec la même adresse.',teamPh:'email@exemple.com',teamAdd:'Ajouter',noTeam:'Aucun employé.',
-portalLink:'Lien client',portalT:'Lien pour {0}',portalTxt:'Avec ce lien, le client voit uniquement ses colis, l’état du conteneur et le reste à payer.',portalCopy:'Copier le lien',portalWa:'Envoyer sur WhatsApp',portalCopied:'Lien copié',
+portalLink:'Lien client',portalT:'Lien pour {0}',portalTxt:'Avec ce lien, le client voit uniquement ses colis, l’état du conteneur et le reste à payer. À l’arrivée il scanne le QR de chaque colis : vert si c’est le sien, rouge sinon ; chaque vert vous arrive comme confirmation de réception.',portalCopy:'Copier le lien',portalWa:'Envoyer sur WhatsApp',portalCopied:'Lien copié',
 mPortal:'Bonjour {0},\nvoici le lien pour suivre vos colis (envoi « {1} ») :\n{2}\n\n{3}',localMode:'Mode local : Firebase n’est pas encore configuré, les données restent sur cet appareil.',tooBig:'Fichier trop volumineux (max 700 Ko).'});
 Object.assign(D.en,{signIn:'Sign in',signUp:'Create account',forgot:'Forgot password?',logout:'Sign out',pwShort:'Password must be at least 6 characters.',
 verifyMsg:'We sent an email to {0}. Open the link to verify the address, then come back here.',verifyOk:'I have verified, continue',verifyRe:'Send the email again',verifySent:'Email sent.',
 notTeam:'Your account ({0}) is not enabled yet. Ask the owner to add your email to the employees.',resetSent:'We sent you an email to change your password.',authErr:'Sign-in failed: check email and password.',
 teamT:'Employees',teamTxt:'Only these emails can use the app (without seeing the accounts). Each employee creates an account with the same email.',teamPh:'email@example.com',teamAdd:'Add',noTeam:'No employees.',
-portalLink:'Client link',portalT:'Link for {0}',portalTxt:'With this link the client sees only their boxes, the container status and the balance due.',portalCopy:'Copy link',portalWa:'Send on WhatsApp',portalCopied:'Link copied',
+portalLink:'Client link',portalT:'Link for {0}',portalTxt:'With this link the client sees only their boxes, the container status and the balance due. On arrival they scan each box QR: green if it is theirs, red if not; every green reaches you as a receipt confirmation.',portalCopy:'Copy link',portalWa:'Send on WhatsApp',portalCopied:'Link copied',
 mPortal:'Hello {0},\nhere is the link to follow your boxes (shipment "{1}"):\n{2}\n\n{3}',localMode:'Local mode: Firebase is not configured yet, data stays on this device.',tooBig:'File too large (max 700 KB).'});
 Object.assign(D.zh,{signIn:'登录',signUp:'注册账号',forgot:'忘记密码？',logout:'退出',pwShort:'密码至少需要 6 个字符。',
 verifyMsg:'我们已向 {0} 发送邮件。请打开链接验证邮箱，然后返回这里。',verifyOk:'我已验证，继续',verifyRe:'重新发送邮件',verifySent:'邮件已发送。',
 notTeam:'您的账号（{0}）尚未开通。请让老板把您的邮箱加入员工名单。',resetSent:'我们已发送修改密码的邮件。',authErr:'登录失败：请检查邮箱和密码。',
 teamT:'员工',teamTxt:'只有这些邮箱可以使用应用（看不到账目）。每位员工用同一邮箱注册账号。',teamPh:'email@example.com',teamAdd:'添加',noTeam:'没有员工。',
-portalLink:'客户链接',portalT:'{0} 的链接',portalTxt:'客户通过此链接只能看到自己的包裹、集装箱状态和待付金额。',portalCopy:'复制链接',portalWa:'通过 WhatsApp 发送',portalCopied:'链接已复制',
+portalLink:'客户链接',portalT:'{0} 的链接',portalTxt:'客户通过此链接只能看到自己的包裹、集装箱状态和待付金额。到货时扫描每件包裹的二维码：是自己的显示绿色，不是则显示红色；每次绿色都会作为收货确认发给您。',portalCopy:'复制链接',portalWa:'通过 WhatsApp 发送',portalCopied:'链接已复制',
 mPortal:'{0} 您好，\n这是查看您包裹的链接（货运“{1}”）：\n{2}\n\n{3}',localMode:'本地模式：尚未配置 Firebase，数据只保存在此设备上。',tooBig:'文件太大（最大 700 KB）。'});
 let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
 if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
@@ -575,6 +575,7 @@ function alertsOf(sh){
       const since=days(pD(sh.arr),now);
       if(since>=pg){const q=sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);
         A.push({lv:2,k:'pick',sh,c,title:t('aPick',since),sub:c.nome+' · '+t('aPickSub',q),rem:(sh.remP||{})[c.id]})}}}
+  for(const c of cl){const r=sh.ric?.[c.id];if(r?.qr&&now-r.qr<48*36e5)A.push({lv:1,k:'qr',sh,c,title:r.part?t('aQrPart'):t('aQr'),sub:c.nome+' · '+t('qrN',(r.colli||[]).length,sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0))})}
   if(OWNER){const due=F(sh).payDue||sh.arr;
     if(due)for(const c of cl){const res=cliTot(sh,c.id)-cliPaid(sh,c.id);if(res<=0.5)continue;const late=days(pD(due),now);if(late<0)continue;
       A.push({lv:late>0?3:2,k:'pay',sh,c,title:t('aPay',money(res,sh)),sub:c.nome+' · '+(late>0?t('aPaySub',late):t('aPayToday')),rem:(F(sh).remPay||{})[c.id]})}}
@@ -1017,7 +1018,7 @@ function alertsDlg(){
     if(a.k==='pay')return wa(msgPayRem(sh,c),'pay')+tel+`<button data-apay="${id}">${t('addPay')}</button>`;
     return''};
   openDlg(`<h3>${t('alT')}</h3>
-  <div style="display:grid;gap:10px">${al.map(a=>`<div class="al" style="--c:${col[a.lv]}"><div><b>${esc(a.title)}</b><br><span class="small">${multi?esc(a.sh.nome)+' · ':''}${esc(a.sub)}</span>${a.rem?`<br><span class="small mut">${t('lastRem',dt(a.rem))}</span>`:''}</div><div class="row">${act(a)}</div></div>`).join('')||`<p>${t('noAl')}</p>`}</div>
+  <div style="display:grid;gap:10px">${al.map(a=>`<div class="al" style="--c:${a.k==='qr'?'var(--ok)':col[a.lv]}"><div><b>${esc(a.title)}</b><br><span class="small">${multi?esc(a.sh.nome)+' · ':''}${esc(a.sub)}</span>${a.rem?`<br><span class="small mut">${t('lastRem',dt(a.rem))}</span>`:''}</div><div class="row">${act(a)}</div></div>`).join('')||`<p>${t('noAl')}</p>`}</div>
   <p class="note">${t('remNote')}</p><div class="row" style="margin-top:10px"><button class="p" id="alX">${t('close')}</button></div>`,()=>{
     $('alX').onclick=()=>{closeDlg();render()};
     $('dlgBody').onclick=ev=>{let el;
@@ -1061,16 +1062,37 @@ function portalDlg(sh,c){
 function ensureTok(sh){let ch=false;for(const c of sh.clients)if(!c.tok){const a=new Uint8Array(12);crypto.getRandomValues(a);c.tok=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');ch=true}if(ch)save(sh,false);}
 function portalDoc(sh,c){
   const NU=nums(sh),r=sh.ric?.[c.id]||{},co=CO(),items=[];
-  sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont,kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`})});
+  sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({k:b.id+'#'+(i+1),nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont,kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`})});
   const d={upd:Date.now(),lang:ML(sh),tt:NU.tot[c.id]||0,co:{nome:co.nome||'',tel:co.tel||'',em:co.em||'',addr:co.addr||''},cli:{nome:c.nome},
-    ship:{nome:sh.nome,dest:sh.dest||'',etd:sh.etd||'',eta:sh.eta||'',arr:sh.arr||''},colli:items,ric:{avv:r.avv||0,ok:r.ok||0,nome:r.nome||'',colli:r.colli||[],part:!!r.part}};
+    ship:{nome:sh.nome,dest:sh.dest||'',etd:sh.etd||'',eta:sh.eta||'',arr:sh.arr||''},colli:items,ks:items.map(x=>x.k),ric:{avv:r.avv||0,ok:r.ok||0,nome:r.nome||'',colli:r.colli||[],part:!!r.part}};
   if(OWNER){const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);d.fin={cur:F(sh).cur||'XOF',tot:tt,paid:p,due:Math.max(0,tt-p),inv:F(sh).inv?.[c.id]?.num||''}}
   return JSON.parse(JSON.stringify(d));
 }
-const pendP={};
+const pendP={},SCL={},QRSKIP={};
+/* scansione QR del cliente: ogni collo che il cliente scansiona come suo diventa «ricevuto» */
+const PWD=new Set();
+function syncScans(){
+  if(!db)return;
+  for(const sh of S.list)if(!sh.sample&&!PWD.has(sh.id)&&sh.clients.some(c=>c.tok)){PWD.add(sh.id);writePortals(sh)}
+  for(const sh of S.list){if(sh.sample)continue;for(const c of sh.clients){if(!c.tok||SCL[c.tok])continue;
+    const tok=c.tok,sid=sh.id,cid=c.id;
+    SCL[tok]=db.collection('sc_portale/'+tok+'/scan').onSnapshot(sn=>applyScans(sid,cid,tok,sn.docs.map(d=>d.data())),()=>{delete SCL[tok]})}}
+}
+function applyScans(sid,cid,tok,arr){
+  if((QRSKIP[tok]||0)>Date.now()||!arr.length)return;
+  const sh=S.list.find(s=>s.id===sid),c=sh&&cliOf(sh,cid);if(!c)return;
+  const NU=nums(sh),all=new Map();
+  sh.boxes.filter(b=>b.cli===cid).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q;i++)all.set(b.id+'#'+(i+1),'N° '+(NU.st[b.id]+i))});
+  sh.ric=sh.ric||{};const r=sh.ric[cid]||{},have=new Set(r.colli||[]);let add=0;
+  for(const x of arr){const n=all.get(x.k);if(n&&!have.has(n)){have.add(n);add++}}
+  if(!add)return;
+  const colli=[...have];
+  sh.ric[cid]={...r,ok:r.ok||Date.now(),nome:r.nome||c.nome,note:r.note||t('qrNote'),qr:Date.now(),colli,part:colli.length<all.size};
+  save(sh,false);if(idle())render();toast(t('qrGot',c.nome,colli.length,all.size));
+}
 function writePortals(sh){
   if(!db||sh.sample)return;clearTimeout(pendP[sh.id]);
-  pendP[sh.id]=setTimeout(()=>{for(const c of sh.clients)if(c.tok&&sh.boxes.some(b=>b.cli===c.id))db.doc('sc_portale/'+c.tok).set({...portalDoc(sh,c),aid:AID},{merge:true}).catch(()=>{})},1500);
+  pendP[sh.id]=setTimeout(()=>{for(const c of sh.clients)if(c.tok&&sh.boxes.some(b=>b.cli===c.id))db.doc('sc_portale/'+c.tok).set({...portalDoc(sh,c),aid:AID},{merge:true}).catch(()=>{});syncScans()},1500);
 }
 
 /* ================= MESSAGGI ================= */
@@ -1225,8 +1247,8 @@ async function labels(sh){
   const L=ML(sh),l=k=>tr(L,k),pl=plan(sh),seqOf={},NU=nums(sh),co=CO();pl.P.forEach(p=>seqOf[p.it.key]=p.n);
   const items=[];sh.boxes.forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=1;i<=q;i++)items.push({b,key:b.id+'#'+i,nr:NU.st[b.id]+i-1,tt:NU.tot[b.cli]})});
   const lab=it=>{const c=cliOf(sh,it.b.cli)||{},nn=tr(L,'nOf',it.nr,it.tt);
-    const txt=`${co.nome}\n${l('lBox')} ${nn} (${it.b.cod})\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('lCont')}: ${it.b.cont}\n${l('lW')}: ${num(it.b.kg)} kg\n${l('lSize')}: ${it.b.l}x${it.b.w}x${it.b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}`;
-    let svg='';try{const q=qrcode(0,'M');q.addData(txt.slice(0,700));q.make();svg=q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){}
+    const txt=`${co.nome}\n${l('lBox')} ${nn} (${it.b.cod})\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('lCont')}: ${it.b.cont}\n${l('lW')}: ${num(it.b.kg)} kg\n${l('lSize')}: ${it.b.l}x${it.b.w}x${it.b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\nSC:${it.key}`;
+    let svg='';try{const q=qrcode(0,'M');q.addData(txt.length>700?txt.slice(0,660)+'\nSC:'+it.key:txt);q.make();svg=q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){}
     return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
   const body=items.map(lab).join('');
   openDlg(`<h3>${t('lblT',items.length)}</h3><p class="small mut" style="margin-top:0">${t('lblTxt')}</p><div class="row" style="margin-bottom:10px"><button class="p" id="lDl">${t('lblDl')}</button><button id="lX">${t('close')}</button></div><div class="lbls">${body}</div>`,()=>{
@@ -1268,7 +1290,7 @@ m.addEventListener('click',e=>{
   if(el=x.closest('[data-dpay]')){const [c,p]=el.dataset.dpay.split('|');ask(t('delPayQ'),'',t('del'),()=>{F(sh).pay[c]=(F(sh).pay[c]||[]).filter(y=>y.id!==p);save(sh,false);render()});return}
   if(el=x.closest('[data-cpag]')){const k=(F(sh).costs||[]).find(y=>y.id===el.dataset.cpag);if(k){k.pag=!k.pag;save(sh,false);render()}return}
   if(el=x.closest('[data-dcost]')){const id=el.dataset.dcost,k=(F(sh).costs||[]).find(y=>y.id===id);ask(t('del')+'?',k?k.voce:'',t('del'),()=>{F(sh).costs=F(sh).costs.filter(y=>y.id!==id);save(sh,false);render()});return}
-  if(el=x.closest('[data-unric]')){const id=el.dataset.unric;ask(t('undoQ'),t('undoT'),t('undoPick'),()=>{sh.ric[id]={avv:sh.ric[id].avv};save(sh,false);render()});return}
+  if(el=x.closest('[data-unric]')){const id=el.dataset.unric;ask(t('undoQ'),t('undoT'),t('undoPick'),()=>{sh.ric[id]={avv:sh.ric[id].avv};save(sh,false);render();const tk=cliOf(sh,id)?.tok;if(db&&tk){QRSKIP[tk]=Date.now()+15000;db.collection('sc_portale/'+tk+'/scan').get().then(sn=>sn.forEach(d=>d.ref.delete().catch(()=>{}))).catch(()=>{})}});return}
   if(el=x.closest('[data-copy]')){const c=cliOf(sh,el.dataset.copy),r=sh.ric?.[c.id],txt=r?.ok?msgRicevuta(sh,c,r):msgArrivo(sh,c);
     const show=()=>openDlg(`<h3>${t('msg')}</h3><textarea rows="10">${esc(txt)}</textarea><p><button id="mX">${t('close')}</button></p>`,()=>$('mX').onclick=closeDlg);
     navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),show):show();return}
@@ -1360,6 +1382,7 @@ function startSync(){
       for(const s of S.list)if(!ids.has(s.id)&&s.upd&&!s.sample)writeRemote(s);
       if(snap.docs.length&&S.list.some(s=>s.sample)){S.list.filter(s=>s.sample).forEach(s=>delete S.fin[s.id]);S.list=S.list.filter(s=>!s.sample);if(!S.list.find(s=>s.id===S.cur))S.cur=S.list[0].id;ch=true}}
     if(ch){saveLocal();if(idle())render()}
+    syncScans();
   },()=>{});
   if(OWNER)db.collection(AP('conti')).onSnapshot(snap=>{
     if(snap.metadata?.fromCache&&!snap.docs.length)return;

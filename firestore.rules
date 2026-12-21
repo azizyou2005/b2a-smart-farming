@@ -541,6 +541,19 @@ service cloud.firestore {
       allow update: if scTeam(resource.data.aid) && request.resource.data.aid == resource.data.aid
         && (scOwner(resource.data.aid) || request.resource.data.get('fin', null) == resource.data.get('fin', null));
       allow delete: if scOwner(resource.data.aid);
+      // scansione QR del cliente all'arrivo: chi ha il link segnala un suo collo come ricevuto
+      // (solo codici di colli suoi, elencati in ks; niente modifiche né cancellazioni dal cliente)
+      match /scan/{s} {
+        allow read: if true;
+        allow create: if exists(/databases/$(database)/documents/sc_portale/$(k))
+          && request.resource.data.keys().hasOnly(['k', 'nr', 't'])
+          && request.resource.data.k is string
+          && request.resource.data.k in get(/databases/$(database)/documents/sc_portale/$(k)).data.get('ks', [])
+          && request.resource.data.nr is int
+          && request.resource.data.t == request.time;
+        allow update: if false;
+        allow delete: if scTeam(get(/databases/$(database)/documents/sc_portale/$(k)).data.aid);
+      }
     }
   }
 }

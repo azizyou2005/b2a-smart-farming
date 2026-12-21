@@ -396,4 +396,16 @@ test("B2A Smart Container : ogni azienda separata, conti solo al proprietario, c
   await assertFails(as("dip", STAFF).doc("sc_portale/abcdef0123456789").set({ fin: { due: 0 } }, { merge: true }));
   await assertFails(as("altra", ALTRA).doc("sc_portale/abcdef0123456789").set({ ric: { ok: 0 } }, { merge: true }));
   await assertSucceeds(as("capo", OWN).doc("sc_portale/abcdef0123456789").set({ fin: { due: 0 } }, { merge: true }));
+  await assertSucceeds(as("capo", OWN).doc("sc_portale/abcdef0123456789").set({ ks: ["b1#1", "b1#2"] }, { merge: true }));
+  const { serverTimestamp } = await import("firebase/firestore");
+  const scan = anon().collection("sc_portale/abcdef0123456789/scan");
+  await assertSucceeds(scan.doc("b1_1").set({ k: "b1#1", nr: 1, t: serverTimestamp() }));
+  await assertFails(scan.doc("x").set({ k: "altro#1", nr: 9, t: serverTimestamp() }));
+  await assertFails(scan.doc("b1_2").set({ k: "b1#2", nr: 2, t: serverTimestamp(), extra: 1 }));
+  await assertFails(scan.doc("b1_1").set({ k: "b1#1", nr: 1, t: serverTimestamp() }));
+  await assertFails(anon().collection("sc_portale/ffff0123456789ab/scan").doc("b1_1").set({ k: "b1#1", nr: 1, t: serverTimestamp() }));
+  await assertSucceeds(scan.get());
+  await assertFails(scan.doc("b1_1").delete());
+  await assertFails(as("altra", ALTRA).doc("sc_portale/abcdef0123456789/scan/b1_1").delete());
+  await assertSucceeds(as("dip", STAFF).doc("sc_portale/abcdef0123456789/scan/b1_1").delete());
 });
