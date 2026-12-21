@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>B2A Smart Container</title>
 <meta name="claude:search" content="App B2A Smart Container per pianificare il carico di un container: si inseriscono o si importano da Excel i pacchi con dimensioni, peso e contenuto, e l'app calcola dove mettere ogni collo con i più pesanti sotto, con vista 3D e sequenza di carico passo per passo. Gestisce i clienti destinatari con contatti, avviso WhatsApp all'arrivo e conferma di ritiro con firma, prezzi di trasporto per collo, fatture, pagamenti incassati e da incassare, costi e bilancio della spedizione. Interfaccia blu in stile app mobile, in italiano, francese, inglese e cinese; simile a un load planner o container stuffing calculator.">
 <link rel="manifest" href="manifest.json">
@@ -65,7 +65,9 @@ header button{background:transparent;color:#fff!important;border-color:rgb(255 2
 </div></header>
 
 <style>
-main{padding-block:16px 100px}
+main{padding-block:16px calc(160px + env(safe-area-inset-bottom))}
+#cliForm,#main form{scroll-margin-top:16px}
+@media(max-width:760px){header{position:static}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .stats div{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
 .stats strong{display:block;font-family:var(--hd);font-size:clamp(24px,5.5vw,34px);font-weight:700;line-height:1.05;color:light-dark(var(--blue),#8fb8ff)}
@@ -115,7 +117,7 @@ h3{font-size:18px;margin:0 0 6px}
 <main class="wrap" id="main"><p class="mut">…</p></main>
 
 <style>
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--blue);display:flex;justify-content:center;box-shadow:0 -2px 10px rgb(0 0 0/.18)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--blue);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgb(0 0 0/.18)}
 .bnav button{flex:1 1 0;max-width:180px;border:0;border-radius:0;background:none;color:rgb(255 255 255/.72)!important;display:grid;justify-items:center;gap:2px;padding:7px 4px 9px;font-size:12px;min-height:58px}
 .bnav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bnav button[aria-selected=true]{color:#fff!important;background:var(--blue2);box-shadow:inset 0 3px 0 #fff}
@@ -133,7 +135,7 @@ dialog{border:0;border-top:6px solid var(--blue);border-radius:16px;padding:18px
 dialog::backdrop{background:rgb(4 20 45/.6)}
 dialog h3{font-size:21px;margin-bottom:12px}
 #sigpad{width:100%;height:170px;background:#fff;border:1.5px solid var(--line);border-radius:10px;touch-action:none;display:block}
-.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;max-width:92vw}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;max-width:92vw}
 </style>
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
 <input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden>
