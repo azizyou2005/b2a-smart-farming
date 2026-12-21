@@ -139,7 +139,7 @@ dialog h3{font-size:21px;margin-bottom:12px}
 <input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden>
 <style>
 .login{position:fixed;inset:0;z-index:40;background:var(--blue);display:grid;place-items:center;padding:16px}
-.login[hidden]{display:none}
+.login[hidden],.lbox [hidden]{display:none!important}
 .lbox{background:var(--card);border-radius:18px;padding:24px;width:min(420px,100%);display:grid;gap:12px;box-shadow:0 10px 40px rgb(0 0 0/.3)}
 .lbox h2{font-size:26px;margin:0}
 .lbox form{display:grid;gap:10px}
@@ -1333,6 +1333,12 @@ function showLogin(mode,email){loginTexts();$('login').hidden=false;$('lForm').h
   if(mode==='verify'){$('lVerTxt').textContent=t('verifyMsg',email);$('lVok').hidden=false;$('lVre').hidden=false}
   if(mode==='team'){$('lVerTxt').textContent=t('notTeam',email);$('lVok').hidden=true;$('lVre').hidden=true}}
 const lmsg=x=>{$('lMsg').textContent=x||''};
+const AE={
+ it:{'email-already-in-use':'Questa email ha già un account (forse di B2A Smart Farming): premi «Accedi» con la stessa password, oppure «Password dimenticata?».','invalid-email':'Email non valida.','weak-password':'Password troppo debole: almeno 6 caratteri.','invalid-credential':'Email o password errata. Se non hai ancora un account premi «Crea account».','wrong-password':'Password errata.','user-not-found':'Nessun account con questa email: premi «Crea account».','too-many-requests':'Troppi tentativi: riprova tra qualche minuto.','network-request-failed':'Nessuna connessione internet.','operation-not-allowed':'Accesso con email non attivo nel progetto Firebase.'},
+ fr:{'email-already-in-use':'Cet e-mail a déjà un compte (peut-être B2A Smart Farming) : appuyez sur « Se connecter » avec le même mot de passe, ou « Mot de passe oublié ? ».','invalid-email':'E-mail invalide.','weak-password':'Mot de passe trop faible : au moins 6 caractères.','invalid-credential':'E-mail ou mot de passe incorrect. Sans compte, appuyez sur « Créer un compte ».','wrong-password':'Mot de passe incorrect.','user-not-found':'Aucun compte avec cet e-mail : appuyez sur « Créer un compte ».','too-many-requests':'Trop de tentatives : réessayez dans quelques minutes.','network-request-failed':'Pas de connexion internet.','operation-not-allowed':'Connexion par e-mail non activée dans Firebase.'},
+ en:{'email-already-in-use':'This email already has an account (maybe B2A Smart Farming): tap “Sign in” with the same password, or “Forgot password?”.','invalid-email':'Invalid email.','weak-password':'Password too weak: at least 6 characters.','invalid-credential':'Wrong email or password. No account yet? Tap “Create account”.','wrong-password':'Wrong password.','user-not-found':'No account with this email: tap “Create account”.','too-many-requests':'Too many attempts: try again in a few minutes.','network-request-failed':'No internet connection.','operation-not-allowed':'Email sign-in is not enabled in Firebase.'},
+ zh:{'email-already-in-use':'该邮箱已有账号（可能是 B2A Smart Farming）：请用同一密码点击“登录”，或点“忘记密码？”。','invalid-email':'邮箱无效。','weak-password':'密码太弱：至少 6 个字符。','invalid-credential':'邮箱或密码错误。还没有账号请点“注册账号”。','wrong-password':'密码错误。','user-not-found':'没有此邮箱的账号：请点“注册账号”。','too-many-requests':'尝试次数过多，请几分钟后再试。','network-request-failed':'没有网络连接。','operation-not-allowed':'Firebase 未开启邮箱登录。'}};
+const aerr=er=>{const c=String(er?.code||'').replace('auth/','');return (AE[UI]||AE.it)[c]||((AE[UI]||AE.it)[c]===undefined&&c?t('authErr')+' ('+c+')':t('authErr'))};
 
 function startSync(){
   db.doc(AP('')).onSnapshot(s=>{
@@ -1367,11 +1373,11 @@ if(fbOK){
   FS.enablePersistence({synchronizeTabs:true}).catch(()=>{});
   $('outBtn').hidden=false;loginTexts();
   $('outBtn').onclick=$('lVout').onclick=async()=>{try{localStorage.removeItem(LS)}catch(e){}await AUTH.signOut();location.reload()};
-  $('lForm').onsubmit=async e=>{e.preventDefault();lmsg('');try{await AUTH.signInWithEmailAndPassword($('lEm').value.trim(),$('lPw').value)}catch(er){lmsg(t('authErr'))}};
+  $('lForm').onsubmit=async e=>{e.preventDefault();lmsg('');try{await AUTH.signInWithEmailAndPassword($('lEm').value.trim(),$('lPw').value)}catch(er){lmsg(aerr(er))}};
   $('lUp').onclick=async()=>{lmsg('');const em=$('lEm').value.trim(),pw=$('lPw').value;if(!em)return $('lEm').focus();if(pw.length<6)return lmsg(t('pwShort'));
-    try{const r=await AUTH.createUserWithEmailAndPassword(em,pw);await r.user.sendEmailVerification()}catch(er){lmsg(er?.message||t('authErr'))}};
-  $('lFg').onclick=async()=>{const em=$('lEm').value.trim();if(!em)return $('lEm').focus();try{await AUTH.sendPasswordResetEmail(em);lmsg('');toast(t('resetSent'))}catch(er){lmsg(er?.message||t('authErr'))}};
-  $('lVre').onclick=async()=>{try{await AUTH.currentUser.sendEmailVerification();toast(t('verifySent'))}catch(er){toast(er?.message||'')}};
+    try{const r=await AUTH.createUserWithEmailAndPassword(em,pw);await r.user.sendEmailVerification()}catch(er){lmsg(aerr(er))}};
+  $('lFg').onclick=async()=>{const em=$('lEm').value.trim();if(!em)return $('lEm').focus();try{await AUTH.sendPasswordResetEmail(em);lmsg(t('resetSent'))}catch(er){lmsg(aerr(er))}};
+  $('lVre').onclick=async()=>{try{await AUTH.currentUser.sendEmailVerification();toast(t('verifySent'))}catch(er){toast(aerr(er))}};
   $('lVok').onclick=()=>location.reload();
   render();showLogin('form');
   AUTH.onAuthStateChanged(async u=>{
