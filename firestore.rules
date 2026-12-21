@@ -507,7 +507,7 @@ service cloud.firestore {
     // Dipendenti: sc_membri/{email} = { aid } scritto dal proprietario. Conti solo al proprietario.
     function scSigned()    { return request.auth != null && request.auth.token.email_verified == true; }
     function scEmail()     { return request.auth.token.email.lower(); }
-    function scOwner(aid)  { return scSigned() && request.auth.uid == aid; }
+    function scOwner(aid)  { return request.auth != null && request.auth.uid == aid; }   // il proprietario non deve verificare l'email (l'azienda è legata al suo uid)
     function scMemDoc()    { return /databases/$(database)/documents/sc_membri/$(scEmail()); }
     function scStaff(aid)  { return scSigned() && exists(scMemDoc()) && get(scMemDoc()).data.aid == aid; }
     function scTeam(aid)   { return scOwner(aid) || scStaff(aid); }
@@ -525,11 +525,12 @@ service cloud.firestore {
     }
     // appartenenza dei dipendenti: la legge il dipendente stesso o il suo proprietario; mai in elenco
     match /sc_membri/{email} {
-      allow get: if scSigned() && (scEmail() == email || resource.data.aid == request.auth.uid);
+      // chi ha un account con questa email può sapere se è dipendente (per chiedergli la verifica); i dati dell'azienda richiedono l'email verificata
+      allow get: if (request.auth != null && request.auth.token.email != null && scEmail() == email) || (request.auth != null && resource.data.aid == request.auth.uid);
       allow list: if false;
-      allow create: if scSigned() && email == email.lower() && request.resource.data.aid == request.auth.uid;
-      allow update: if scSigned() && resource.data.aid == request.auth.uid && request.resource.data.aid == request.auth.uid;
-      allow delete: if scSigned() && resource.data.aid == request.auth.uid;
+      allow create: if request.auth != null && email == email.lower() && request.resource.data.aid == request.auth.uid;
+      allow update: if request.auth != null && resource.data.aid == request.auth.uid && request.resource.data.aid == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.aid == request.auth.uid;
     }
     // pagina clienti: un documento per cliente, letto solo col codice segreto del link, mai in elenco;
     // i dipendenti non toccano la parte economica (fin)

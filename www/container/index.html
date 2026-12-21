@@ -1333,6 +1333,7 @@ function showLogin(mode,email){loginTexts();$('login').hidden=false;$('lForm').h
   if(mode==='verify'){$('lVerTxt').textContent=t('verifyMsg',email);$('lVok').hidden=false;$('lVre').hidden=false}
   if(mode==='team'){$('lVerTxt').textContent=t('notTeam',email);$('lVok').hidden=true;$('lVre').hidden=true}}
 const lmsg=x=>{$('lMsg').textContent=x||''};
+let verSent=0;async function sendVer(u){if(Date.now()-verSent<60000)return;verSent=Date.now();try{await u.sendEmailVerification()}catch(e){}}
 const AE={
  it:{'email-already-in-use':'Questa email ha già un account (forse di B2A Smart Farming): premi «Accedi» con la stessa password, oppure «Password dimenticata?».','invalid-email':'Email non valida.','weak-password':'Password troppo debole: almeno 6 caratteri.','invalid-credential':'Email o password errata. Se non hai ancora un account premi «Crea account».','wrong-password':'Password errata.','user-not-found':'Nessun account con questa email: premi «Crea account».','too-many-requests':'Troppi tentativi: riprova tra qualche minuto.','network-request-failed':'Nessuna connessione internet.','operation-not-allowed':'Accesso con email non attivo nel progetto Firebase.'},
  fr:{'email-already-in-use':'Cet e-mail a déjà un compte (peut-être B2A Smart Farming) : appuyez sur « Se connecter » avec le même mot de passe, ou « Mot de passe oublié ? ».','invalid-email':'E-mail invalide.','weak-password':'Mot de passe trop faible : au moins 6 caractères.','invalid-credential':'E-mail ou mot de passe incorrect. Sans compte, appuyez sur « Créer un compte ».','wrong-password':'Mot de passe incorrect.','user-not-found':'Aucun compte avec cet e-mail : appuyez sur « Créer un compte ».','too-many-requests':'Trop de tentatives : réessayez dans quelques minutes.','network-request-failed':'Pas de connexion internet.','operation-not-allowed':'Connexion par e-mail non activée dans Firebase.'},
@@ -1383,9 +1384,10 @@ if(fbOK){
   AUTH.onAuthStateChanged(async u=>{
     if(!u){db=null;showLogin('form');return}
     try{await u.reload()}catch(e){}
-    if(!u.emailVerified){showLogin('verify',u.email);return}
     const em=String(u.email||'').toLowerCase();ME_EMAIL=em;
+    // dipendente? (serve l'email verificata); altrimenti proprietario della sua azienda, senza verifica
     let mem=null;try{const s=await FS.doc('sc_membri/'+em).get();if(s.exists)mem=s.data()}catch(e){}
+    if(mem&&mem.aid&&mem.aid!==u.uid&&!u.emailVerified){showLogin('verify',u.email);sendVer(u);return}
     if(mem&&mem.aid&&mem.aid!==u.uid){OWNER=false;AID=mem.aid;S.fin={};}else{OWNER=true;AID=u.uid}
     try{const k=localStorage.getItem('b2a-sc-aid');if(k&&k!==AID){S={list:[sample()],cur:'esempio',fin:{},co:{...CO0}};S.list.forEach(splitFin)}localStorage.setItem('b2a-sc-aid',AID)}catch(e){}
     saveLocal();

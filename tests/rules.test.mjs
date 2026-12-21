@@ -369,11 +369,16 @@ test("B2A Smart Container : ogni azienda separata, conti solo al proprietario, c
   await assertSucceeds(as("capo", OWN).doc("sc_membri/dip@b2a.test").set({ aid: "capo" }));
   await assertFails(as("altra", ALTRA).doc("sc_membri/dip@b2a.test").set({ aid: "altra" }));
   await assertFails(as("altra", ALTRA).doc("sc_aziende/capo").set({ co: { nome: "X" } }));
+  // un proprietario con email non ancora verificata può usare la sua azienda, non quella degli altri
+  await assertSucceeds(as("nuovo", { email: "nuovo@b2a.test", email_verified: false }).doc("sc_aziende/nuovo").set({ co: { nome: "N" } }));
+  await assertFails(as("nuovo", { email: "nuovo@b2a.test", email_verified: false }).doc("sc_aziende/capo/spedizioni/s1").get());
   // spedizioni: proprietario e dipendente sì; altra azienda e non verificati no
   await assertSucceeds(as("capo", OWN).doc("sc_aziende/capo/spedizioni/s1").set({ id: "s1" }));
   await assertSucceeds(as("dip", STAFF).doc("sc_aziende/capo/spedizioni/s1").get());
   await assertSucceeds(as("dip", STAFF).doc("sc_aziende/capo").get());
   await assertFails(as("dip2", STAFF_NV).doc("sc_aziende/capo/spedizioni/s1").get());
+  await assertSucceeds(as("dip2", STAFF_NV).doc("sc_membri/dip@b2a.test").get());
+  await assertFails(as("altra", ALTRA).doc("sc_membri/dip@b2a.test").get());
   await assertFails(as("altra", ALTRA).doc("sc_aziende/capo/spedizioni/s1").get());
   await assertFails(as("alice").doc("sc_aziende/capo/spedizioni/s1").get());
   // conti: solo proprietario
