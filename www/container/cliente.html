@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B2A Smart Container</title>
+<meta name="theme-color" content="#0a4fa6">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#0a4fa6;--blue2:#073a7c;--bg:light-dark(#e9f1fb,#0a1424);--card:light-dark(#fff,#12203a);--ink:light-dark(#0d1b2e,#e8eef8);--mut:light-dark(#5a6b82,#93a3bb);--line:light-dark(#d3deee,#22324d);--soft:light-dark(#f2f7fd,#0f1b31);--red:#e4002b;--ok:light-dark(#0a7d32,#3ccf6e);--warn:light-dark(#b06200,#f0a830);--hd:Poppins,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--hd);margin:0;line-height:1.15}
+header{background:var(--blue);color:#fff;box-shadow:0 2px 10px rgb(0 0 0/.18)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:10px;padding-block:12px}
+.logo{background:#fff;color:var(--blue);font-family:var(--hd);font-weight:800;font-size:19px;padding:4px 9px;border-radius:8px}
+header h1{font-size:22px}
+main{padding-block:16px 40px;display:grid;gap:14px}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
+.mut{color:var(--mut)}.small{font-size:13px}
+.hello{font-size:clamp(22px,5vw,30px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.st{text-align:center;font-size:12px;color:var(--mut)}
+.st i{display:block;height:8px;border-radius:4px;background:var(--line);margin-bottom:6px}
+.st.on{color:var(--ink);font-weight:600}.st.on i{background:var(--blue)}
+.st.done i{background:var(--ok)}
+.big{font-family:var(--hd);font-size:clamp(26px,6vw,36px);font-weight:700;line-height:1.05}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.grid3>div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.colli{display:grid;gap:8px}
+.co{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.nr{background:var(--blue);color:#fff;font-weight:700;border-radius:10px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--soft)}
+.tag.ok{background:var(--ok);color:#fff}.tag.r{background:var(--red);color:#fff}.tag.w{background:var(--warn);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--blue);color:#fff}
+a.btn.sec{background:var(--card);color:light-dark(var(--blue),#8fb8ff);border:1.5px solid light-dark(var(--blue),#3d6bb3)}
+.alert{border-left:5px solid var(--red);background:var(--card);border-radius:12px;padding:10px 14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo">B2A</span><h1>Smart Container</h1></div></header>
+<main class="wrap" id="m"><div class="card mut" id="load">…</div></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+{
+const T={
+fr:{hi:'Bonjour {0}',sub:'Envoi « {0} » vers {1}',prep:'En préparation',tr:'En route',arr:'Arrivé',ok:'Retiré',etd:'Départ le {0}',eta:'Arrivée prévue le {0}',arrOn:'Arrivé le {0}',late:'Le conteneur a {0} jours de retard.',
+ready:'Vos colis sont arrivés : vous pouvez venir les récupérer.',picked:'Retiré le {0} par {1}.',partial:'Retrait partiel : {0} colis sur {1}.',
+pay:'Paiement du transport',tot:'Total',paid:'Payé',due:'Reste à payer',inv:'Facture N° {0}',paidAll:'Tout est payé, merci !',
+boxes:'Vos colis ({0})',got:'retiré',call:'Appeler',wa:'WhatsApp',upd:'Mis à jour le {0}',nf:'Lien introuvable. Vérifiez le lien reçu ou contactez-nous.',err:'Impossible de charger les informations. Vérifiez votre connexion et réessayez.',cfg:'Le service n’est pas encore configuré.'},
+it:{hi:'Buongiorno {0}',sub:'Spedizione "{0}" verso {1}',prep:'In preparazione',tr:'In viaggio',arr:'Arrivato',ok:'Ritirato',etd:'Partito il {0}',eta:'Arrivo previsto il {0}',arrOn:'Arrivato il {0}',late:'Il container è in ritardo di {0} giorni.',
+ready:'I suoi colli sono arrivati: può venire a ritirarli.',picked:'Ritirato il {0} da {1}.',partial:'Ritiro parziale: {0} colli su {1}.',
+pay:'Pagamento del trasporto',tot:'Totale',paid:'Pagato',due:'Resta da pagare',inv:'Fattura N° {0}',paidAll:'Tutto pagato, grazie!',
+boxes:'I suoi colli ({0})',got:'ritirato',call:'Chiama',wa:'WhatsApp',upd:'Aggiornato il {0}',nf:'Link non trovato. Controlli il link ricevuto o ci contatti.',err:'Impossibile caricare le informazioni. Controlli la connessione e riprovi.',cfg:'Il servizio non è ancora configurato.'},
+en:{hi:'Hello {0}',sub:'Shipment "{0}" to {1}',prep:'Preparing',tr:'In transit',arr:'Arrived',ok:'Collected',etd:'Left on {0}',eta:'Expected on {0}',arrOn:'Arrived on {0}',late:'The container is {0} days late.',
+ready:'Your boxes have arrived: you can come and collect them.',picked:'Collected on {0} by {1}.',partial:'Partly collected: {0} of {1} boxes.',
+pay:'Shipping payment',tot:'Total',paid:'Paid',due:'Balance due',inv:'Invoice No. {0}',paidAll:'Fully paid, thank you!',
+boxes:'Your boxes ({0})',got:'collected',call:'Call',wa:'WhatsApp',upd:'Updated {0}',nf:'Link not found. Check the link you received or contact us.',err:'Could not load the information. Check your connection and try again.',cfg:'The service is not configured yet.'},
+zh:{hi:'{0} 您好',sub:'货运“{0}” 发往 {1}',prep:'准备中',tr:'运输中',arr:'已到达',ok:'已提货',etd:'{0} 出发',eta:'预计 {0} 到达',arrOn:'{0} 已到达',late:'集装箱已延误 {0} 天。',
+ready:'您的包裹已到达，可以前来提货。',picked:'{0} 由 {1} 提货。',partial:'部分提货：{0} / {1} 件。',
+pay:'运费付款',tot:'合计',paid:'已付',due:'待付',inv:'发票第 {0} 号',paidAll:'已全部付清，谢谢！',
+boxes:'您的包裹（{0}）',got:'已提',call:'打电话',wa:'WhatsApp',upd:'更新于 {0}',nf:'找不到此链接。请检查收到的链接或联系我们。',err:'无法加载信息，请检查网络后重试。',cfg:'服务尚未配置。'}};
+const LOC={it:'it-IT',fr:'fr-FR',en:'en-GB',zh:'zh-CN'};
+const dev=()=>{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr'])){const k=String(l).slice(0,2).toLowerCase();if(T[k])return k}return null};
+let L=dev()||'fr';
+const t=(k,...a)=>(T[L][k]||T.fr[k]).replace(/\{(\d)\}/g,(m,i)=>a[i]??'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pD=s=>{if(!s)return null;const [y,m,d]=String(s).split('-').map(Number);return y?new Date(y,m-1,d):null};
+const dd=s=>{const d=typeof s==='number'?new Date(s):pD(s);return d?d.toLocaleDateString(LOC[L]):''};
+const money=(v,c)=>{v=Math.round((+v||0)*100)/100;if(!c||c==='XOF')return Math.round(v).toLocaleString(LOC[L])+' FCFA';try{return new Intl.NumberFormat(LOC[L],{style:'currency',currency:c}).format(v)}catch(e){return v+' '+c}};
+const m=document.getElementById('m');
+const say=x=>{m.innerHTML=`<div class="card">${esc(x)}</div>`};
+const k=new URLSearchParams(location.search).get('k')||'';
+const C=window.B2A_FIREBASE;
+if(!C||!C.apiKey||/INSERISCI/i.test(C.apiKey)||!window.firebase)say(t('cfg'));
+else if(!/^[a-f0-9]{16,64}$/.test(k))say(t('nf'));
+else{
+  firebase.initializeApp(C);
+  firebase.firestore().doc('sc_portale/'+k).get().then(s=>{
+    if(!s.exists){say(t('nf'));return}
+    show(s.data());
+  }).catch(()=>say(t('err')));
+}
+function show(d){
+  if(!dev()&&T[d.lang])L=d.lang;
+  document.documentElement.lang=L==='zh'?'zh-CN':L;
+  const sh=d.ship||{},r=d.ric||{},co=d.co||{},f=d.fin,colli=d.colli||[];
+  const st=r.ok?3:sh.arr?2:(sh.etd&&pD(sh.etd)<=new Date())?1:0;
+  const late=!sh.arr&&sh.eta?Math.floor((new Date().setHours(0,0,0,0)-pD(sh.eta))/864e5):0;
+  const got=new Set((r.colli||[]).map(String));
+  const tel=String(co.tel||'').replace(/[^\d+]/g,''),wa=tel.replace(/^\+/,'').replace(/^00/,'');
+  const steps=[t('prep'),t('tr'),t('arr'),t('ok')];
+  m.innerHTML=`
+  <div class="card">
+    <h2 class="hello">${esc(t('hi',d.cli?.nome||''))}</h2>
+    <p class="mut" style="margin:4px 0 0">${esc(t('sub',sh.nome||'',sh.dest||''))}</p>
+    <div class="steps">${steps.map((x,i)=>`<div class="st ${i<st?'done':''} ${i===st?'on':''}"><i></i>${esc(x)}</div>`).join('')}</div>
+    <p class="small" style="margin:12px 0 0">${[sh.etd?esc(t('etd',dd(sh.etd))):'',sh.arr?esc(t('arrOn',dd(sh.arr))):sh.eta?esc(t('eta',dd(sh.eta))):''].filter(Boolean).join(' · ')}</p>
+  </div>
+  ${late>0?`<div class="alert">${esc(t('late',late))}</div>`:''}
+  ${sh.arr&&!r.ok?`<div class="alert" style="border-color:var(--ok)"><b>${esc(t('ready'))}</b></div>`:''}
+  ${r.ok?`<div class="card"><span class="tag ok">${esc(t('ok'))}</span> ${esc(t('picked',dd(r.ok),r.nome||''))}${r.part?`<br><span class="small">${esc(t('partial',(r.colli||[]).length,colli.length))}</span>`:''}</div>`:''}
+  ${f?`<div class="card"><h3>${esc(t('pay'))}</h3>${f.inv?`<p class="small mut" style="margin:2px 0 8px">${esc(t('inv',f.inv))}</p>`:''}
+    <div class="grid3"><div><span class="small mut">${esc(t('tot'))}</span><div class="big" style="font-size:22px">${esc(money(f.tot,f.cur))}</div></div>
+    <div><span class="small mut">${esc(t('paid'))}</span><div class="big" style="font-size:22px;color:var(--ok)">${esc(money(f.paid,f.cur))}</div></div>
+    <div><span class="small mut">${esc(t('due'))}</span><div class="big" style="font-size:22px;color:${f.due>0.5?'var(--red)':'var(--ok)'}">${esc(money(f.due,f.cur))}</div></div></div>
+    ${f.due<=0.5&&f.tot>0?`<p style="margin:10px 0 0;color:var(--ok);font-weight:600">${esc(t('paidAll'))}</p>`:''}</div>`:''}
+  <div class="card"><h3>${esc(t('boxes',colli.length))}</h3>
+    <div class="colli">${colli.map(c=>`<div class="co"><span class="nr">N° ${esc(c.nr)}/${esc(d.tt||colli.length)}</span><div><b>${esc(c.cod)}</b> · ${esc(c.cont)}<br><span class="small mut">${esc(c.kg)} kg · ${esc(c.dim)} cm</span></div>${got.has('N° '+c.nr)?`<span class="tag ok">${esc(t('got'))}</span>`:''}</div>`).join('')}</div></div>
+  <div class="card"><h3>${esc(co.nome||'')}</h3><p class="small mut" style="margin:4px 0 10px">${[co.addr,co.tel,co.em].filter(Boolean).map(esc).join('<br>')}</p>
+    <div class="row">${tel?`<a class="btn" href="tel:${esc(tel)}">${esc(t('call'))}</a><a class="btn sec" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(t('wa'))}</a>`:''}</div></div>
+  <p class="small mut" style="text-align:center">${esc(t('upd',d.upd?new Date(d.upd).toLocaleString(LOC[L]):''))}</p>`;
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B2A Smart Container</title>
+<meta name="claude:search" content="App B2A Smart Container per pianificare il carico di un container: si inseriscono o si importano da Excel i pacchi con dimensioni, peso e contenuto, e l'app calcola dove mettere ogni collo con i più pesanti sotto, con vista 3D e sequenza di carico passo per passo. Gestisce i clienti destinatari con contatti, avviso WhatsApp all'arrivo e conferma di ritiro con firma, prezzi di trasporto per collo, fatture, pagamenti incassati e da incassare, costi e bilancio della spedizione. Interfaccia blu in stile app mobile, in italiano, francese, inglese e cinese; simile a un load planner o container stuffing calculator.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a4fa6">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#0a4fa6;--blue2:#073a7c;--bg:light-dark(#e9f1fb,#0a1424);--card:light-dark(#fff,#12203a);--ink:light-dark(#0d1b2e,#e8eef8);--mut:light-dark(#5a6b82,#93a3bb);--line:light-dark(#d3deee,#22324d);--soft:light-dark(#f2f7fd,#0f1b31);--red:#e4002b;--ok:light-dark(#0a7d32,#3ccf6e);--warn:light-dark(#b06200,#f0a830);--hd:Poppins,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-weight:700;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+button{min-height:44px;padding:8px 16px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;font-weight:600;cursor:pointer}
+:root[data-theme=dark] button:not(.p),button:not(.p){color:light-dark(var(--blue),#8fb8ff);border-color:light-dark(var(--blue),#3d6bb3)}
+button.p{background:var(--blue);border-color:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+a{color:inherit}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut)}.small{font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;position:sticky;top:0;z-index:6;box-shadow:0 2px 10px rgb(0 0 0/.18)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;flex:1 1 230px}
+.logo{background:#fff;color:var(--blue);font-family:var(--hd);font-weight:800;font-size:19px;padding:4px 9px;border-radius:8px;letter-spacing:.5px}
+.brand h1{font-size:clamp(19px,4.6vw,26px);color:#fff}
+.brand small{display:block;font-size:12px;opacity:.85;font-weight:500}
+.hsel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1 1 380px;justify-content:flex-end}
+header select{background:var(--blue2);color:#fff;border-color:rgb(255 255 255/.35);width:auto;font-weight:600}
+header #shipSel{flex:1 1 180px}
+header button{background:transparent;color:#fff!important;border-color:rgb(255 255 255/.55)!important}
+.bell{position:relative}.bell b{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;font-size:12px;min-width:21px;height:21px;border-radius:11px;display:grid;place-items:center;padding:0 5px}.bell b:empty{display:none}
+.alband{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-left:5px solid var(--red);border-radius:10px;padding:8px 12px;margin-bottom:12px;cursor:pointer}
+.camb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}.camb.sec{background:var(--card);color:light-dark(var(--blue),#8fb8ff);border:1.5px solid light-dark(var(--blue),#3d6bb3)}.camb:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.al{border-left:5px solid var(--c);background:var(--soft);border-radius:10px;padding:10px 12px;display:grid;gap:6px}
+</style>
+<header><div class="wrap">
+  <div class="brand"><span class="logo">B2A</span><h1 id="hTitle">Smart Container</h1></div>
+  <div class="hsel">
+    <select id="shipSel" aria-label="Spedizione"></select>
+    <button id="shipEdit">Modifica</button>
+    <button id="shipNew">+</button>
+    <button id="outBtn" hidden></button>
+    <button id="alBtn" class="bell"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="alCnt"></b></button>
+    <select id="langSel" aria-label="Lingua"><option value="auto">Auto</option><option value="it">IT</option><option value="fr">FR</option><option value="en">EN</option><option value="zh">中文</option></select>
+  </div>
+</div></header>
+
+<style>
+main{padding-block:16px 100px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.stats div{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
+.stats strong{display:block;font-family:var(--hd);font-size:clamp(24px,5.5vw,34px);font-weight:700;line-height:1.05;color:light-dark(var(--blue),#8fb8ff)}
+.stats span{font-size:13px;color:var(--mut)}
+.bar{height:6px;background:var(--line);margin-top:8px;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.bar i.r{background:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 10px;font-size:14px}
+.chips span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.panel{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
+#cv{width:100%;display:block;border-radius:10px;background:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.ctl input[type=range]{flex:1 1 200px;min-height:30px;padding:0;border:0;background:none;accent-color:var(--blue)}
+.step{font-family:var(--hd);font-weight:700;font-size:18px;white-space:nowrap}
+.now{border-left:5px solid var(--blue);padding:10px 12px;background:var(--card);border-radius:10px;margin:12px 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;border-bottom:1.5px solid var(--blue)}
+tr.sel td{background:color-mix(in srgb,var(--blue) 14%,transparent)}
+tr.click{cursor:pointer}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.warnbox{border-left:5px solid var(--warn);padding:10px 12px;background:var(--card);border-radius:10px;margin:12px 0}
+h2{font-size:clamp(21px,4.4vw,28px);margin:22px 0 8px}
+h3{font-size:18px;margin:0 0 6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;padding:14px;background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
+.form label{display:grid;gap:3px;font-size:13px;color:var(--mut)}
+.form .full{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;grid-column:1/-1}
+.checks label{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px}
+.checks input,.ck{width:22px;min-height:22px;accent-color:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--card);border-radius:14px;border-top:6px solid var(--c,var(--blue));padding:12px;display:grid;gap:8px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
+.card .row,.row{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--soft)}
+.tag.ok{background:var(--ok);color:#fff}.tag.w{background:var(--warn);color:#fff}.tag.r{background:var(--red);color:#fff}
+.sig{background:#fff;border-radius:8px;max-width:220px;border:1px solid var(--line)}
+.lbls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.lbl{border:2px solid #111;padding:10px;display:grid;grid-template-columns:1fr 110px;gap:8px;background:#fff;color:#111;border-radius:4px}
+.lbl svg{width:110px;height:110px}
+.lbl .cod{font-size:24px;font-weight:800;line-height:1}
+.lbl p{margin:0;font-size:13px}
+.empty{padding:30px;text-align:center;background:var(--card);border-radius:14px}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0}
+</style>
+<main class="wrap" id="main"><p class="mut">…</p></main>
+
+<style>
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--blue);display:flex;justify-content:center;box-shadow:0 -2px 10px rgb(0 0 0/.18)}
+.bnav button{flex:1 1 0;max-width:180px;border:0;border-radius:0;background:none;color:rgb(255 255 255/.72)!important;display:grid;justify-items:center;gap:2px;padding:7px 4px 9px;font-size:12px;min-height:58px}
+.bnav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav button[aria-selected=true]{color:#fff!important;background:var(--blue2);box-shadow:inset 0 3px 0 #fff}
+</style>
+<nav class="bnav" role="tablist">
+  <button role="tab" data-t="carico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Carico</span></button>
+  <button role="tab" data-t="pacchi"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M3 11h18M9 7V4h6v3"/></svg><span>Pacchi</span></button>
+  <button role="tab" data-t="clienti"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></svg><span>Clienti</span></button>
+  <button role="tab" data-t="consegne"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Consegne</span></button>
+  <button role="tab" data-t="conti"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Conti</span></button>
+</nav>
+
+<style>
+dialog{border:0;border-top:6px solid var(--blue);border-radius:16px;padding:18px;width:min(560px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(4 20 45/.6)}
+dialog h3{font-size:21px;margin-bottom:12px}
+#sigpad{width:100%;height:170px;background:#fff;border:1.5px solid var(--line);border-radius:10px;touch-action:none;display:block}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;max-width:92vw}
+</style>
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden>
+<style>
+.login{position:fixed;inset:0;z-index:40;background:var(--blue);display:grid;place-items:center;padding:16px}
+.login[hidden]{display:none}
+.lbox{background:var(--card);border-radius:18px;padding:24px;width:min(420px,100%);display:grid;gap:12px;box-shadow:0 10px 40px rgb(0 0 0/.3)}
+.lbox h2{font-size:26px;margin:0}
+.lbox form{display:grid;gap:10px}
+.lbox label{display:grid;gap:3px;font-size:13px;color:var(--mut)}
+.lbox .link{border:0;background:none;text-decoration:underline;min-height:36px}
+#lMsg{margin:0;color:var(--red)}
+</style>
+<div id="login" class="login" hidden><div class="lbox">
+  <div class="row" style="align-items:center"><span class="logo" style="background:var(--blue);color:#fff">B2A</span><h2>Smart Container</h2></div>
+  <form id="lForm">
+    <label><span id="tEm">Email</span><input id="lEm" type="email" autocomplete="username" required></label>
+    <label><span id="tPw">Password</span><input id="lPw" type="password" autocomplete="current-password" minlength="6"></label>
+    <p id="lMsg" class="small" aria-live="polite"></p>
+    <button class="p" type="submit" id="lIn">Accedi</button>
+    <button type="button" id="lUp">Crea account</button>
+    <button type="button" id="lFg" class="link">Password dimenticata?</button>
+  </form>
+  <div id="lVer" hidden style="display:grid;gap:10px"><p id="lVerTxt"></p><button class="p" type="button" id="lVok"></button><button type="button" id="lVre"></button><button type="button" class="link" id="lVout"></button></div>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+
+<script>
+{
+/* ================= TRADUZIONI ================= */
+const LANGS={it:'Italiano',fr:'Français',en:'English',zh:'中文'};
+const LOC={it:'it-IT',fr:'fr-FR',en:'en-GB',zh:'zh-CN'};
+const D={
+it:{app:'Carico container',ship:'Spedizione',edit:'Modifica',newShip:'Nuova spedizione',lang:'Lingua',
+tCarico:'Carico',tPacchi:'Pacchi',tClienti:'Clienti',tConsegne:'Consegne',
+noBoxes:'Nessun pacco',noBoxesTxt:'Aggiungi i pacchi o importa un file Excel nella scheda Pacchi.',goBoxes:'Vai ai pacchi',
+sampleNote:'Dati di esempio: modificali o crea una nuova spedizione.',
+loaded:'Colli caricati',volUsed:'Volume usato · {0} di {1} m³',weight:'Peso · max {0} kg ({1}%)',balOk:'Bilanciato',balBad:'Da rivedere',cog:'Baricentro: {0}% lunghezza, {1}% larghezza',
+view3d:'Vista 3D del container',prev:'Passo precedente',next:'Passo successivo',step:'Passo {0} / {1}',viewDoor:'Vista dalla porta',viewBack:'Vista dal fondo',
+stepBox:'Passo {0}: collo {1}',pos:'Posizione: {0} cm dal fondo, {1} cm dalla parete sinistra, {2}',onFloor:'a terra',onTop:'{0} cm da terra (sopra altri colli)',rotated:'ruotato',
+notLoaded:'{0} colli non caricati',wMis:'Misure mancanti',wKg:'Supera il peso massimo del container',wBig:'Troppo grande per il container',wSpace:'Spazio esaurito',
+unbal:'Il peso è sbilanciato verso {0}. Valuta di spostare qualche collo pesante.',sDoor:'la porta',sBack:'il fondo',sRight:'il lato destro',sLeft:'il lato sinistro',
+seqT:'Sequenza di carico',seqNote:'Dal fondo del container verso la porta. Tocca una riga per vederla nel 3D.',
+thStep:'Passo',thBox:'Collo',thCli:'Cliente',thW:'Peso',thPos:'Posizione cm (fondo · sinistra · altezza)',thNote:'Note',
+nTop:'sopra',nFloor:'a terra',nNs:'non sovrapp.',
+expPlan:'Esporta piano di carico (Excel)',labelsBtn:'Etichette QR',contNote:'Misure interne e portata dei container sono indicative: verifica i dati della compagnia di navigazione.',
+back:'FONDO',door:'PORTA',
+totBoxes:'Colli totali',totW:'Peso totale',totV:'Volume totale',
+imp:'Importa Excel',tpl:'Scarica modello Excel',expPL:'Esporta packing list',
+editBox:'Modifica pacco',newBox:'Nuovo pacco',needCli:'Prima aggiungi almeno un cliente nella scheda Clienti.',
+fCli:'Cliente',fCod:'Codice',fQ:'Quantità colli',fL:'Lunghezza cm',fW:'Larghezza cm',fH:'Altezza cm',fKg:'Peso per collo kg',fCont:"Contenuto (cosa c'è dentro)",fContPh:'Es. Scarpe x 30 paia; borse x 10',fragile:'Fragile',fNs:'Non sovrapponibile',fUp:'Questo lato in alto',up:'ALTO',
+saveEdit:'Salva modifiche',addBox:'Aggiungi pacco',cancel:'Annulla',thSize:'Misure cm',thQ:'Colli',thCont:'Contenuto',del:'Elimina',noBoxYet:'Nessun pacco ancora.',
+xlsNote:'Colonne del file Excel: {0}. Un secondo foglio "{1}" ({2}) è facoltativo. Si accettano intestazioni in italiano, francese, inglese o cinese.',
+editCli:'Modifica cliente',newCli:'Nuovo cliente',cNome:'Nome / ragione sociale',cTel:'Telefono',cWa:'WhatsApp',cEm:'Email',cCit:'Città / indirizzo',addCli:'Aggiungi cliente',noCli:'Nessun cliente.',colliKg:'{0} colli · {1} kg',
+picked:'Clienti hanno ritirato',waiting:'Avvisati, in attesa',toNotify:'Da avvisare',notifyAll:'Container arrivato: avvisa tutti',msgLang:'Lingua dei messaggi e delle etichette: {0} (cambiala in Modifica)',
+stPart:'Ritirato in parte',stOk:'Ritirato',stAvv:'Avvisato',stTo:'Da avvisare',noTel:'Nessun telefono',notifiedOn:'Avvisato il {0}',pickedOn:'Ritirato il {0} da {1}',pickedN:'colli ritirati: {0} di {1}',notes:'Note',sign:'Firma',
+waNotify:'Avvisa su WhatsApp',call:'Chiama',markNotified:'Segna come avvisato',sendRec:'Invia ricevuta WhatsApp',undoPick:'Annulla ritiro',confirmPick:'Conferma ritiro',copyMsg:'Copia messaggio',noCliBoxes:'Nessun cliente con pacchi in questa spedizione.',
+delNote:"I link telefonici e WhatsApp si aprono fuori dall'app. Il ritiro si conferma con la firma del cliente sul telefono al momento della consegna.",
+editShipT:'Modifica spedizione',sNome:'Nome spedizione',sNomePh:'Es. Yiwu → Ouagadougou gennaio',sDest:'Destinazione',sCont:'Container',sL:'Lungh. cm',sW:'Largh. cm',sH:'Alt. cm',sKg:'Portata kg',customNote:'Queste misure contano solo con "Personalizzato".',sLang:'Lingua dei messaggi ai clienti e delle etichette',save:'Salva',delShip:'Elimina spedizione',delShipQ:'Eliminare la spedizione?',delShipT:'"{0}" con tutti i pacchi, clienti e ricevute sarà eliminata.',custom:'Personalizzato',
+ricT:'Conferma ritiro · {0}',tick:'Spunta i colli consegnati ({0})',all:'Tutti',who:'Nome di chi ritira',notePh:'Es. un collo danneggiato',cliSign:'Firma del cliente',clrSign:'Cancella firma',needOne:'Spunta almeno un collo',needSign:'Manca la firma del cliente',pickDone:'Ritiro confermato',
+delBoxQ:'Eliminare il pacco?',delCliQ:'Eliminare il cliente?',delCliT:'{0} ha {1} righe di pacchi: verranno eliminate anche quelle.',undoQ:'Annullare il ritiro?',undoT:'La conferma e la firma di questo cliente verranno cancellate.',
+copied:'Messaggio copiato',msg:'Messaggio',close:'Chiudi',notifyT:'Avvisa i clienti',notifyTxt:'Tocca ogni cliente per aprire WhatsApp con il messaggio pronto.',noWa:'nessun WhatsApp',done:'Fatto',
+boxSaved:'Pacco salvato',cliSaved:'Cliente salvato',imported:'Importate {0} righe di pacchi e {1} clienti',badFile:'File non leggibile: controlla che sia un Excel o CSV',libOff:'Serve la connessione internet per questa funzione',dlNo:'Download non disponibile qui',dlCancel:'Download annullato',plReady:'Packing list pronta',
+lblT:'Etichette QR · {0}',lblTxt:'Il QR contiene cliente, telefono e contenuto: si legge con la fotocamera di qualsiasi telefono.',lblDl:'Scarica da stampare',lblDone:'Etichette scaricate: aprile e stampa',
+shPlan:'Piano di carico',shBoxes:'Pacchi',shCli:'Clienti',shNot:'Non caricati',
+hPlan:['Passo','Collo','Cliente','Contenuto','Lunghezza cm','Larghezza cm','Altezza cm','Peso kg','Dal fondo cm','Da sinistra cm','Da terra cm','Ruotato','Fragile','Non sovrapponibile'],
+hBoxes:['Cliente','Codice','Lunghezza','Larghezza','Altezza','Peso','Quantita','Contenuto','Fragile','Sovrapponibile','Verso alto'],
+hCli:['Cliente','Telefono','WhatsApp','Email','Citta'],
+hCliX:['Colli','Peso kg','Stato','Avvisato il','Ritirato il','Ritirato da','Colli ritirati','Note'],hNot:['Collo','Cliente','Motivo'],
+yes:'sì',no:'no',noName:'Senza nome',noCliName:'Senza cliente',
+lBox:'Collo',lTel:'Tel',lDest:'Destinazione',lCont:'Contenuto',lW:'Peso',lSize:'Misure',lShip:'Spedizione',lStep:'Passo di carico',lN:'Collo {0}/{1}',
+mArr:'Buongiorno {0},\nla sua merce è arrivata a {1} (spedizione "{2}").\nColli: {3}\n{4}\n\nPuò venire a ritirarla. Per favore ci indichi quando passa.\nB2A High Technology Automation',
+mRec:'Gentile {0},\nconfermiamo il ritiro della sua merce il {1}, ritirata da {2}.\nColli ritirati: {3}\nGrazie!\nB2A High Technology Automation',dest:'destinazione'},
+
+fr:{app:'Chargement conteneur',ship:'Envoi',edit:'Modifier',newShip:'Nouvel envoi',lang:'Langue',
+tCarico:'Chargement',tPacchi:'Colis',tClienti:'Clients',tConsegne:'Livraisons',
+noBoxes:'Aucun colis',noBoxesTxt:"Ajoutez des colis ou importez un fichier Excel dans l'onglet Colis.",goBoxes:'Aller aux colis',
+sampleNote:'Données d’exemple : modifiez-les ou créez un nouvel envoi.',
+loaded:'Colis chargés',volUsed:'Volume utilisé · {0} sur {1} m³',weight:'Poids · max {0} kg ({1} %)',balOk:'Équilibré',balBad:'À revoir',cog:'Centre de gravité : {0} % longueur, {1} % largeur',
+view3d:'Vue 3D du conteneur',prev:'Étape précédente',next:'Étape suivante',step:'Étape {0} / {1}',viewDoor:'Vue côté porte',viewBack:'Vue côté fond',
+stepBox:'Étape {0} : colis {1}',pos:'Position : {0} cm du fond, {1} cm de la paroi gauche, {2}',onFloor:'au sol',onTop:'à {0} cm du sol (sur d’autres colis)',rotated:'tourné',
+notLoaded:'{0} colis non chargés',wMis:'Dimensions manquantes',wKg:'Dépasse le poids maximal du conteneur',wBig:'Trop grand pour le conteneur',wSpace:'Plus de place',
+unbal:'Le poids est déséquilibré vers {0}. Déplacez quelques colis lourds.',sDoor:'la porte',sBack:'le fond',sRight:'le côté droit',sLeft:'le côté gauche',
+seqT:'Ordre de chargement',seqNote:'Du fond du conteneur vers la porte. Touchez une ligne pour la voir en 3D.',
+thStep:'Étape',thBox:'Colis',thCli:'Client',thW:'Poids',thPos:'Position cm (fond · gauche · hauteur)',thNote:'Notes',
+nTop:'dessus',nFloor:'au sol',nNs:'non empilable',
+expPlan:'Exporter le plan de chargement (Excel)',labelsBtn:'Étiquettes QR',contNote:'Les dimensions intérieures et la charge des conteneurs sont indicatives : vérifiez auprès de la compagnie maritime.',
+back:'FOND',door:'PORTE',
+totBoxes:'Total colis',totW:'Poids total',totV:'Volume total',
+imp:'Importer Excel',tpl:'Télécharger le modèle Excel',expPL:'Exporter la packing list',
+editBox:'Modifier le colis',newBox:'Nouveau colis',needCli:"Ajoutez d'abord au moins un client dans l'onglet Clients.",
+fCli:'Client',fCod:'Code',fQ:'Nombre de colis',fL:'Longueur cm',fW:'Largeur cm',fH:'Hauteur cm',fKg:'Poids par colis kg',fCont:'Contenu (ce qu’il y a dedans)',fContPh:'Ex. Chaussures x 30 paires ; sacs x 10',fragile:'Fragile',fNs:'Non empilable',fUp:'Ce côté en haut',up:'HAUT',
+saveEdit:'Enregistrer',addBox:'Ajouter le colis',cancel:'Annuler',thSize:'Dimensions cm',thQ:'Colis',thCont:'Contenu',del:'Supprimer',noBoxYet:'Aucun colis pour l’instant.',
+xlsNote:'Colonnes du fichier Excel : {0}. Une deuxième feuille « {1} » ({2}) est facultative. En-têtes acceptés en italien, français, anglais ou chinois.',
+editCli:'Modifier le client',newCli:'Nouveau client',cNome:'Nom / raison sociale',cTel:'Téléphone',cWa:'WhatsApp',cEm:'E-mail',cCit:'Ville / adresse',addCli:'Ajouter le client',noCli:'Aucun client.',colliKg:'{0} colis · {1} kg',
+picked:'Clients ont retiré',waiting:'Prévenus, en attente',toNotify:'À prévenir',notifyAll:'Conteneur arrivé : prévenir tout le monde',msgLang:'Langue des messages et étiquettes : {0} (modifiable dans Modifier)',
+stPart:'Retiré en partie',stOk:'Retiré',stAvv:'Prévenu',stTo:'À prévenir',noTel:'Pas de téléphone',notifiedOn:'Prévenu le {0}',pickedOn:'Retiré le {0} par {1}',pickedN:'colis retirés : {0} sur {1}',notes:'Notes',sign:'Signature',
+waNotify:'Prévenir sur WhatsApp',call:'Appeler',markNotified:'Marquer comme prévenu',sendRec:'Envoyer le reçu WhatsApp',undoPick:'Annuler le retrait',confirmPick:'Confirmer le retrait',copyMsg:'Copier le message',noCliBoxes:'Aucun client avec des colis dans cet envoi.',
+delNote:'Les liens téléphone et WhatsApp s’ouvrent hors de l’application. Le retrait se confirme par la signature du client sur le téléphone lors de la remise.',
+editShipT:'Modifier l’envoi',sNome:'Nom de l’envoi',sNomePh:'Ex. Yiwu → Ouagadougou janvier',sDest:'Destination',sCont:'Conteneur',sL:'Long. cm',sW:'Larg. cm',sH:'Haut. cm',sKg:'Charge kg',customNote:'Ces dimensions ne comptent qu’avec « Personnalisé ».',sLang:'Langue des messages aux clients et des étiquettes',save:'Enregistrer',delShip:'Supprimer l’envoi',delShipQ:'Supprimer l’envoi ?',delShipT:'« {0} » sera supprimé avec tous ses colis, clients et reçus.',custom:'Personnalisé',
+ricT:'Confirmer le retrait · {0}',tick:'Cochez les colis remis ({0})',all:'Tous',who:'Nom de la personne qui retire',notePh:'Ex. un colis abîmé',cliSign:'Signature du client',clrSign:'Effacer la signature',needOne:'Cochez au moins un colis',needSign:'Il manque la signature du client',pickDone:'Retrait confirmé',
+delBoxQ:'Supprimer le colis ?',delCliQ:'Supprimer le client ?',delCliT:'{0} a {1} lignes de colis : elles seront aussi supprimées.',undoQ:'Annuler le retrait ?',undoT:'La confirmation et la signature de ce client seront effacées.',
+copied:'Message copié',msg:'Message',close:'Fermer',notifyT:'Prévenir les clients',notifyTxt:'Touchez chaque client pour ouvrir WhatsApp avec le message prêt.',noWa:'pas de WhatsApp',done:'Terminé',
+boxSaved:'Colis enregistré',cliSaved:'Client enregistré',imported:'{0} lignes de colis et {1} clients importés',badFile:'Fichier illisible : vérifiez qu’il s’agit d’un Excel ou CSV',libOff:'Cette fonction nécessite une connexion internet',dlNo:'Téléchargement indisponible ici',dlCancel:'Téléchargement annulé',plReady:'Packing list prête',
+lblT:'Étiquettes QR · {0}',lblTxt:'Le QR contient client, téléphone et contenu : il se lit avec l’appareil photo de n’importe quel téléphone.',lblDl:'Télécharger pour imprimer',lblDone:'Étiquettes téléchargées : ouvrez-les et imprimez',
+shPlan:'Plan de chargement',shBoxes:'Colis',shCli:'Clients',shNot:'Non chargés',
+hPlan:['Étape','Colis','Client','Contenu','Longueur cm','Largeur cm','Hauteur cm','Poids kg','Depuis le fond cm','Depuis la gauche cm','Depuis le sol cm','Tourné','Fragile','Non empilable'],
+hBoxes:['Client','Code','Longueur','Largeur','Hauteur','Poids','Quantite','Contenu','Fragile','Empilable','Haut'],
+hCli:['Client','Telephone','WhatsApp','Email','Ville'],
+hCliX:['Colis','Poids kg','Statut','Prévenu le','Retiré le','Retiré par','Colis retirés','Notes'],hNot:['Colis','Client','Motif'],
+yes:'oui',no:'non',noName:'Sans nom',noCliName:'Sans client',
+lBox:'Colis',lTel:'Tél',lDest:'Destination',lCont:'Contenu',lW:'Poids',lSize:'Dimensions',lShip:'Envoi',lStep:'Étape de chargement',lN:'Colis {0}/{1}',
+mArr:'Bonjour {0},\nvotre marchandise est arrivée à {1} (envoi « {2} »).\nColis : {3}\n{4}\n\nVous pouvez venir la récupérer. Merci de nous indiquer quand vous passez.\nB2A High Technology Automation',
+mRec:'Cher client {0},\nnous confirmons le retrait de votre marchandise le {1}, retirée par {2}.\nColis retirés : {3}\nMerci !\nB2A High Technology Automation',dest:'destination'},
+
+en:{app:'Container loading',ship:'Shipment',edit:'Edit',newShip:'New shipment',lang:'Language',
+tCarico:'Loading',tPacchi:'Boxes',tClienti:'Clients',tConsegne:'Deliveries',
+noBoxes:'No boxes',noBoxesTxt:'Add boxes or import an Excel file in the Boxes tab.',goBoxes:'Go to boxes',
+sampleNote:'Sample data: edit it or create a new shipment.',
+loaded:'Boxes loaded',volUsed:'Volume used · {0} of {1} m³',weight:'Weight · max {0} kg ({1}%)',balOk:'Balanced',balBad:'Check',cog:'Centre of gravity: {0}% length, {1}% width',
+view3d:'3D view of the container',prev:'Previous step',next:'Next step',step:'Step {0} / {1}',viewDoor:'View from the door',viewBack:'View from the back',
+stepBox:'Step {0}: box {1}',pos:'Position: {0} cm from the back, {1} cm from the left wall, {2}',onFloor:'on the floor',onTop:'{0} cm off the floor (on other boxes)',rotated:'rotated',
+notLoaded:'{0} boxes not loaded',wMis:'Missing dimensions',wKg:'Exceeds the container’s max weight',wBig:'Too big for the container',wSpace:'Out of space',
+unbal:'Weight is unbalanced towards {0}. Consider moving some heavy boxes.',sDoor:'the door',sBack:'the back',sRight:'the right side',sLeft:'the left side',
+seqT:'Loading sequence',seqNote:'From the back of the container towards the door. Tap a row to see it in 3D.',
+thStep:'Step',thBox:'Box',thCli:'Client',thW:'Weight',thPos:'Position cm (back · left · height)',thNote:'Notes',
+nTop:'on top',nFloor:'on floor',nNs:'not stackable',
+expPlan:'Export loading plan (Excel)',labelsBtn:'QR labels',contNote:'Container inside dimensions and payload are indicative: check with the shipping line.',
+back:'BACK',door:'DOOR',
+totBoxes:'Total boxes',totW:'Total weight',totV:'Total volume',
+imp:'Import Excel',tpl:'Download Excel template',expPL:'Export packing list',
+editBox:'Edit box',newBox:'New box',needCli:'First add at least one client in the Clients tab.',
+fCli:'Client',fCod:'Code',fQ:'Number of boxes',fL:'Length cm',fW:'Width cm',fH:'Height cm',fKg:'Weight per box kg',fCont:'Contents (what is inside)',fContPh:'E.g. Shoes x 30 pairs; bags x 10',fragile:'Fragile',fNs:'Not stackable',fUp:'This side up',up:'UP',
+saveEdit:'Save changes',addBox:'Add box',cancel:'Cancel',thSize:'Size cm',thQ:'Boxes',thCont:'Contents',del:'Delete',noBoxYet:'No boxes yet.',
+xlsNote:'Excel columns: {0}. A second sheet "{1}" ({2}) is optional. Headers in Italian, French, English or Chinese are accepted.',
+editCli:'Edit client',newCli:'New client',cNome:'Name / company',cTel:'Phone',cWa:'WhatsApp',cEm:'Email',cCit:'City / address',addCli:'Add client',noCli:'No clients.',colliKg:'{0} boxes · {1} kg',
+picked:'Clients collected',waiting:'Notified, waiting',toNotify:'To notify',notifyAll:'Container arrived: notify everyone',msgLang:'Message and label language: {0} (change it in Edit)',
+stPart:'Partly collected',stOk:'Collected',stAvv:'Notified',stTo:'To notify',noTel:'No phone',notifiedOn:'Notified on {0}',pickedOn:'Collected on {0} by {1}',pickedN:'boxes collected: {0} of {1}',notes:'Notes',sign:'Signature',
+waNotify:'Notify on WhatsApp',call:'Call',markNotified:'Mark as notified',sendRec:'Send WhatsApp receipt',undoPick:'Undo collection',confirmPick:'Confirm collection',copyMsg:'Copy message',noCliBoxes:'No clients with boxes in this shipment.',
+delNote:'Phone and WhatsApp links open outside the app. Collection is confirmed with the client’s signature on the phone at handover.',
+editShipT:'Edit shipment',sNome:'Shipment name',sNomePh:'E.g. Yiwu → Ouagadougou January',sDest:'Destination',sCont:'Container',sL:'Length cm',sW:'Width cm',sH:'Height cm',sKg:'Payload kg',customNote:'These sizes only apply with "Custom".',sLang:'Language of client messages and labels',save:'Save',delShip:'Delete shipment',delShipQ:'Delete the shipment?',delShipT:'"{0}" will be deleted with all its boxes, clients and receipts.',custom:'Custom',
+ricT:'Confirm collection · {0}',tick:'Tick the boxes handed over ({0})',all:'All',who:'Name of person collecting',notePh:'E.g. one box damaged',cliSign:'Client signature',clrSign:'Clear signature',needOne:'Tick at least one box',needSign:'The client’s signature is missing',pickDone:'Collection confirmed',
+delBoxQ:'Delete the box?',delCliQ:'Delete the client?',delCliT:'{0} has {1} box rows: they will be deleted too.',undoQ:'Undo the collection?',undoT:'This client’s confirmation and signature will be erased.',
+copied:'Message copied',msg:'Message',close:'Close',notifyT:'Notify clients',notifyTxt:'Tap each client to open WhatsApp with the message ready.',noWa:'no WhatsApp',done:'Done',
+boxSaved:'Box saved',cliSaved:'Client saved',imported:'Imported {0} box rows and {1} clients',badFile:'Cannot read the file: check it is an Excel or CSV',libOff:'This feature needs an internet connection',dlNo:'Download not available here',dlCancel:'Download cancelled',plReady:'Packing list ready',
+lblT:'QR labels · {0}',lblTxt:'The QR holds client, phone and contents: any phone camera can read it.',lblDl:'Download to print',lblDone:'Labels downloaded: open and print them',
+shPlan:'Loading plan',shBoxes:'Boxes',shCli:'Clients',shNot:'Not loaded',
+hPlan:['Step','Box','Client','Contents','Length cm','Width cm','Height cm','Weight kg','From back cm','From left cm','From floor cm','Rotated','Fragile','Not stackable'],
+hBoxes:['Client','Code','Length','Width','Height','Weight','Quantity','Contents','Fragile','Stackable','This side up'],
+hCli:['Client','Phone','WhatsApp','Email','City'],
+hCliX:['Boxes','Weight kg','Status','Notified on','Collected on','Collected by','Boxes collected','Notes'],hNot:['Box','Client','Reason'],
+yes:'yes',no:'no',noName:'Untitled',noCliName:'No client',
+lBox:'Box',lTel:'Tel',lDest:'Destination',lCont:'Contents',lW:'Weight',lSize:'Size',lShip:'Shipment',lStep:'Loading step',lN:'Box {0}/{1}',
+mArr:'Hello {0},\nyour goods have arrived in {1} (shipment "{2}").\nBoxes: {3}\n{4}\n\nYou can come and collect them. Please let us know when you will come.\nB2A High Technology Automation',
+mRec:'Dear {0},\nwe confirm the collection of your goods on {1}, collected by {2}.\nBoxes collected: {3}\nThank you!\nB2A High Technology Automation',dest:'destination'},
+
+zh:{app:'集装箱装载',ship:'货运',edit:'编辑',newShip:'新建货运',lang:'语言',
+tCarico:'装载',tPacchi:'包裹',tClienti:'客户',tConsegne:'交付',
+noBoxes:'没有包裹',noBoxesTxt:'请在“包裹”页添加包裹或导入 Excel 文件。',goBoxes:'前往包裹',
+sampleNote:'示例数据：可以修改，或新建一个货运。',
+loaded:'已装载件数',volUsed:'已用体积 · {0} / {1} 立方米',weight:'重量 · 最大 {0} 公斤（{1}%）',balOk:'平衡',balBad:'需调整',cog:'重心：长度方向 {0}%，宽度方向 {1}%',
+view3d:'集装箱 3D 视图',prev:'上一步',next:'下一步',step:'第 {0} / {1} 步',viewDoor:'从箱门看',viewBack:'从箱底看',
+stepBox:'第 {0} 步：包裹 {1}',pos:'位置：距箱底 {0} 厘米，距左侧 {1} 厘米，{2}',onFloor:'放在地板上',onTop:'离地 {0} 厘米（压在其他包裹上）',rotated:'已旋转',
+notLoaded:'{0} 件未装载',wMis:'缺少尺寸',wKg:'超过集装箱最大载重',wBig:'尺寸超过集装箱',wSpace:'空间不足',
+unbal:'重量偏向{0}。建议移动部分重货。',sDoor:'箱门',sBack:'箱底',sRight:'右侧',sLeft:'左侧',
+seqT:'装载顺序',seqNote:'从集装箱底部向箱门装载。点击一行可在 3D 中查看。',
+thStep:'步骤',thBox:'包裹',thCli:'客户',thW:'重量',thPos:'位置 厘米（箱底 · 左侧 · 高度）',thNote:'备注',
+nTop:'上层',nFloor:'底层',nNs:'不可堆叠',
+expPlan:'导出装载方案（Excel）',labelsBtn:'二维码标签',contNote:'集装箱内部尺寸和载重仅供参考，请向船公司核实。',
+back:'箱底',door:'箱门',
+totBoxes:'总件数',totW:'总重量',totV:'总体积',
+imp:'导入 Excel',tpl:'下载 Excel 模板',expPL:'导出装箱单',
+editBox:'编辑包裹',newBox:'新包裹',needCli:'请先在“客户”页添加至少一个客户。',
+fCli:'客户',fCod:'编号',fQ:'件数',fL:'长 厘米',fW:'宽 厘米',fH:'高 厘米',fKg:'每件重量 公斤',fCont:'内容（箱内物品）',fContPh:'例如：鞋子 30 双；包 10 个',fragile:'易碎',fNs:'不可堆叠',fUp:'此面朝上',up:'朝上',
+saveEdit:'保存修改',addBox:'添加包裹',cancel:'取消',thSize:'尺寸 厘米',thQ:'件数',thCont:'内容',del:'删除',noBoxYet:'还没有包裹。',
+xlsNote:'Excel 列：{0}。第二个工作表“{1}”（{2}）为可选。可使用意大利语、法语、英语或中文表头。',
+editCli:'编辑客户',newCli:'新客户',cNome:'姓名 / 公司',cTel:'电话',cWa:'WhatsApp',cEm:'邮箱',cCit:'城市 / 地址',addCli:'添加客户',noCli:'没有客户。',colliKg:'{0} 件 · {1} 公斤',
+picked:'已提货客户',waiting:'已通知，等待中',toNotify:'待通知',notifyAll:'集装箱已到：通知所有人',msgLang:'消息和标签语言：{0}（可在“编辑”中修改）',
+stPart:'部分提货',stOk:'已提货',stAvv:'已通知',stTo:'待通知',noTel:'无电话',notifiedOn:'通知时间 {0}',pickedOn:'{0} 由 {1} 提货',pickedN:'已提 {0} / {1} 件',notes:'备注',sign:'签名',
+waNotify:'WhatsApp 通知',call:'打电话',markNotified:'标记为已通知',sendRec:'发送 WhatsApp 收据',undoPick:'撤销提货',confirmPick:'确认提货',copyMsg:'复制消息',noCliBoxes:'此货运中没有带包裹的客户。',
+delNote:'电话和 WhatsApp 链接会在应用外打开。交货时由客户在手机上签名确认提货。',
+editShipT:'编辑货运',sNome:'货运名称',sNomePh:'例如：义乌 → 瓦加杜古 一月',sDest:'目的地',sCont:'集装箱',sL:'长 厘米',sW:'宽 厘米',sH:'高 厘米',sKg:'载重 公斤',customNote:'这些尺寸仅在“自定义”时有效。',sLang:'客户消息和标签的语言',save:'保存',delShip:'删除货运',delShipQ:'删除此货运？',delShipT:'“{0}”及其所有包裹、客户和收据都将被删除。',custom:'自定义',
+ricT:'确认提货 · {0}',tick:'勾选已交付的包裹（{0}）',all:'全部',who:'提货人姓名',notePh:'例如：一件包裹破损',cliSign:'客户签名',clrSign:'清除签名',needOne:'请至少勾选一件包裹',needSign:'缺少客户签名',pickDone:'提货已确认',
+delBoxQ:'删除此包裹？',delCliQ:'删除此客户？',delCliT:'{0} 有 {1} 行包裹，也将一并删除。',undoQ:'撤销提货？',undoT:'该客户的确认和签名将被清除。',
+copied:'消息已复制',msg:'消息',close:'关闭',notifyT:'通知客户',notifyTxt:'点击每个客户，打开已准备好消息的 WhatsApp。',noWa:'无 WhatsApp',done:'完成',
+boxSaved:'包裹已保存',cliSaved:'客户已保存',imported:'已导入 {0} 行包裹和 {1} 个客户',badFile:'无法读取文件：请确认是 Excel 或 CSV',libOff:'此功能需要网络连接',dlNo:'此处无法下载',dlCancel:'下载已取消',plReady:'装箱单已生成',
+lblT:'二维码标签 · {0}',lblTxt:'二维码包含客户、电话和内容，任何手机相机都能扫描。',lblDl:'下载打印',lblDone:'标签已下载：打开后打印',
+shPlan:'装载方案',shBoxes:'包裹',shCli:'客户',shNot:'未装载',
+hPlan:['步骤','包裹','客户','内容','长 厘米','宽 厘米','高 厘米','重量 公斤','距箱底 厘米','距左侧 厘米','离地 厘米','已旋转','易碎','不可堆叠'],
+hBoxes:['客户','编号','长','宽','高','重量','数量','内容','易碎','可堆叠','朝上'],
+hCli:['客户','电话','WhatsApp','邮箱','城市'],
+hCliX:['件数','重量 公斤','状态','通知时间','提货时间','提货人','已提包裹','备注'],hNot:['包裹','客户','原因'],
+yes:'是',no:'否',noName:'未命名',noCliName:'无客户',
+lBox:'包裹',lTel:'电话',lDest:'目的地',lCont:'内容',lW:'重量',lSize:'尺寸',lShip:'货运',lStep:'装载步骤',lN:'第 {0}/{1} 件',
+mArr:'{0} 您好，\n您的货物已到达 {1}（货运“{2}”）。\n件数：{3}\n{4}\n\n欢迎前来提货，请告知您来的时间。\nB2A High Technology Automation',
+mRec:'{0} 您好，\n我们确认您的货物已于 {1} 由 {2} 提取。\n已提包裹：{3}\n谢谢！\nB2A High Technology Automation',dest:'目的地'}
+};
+Object.assign(D.it,{tConti:'Conti',nOf:'N° {0}/{1}',
+fPr:'Prezzo trasporto per collo ({0})',fPrPh:'Auto: {0}',fVal:'Valore merce per collo ({0})',thPr:'Prezzo trasporto',auto:'auto',
+sCur:'Valuta',sTarM3:'Tariffa per m³',sTarKg:'Tariffa per kg',tarNote:'Se un collo non ha un prezzo, viene calcolato con la tariffa più alta tra m³ e kg.',
+billed:'Fatturato trasporto',cashed:'Incassato',due:'Da incassare',costsTot:'Costi',costsSub:'pagati {0} · da pagare {1}',margin:'Margine',marginSub:'fatturato − costi',cash:'Cassa',cashSub:'incassato − costi pagati',
+payT:'Pagamenti dei clienti',stPaid:'Pagato',stPartPay:'Pagato in parte',stUnpaid:'Non pagato',totC:'Totale',paidC:'Pagato',resC:'Da pagare',addPay:'Registra pagamento',invoice:'Fattura',
+payDlg:'Pagamento · {0}',amount:'Importo',date:'Data',method:'Metodo',mCash:'Contanti',mBank:'Bonifico',mOther:'Altro',payDone:'Pagamento registrato',delPayQ:'Eliminare questo pagamento?',noPay:'Nessun pagamento.',
+costsT:'Costi della spedizione',costVoce:'Voce di costo',costPh:'Es. nolo container, dogana, camion',costPaidChk:'Già pagato',addCost:'Aggiungi costo',noCost:'Nessun costo registrato.',markPaid:'Segna pagato',markUnpaid:'Segna da pagare',costDue:'Da pagare',
+coT:'Dati impresa',coNome:'Ragione sociale',coGer:'Responsabile',coAddr:'Indirizzo',coTel:'Telefono',coEm:'Email',coWeb:'Sito web',coSaved:'Dati impresa salvati',
+goodsVal:'Valore merce',sender:'Mittente',
+invT:'Fattura N° {0}',invDate:'Data',invTo:'Cliente',invObj:'Trasporto merci – spedizione «{0}» – {1}',invQ:'Colli',invDesc:'Descrizione',invUnit:'Prezzo unitario',invAmt:'Importo',invTotal:'Totale',invPaid:'Già pagato',invDue:'Resta da pagare',invDl:'Scarica da stampare',invWa:'Invia su WhatsApp',invDone:'Fattura scaricata: aprila e stampala',
+mInv:'Buongiorno {0},\nfattura N° {1} del {2}\nTrasporto spedizione "{3}": {4}\nGià pagato: {5}\nResta da pagare: {6}\n\n{7}',mDue:'Trasporto da pagare: {0}\n',
+mArr:'Buongiorno {0},\nla sua merce è arrivata a {1} (spedizione "{2}").\nColli: {3}\n{4}\n\n{6}Può venire a ritirarla. Per favore ci indichi quando passa.\n{5}',
+mRec:'Gentile {0},\nconfermiamo il ritiro della sua merce il {1}, ritirata da {2}.\nColli ritirati: {3}\nGrazie!\n{4}',
+hPlan:['Passo','N° collo','Cliente','Codice','Contenuto','Lunghezza cm','Larghezza cm','Altezza cm','Peso kg','Dal fondo cm','Da sinistra cm','Da terra cm','Ruotato','Fragile','Non sovrapponibile'],
+hBoxes:['Cliente','Codice','Lunghezza','Larghezza','Altezza','Peso','Quantita','Contenuto','Fragile','Sovrapponibile','Verso alto','Prezzo','Valore'],
+hConti:['Cliente','Colli','Totale','Pagato','Da pagare','Stato','Fattura'],hCosti:['Voce','Importo','Data','Pagato'],hPay:['Cliente','Data','Importo','Metodo','Note'],shConti:'Conti',shCosti:'Costi',shPay:'Pagamenti'});
+Object.assign(D.fr,{tConti:'Comptes',nOf:'N° {0}/{1}',
+fPr:'Prix transport par colis ({0})',fPrPh:'Auto : {0}',fVal:'Valeur marchandise par colis ({0})',thPr:'Prix transport',auto:'auto',
+sCur:'Devise',sTarM3:'Tarif par m³',sTarKg:'Tarif par kg',tarNote:'Si un colis n’a pas de prix, il est calculé avec le tarif le plus élevé entre m³ et kg.',
+billed:'Transport facturé',cashed:'Encaissé',due:'À encaisser',costsTot:'Coûts',costsSub:'payés {0} · à payer {1}',margin:'Marge',marginSub:'facturé − coûts',cash:'Caisse',cashSub:'encaissé − coûts payés',
+payT:'Paiements des clients',stPaid:'Payé',stPartPay:'Payé en partie',stUnpaid:'Non payé',totC:'Total',paidC:'Payé',resC:'Reste à payer',addPay:'Enregistrer un paiement',invoice:'Facture',
+payDlg:'Paiement · {0}',amount:'Montant',date:'Date',method:'Mode',mCash:'Espèces',mBank:'Virement',mOther:'Autre',payDone:'Paiement enregistré',delPayQ:'Supprimer ce paiement ?',noPay:'Aucun paiement.',
+costsT:'Coûts de l’envoi',costVoce:'Poste de coût',costPh:'Ex. fret conteneur, douane, camion',costPaidChk:'Déjà payé',addCost:'Ajouter un coût',noCost:'Aucun coût enregistré.',markPaid:'Marquer payé',markUnpaid:'Marquer à payer',costDue:'À payer',
+coT:'Informations de l’entreprise',coNome:'Raison sociale',coGer:'Responsable',coAddr:'Adresse',coTel:'Téléphone',coEm:'E-mail',coWeb:'Site web',coSaved:'Informations enregistrées',
+goodsVal:'Valeur marchandise',sender:'Expéditeur',
+invT:'Facture N° {0}',invDate:'Date',invTo:'Client',invObj:'Transport de marchandises – envoi « {0} » – {1}',invQ:'Colis',invDesc:'Désignation',invUnit:'Prix unitaire',invAmt:'Montant',invTotal:'Total',invPaid:'Déjà payé',invDue:'Reste à payer',invDl:'Télécharger pour imprimer',invWa:'Envoyer sur WhatsApp',invDone:'Facture téléchargée : ouvrez-la et imprimez',
+mInv:'Bonjour {0},\nfacture N° {1} du {2}\nTransport envoi « {3} » : {4}\nDéjà payé : {5}\nReste à payer : {6}\n\n{7}',mDue:'Transport à payer : {0}\n',
+mArr:'Bonjour {0},\nvotre marchandise est arrivée à {1} (envoi « {2} »).\nColis : {3}\n{4}\n\n{6}Vous pouvez venir la récupérer. Merci de nous indiquer quand vous passez.\n{5}',
+mRec:'Cher client {0},\nnous confirmons le retrait de votre marchandise le {1}, retirée par {2}.\nColis retirés : {3}\nMerci !\n{4}',
+hPlan:['Étape','N° colis','Client','Code','Contenu','Longueur cm','Largeur cm','Hauteur cm','Poids kg','Depuis le fond cm','Depuis la gauche cm','Depuis le sol cm','Tourné','Fragile','Non empilable'],
+hBoxes:['Client','Code','Longueur','Largeur','Hauteur','Poids','Quantite','Contenu','Fragile','Empilable','Haut','Prix','Valeur'],
+hConti:['Client','Colis','Total','Payé','Reste à payer','Statut','Facture'],hCosti:['Poste','Montant','Date','Payé'],hPay:['Client','Date','Montant','Mode','Notes'],shConti:'Comptes',shCosti:'Coûts',shPay:'Paiements'});
+Object.assign(D.en,{tConti:'Accounts',nOf:'No. {0}/{1}',
+fPr:'Shipping price per box ({0})',fPrPh:'Auto: {0}',fVal:'Goods value per box ({0})',thPr:'Shipping price',auto:'auto',
+sCur:'Currency',sTarM3:'Rate per m³',sTarKg:'Rate per kg',tarNote:'If a box has no price, it is calculated with the higher of the m³ and kg rates.',
+billed:'Shipping billed',cashed:'Collected',due:'To collect',costsTot:'Costs',costsSub:'paid {0} · to pay {1}',margin:'Margin',marginSub:'billed − costs',cash:'Cash',cashSub:'collected − paid costs',
+payT:'Client payments',stPaid:'Paid',stPartPay:'Partly paid',stUnpaid:'Unpaid',totC:'Total',paidC:'Paid',resC:'Balance due',addPay:'Record payment',invoice:'Invoice',
+payDlg:'Payment · {0}',amount:'Amount',date:'Date',method:'Method',mCash:'Cash',mBank:'Bank transfer',mOther:'Other',payDone:'Payment recorded',delPayQ:'Delete this payment?',noPay:'No payments.',
+costsT:'Shipment costs',costVoce:'Cost item',costPh:'E.g. container freight, customs, truck',costPaidChk:'Already paid',addCost:'Add cost',noCost:'No costs recorded.',markPaid:'Mark paid',markUnpaid:'Mark unpaid',costDue:'To pay',
+coT:'Company details',coNome:'Company name',coGer:'Manager',coAddr:'Address',coTel:'Phone',coEm:'Email',coWeb:'Website',coSaved:'Company details saved',
+goodsVal:'Goods value',sender:'Sender',
+invT:'Invoice No. {0}',invDate:'Date',invTo:'Client',invObj:'Freight – shipment "{0}" – {1}',invQ:'Boxes',invDesc:'Description',invUnit:'Unit price',invAmt:'Amount',invTotal:'Total',invPaid:'Already paid',invDue:'Balance due',invDl:'Download to print',invWa:'Send on WhatsApp',invDone:'Invoice downloaded: open and print it',
+mInv:'Hello {0},\ninvoice No. {1} dated {2}\nShipping, shipment "{3}": {4}\nAlready paid: {5}\nBalance due: {6}\n\n{7}',mDue:'Shipping to pay: {0}\n',
+mArr:'Hello {0},\nyour goods have arrived in {1} (shipment "{2}").\nBoxes: {3}\n{4}\n\n{6}You can come and collect them. Please let us know when you will come.\n{5}',
+mRec:'Dear {0},\nwe confirm the collection of your goods on {1}, collected by {2}.\nBoxes collected: {3}\nThank you!\n{4}',
+hPlan:['Step','Box No.','Client','Code','Contents','Length cm','Width cm','Height cm','Weight kg','From back cm','From left cm','From floor cm','Rotated','Fragile','Not stackable'],
+hBoxes:['Client','Code','Length','Width','Height','Weight','Quantity','Contents','Fragile','Stackable','This side up','Price','Value'],
+hConti:['Client','Boxes','Total','Paid','Balance due','Status','Invoice'],hCosti:['Item','Amount','Date','Paid'],hPay:['Client','Date','Amount','Method','Notes'],shConti:'Accounts',shCosti:'Costs',shPay:'Payments'});
+Object.assign(D.zh,{tConti:'账目',nOf:'第 {0}/{1} 件',
+fPr:'每件运费（{0}）',fPrPh:'自动：{0}',fVal:'每件货值（{0}）',thPr:'运费',auto:'自动',
+sCur:'币种',sTarM3:'每立方米运价',sTarKg:'每公斤运价',tarNote:'包裹未填运费时，按立方米和公斤运价中较高者计算。',
+billed:'应收运费',cashed:'已收款',due:'待收款',costsTot:'成本',costsSub:'已付 {0} · 待付 {1}',margin:'利润',marginSub:'应收 − 成本',cash:'现金',cashSub:'已收 − 已付成本',
+payT:'客户付款',stPaid:'已付清',stPartPay:'部分付款',stUnpaid:'未付款',totC:'合计',paidC:'已付',resC:'待付',addPay:'登记付款',invoice:'发票',
+payDlg:'付款 · {0}',amount:'金额',date:'日期',method:'方式',mCash:'现金',mBank:'银行转账',mOther:'其他',payDone:'付款已登记',delPayQ:'删除此付款？',noPay:'没有付款记录。',
+costsT:'货运成本',costVoce:'成本项目',costPh:'例如：集装箱海运费、清关、卡车',costPaidChk:'已支付',addCost:'添加成本',noCost:'没有成本记录。',markPaid:'标记已付',markUnpaid:'标记待付',costDue:'待付',
+coT:'公司信息',coNome:'公司名称',coGer:'负责人',coAddr:'地址',coTel:'电话',coEm:'邮箱',coWeb:'网站',coSaved:'公司信息已保存',
+goodsVal:'货值',sender:'发货人',
+invT:'发票 第 {0} 号',invDate:'日期',invTo:'客户',invObj:'货物运输 – 货运“{0}” – {1}',invQ:'件数',invDesc:'品名',invUnit:'单价',invAmt:'金额',invTotal:'合计',invPaid:'已付',invDue:'待付',invDl:'下载打印',invWa:'通过 WhatsApp 发送',invDone:'发票已下载：打开后打印',
+mInv:'{0} 您好，\n发票第 {1} 号，日期 {2}\n货运“{3}”运费：{4}\n已付：{5}\n待付：{6}\n\n{7}',mDue:'待付运费：{0}\n',
+mArr:'{0} 您好，\n您的货物已到达 {1}（货运“{2}”）。\n件数：{3}\n{4}\n\n{6}欢迎前来提货，请告知您来的时间。\n{5}',
+mRec:'{0} 您好，\n我们确认您的货物已于 {1} 由 {2} 提取。\n已提包裹：{3}\n谢谢！\n{4}',
+hPlan:['步骤','包裹号','客户','编号','内容','长 厘米','宽 厘米','高 厘米','重量 公斤','距箱底 厘米','距左侧 厘米','离地 厘米','已旋转','易碎','不可堆叠'],
+hBoxes:['客户','编号','长','宽','高','重量','数量','内容','易碎','可堆叠','朝上','运费','货值'],
+hConti:['客户','件数','合计','已付','待付','状态','发票'],hCosti:['项目','金额','日期','已付'],hPay:['客户','日期','金额','方式','备注'],shConti:'账目',shCosti:'成本',shPay:'付款'});
+Object.assign(D.it,{roleOwner:'Proprietario',roleStaff:'Dipendente',photos:'Foto',prodInv:'Fatture dei prodotti',mediaT:'Foto e fatture · {0}',noUpload:'Il caricamento di file non è disponibile qui.',noPhotos:'Nessuna foto.',noInv:'Nessuna fattura.',addPhotos:'Aggiungi foto',addInv:'Aggiungi fatture (foto o PDF)',uploading:'Caricamento {0} di {1}…',upErr:'Caricamento non riuscito',ownerOnly:'solo proprietario',delFileQ:'Eliminare il file?',
+cCoT:"Dati dell'impresa del cliente",cImp:'Nome impresa / ragione sociale',cIfu:'IFU / N° fiscale',cAddr:'Indirizzo sede',hCliCo:['Impresa','RCCM','IFU','Indirizzo']});
+Object.assign(D.fr,{roleOwner:'Propriétaire',roleStaff:'Employé',photos:'Photos',prodInv:'Factures des produits',mediaT:'Photos et factures · {0}',noUpload:'Le chargement de fichiers n’est pas disponible ici.',noPhotos:'Aucune photo.',noInv:'Aucune facture.',addPhotos:'Ajouter des photos',addInv:'Ajouter des factures (photo ou PDF)',uploading:'Chargement {0} sur {1}…',upErr:'Échec du chargement',ownerOnly:'propriétaire seulement',delFileQ:'Supprimer le fichier ?',
+cCoT:'Entreprise du client',cImp:'Nom de l’entreprise / raison sociale',cIfu:'IFU / N° fiscal',cAddr:'Adresse du siège',hCliCo:['Entreprise','RCCM','IFU','Adresse']});
+Object.assign(D.en,{roleOwner:'Owner',roleStaff:'Employee',photos:'Photos',prodInv:'Product invoices',mediaT:'Photos and invoices · {0}',noUpload:'File upload is not available here.',noPhotos:'No photos.',noInv:'No invoices.',addPhotos:'Add photos',addInv:'Add invoices (photo or PDF)',uploading:'Uploading {0} of {1}…',upErr:'Upload failed',ownerOnly:'owner only',delFileQ:'Delete the file?',
+cCoT:'Client company details',cImp:'Company name',cIfu:'Tax ID (IFU)',cAddr:'Registered address',hCliCo:['Company','RCCM','Tax ID','Address']});
+Object.assign(D.zh,{roleOwner:'老板',roleStaff:'员工',photos:'照片',prodInv:'商品发票',mediaT:'照片和发票 · {0}',noUpload:'此处无法上传文件。',noPhotos:'没有照片。',noInv:'没有发票。',addPhotos:'添加照片',addInv:'添加发票（照片或 PDF）',uploading:'正在上传 {0}/{1}…',upErr:'上传失败',ownerOnly:'仅老板可见',delFileQ:'删除此文件？',
+cCoT:'客户公司信息',cImp:'公司名称',cIfu:'税号 (IFU)',cAddr:'公司地址',hCliCo:['公司','RCCM','税号','地址']});
+Object.assign(D.it,{alT:'Allerte',noAl:'Nessuna allerta: tutto in regola.',alN:'{0} allerte da controllare',
+aDelay:'Container in ritardo di {0} giorni',aEtaSub:'Arrivo previsto il {0}',aSoon:'Arrivo previsto tra {0} giorni',aToday:'Arrivo previsto oggi',
+aNotif:'Cliente non ancora avvisato dell’arrivo',aPick:'Merce non ritirata da {0} giorni',aPickSub:'{0} colli in attesa',aPay:'Pagamento non ricevuto · {0} da pagare',aPaySub:'Scaduto da {0} giorni',aPayToday:'Scade oggi',
+lastRem:'Ultimo sollecito: {0}',sendRem:'Invia sollecito WhatsApp',updEta:'Aggiorna data di arrivo',markArr:'Segna container arrivato',newEta:'Nuova data di arrivo prevista',notifyDelay:'Avvisa i clienti del ritardo',etaSaved:'Data aggiornata',arrSaved:'Container segnato come arrivato',
+sDates:'Date e allerte',sEtd:'Data di partenza',sEta:'Arrivo previsto',sArr:'Arrivato il',sPickDays:'Giorni per il ritiro prima dell’allerta',sPayDue:'Scadenza pagamenti',payDueNote:'Se vuota, i pagamenti scadono all’arrivo del container.',
+stPrep:'In preparazione',stTransit:'In viaggio',stArr:'Arrivato',remNote:'Le allerte si aggiornano ogni volta che apri l’app.',
+mPayRem:'Buongiorno {0},\ngentile promemoria: resta da pagare {1} per il trasporto dei suoi colli (spedizione "{2}", fattura N° {3}).\nLa ringraziamo se può regolare al più presto.\n{4}',
+mPickRem:'Buongiorno {0},\ni suoi {1} colli sono arrivati a {2} dal {3} e la stanno aspettando.\nLa preghiamo di venire a ritirarli al più presto.\n{4}',
+mDelay:'Buongiorno {0},\nla informiamo che il container della spedizione "{1}" è in ritardo.\nNuova data di arrivo prevista: {2}.\nLa avviseremo appena arriva.\n{3}'});
+Object.assign(D.fr,{alT:'Alertes',noAl:'Aucune alerte : tout est en ordre.',alN:'{0} alertes à vérifier',
+aDelay:'Conteneur en retard de {0} jours',aEtaSub:'Arrivée prévue le {0}',aSoon:'Arrivée prévue dans {0} jours',aToday:'Arrivée prévue aujourd’hui',
+aNotif:'Client pas encore prévenu de l’arrivée',aPick:'Marchandise non retirée depuis {0} jours',aPickSub:'{0} colis en attente',aPay:'Paiement non reçu · {0} à payer',aPaySub:'En retard de {0} jours',aPayToday:'Échéance aujourd’hui',
+lastRem:'Dernière relance : {0}',sendRem:'Envoyer une relance WhatsApp',updEta:'Mettre à jour la date d’arrivée',markArr:'Marquer le conteneur arrivé',newEta:'Nouvelle date d’arrivée prévue',notifyDelay:'Prévenir les clients du retard',etaSaved:'Date mise à jour',arrSaved:'Conteneur marqué comme arrivé',
+sDates:'Dates et alertes',sEtd:'Date de départ',sEta:'Arrivée prévue',sArr:'Arrivé le',sPickDays:'Jours pour le retrait avant alerte',sPayDue:'Échéance des paiements',payDueNote:'Si vide, les paiements sont dus à l’arrivée du conteneur.',
+stPrep:'En préparation',stTransit:'En route',stArr:'Arrivé',remNote:'Les alertes se mettent à jour à chaque ouverture de l’application.',
+mPayRem:'Bonjour {0},\npetit rappel : il reste {1} à payer pour le transport de vos colis (envoi « {2} », facture N° {3}).\nMerci de régler dès que possible.\n{4}',
+mPickRem:'Bonjour {0},\nvos {1} colis sont arrivés à {2} depuis le {3} et vous attendent.\nMerci de venir les récupérer rapidement.\n{4}',
+mDelay:'Bonjour {0},\nnous vous informons que le conteneur de l’envoi « {1} » a du retard.\nNouvelle date d’arrivée prévue : {2}.\nNous vous préviendrons dès son arrivée.\n{3}'});
+Object.assign(D.en,{alT:'Alerts',noAl:'No alerts: everything is in order.',alN:'{0} alerts to check',
+aDelay:'Container {0} days late',aEtaSub:'Expected arrival {0}',aSoon:'Arriving in {0} days',aToday:'Expected to arrive today',
+aNotif:'Client not yet notified of arrival',aPick:'Goods not collected for {0} days',aPickSub:'{0} boxes waiting',aPay:'Payment not received · {0} due',aPaySub:'{0} days overdue',aPayToday:'Due today',
+lastRem:'Last reminder: {0}',sendRem:'Send WhatsApp reminder',updEta:'Update arrival date',markArr:'Mark container arrived',newEta:'New expected arrival date',notifyDelay:'Notify clients of the delay',etaSaved:'Date updated',arrSaved:'Container marked as arrived',
+sDates:'Dates and alerts',sEtd:'Departure date',sEta:'Expected arrival',sArr:'Arrived on',sPickDays:'Days to collect before alert',sPayDue:'Payment due date',payDueNote:'If empty, payments are due when the container arrives.',
+stPrep:'Preparing',stTransit:'In transit',stArr:'Arrived',remNote:'Alerts update every time you open the app.',
+mPayRem:'Hello {0},\nfriendly reminder: {1} is still due for shipping your boxes (shipment "{2}", invoice No. {3}).\nPlease settle as soon as possible.\n{4}',
+mPickRem:'Hello {0},\nyour {1} boxes arrived in {2} on {3} and are waiting for you.\nPlease come and collect them soon.\n{4}',
+mDelay:'Hello {0},\nthe container for shipment "{1}" is delayed.\nNew expected arrival date: {2}.\nWe will let you know as soon as it arrives.\n{3}'});
+Object.assign(D.zh,{alT:'提醒',noAl:'没有提醒：一切正常。',alN:'{0} 条提醒待处理',
+aDelay:'集装箱延误 {0} 天',aEtaSub:'预计到达 {0}',aSoon:'预计 {0} 天后到达',aToday:'预计今天到达',
+aNotif:'尚未通知客户到货',aPick:'货物已 {0} 天未提',aPickSub:'{0} 件待提',aPay:'未收到付款 · 待付 {0}',aPaySub:'已逾期 {0} 天',aPayToday:'今天到期',
+lastRem:'上次催促：{0}',sendRem:'发送 WhatsApp 催促',updEta:'更新到达日期',markArr:'标记集装箱已到达',newEta:'新的预计到达日期',notifyDelay:'通知客户延误',etaSaved:'日期已更新',arrSaved:'集装箱已标记为到达',
+sDates:'日期和提醒',sEtd:'出发日期',sEta:'预计到达',sArr:'实际到达',sPickDays:'提货提醒天数',sPayDue:'付款截止日期',payDueNote:'如不填写，付款在集装箱到达时到期。',
+stPrep:'准备中',stTransit:'运输中',stArr:'已到达',remNote:'每次打开应用时提醒会自动更新。',
+mPayRem:'{0} 您好，\n温馨提醒：您的包裹运费还有 {1} 未付（货运“{2}”，发票第 {3} 号）。\n请尽快付款，谢谢。\n{4}',
+mPickRem:'{0} 您好，\n您的 {1} 件包裹已于 {3} 到达 {2}，正在等您提取。\n请尽快前来提货。\n{4}',
+mDelay:'{0} 您好，\n货运“{1}”的集装箱延误。\n新的预计到达日期：{2}。\n到货后我们会立即通知您。\n{3}'});
+const devLang=()=>{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){const k=String(l).slice(0,2).toLowerCase();if(D[k])return k}return'en'};
+Object.assign(D.it,{takePhoto:'Scatta foto',fromGallery:'Dalla galleria'});Object.assign(D.fr,{takePhoto:'Prendre une photo',fromGallery:'Depuis la galerie'});Object.assign(D.en,{takePhoto:'Take photo',fromGallery:'From gallery'});Object.assign(D.zh,{takePhoto:'拍照',fromGallery:'从相册选择'});
+Object.assign(D.it,{signIn:'Accedi',signUp:'Crea account',forgot:'Password dimenticata?',logout:'Esci',pwShort:'La password deve avere almeno 6 caratteri.',
+verifyMsg:'Ti abbiamo inviato un’email a {0}. Apri il link per verificare l’indirizzo, poi torna qui.',verifyOk:'Ho verificato, continua',verifyRe:'Invia di nuovo l’email',verifySent:'Email inviata.',
+notTeam:'Il tuo account ({0}) non è ancora abilitato. Chiedi al proprietario di aggiungere la tua email tra i dipendenti.',resetSent:'Ti abbiamo inviato un’email per cambiare la password.',authErr:'Accesso non riuscito: controlla email e password.',
+teamT:'Dipendenti',teamTxt:'Solo queste email possono usare l’app (senza vedere i conti). Ogni dipendente crea il suo account con la stessa email.',teamPh:'email@esempio.com',teamAdd:'Aggiungi',noTeam:'Nessun dipendente.',
+portalLink:'Link cliente',portalT:'Link per {0}',portalTxt:'Con questo link il cliente vede solo i suoi colli, lo stato del container e quanto resta da pagare.',portalCopy:'Copia link',portalWa:'Invia su WhatsApp',portalCopied:'Link copiato',
+mPortal:'Buongiorno {0},\necco il link per seguire i suoi colli (spedizione "{1}"):\n{2}\n\n{3}',localMode:'Modalità locale: Firebase non è ancora configurato, i dati restano su questo dispositivo.',tooBig:'File troppo grande (max 700 KB).'});
+Object.assign(D.fr,{signIn:'Se connecter',signUp:'Créer un compte',forgot:'Mot de passe oublié ?',logout:'Déconnexion',pwShort:'Le mot de passe doit contenir au moins 6 caractères.',
+verifyMsg:'Nous avons envoyé un e-mail à {0}. Ouvrez le lien pour vérifier l’adresse, puis revenez ici.',verifyOk:'J’ai vérifié, continuer',verifyRe:'Renvoyer l’e-mail',verifySent:'E-mail envoyé.',
+notTeam:'Votre compte ({0}) n’est pas encore activé. Demandez au propriétaire d’ajouter votre e-mail aux employés.',resetSent:'Nous vous avons envoyé un e-mail pour changer le mot de passe.',authErr:'Connexion impossible : vérifiez l’e-mail et le mot de passe.',
+teamT:'Employés',teamTxt:'Seules ces adresses peuvent utiliser l’application (sans voir les comptes). Chaque employé crée son compte avec la même adresse.',teamPh:'email@exemple.com',teamAdd:'Ajouter',noTeam:'Aucun employé.',
+portalLink:'Lien client',portalT:'Lien pour {0}',portalTxt:'Avec ce lien, le client voit uniquement ses colis, l’état du conteneur et le reste à payer.',portalCopy:'Copier le lien',portalWa:'Envoyer sur WhatsApp',portalCopied:'Lien copié',
+mPortal:'Bonjour {0},\nvoici le lien pour suivre vos colis (envoi « {1} ») :\n{2}\n\n{3}',localMode:'Mode local : Firebase n’est pas encore configuré, les données restent sur cet appareil.',tooBig:'Fichier trop volumineux (max 700 Ko).'});
+Object.assign(D.en,{signIn:'Sign in',signUp:'Create account',forgot:'Forgot password?',logout:'Sign out',pwShort:'Password must be at least 6 characters.',
+verifyMsg:'We sent an email to {0}. Open the link to verify the address, then come back here.',verifyOk:'I have verified, continue',verifyRe:'Send the email again',verifySent:'Email sent.',
+notTeam:'Your account ({0}) is not enabled yet. Ask the owner to add your email to the employees.',resetSent:'We sent you an email to change your password.',authErr:'Sign-in failed: check email and password.',
+teamT:'Employees',teamTxt:'Only these emails can use the app (without seeing the accounts). Each employee creates an account with the same email.',teamPh:'email@example.com',teamAdd:'Add',noTeam:'No employees.',
+portalLink:'Client link',portalT:'Link for {0}',portalTxt:'With this link the client sees only their boxes, the container status and the balance due.',portalCopy:'Copy link',portalWa:'Send on WhatsApp',portalCopied:'Link copied',
+mPortal:'Hello {0},\nhere is the link to follow your boxes (shipment "{1}"):\n{2}\n\n{3}',localMode:'Local mode: Firebase is not configured yet, data stays on this device.',tooBig:'File too large (max 700 KB).'});
+Object.assign(D.zh,{signIn:'登录',signUp:'注册账号',forgot:'忘记密码？',logout:'退出',pwShort:'密码至少需要 6 个字符。',
+verifyMsg:'我们已向 {0} 发送邮件。请打开链接验证邮箱，然后返回这里。',verifyOk:'我已验证，继续',verifyRe:'重新发送邮件',verifySent:'邮件已发送。',
+notTeam:'您的账号（{0}）尚未开通。请让老板把您的邮箱加入员工名单。',resetSent:'我们已发送修改密码的邮件。',authErr:'登录失败：请检查邮箱和密码。',
+teamT:'员工',teamTxt:'只有这些邮箱可以使用应用（看不到账目）。每位员工用同一邮箱注册账号。',teamPh:'email@example.com',teamAdd:'添加',noTeam:'没有员工。',
+portalLink:'客户链接',portalT:'{0} 的链接',portalTxt:'客户通过此链接只能看到自己的包裹、集装箱状态和待付金额。',portalCopy:'复制链接',portalWa:'通过 WhatsApp 发送',portalCopied:'链接已复制',
+mPortal:'{0} 您好，\n这是查看您包裹的链接（货运“{1}”）：\n{2}\n\n{3}',localMode:'本地模式：尚未配置 Firebase，数据只保存在此设备上。',tooBig:'文件太大（最大 700 KB）。'});
+let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
+if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
+let UI=LMODE==='auto'?devLang():LMODE;
+addEventListener('languagechange',()=>{if(LMODE==='auto'){UI=devLang();for(const k in PLANS)delete PLANS[k];render()}});
+const tr=(L,k,...a)=>{let s=(D[L]&&D[L][k])??D.it[k]??k;return typeof s==='string'?s.replace(/\{(\d)\}/g,(m,i)=>a[i]??''):s};
+const t=(k,...a)=>tr(UI,k,...a);
+
+/* ================= COSTANTI ================= */
+const CONT={'20':{n:"20' Standard",L:589,W:235,H:239,kg:28200},'40':{n:"40' Standard",L:1203,W:235,H:239,kg:26700},'40HC':{n:"40' High Cube",L:1203,W:235,H:269,kg:26500},'45HC':{n:"45' High Cube",L:1355,W:235,H:269,kg:27700},'C':{}};
+const COLS=['#0a4fa6','#e4002b','#0f9d58','#f59e0b','#7c3aed','#0891b2','#db2777','#65a30d','#ea580c','#475569','#9333ea','#0d9488'];
+const LS='b2a-carico-v1',E=0.01;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
+const fmt=(n,d=0)=>Number(n).toLocaleString(LOC[UI],{maximumFractionDigits:d,minimumFractionDigits:d});
+const dtL=(L,x)=>x?new Date(x).toLocaleString(LOC[L],{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const dt=x=>dtL(UI,x);
+const CURS={XOF:'FCFA',EUR:'€',USD:'$',CNY:'¥'};
+const fmtML=(L,v,c='XOF')=>{v=Math.round((+v||0)*100)/100;if(c==='XOF')return Math.round(v).toLocaleString(LOC[L])+' FCFA';try{return new Intl.NumberFormat(LOC[L],{style:'currency',currency:c}).format(v)}catch(e){return v+' '+c}};
+const money=(v,sh)=>fmtML(UI,v,sh?.cur||'XOF');
+const METH=[['cash','mCash'],['om','Orange Money'],['moov','Moov Money'],['wave','Wave'],['bank','mBank'],['other','mOther']];
+const methName=(k,L=UI)=>{const m=METH.find(x=>x[0]===k);return m?(D.it[m[1]]?tr(L,m[1]):m[1]):k||''};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dDay=(L,s)=>{if(!s)return'';const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(LOC[L])};
+
+/* ================= ESEMPIO ================= */
+const dAdd=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function sample(){
+  const c=[
+    {id:'k1',nome:'Ouédraogo Commerce',tel:'+226 70 00 00 01',wa:'+226 70 00 00 01',email:'',citta:'Ouagadougou, Zone 1',imp:'Ouédraogo Commerce SARL',addr:'Zone 1, Ouagadougou'},
+    {id:'k2',nome:'Kaboré Import',tel:'+226 76 00 00 02',wa:'+226 76 00 00 02',email:'',citta:'Ouagadougou, Gounghin'},
+    {id:'k3',nome:'Sawadogo Électro',tel:'+226 78 00 00 03',wa:'+226 78 00 00 03',email:'',citta:'Ouagadougou, Tampouy'},
+    {id:'k4',nome:'Traoré Textiles',tel:'+226 71 00 00 04',wa:'+226 71 00 00 04',email:'',citta:'Bobo-Dioulasso'}];
+  const b=(cli,cod,l,w,h,kg,q,cont,fr=false,ns=false,up=false)=>({id:uid(),cli,cod,l,w,h,kg,q,cont,fr,ns,up});
+  return {id:'esempio',nome:'Yiwu → Ouagadougou',dest:'Ouagadougou',cont:'40HC',custom:{L:1203,W:235,H:269,kg:26500},lang:'fr',upd:0,sample:true,clients:c,
+    boxes:[b('k3','SE-01',120,80,90,320,6,'Panneaux solaires 450W x 10'),b('k3','SE-02',60,50,45,85,10,'Batteries gel 12V 100Ah x 2'),b('k3','SE-03',50,40,30,12,12,'Onduleur 3kW x 1 ; câbles',true),
+      b('k2','KI-01',100,60,60,140,8,'Moteurs électriques x 4'),b('k2','KI-02',80,60,50,60,14,'Outillage quincaillerie assorti'),b('k2','KI-03',60,40,40,18,20,'Assiettes et verres',true,true,true),
+      b('k1','OC-01',70,50,50,45,16,'Casseroles inox x 12'),b('k1','OC-02',60,45,40,25,24,'Chaussures x 30 paires'),b('k1','OC-03',55,40,35,15,18,'Sacs x 25'),b('k1','OC-04',80,60,60,30,10,'Ventilateurs x 6',false,false,true),
+      b('k4','TT-01',90,60,50,55,20,'Tissus wax x 40 pièces'),b('k4','TT-02',70,50,45,28,22,'Vêtements mixtes x 80'),b('k4','TT-03',60,40,40,14,16,'Fils et accessoires couture')],
+    ric:{k1:{avv:Date.now()-3600e3*20}},etd:dAdd(-38),eta:dAdd(-2),arr:'',pickDays:5,payDue:dAdd(-4),cur:'XOF',tarM3:150000,tarKg:0,
+    costs:[{id:'c1',voce:'Fret conteneur 40HC Ningbo → Lomé',imp:4200000,data:today(),pag:true},{id:'c2',voce:'Douane et transit',imp:2800000,data:today(),pag:false},{id:'c3',voce:'Camion Lomé → Ouagadougou',imp:1300000,data:today(),pag:false}],
+    pay:{k1:[{id:'p1',imp:1000000,data:today(),met:'om',note:''}],k3:[{id:'p2',imp:1088100,data:today(),met:'cash',note:''}]},inv:{}};
+}
+
+/* ================= STATO ================= */
+let S={list:[],cur:null};
+let TAB='carico',STEP=null,FLIP=false,EDITBOX=null,EDITCLI=null;
+const PLANS={};
+try{const raw=localStorage.getItem(LS);if(raw)S=JSON.parse(raw)}catch(e){}
+if(!S.list||!S.list.length)S={list:[sample()],cur:'esempio'};
+S.fin=S.fin||{};
+var OWNER=true;
+S.list=S.list.map(s=>{if(s.sample){delete S.fin[s.id];return sample()}return s});
+/* dati economici separati: visibili solo al proprietario */
+const FINK=['cur','tarM3','tarKg','pay','costs','inv','payDue','remPay'];
+function splitFin(s){
+  const f=S.fin[s.id]||(S.fin[s.id]={cur:'XOF',tarM3:0,tarKg:0,prices:{},pay:{},costs:[],inv:{},upd:0});
+  for(const k of FINK)if(k in s){if(s[k]!=null&&OWNER&&!f.upd)f[k]=s[k];delete s[k]}
+  f.prices=f.prices||{};
+  for(const b of s.boxes||[]){if('pr' in b||'val' in b){if(OWNER&&!f.upd)f.prices[b.id]={...(f.prices[b.id]||{}),pr:num(b.pr),val:num(b.val)};delete b.pr;delete b.val}}
+  if(s.sample)f.sample=true;
+}
+S.list.forEach(splitFin);
+const F=sh=>S.fin[sh.id]||(S.fin[sh.id]={cur:'XOF',tarM3:0,tarKg:0,prices:{},pay:{},costs:[],inv:{},upd:0});
+const PR=(sh,b)=>{const f=F(sh);f.prices=f.prices||{};return f.prices[b.id]||(f.prices[b.id]={pr:0,val:0,fat:[]})};
+if(!S.list.find(s=>s.id===S.cur))S.cur=S.list[0].id;
+const cur=()=>S.list.find(s=>s.id===S.cur);
+const dims=sh=>sh.cont==='C'?{n:t('custom'),L:num(sh.custom.L),W:num(sh.custom.W),H:num(sh.custom.H),kg:num(sh.custom.kg)}:CONT[sh.cont];
+const cliOf=(sh,id)=>sh.clients.find(c=>c.id===id);
+const colOf=(sh,id)=>{const i=sh.clients.findIndex(c=>c.id===id);return i<0?'#888':COLS[i%COLS.length]};
+const ML=sh=>D[sh.lang]?sh.lang:'fr';
+/* impresa */
+const CO0={nome:'B2A-HIGH-TECHNOLOGY-AUTOMATION',ger:'Bayere Abdoul Aziz',addr:'01 BP 2132 Ouaga 01 · Ouagadougou, Kadiogo, Burkina Faso',tel:'+226 70 71 42 79',em:'Azizyou2005@yahoo.fr',web:'',rccm:'BF-OUA-01-2024-B13-13308',ifu:'00246707V',duns:'850426983',n:0,upd:0};
+if(!S.co)S.co={...CO0};
+const CO=()=>S.co;
+const sign=()=>[CO().nome,CO().tel].filter(Boolean).join(' · ');
+/* numerazione progressiva per cliente: 1…n */
+function nums(sh){const st={},tot={};for(const b of sh.boxes){const q=Math.max(1,Math.round(num(b.q)));st[b.id]=(tot[b.cli]||0)+1;tot[b.cli]=(tot[b.cli]||0)+q}return{st,tot}}
+const rng=(a,b)=>a===b?String(a):a+'–'+b;
+/* prezzi e conti */
+const autoPr=(sh,b)=>Math.round(Math.max(num(b.l)*num(b.w)*num(b.h)/1e6*num(F(sh).tarM3),num(b.kg)*num(F(sh).tarKg)));
+const priceOf=(sh,b)=>num(PR(sh,b).pr)>0?num(PR(sh,b).pr):autoPr(sh,b);
+const cliTot=(sh,id)=>sh.boxes.filter(b=>b.cli===id).reduce((a,b)=>a+num(b.q)*priceOf(sh,b),0);
+const cliPaid=(sh,id)=>(F(sh).pay?.[id]||[]).reduce((a,p)=>a+num(p.imp),0);
+const payState=(sh,id)=>{const tt=cliTot(sh,id),p=cliPaid(sh,id);return tt>0&&p>=tt-0.5?'stPaid':p>0?'stPartPay':'stUnpaid'};
+/* date e allerte */
+const pD=s=>{if(!s)return null;const [y,m,d]=String(s).split('-').map(Number);return y?new Date(y,m-1,d):null};
+const d0=x=>{const d=new Date(x);d.setHours(0,0,0,0);return d};
+const days=(a,b)=>Math.round((d0(b)-d0(a))/864e5);
+const shipState=sh=>sh.arr?'stArr':sh.etd&&days(pD(sh.etd),Date.now())>=0?'stTransit':'stPrep';
+function alertsOf(sh){
+  const A=[],now=Date.now(),cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id));
+  const L=UI;
+  if(!sh.arr&&sh.eta){const late=days(pD(sh.eta),now);
+    if(late>0)A.push({lv:3,k:'delay',sh,title:t('aDelay',late),sub:t('aEtaSub',dDay(L,sh.eta))});
+    else if(late>=-3)A.push({lv:1,k:'soon',sh,title:late===0?t('aToday'):t('aSoon',-late),sub:t('aEtaSub',dDay(L,sh.eta))})}
+  if(sh.arr){const pg=num(sh.pickDays)||5;
+    for(const c of cl){const r=sh.ric?.[c.id]||{};if(r.ok)continue;
+      if(!r.avv){A.push({lv:2,k:'notif',sh,c,title:t('aNotif'),sub:c.nome});continue}
+      const since=days(pD(sh.arr),now);
+      if(since>=pg){const q=sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);
+        A.push({lv:2,k:'pick',sh,c,title:t('aPick',since),sub:c.nome+' · '+t('aPickSub',q),rem:(sh.remP||{})[c.id]})}}}
+  if(OWNER){const due=F(sh).payDue||sh.arr;
+    if(due)for(const c of cl){const res=cliTot(sh,c.id)-cliPaid(sh,c.id);if(res<=0.5)continue;const late=days(pD(due),now);if(late<0)continue;
+      A.push({lv:late>0?3:2,k:'pay',sh,c,title:t('aPay',money(res,sh)),sub:c.nome+' · '+(late>0?t('aPaySub',late):t('aPayToday')),rem:(F(sh).remPay||{})[c.id]})}}
+  return A;
+}
+const allAlerts=()=>S.list.filter(s=>!s.sample||S.list.length===1).flatMap(alertsOf).sort((a,b)=>b.lv-a.lv);
+
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+let db=null;const pend={},busy={};
+const pendF={},busyF={};
+function save(sh,replan=true){
+  sh.upd=Date.now();delete sh.sample;if(replan)delete PLANS[sh.id];
+  if(OWNER){const f=F(sh);f.upd=Date.now();delete f.sample}
+  saveLocal();
+  if(db){clearTimeout(pend[sh.id]);pend[sh.id]=setTimeout(()=>writeRemote(sh),700);
+    if(OWNER&&S.fin[sh.id]){clearTimeout(pendF[sh.id]);pendF[sh.id]=setTimeout(()=>writeFin(sh.id),700)}
+    if(sh.clients.some(c=>c.tok))writePortals(sh)}
+}
+async function writeFin(id){
+  if(busyF[id]){pendF[id]=setTimeout(()=>writeFin(id),500);return}
+  busyF[id]=1;try{await db.doc('sc_conti/'+id).set(JSON.parse(JSON.stringify({...S.fin[id],id})))}catch(e){}busyF[id]=0;
+}
+let coT=null;
+function saveCo(){saveLocal();if(db&&OWNER){clearTimeout(coT);coT=setTimeout(()=>db.doc('sc_config/impresa').set(JSON.parse(JSON.stringify(S.co))).catch(()=>{}),700)}}
+async function writeRemote(sh){
+  if(busy[sh.id]){pend[sh.id]=setTimeout(()=>writeRemote(sh),500);return}
+  busy[sh.id]=1;try{await db.doc('sc_spedizioni/'+sh.id).set(JSON.parse(JSON.stringify(sh)))}catch(e){}busy[sh.id]=0;
+}
+
+/* ================= ALGORITMO DI CARICO ================= */
+function orients(it){
+  const {l,w,h}=it,a=[[l,w,h],[w,l,h]];
+  if(!it.up)a.push([l,h,w],[h,l,w],[w,h,l],[h,w,l]);
+  const seen=new Set();return a.filter(o=>{const k=o.join();if(seen.has(k))return false;seen.add(k);return true}).sort((p,q)=>p[2]-q[2]||q[0]-p[0]);
+}
+function pack(sh){
+  const C=dims(sh),items=[],NU=nums(sh);
+  for(const b of sh.boxes){const q=Math.max(1,Math.round(num(b.q)));for(let i=1;i<=q;i++){const nr=NU.st[b.id]+i-1,tt=NU.tot[b.cli];items.push({b,key:b.id+'#'+i,nr,tt,cod:t('nOf',nr,tt),l:num(b.l),w:num(b.w),h:num(b.h),kg:num(b.kg),fr:!!b.fr,ns:!!b.ns,up:!!b.up,cli:b.cli})}}
+  // più pesanti prima (vanno sotto), fragili e non sovrapponibili per ultimi (sopra)
+  items.sort((a,b)=>(+(a.fr||a.ns))-(+(b.fr||b.ns))||b.kg-a.kg||(b.l*b.w*b.h)-(a.l*a.w*a.h));
+  const P=[],U=[];let pts=[[0,0,0]],kg=0,vol=0;
+  for(const it of items){
+    if(!(it.l>0&&it.w>0&&it.h>0)){U.push({it,why:'wMis'});continue}
+    if(kg+it.kg>C.kg){U.push({it,why:'wKg'});continue}
+    const os=orients(it);
+    if(!os.some(o=>o[0]<=C.L+E&&o[1]<=C.W+E&&o[2]<=C.H+E)){U.push({it,why:'wBig'});continue}
+    pts.sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1]-b[1]);
+    let done=null;
+    for(const p of pts){for(const o of os){const r=tryAt(p,o,it,P,C);if(r){done=r;break}}if(done)break}
+    if(!done){U.push({it,why:'wSpace'});continue}
+    P.push(done);kg+=it.kg;vol+=done.dx*done.dy*done.dz;
+    const {x,y,z,dx,dy,dz}=done;
+    pts.push([x+dx,y,z],[x,y+dy,z],[x,y,z+dz]);
+    pts=pts.filter(p=>p[0]<C.L-E&&p[1]<C.W-E&&p[2]<C.H-E&&!P.some(q=>p[0]>=q.x-E&&p[0]<q.x+q.dx-E&&p[1]>=q.y-E&&p[1]<q.y+q.dy-E&&p[2]>=q.z-E&&p[2]<q.z+q.dz-E));
+    const k=new Set();pts=pts.filter(p=>{const s=p.map(v=>Math.round(v*10)).join();if(k.has(s))return false;k.add(s);return true});
+  }
+  // sequenza: dal fondo verso la porta, i supporti sempre prima
+  const seq=[],ok=new Set(),rest=P.map((p,i)=>i);
+  while(rest.length){
+    let bi=-1;
+    for(let j=0;j<rest.length;j++){const p=P[rest[j]];if(!p.sup.every(s=>ok.has(s)))continue;
+      if(bi<0){bi=j;continue}const q=P[rest[bi]];
+      if(p.x<q.x-E||(Math.abs(p.x-q.x)<=E&&(p.z<q.z-E||(Math.abs(p.z-q.z)<=E&&p.y<q.y))))bi=j}
+    if(bi<0)bi=0;const i=rest.splice(bi,1)[0];ok.add(i);seq.push(i);
+  }
+  seq.forEach((i,n)=>P[i].n=n+1);
+  const S2=seq.map(i=>P[i]);
+  const gx=kg?P.reduce((s,p)=>s+p.it.kg*(p.x+p.dx/2),0)/kg:C.L/2,gy=kg?P.reduce((s,p)=>s+p.it.kg*(p.y+p.dy/2),0)/kg:C.W/2;
+  return {C,P:S2,U,kg,vol,gx,gy,tot:items.length};
+}
+function tryAt(p,o,it,P,C){
+  const [x,y,z]=p,[dx,dy,dz]=o;
+  if(x+dx>C.L+E||y+dy>C.W+E||z+dz>C.H+E)return null;
+  for(const q of P)if(x<q.x+q.dx-E&&x+dx>q.x+E&&y<q.y+q.dy-E&&y+dy>q.y+E&&z<q.z+q.dz-E&&z+dz>q.z+E)return null;
+  const sup=[];
+  if(z>E){let area=0;
+    for(let i=0;i<P.length;i++){const q=P[i];if(Math.abs(q.z+q.dz-z)>E)continue;
+      const ox=Math.min(x+dx,q.x+q.dx)-Math.max(x,q.x),oy=Math.min(y+dy,q.y+q.dy)-Math.max(y,q.y);
+      if(ox<=E||oy<=E)continue;
+      if(q.it.fr||q.it.ns||q.it.kg+E<it.kg)return null;
+      area+=ox*oy;sup.push(i)}
+    if(area<0.8*dx*dy)return null}
+  return {it,x,y,z,dx,dy,dz,sup,rot:!(dx===it.l&&dy===it.w&&dz===it.h)};
+}
+const plan=sh=>PLANS[sh.id]||(PLANS[sh.id]=pack(sh));
+
+/* ================= VISTA 3D ================= */
+const isDark=()=>{const th=document.documentElement.dataset.theme;return th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+function shade(hex,f){const n=parseInt(hex.slice(1),16);const m=v=>Math.max(0,Math.min(255,Math.round(f>1?v+(255-v)*(f-1):v*f)));return`rgb(${m(n>>16)},${m(n>>8&255)},${m(n&255)})`}
+function draw(){
+  const cv=$('cv');if(!cv)return;
+  const sh=cur(),pl=plan(sh),C=pl.C,w=cv.clientWidth;if(!w)return;
+  const h=Math.round(Math.max(260,Math.min(520,w*0.62))),dpr=window.devicePixelRatio||1;
+  cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px';
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  const pr=(x,y,z)=>[(x-y)*0.866,(x+y)*0.5-z];
+  const cs=[];for(const x of[0,C.L])for(const y of[0,C.W])for(const z of[0,C.H])cs.push(pr(x,y,z));
+  const mnx=Math.min(...cs.map(p=>p[0])),mxx=Math.max(...cs.map(p=>p[0])),mny=Math.min(...cs.map(p=>p[1])),mxy=Math.max(...cs.map(p=>p[1]));
+  const sc=Math.min((w-30)/(mxx-mnx),(h-40)/(mxy-mny)),ox=(w-(mxx-mnx)*sc)/2-mnx*sc,oy=(h-(mxy-mny)*sc)/2-mny*sc+6;
+  const P=(x,y,z)=>{const q=pr(x,y,z);return[q[0]*sc+ox,q[1]*sc+oy]};
+  const poly=(pts,fill,stroke,lw=1)=>{g.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}};
+  const dk=isDark(),wall=dk?'#18294a':'#d7e4f5',edge=dk?'#5d7bb0':'#0a4fa6';
+  poly([[0,0,0],[C.L,0,0],[C.L,C.W,0],[0,C.W,0]],dk?'#132442':'#c3d5ee',edge);
+  poly([[0,0,0],[C.L,0,0],[C.L,0,C.H],[0,0,C.H]],wall,edge);
+  poly([[0,0,0],[0,C.W,0],[0,C.W,C.H],[0,0,C.H]],wall,edge);
+  g.fillStyle=dk?'#cfe0ff':'#0a4fa6';g.font='700 12px Inter,"PingFang SC",sans-serif';
+  const fp=P(0,C.W/2,C.H+10),dp=P(C.L,C.W,0);
+  g.fillText(FLIP?t('door'):t('back'),fp[0]-18,fp[1]-4);g.fillText(FLIP?t('back'):t('door')+' →',dp[0]-12,dp[1]+16);
+  const n=STEP==null?pl.P.length:STEP;
+  const vis=pl.P.slice(0,n).map(p=>FLIP?{...p,x:C.L-p.x-p.dx,y:C.W-p.y-p.dy}:p);
+  vis.sort((a,b)=>(a.x+a.dx/2+a.y+a.dy/2+a.z+a.dz/2)-(b.x+b.dx/2+b.y+b.dy/2+b.z+b.dz/2));
+  const hi=STEP!=null&&STEP>0?STEP:null;
+  for(const b of vis){
+    const col=colOf(sh,b.it.cli),{x,y,z,dx,dy,dz}=b,on=b.n===hi,st=on?'#000':'rgba(0,0,0,.4)',lw=on?2.2:0.8;
+    poly([[x,y,z+dz],[x+dx,y,z+dz],[x+dx,y+dy,z+dz],[x,y+dy,z+dz]],shade(col,on?1.4:1.2),st,lw);
+    poly([[x+dx,y,z],[x+dx,y+dy,z],[x+dx,y+dy,z+dz],[x+dx,y,z+dz]],shade(col,on?1.1:0.93),st,lw);
+    poly([[x,y+dy,z],[x+dx,y+dy,z],[x+dx,y+dy,z+dz],[x,y+dy,z+dz]],shade(col,on?0.95:0.75),st,lw);
+    if(on){const c=P(x+dx/2,y+dy/2,z+dz);g.fillStyle='#000';g.beginPath();g.arc(c[0],c[1],13,0,7);g.fill();g.fillStyle='#fff';g.font='800 12px Inter,sans-serif';g.textAlign='center';g.fillText(b.n,c[0],c[1]+4);g.textAlign='start'}
+  }
+  g.setLineDash([5,4]);
+  poly([[0,0,C.H],[C.L,0,C.H],[C.L,C.W,C.H],[0,C.W,C.H]],null,edge);
+  g.beginPath();for(const [a,b] of [[[C.L,C.W,0],[C.L,C.W,C.H]],[[C.L,0,0],[C.L,0,C.H]],[[0,C.W,0],[0,C.W,C.H]]]){const p=P(...a),q=P(...b);g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])}g.stroke();
+  g.setLineDash([]);
+}
+
+/* ================= RENDER ================= */
+function chrome(){
+  document.documentElement.lang=UI==='zh'?'zh-CN':UI;
+$('shipEdit').textContent=t('edit');$('shipNew').setAttribute('aria-label',t('newShip'));$('shipNew').title=t('newShip');
+  $('shipSel').setAttribute('aria-label',t('ship'));$('langSel').setAttribute('aria-label',t('lang'));$('langSel').value=LMODE;
+  const tabs={carico:'tCarico',pacchi:'tPacchi',clienti:'tClienti',consegne:'tConsegne',conti:'tConti'};
+  document.querySelectorAll('.bnav [data-t]').forEach(b=>{b.querySelector('span').textContent=t(tabs[b.dataset.t]);b.setAttribute('aria-selected',b.dataset.t===TAB);if(b.dataset.t==='conti')b.hidden=!OWNER});
+  if(TAB==='conti'&&!OWNER)TAB='carico';
+  $('shipSel').innerHTML=S.list.map(s=>`<option value="${esc(s.id)}"${s.id===S.cur?' selected':''}>${esc(s.nome||t('noName'))}</option>`).join('');
+}
+function render(){
+  chrome();
+  const sh=cur();
+  const al=allAlerts(),nA=al.filter(a=>a.lv>1).length;$('alCnt').textContent=nA||'';$('alBtn').setAttribute('aria-label',t('alT'));$('alBtn').title=t('alT');
+  $('main').innerHTML=(nA?`<div class="alband" data-act="alerts" role="button" tabindex="0"><span><b style="color:var(--red)">${t('alN',nA)}</b> · ${esc(al.find(a=>a.lv>1).title)}</span><span aria-hidden="true">›</span></div>`:'')+({carico:vCarico,pacchi:vPacchi,clienti:vClienti,consegne:vConsegne,conti:vConti})[TAB](sh);
+  if(TAB==='carico')requestAnimationFrame(draw);
+  hydrate();
+}
+
+function vCarico(sh){
+  if(!sh.boxes.length)return`<div class="empty"><h2>${t('noBoxes')}</h2><p class="mut">${t('noBoxesTxt')}</p><button class="p" data-go="pacchi">${t('goBoxes')}</button></div>`;
+  const pl=plan(sh),C=pl.C,cvol=C.L*C.W*C.H,vp=pl.vol/cvol*100,wp=pl.kg/C.kg*100;
+  const dxp=(pl.gx-C.L/2)/C.L*100,dyp=(pl.gy-C.W/2)/C.W*100,bal=Math.abs(dxp)<=10&&Math.abs(dyp)<=10;
+  const n=STEP==null?pl.P.length:STEP,cb=n>0?pl.P[n-1]:null;
+  const cli=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id));
+  const sg=v=>(v>=0?'+':'')+fmt(v);
+  const why={};pl.U.forEach(u=>(why[u.why]=why[u.why]||[]).push((cliOf(sh,u.it.cli)?.nome||'')+' '+u.it.cod));
+  return `
+  ${sh.sample?`<p class="note">${t('sampleNote')}</p>`:''}
+  <p class="small" style="margin:0 0 10px"><span class="tag ${sh.arr?'ok':shipState(sh)==='stTransit'?'w':''}">${t(shipState(sh))}</span> ${sh.etd?t('sEtd')+' '+esc(dDay(UI,sh.etd))+' · ':''}${sh.arr?t('sArr')+' '+esc(dDay(UI,sh.arr)):sh.eta?t('aEtaSub',esc(dDay(UI,sh.eta))):''}</p>
+  <div class="stats">
+    <div><strong>${pl.P.length}<small class="mut" style="font-size:.5em"> / ${pl.tot}</small></strong><span>${t('loaded')}</span><div class="bar"><i style="width:${pl.tot?pl.P.length/pl.tot*100:0}%"></i></div></div>
+    <div><strong>${fmt(vp)}%</strong><span>${t('volUsed',fmt(pl.vol/1e6,1),fmt(cvol/1e6,1))}</span><div class="bar"><i style="width:${Math.min(100,vp)}%"></i></div></div>
+    <div><strong>${fmt(pl.kg)} kg</strong><span>${t('weight',fmt(C.kg),fmt(wp))}</span><div class="bar"><i class="${wp>95?'r':''}" style="width:${Math.min(100,wp)}%"></i></div></div>
+    <div><strong style="color:${bal?'var(--ok)':'var(--warn)'}">${bal?t('balOk'):t('balBad')}</strong><span>${t('cog',sg(dxp),sg(dyp))}</span></div>
+  </div>
+  <div class="panel">
+    <div class="chips">${cli.map(c=>`<span style="--c:${colOf(sh,c.id)}">${esc(c.nome)}</span>`).join('')}<span class="mut" style="--c:transparent">${esc(C.n)} · ${C.L}×${C.W}×${C.H} cm</span></div>
+    <canvas id="cv" aria-label="${t('view3d')}"></canvas>
+    <div class="ctl">
+      <button id="stPrev" aria-label="${t('prev')}">◀</button>
+      <input type="range" id="stRange" min="0" max="${pl.P.length}" value="${n}" aria-label="${t('thStep')}">
+      <button id="stNext" aria-label="${t('next')}">▶</button>
+      <span class="step">${t('step',n,pl.P.length)}</span>
+      <button id="flip">${FLIP?t('viewDoor'):t('viewBack')}</button>
+    </div>
+  </div>
+  ${cb?`<div class="now"><b>${t('stepBox',cb.n,esc(cb.it.cod))}</b> <span class="small mut">(${esc(cb.it.b.cod)})</span> · ${esc(cliOf(sh,cb.it.cli)?.nome||'')} · ${fmt(cb.it.kg,1)} kg<br><span class="small">${t('pos',fmt(cb.x),fmt(cb.y),cb.z>E?t('onTop',fmt(cb.z)):t('onFloor'))} · ${cb.rot?'<b>'+t('rotated')+'</b> ':''}${fmt(cb.dx)}×${fmt(cb.dy)}×${fmt(cb.dz)} cm${cb.it.fr?' · <b style="color:var(--red)">'+t('fragile')+'</b>':''}</span><br><span class="small mut">${esc(cb.it.b.cont)}</span>${(cb.it.b.photos||[]).length?`<div class="row" style="margin-top:6px">${cb.it.b.photos.slice(0,4).map(p=>`<img data-fid="p|${esc(p.id)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px">`).join('')}</div>`:''}</div>`:''}
+  ${pl.U.length?`<div class="warnbox"><b>${t('notLoaded',pl.U.length)}</b><br>${Object.entries(why).map(([w,c])=>`${t(w)}: ${esc(c.slice(0,12).join('; '))}${c.length>12?' …':''}`).join('<br>')}</div>`:''}
+  ${!bal?`<div class="warnbox">${t('unbal',Math.abs(dxp)>10?(dxp>0?t('sDoor'):t('sBack')):(dyp>0?t('sRight'):t('sLeft')))}</div>`:''}
+  <h2>${t('seqT')}</h2>
+  <p class="note">${t('seqNote')}</p>
+  <div class="panel"><table class="stack"><thead><tr><th>${t('thStep')}</th><th>${t('thBox')}</th><th>${t('thCli')}</th><th>${t('thW')}</th><th>${t('thPos')}</th><th>${t('thNote')}</th></tr></thead><tbody>
+  ${pl.P.map(p=>`<tr class="click${p.n===n&&STEP!=null?' sel':''}" data-seq="${p.n}"><td><b>${p.n}</b></td><td><b>${esc(p.it.cod)}</b> <span class="small mut">${esc(p.it.b.cod)}</span></td><td><span class="dot" style="--c:${colOf(sh,p.it.cli)}"></span>${esc(cliOf(sh,p.it.cli)?.nome||'')}</td><td>${fmt(p.it.kg,1)} kg</td><td>${fmt(p.x)} · ${fmt(p.y)} · ${fmt(p.z)}</td><td>${[p.z>E?t('nTop'):t('nFloor'),p.rot?t('rotated'):'',p.it.fr?t('fragile'):'',p.it.ns?t('nNs'):''].filter(Boolean).join(', ')}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="tools"><button data-act="xlsx">${t('expPlan')}</button><button data-act="labels">${t('labelsBtn')}</button></div>
+  <p class="note">${t('contNote')}</p>`;
+}
+
+function vPacchi(sh){
+  const b=EDITBOX?sh.boxes.find(x=>x.id===EDITBOX):null,NU=nums(sh);
+  const tot=sh.boxes.reduce((a,x)=>a+num(x.q),0),kg=sh.boxes.reduce((a,x)=>a+num(x.q)*num(x.kg),0),vol=sh.boxes.reduce((a,x)=>a+num(x.q)*num(x.l)*num(x.w)*num(x.h),0)/1e6;
+  const nextCod=()=>{const c=cliOf(sh,sh.clients[0]?.id);const pre=(c?.nome||'PK').normalize('NFD').replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()||'PK';let i=1;while(sh.boxes.some(x=>x.cod===pre+'-'+String(i).padStart(2,'0')))i++;return pre+'-'+String(i).padStart(2,'0')};
+  return `
+  <div class="stats"><div><strong>${fmt(tot)}</strong><span>${t('totBoxes')}</span></div><div><strong>${fmt(kg)} kg</strong><span>${t('totW')}</span></div><div><strong>${fmt(vol,1)} m³</strong><span>${t('totV')}</span></div>${OWNER?`<div><strong style="font-size:clamp(19px,4vw,26px)">${money(sh.clients.reduce((a,c)=>a+cliTot(sh,c.id),0),sh)}</strong><span>${t('billed')}</span></div>`:''}</div>
+  <div class="tools"><button data-act="import">${t('imp')}</button><button data-act="template">${t('tpl')}</button><button data-act="xlsx">${t('expPL')}</button><button data-act="labels">${t('labelsBtn')}</button></div>
+  <div class="grid2">
+  <form class="form" id="boxForm">
+    <h3 class="full">${b?t('editBox'):t('newBox')}</h3>
+    ${sh.clients.length?'':`<p class="full warnbox" style="margin:0">${t('needCli')}</p>`}
+    <label class="full">${t('fCli')}<select id="bCli" required>${sh.clients.map(c=>`<option value="${esc(c.id)}"${b?.cli===c.id?' selected':''}>${esc(c.nome)}</option>`).join('')}</select></label>
+    <label>${t('fCod')}<input id="bCod" required value="${esc(b?.cod??nextCod())}"></label>
+    <label>${t('fQ')}<input id="bQ" type="number" min="1" step="1" inputmode="numeric" required value="${esc(b?.q??1)}"></label>
+    <label>${t('fL')}<input id="bL" type="number" min="1" step="0.1" inputmode="decimal" required value="${esc(b?.l??'')}"></label>
+    <label>${t('fW')}<input id="bW" type="number" min="1" step="0.1" inputmode="decimal" required value="${esc(b?.w??'')}"></label>
+    <label>${t('fH')}<input id="bH" type="number" min="1" step="0.1" inputmode="decimal" required value="${esc(b?.h??'')}"></label>
+    <label>${t('fKg')}<input id="bKg" type="number" min="0" step="0.1" inputmode="decimal" required value="${esc(b?.kg??'')}"></label>
+    ${OWNER?`<label>${t('fPr',CURS[F(sh).cur||'XOF'])}<input id="bPr" type="number" min="0" step="any" inputmode="decimal" value="${esc((b&&PR(sh,b).pr)||'')}" placeholder="${esc(t('fPrPh',b?money(autoPr(sh,b),sh):'—'))}"></label>
+    <label>${t('fVal',CURS[F(sh).cur||'XOF'])}<input id="bVal" type="number" min="0" step="any" inputmode="decimal" value="${esc((b&&PR(sh,b).val)||'')}"></label>`:''}
+    <label class="full">${t('fCont')}<textarea id="bCont" rows="3" placeholder="${esc(t('fContPh'))}">${esc(b?.cont??'')}</textarea></label>
+    <div class="checks">
+      <label><input type="checkbox" id="bFr"${b?.fr?' checked':''}> ${t('fragile')}</label>
+      <label><input type="checkbox" id="bNs"${b?.ns?' checked':''}> ${t('fNs')}</label>
+      <label><input type="checkbox" id="bUp"${b?.up?' checked':''}> ${t('fUp')}</label>
+    </div>
+    <div class="acts"><button class="p" type="submit"${sh.clients.length?'':' disabled'}>${b?t('saveEdit'):t('addBox')}</button>${b?`<button type="button" data-act="cancelBox">${t('cancel')}</button>`:''}</div>
+  </form>
+  <div class="panel">
+  ${sh.boxes.length?`<table class="stack"><thead><tr><th>${t('fCod')}</th><th>${t('thCli')}</th><th>${t('thQ')}</th><th>${t('thSize')}</th><th>${t('thW')}</th>${OWNER?`<th>${t('thPr')}</th>`:''}<th>${t('thCont')}</th><th></th></tr></thead><tbody>
+  ${sh.boxes.map(x=>{const q=Math.max(1,Math.round(num(x.q))),s0=NU.st[x.id];return`<tr><td><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.ns?` <span class="tag">${t('nNs')}</span>`:''}${x.up?' <span class="tag">↑</span>':''}</td><td><span class="dot" style="--c:${colOf(sh,x.cli)}"></span>${esc(cliOf(sh,x.cli)?.nome||'?')}</td><td><b>${esc(q)}</b> · N° ${rng(s0,s0+q-1)} / ${NU.tot[x.cli]}</td><td>${esc(x.l)}×${esc(x.w)}×${esc(x.h)}</td><td>${fmt(num(x.kg),1)} kg</td>${OWNER?`<td>${money(priceOf(sh,x),sh)}${num(PR(sh,x).pr)>0?'':` <span class="tag">${t('auto')}</span>`}${q>1?`<br><span class="small mut">× ${q} = ${money(q*priceOf(sh,x),sh)}</span>`:''}</td>`:''}<td>${esc(x.cont)}${OWNER&&num(PR(sh,x).val)>0?`<br><span class="small mut">${t('goodsVal')}: ${money(num(PR(sh,x).val),sh)}</span>`:''}</td><td><div class="row"><button data-media="${esc(x.id)}">${t('photos')}${(x.photos||[]).length||(OWNER&&(PR(sh,x).fat||[]).length)?' ('+((x.photos||[]).length+(OWNER?(PR(sh,x).fat||[]).length:0))+')':''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button><button data-dbox="${esc(x.id)}">${t('del')}</button></div></td></tr>`}).join('')}
+  </tbody></table>`:`<p class="mut" style="margin:10px">${t('noBoxYet')}</p>`}
+  </div></div>
+  <p class="note">${esc(t('xlsNote',t('hBoxes').join(', '),t('shCli'),t('hCli').join(', ')))}</p>`;
+}
+
+function vClienti(sh){
+  const c=EDITCLI?sh.clients.find(x=>x.id===EDITCLI):null;
+  return `
+  <div class="grid2">
+  <form class="form" id="cliForm">
+    <h3 class="full">${c?t('editCli'):t('newCli')}</h3>
+    <label class="full">${t('cNome')}<input id="cNome" required value="${esc(c?.nome??'')}"></label>
+    <label>${t('cTel')}<input id="cTel" type="tel" inputmode="tel" value="${esc(c?.tel??'')}" placeholder="+226 70 00 00 00"></label>
+    <label>${t('cWa')}<input id="cWa" type="tel" inputmode="tel" value="${esc(c?.wa??'')}" placeholder="+226 70 00 00 00"></label>
+    <label>${t('cEm')}<input id="cEm" type="email" value="${esc(c?.email??'')}"></label>
+    <label>${t('cCit')}<input id="cCit" value="${esc(c?.citta??'')}"></label>
+    <h3 class="full" style="font-size:15px;margin-top:6px">${t('cCoT')}</h3>
+    <label class="full">${t('cImp')}<input id="cImp" value="${esc(c?.imp??'')}"></label>
+    <label>RCCM<input id="cRccm" value="${esc(c?.rccm??'')}"></label>
+    <label>${t('cIfu')}<input id="cIfu" value="${esc(c?.ifu??'')}"></label>
+    <label class="full">${t('cAddr')}<input id="cAddr" value="${esc(c?.addr??'')}"></label>
+    <div class="acts"><button class="p" type="submit">${c?t('saveEdit'):t('addCli')}</button>${c?`<button type="button" data-act="cancelCli">${t('cancel')}</button>`:''}</div>
+  </form>
+  <div class="cards">
+  ${sh.clients.map(x=>{const bs=sh.boxes.filter(b=>b.cli===x.id),q=bs.reduce((a,b)=>a+num(b.q),0),kg=bs.reduce((a,b)=>a+num(b.q)*num(b.kg),0);
+    return `<div class="card" style="--c:${colOf(sh,x.id)}"><h3>${esc(x.nome)}</h3>
+    <div class="small">${x.tel?t('cTel')+' '+esc(x.tel)+'<br>':''}${x.wa?'WhatsApp '+esc(x.wa)+'<br>':''}${x.email?esc(x.email)+'<br>':''}${esc(x.citta)}</div>
+    ${x.imp||x.rccm||x.ifu||x.addr?`<div class="small" style="border-top:1px solid var(--line);padding-top:6px">${[x.imp&&'<b>'+esc(x.imp)+'</b>',x.rccm&&'RCCM '+esc(x.rccm),x.ifu&&'IFU '+esc(x.ifu),x.addr&&esc(x.addr)].filter(Boolean).join('<br>')}</div>`:''}
+    <div class="small mut">${t('colliKg',fmt(q),fmt(kg))}</div>
+    <div class="row">${db?`<button data-portal="${esc(x.id)}">${t('portalLink')}</button>`:''}<button data-ecli="${esc(x.id)}">${t('edit')}</button><button data-dcli="${esc(x.id)}">${t('del')}</button></div></div>`}).join('')||`<div class="empty">${t('noCli')}</div>`}
+  </div></div>`;
+}
+
+function vConsegne(sh){
+  const cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id));
+  const okN=cl.filter(c=>sh.ric?.[c.id]?.ok).length,avN=cl.filter(c=>sh.ric?.[c.id]?.avv&&!sh.ric[c.id].ok).length;
+  return `
+  <div class="stats">
+    <div><strong style="color:var(--ok)">${okN} / ${cl.length}</strong><span>${t('picked')}</span><div class="bar"><i style="width:${cl.length?okN/cl.length*100:0}%;background:var(--ok)"></i></div></div>
+    <div><strong style="color:var(--warn)">${avN}</strong><span>${t('waiting')}</span></div>
+    <div><strong>${cl.length-okN-avN}</strong><span>${t('toNotify')}</span></div>
+  </div>
+  <div class="tools"><button class="p" data-act="avvisaTutti">${t('notifyAll')}</button></div>
+  <p class="note" style="margin-bottom:12px">${t('msgLang',LANGS[ML(sh)])}</p>
+  <div class="cards">
+  ${cl.map(c=>{const r=sh.ric?.[c.id]||{},bs=sh.boxes.filter(b=>b.cli===c.id),q=bs.reduce((a,b)=>a+num(b.q),0),kg=bs.reduce((a,b)=>a+num(b.q)*num(b.kg),0);
+    const tel=(c.tel||c.wa||'').replace(/[^\d+]/g,'');
+    const st=r.ok?(r.part?`<span class="tag w">${t('stPart')}</span>`:`<span class="tag ok">${t('stOk')}</span>`):r.avv?`<span class="tag w">${t('stAvv')}</span>`:`<span class="tag">${t('stTo')}</span>`;
+    return `<div class="card" style="--c:${colOf(sh,c.id)}">
+      <div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(c.nome)}</h3>${st}</div>
+      <div class="small">${t('colliKg',fmt(q),fmt(kg))} · ${esc(c.citta)}</div>
+      ${OWNER?`<div class="small">${t('invoice')}: ${money(cliTot(sh,c.id),sh)} · <b style="color:${payState(sh,c.id)==='stPaid'?'var(--ok)':payState(sh,c.id)==='stPartPay'?'var(--warn)':'var(--red)'}">${t(payState(sh,c.id))}</b>${payState(sh,c.id)!=='stPaid'?` · ${t('resC')} ${money(Math.max(0,cliTot(sh,c.id)-cliPaid(sh,c.id)),sh)}`:''}</div>`:''}
+      <div class="small">${tel?`${t('cTel')} <a href="tel:${esc(tel)}">${esc(c.tel||c.wa)}</a>`:`<span class="mut">${t('noTel')}</span>`}${c.wa?` · WhatsApp ${esc(c.wa)}`:''}</div>
+      ${r.avv?`<div class="small mut">${t('notifiedOn',dt(r.avv))}</div>`:''}
+      ${r.ok?`<div class="small"><b>${t('pickedOn',dt(r.ok),esc(r.nome))}</b>${r.part?` · ${t('pickedN',(r.colli||[]).length,fmt(q))}`:''}${r.note?'<br>'+t('notes')+': '+esc(r.note):''}</div>${r.sig?`<img class="sig" alt="${t('sign')}" src="${esc(r.sig)}">`:''}`:''}
+      <div class="row">
+        ${c.wa?`<a href="${esc(waLink(c.wa,msgArrivo(sh,c)))}" target="_blank" rel="noopener" data-avv="${esc(c.id)}"><button tabindex="-1">${t('waNotify')}</button></a>`:''}
+        ${tel?`<a href="tel:${esc(tel)}"><button tabindex="-1">${t('call')}</button></a>`:''}
+        ${!c.wa&&!r.avv?`<button data-avvmark="${esc(c.id)}">${t('markNotified')}</button>`:''}
+        ${r.ok?`${c.wa?`<a href="${esc(waLink(c.wa,msgRicevuta(sh,c,r)))}" target="_blank" rel="noopener"><button tabindex="-1">${t('sendRec')}</button></a>`:''}<button data-unric="${esc(c.id)}">${t('undoPick')}</button>`:`<button class="p" data-ric="${esc(c.id)}">${t('confirmPick')}</button>`}
+        <button data-copy="${esc(c.id)}">${t('copyMsg')}</button>
+      </div></div>`}).join('')||`<div class="empty">${t('noCliBoxes')}</div>`}
+  </div>
+  <p class="note">${t('delNote')}</p>`;
+}
+
+function vConti(sh){
+  const cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id)||(F(sh).pay?.[c.id]||[]).length);
+  const billed=cl.reduce((a,c)=>a+cliTot(sh,c.id),0),cashed=cl.reduce((a,c)=>a+cliPaid(sh,c.id),0);
+  const costs=F(sh).costs||[],cPaid=costs.filter(x=>x.pag).reduce((a,x)=>a+num(x.imp),0),cDue=costs.filter(x=>!x.pag).reduce((a,x)=>a+num(x.imp),0);
+  const mg=billed-cPaid-cDue,cs=cashed-cPaid,co=CO(),big='font-size:clamp(18px,3.8vw,24px)';
+  return `
+  <div class="stats">
+    <div><strong style="${big}">${money(billed,sh)}</strong><span>${t('billed')}</span></div>
+    <div><strong style="${big};color:var(--ok)">${money(cashed,sh)}</strong><span>${t('cashed')}</span><div class="bar"><i style="width:${billed?Math.min(100,cashed/billed*100):0}%;background:var(--ok)"></i></div></div>
+    <div><strong style="${big};color:var(--red)">${money(Math.max(0,billed-cashed),sh)}</strong><span>${t('due')}</span></div>
+    <div><strong style="${big}">${money(cPaid+cDue,sh)}</strong><span>${t('costsTot')} · ${t('costsSub',money(cPaid,sh),money(cDue,sh))}</span></div>
+    <div><strong style="${big};color:${mg>=0?'var(--ok)':'var(--red)'}">${money(mg,sh)}</strong><span>${t('margin')} · ${t('marginSub')}</span></div>
+    <div><strong style="${big};color:${cs>=0?'var(--ok)':'var(--red)'}">${money(cs,sh)}</strong><span>${t('cash')} · ${t('cashSub')}</span></div>
+  </div>
+  <h2>${t('payT')}</h2>
+  <div class="cards">
+  ${cl.map(c=>{const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id),st=payState(sh,c.id),ps=F(sh).pay?.[c.id]||[],q=sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);
+    return `<div class="card" style="--c:${colOf(sh,c.id)}">
+      <div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(c.nome)}</h3><span class="tag ${st==='stPaid'?'ok':st==='stPartPay'?'w':'r'}">${t(st)}</span></div>
+      <div class="small">${t('colliKg',fmt(q),fmt(sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+num(b.q)*num(b.kg),0)))}${F(sh).inv?.[c.id]?` · ${t('invoice')} ${esc(F(sh).inv[c.id].num)}`:''}</div>
+      <table><tr><td>${t('totC')}</td><td style="text-align:right"><b>${money(tt,sh)}</b></td></tr><tr><td>${t('paidC')}</td><td style="text-align:right;color:var(--ok)">${money(p,sh)}</td></tr><tr><td>${t('resC')}</td><td style="text-align:right;color:var(--red)"><b>${money(Math.max(0,tt-p),sh)}</b></td></tr></table>
+      ${ps.length?`<div class="small">${ps.map(x=>`<div class="row" style="justify-content:space-between;align-items:center;gap:4px"><span>${esc(dDay(UI,x.data))} · ${esc(methName(x.met))}${x.note?' · '+esc(x.note):''}</span><span><b>${money(num(x.imp),sh)}</b> <button style="min-height:32px;padding:2px 8px" data-dpay="${esc(c.id)}|${esc(x.id)}" aria-label="${t('del')}">×</button></span></div>`).join('')}</div>`:`<div class="small mut">${t('noPay')}</div>`}
+      <div class="row"><button class="p" data-pay="${esc(c.id)}">${t('addPay')}</button><button data-inv="${esc(c.id)}">${t('invoice')}</button></div>
+    </div>`}).join('')||`<div class="empty">${t('noCliBoxes')}</div>`}
+  </div>
+  <h2>${t('costsT')}</h2>
+  <div class="grid2">
+  <form class="form" id="costForm">
+    <label class="full">${t('costVoce')}<input id="kVoce" required placeholder="${esc(t('costPh'))}"></label>
+    <label>${t('amount')} (${CURS[F(sh).cur||'XOF']})<input id="kImp" type="number" min="0" step="any" inputmode="decimal" required></label>
+    <label>${t('date')}<input id="kData" type="date" value="${today()}"></label>
+    <div class="checks"><label><input type="checkbox" id="kPag"> ${t('costPaidChk')}</label></div>
+    <div class="acts"><button class="p" type="submit">${t('addCost')}</button></div>
+  </form>
+  <div class="panel">
+  ${costs.length?`<table class="stack"><thead><tr><th>${t('costVoce')}</th><th>${t('date')}</th><th>${t('amount')}</th><th>${t('paidC')}</th><th></th></tr></thead><tbody>
+  ${costs.map(x=>`<tr><td>${esc(x.voce)}</td><td>${esc(dDay(UI,x.data))}</td><td><b>${money(num(x.imp),sh)}</b></td><td>${x.pag?`<span class="tag ok">${t('stPaid')}</span>`:`<span class="tag r">${t('costDue')}</span>`}</td><td><div class="row"><button data-cpag="${esc(x.id)}">${x.pag?t('markUnpaid'):t('markPaid')}</button><button data-dcost="${esc(x.id)}">${t('del')}</button></div></td></tr>`).join('')}
+  </tbody></table>`:`<p class="mut" style="margin:10px">${t('noCost')}</p>`}
+  </div></div>
+  <h2>${t('coT')}</h2>
+  <div class="card" style="--c:var(--blue);max-width:620px">
+    <h3>${esc(co.nome)}</h3>
+    <div class="small">${[co.ger,co.addr,co.tel&&t('coTel')+' '+co.tel,co.em,co.web,co.rccm&&'RCCM '+co.rccm,co.ifu&&'IFU '+co.ifu,co.duns&&'D-U-N-S '+co.duns].filter(Boolean).map(esc).join('<br>')}</div>
+    <div class="row"><button data-act="coEdit">${t('edit')}</button></div>
+  </div>
+  ${db&&OWNER?`<h2>${t('teamT')}</h2><div class="card" style="--c:var(--blue);max-width:620px"><p class="small mut" style="margin:0">${t('teamTxt')}</p>
+    ${(TEAM.staff||[]).map(e=>`<div class="row" style="justify-content:space-between;align-items:center"><span>${esc(e)}</span><button data-tdel="${esc(e)}" style="min-height:34px;padding:2px 10px">${t('del')}</button></div>`).join('')||`<p class="small mut">${t('noTeam')}</p>`}
+    <form id="teamForm" class="row"><input id="tmEm" type="email" required placeholder="${esc(t('teamPh'))}" style="flex:1 1 200px;width:auto"><button class="p" type="submit">${t('teamAdd')}</button></form></div>`:''}
+  <div class="tools"><button data-act="xlsx">${t('expPL')}</button></div>`;
+}
+function payDlg(sh,c){
+  const res=Math.max(0,cliTot(sh,c.id)-cliPaid(sh,c.id));
+  openDlg(`<h3>${t('payDlg',esc(c.nome))}</h3>
+  <form class="form" id="payForm" style="background:none;padding:0;box-shadow:none">
+    <p class="note full" style="margin:0">${t('resC')}: <b>${money(res,sh)}</b></p>
+    <label>${t('amount')} (${CURS[F(sh).cur||'XOF']})<input id="pImp" type="number" min="0" step="any" inputmode="decimal" required value="${res?Math.round(res*100)/100:''}"></label>
+    <label>${t('date')}<input id="pData" type="date" value="${today()}"></label>
+    <label class="full">${t('method')}<select id="pMet">${METH.map(([k])=>`<option value="${k}">${esc(methName(k))}</option>`).join('')}</select></label>
+    <label class="full">${t('notes')}<input id="pNote"></label>
+    <div class="acts"><button class="p" type="submit">${t('addPay')}</button><button type="button" id="pX">${t('cancel')}</button></div>
+  </form>`,()=>{
+    $('pX').onclick=closeDlg;
+    $('payForm').onsubmit=e=>{e.preventDefault();const v=num($('pImp').value);if(!(v>0))return;
+      F(sh).pay=F(sh).pay||{};(F(sh).pay[c.id]=F(sh).pay[c.id]||[]).push({id:uid(),imp:v,data:$('pData').value||today(),met:$('pMet').value,note:$('pNote').value.trim()});
+      save(sh,false);closeDlg();render();toast(t('payDone'))};
+  });
+}
+function coDlg(){
+  const co=CO(),f=[['nome','coNome'],['ger','coGer'],['addr','coAddr'],['tel','coTel'],['em','coEm'],['web','coWeb'],['rccm','RCCM'],['ifu','IFU'],['duns','D-U-N-S']];
+  openDlg(`<h3>${t('coT')}</h3><form class="form" id="coForm" style="background:none;padding:0;box-shadow:none">
+    ${f.map(([k,l])=>`<label class="${['nome','addr'].includes(k)?'full':''}">${D.it[l]?t(l):l}<input id="co_${k}" value="${esc(co[k]||'')}"></label>`).join('')}
+    <div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="coX">${t('cancel')}</button></div></form>`,()=>{
+    $('coX').onclick=closeDlg;
+    $('coForm').onsubmit=e=>{e.preventDefault();f.forEach(([k])=>co[k]=$('co_'+k).value.trim());co.upd=Date.now();saveCo();closeDlg();render();toast(t('coSaved'))};
+  });
+}
+function invHtml(sh,c){
+  const L=ML(sh),l=(k,...a)=>tr(L,k,...a),iv=invOf(sh,c),co=CO(),NU=nums(sh),M=v=>fmtML(L,v,F(sh).cur);
+  const bs=sh.boxes.filter(b=>b.cli===c.id),tt=cliTot(sh,c.id),p=cliPaid(sh,c.id),ps=F(sh).pay?.[c.id]||[];
+  const td='padding:6px 8px;border-bottom:1px solid #ccd;text-align:left',tr_='text-align:right';
+  return `<div style="font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;color:#111;background:#fff;padding:18px;border-radius:8px">
+  <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:4px solid #0a4fa6;padding-bottom:10px">
+    <div><div style="display:inline-block;background:#0a4fa6;color:#fff;font-weight:800;padding:3px 9px;border-radius:6px">B2A</div>
+    <div style="font-weight:700;margin-top:6px">${esc(co.nome)}</div>
+    <div style="font-size:12px;line-height:1.45">${[co.addr,co.tel,co.em,co.web,co.rccm&&'RCCM '+co.rccm,co.ifu&&'IFU '+co.ifu,co.duns&&'D-U-N-S '+co.duns].filter(Boolean).map(esc).join('<br>')}</div></div>
+    <div style="text-align:right"><div style="font-size:22px;font-weight:800;color:#0a4fa6">${esc(l('invT',iv.num))}</div><div style="font-size:13px">${esc(l('invDate'))}: ${esc(dDay(L,iv.data))}</div>
+    <div style="font-size:13px;margin-top:8px"><b>${esc(l('invTo'))}:</b><br>${esc(c.nome)}<br>${[c.imp&&c.imp!==c.nome?c.imp:'',c.addr,c.citta,c.tel||c.wa,c.email,c.rccm&&'RCCM '+c.rccm,c.ifu&&'IFU '+c.ifu].filter(Boolean).map(esc).join('<br>')}</div></div>
+  </div>
+  <p style="font-size:13px;margin:12px 0">${esc(l('invObj',sh.nome,sh.dest||''))}</p>
+  <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#e9f1fb"><th style="${td}">N°</th><th style="${td}">${esc(l('invDesc'))}</th><th style="${td};${tr_}">${esc(l('invQ'))}</th><th style="${td};${tr_}">${esc(l('invUnit'))}</th><th style="${td};${tr_}">${esc(l('invAmt'))}</th></tr></thead><tbody>
+  ${bs.map(b=>{const q=Math.max(1,Math.round(num(b.q))),pr=priceOf(sh,b);return`<tr><td style="${td}">${rng(NU.st[b.id],NU.st[b.id]+q-1)}</td><td style="${td}">${esc(b.cod)} – ${esc(b.cont)}<br><span style="color:#667;font-size:11px">${esc(b.l)}×${esc(b.w)}×${esc(b.h)} cm · ${num(b.kg)} kg</span></td><td style="${td};${tr_}">${q}</td><td style="${td};${tr_}">${M(pr)}</td><td style="${td};${tr_}">${M(q*pr)}</td></tr>`}).join('')}
+  </tbody></table>
+  <table style="margin-left:auto;margin-top:10px;font-size:14px;border-collapse:collapse">
+    <tr><td style="padding:4px 12px">${esc(l('invTotal'))}</td><td style="padding:4px 0;${tr_}"><b>${M(tt)}</b></td></tr>
+    ${ps.map(x=>`<tr><td style="padding:2px 12px;font-size:12px;color:#556">${esc(dDay(L,x.data))} · ${esc(methName(x.met,L))}</td><td style="font-size:12px;${tr_};color:#556">− ${M(num(x.imp))}</td></tr>`).join('')}
+    <tr><td style="padding:4px 12px">${esc(l('invPaid'))}</td><td style="${tr_}">${M(p)}</td></tr>
+    <tr><td style="padding:6px 12px;background:#0a4fa6;color:#fff;font-weight:700">${esc(l('invDue'))}</td><td style="padding:6px 10px;background:#0a4fa6;color:#fff;font-weight:800;${tr_}">${M(Math.max(0,tt-p))}</td></tr>
+  </table>
+  <p style="font-size:11px;color:#667;margin-top:16px">${esc(co.nome)}${co.ger?' · '+esc(co.ger):''}</p></div>`;
+}
+function invDlg(sh,c){
+  const body=invHtml(sh,c),iv=invOf(sh,c);
+  openDlg(`${body}<div class="row" style="margin-top:12px"><button class="p" id="iDl">${t('invDl')}</button>${c.wa?`<a href="${esc(waLink(c.wa,msgFattura(sh,c)))}" target="_blank" rel="noopener"><button tabindex="-1">${t('invWa')}</button></a>`:''}<button id="iX">${t('close')}</button></div>`,()=>{
+    $('iX').onclick=()=>{closeDlg();render()};
+    $('iDl').onclick=()=>download('Fattura-'+iv.num+'-'+safe(c.nome)+'.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(iv.num)}</title><style>body{margin:12mm}</style></head><body>${body}<script>print()<\/script></body></html>`,'text/html').then(ok=>ok&&toast(t('invDone')));
+  });
+}
+
+async function shrink(f){
+  if(!/^image\/(jpeg|png|webp|heic|heif)/.test(f.type)||f.size<350e3)return f;
+  try{const bm=await createImageBitmap(f),s=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+    c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',0.72))}catch(e){return f}
+}
+function mediaDlg(sh,b){
+  if(!b)return;b.photos=b.photos||[];const pp=PR(sh,b);pp.fat=pp.fat||[];
+  const ph=b.photos.map(p=>`<div style="position:relative"><a href="#" data-fopen="p|${esc(p.id)}"><img data-fid="p|${esc(p.id)}" alt="${esc(p.n||'')}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block"></a><button data-mdel="p|${esc(p.id)}" aria-label="${t('del')}" style="position:absolute;top:4px;right:4px;min-height:32px;padding:2px 9px;background:var(--card)">×</button></div>`).join('');
+  const fa=pp.fat.map(p=>`<div class="row" style="justify-content:space-between;align-items:center"><a href="#" data-fopen="f|${esc(p.id)}">${esc(p.n||t('prodInv'))}</a><button data-mdel="f|${esc(p.id)}" style="min-height:32px;padding:2px 9px" aria-label="${t('del')}">×</button></div>`).join('');
+  openDlg(`<h3>${t('mediaT',esc(b.cod))}</h3><p class="small mut" style="margin-top:-6px">${esc(cliOf(sh,b.cli)?.nome||'')} · ${esc(b.cont)}</p>
+  ${ASSETS?'':`<div class="warnbox">${t('noUpload')}</div>`}
+  <h3 style="font-size:16px">${t('photos')}</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px">${ph||`<p class="small mut">${t('noPhotos')}</p>`}</div>
+  ${ASSETS?`<div class="row" style="margin:10px 0 14px"><label class="camb"><input type="file" id="mCam" accept="image/*" capture="environment" hidden><span>${t('takePhoto')}</span></label><label class="camb sec"><input type="file" id="mPh" accept="image/*" multiple hidden><span>${t('fromGallery')}</span></label></div>`:''}
+  ${OWNER?`<h3 style="font-size:16px">${t('prodInv')} <span class="tag">${t('ownerOnly')}</span></h3>
+  <div style="display:grid;gap:6px">${fa||`<p class="small mut">${t('noInv')}</p>`}</div>
+  ${ASSETS?`<label class="small" style="display:block;margin:8px 0"><span class="mut">${t('addInv')}</span><input type="file" id="mFa" accept="image/*,application/pdf" multiple></label>`:''}`:''}
+  <p id="mSt" class="small mut" aria-live="polite"></p>
+  <div class="row"><button class="p" id="mX">${t('close')}</button></div>`,()=>{
+    $('mX').onclick=()=>{closeDlg();render()};
+    const up=async(files,kind)=>{
+      const st=$('mSt');let k=0;
+      for(const f0 of files){k++;st.textContent=t('uploading',k,files.length);
+        try{const f=await shrink(f0);const r=await ASSETS.upload(f,kind);
+          (kind==='p'?b.photos:pp.fat).push({id:r.id,n:f0.name,ty:r.contentType||f0.type})}
+        catch(e){st.textContent=e?.message||t('upErr');save(sh,false);return}}
+      save(sh,false);mediaDlg(sh,b)};
+    $('mCam')&&($('mCam').onchange=e=>{const fs=[...e.target.files];if(fs.length)up(fs,'p')});
+    $('mPh')&&($('mPh').onchange=e=>{const fs=[...e.target.files];if(fs.length)up(fs,'p')});
+    $('mFa')&&($('mFa').onchange=e=>{const fs=[...e.target.files];if(fs.length)up(fs,'f')});
+    $('dlgBody').onclick=ev=>{const d=ev.target.closest('[data-mdel]');if(!d)return;const [kind,id]=d.dataset.mdel.split('|');
+      ask(t('delFileQ'),'',t('del'),async()=>{
+        if(kind==='p')b.photos=b.photos.filter(p=>p.id!==id);else pp.fat=pp.fat.filter(p=>p.id!==id);
+        try{await ASSETS?.delete(id,kind)}catch(e){}
+        save(sh,false);mediaDlg(sh,b)})};
+  });
+}
+
+function msgPayRem(sh,c){const L=ML(sh),res=cliTot(sh,c.id)-cliPaid(sh,c.id);return tr(L,'mPayRem',c.nome,fmtML(L,res,F(sh).cur),sh.nome,invOf(sh,c).num,sign())}
+function msgPickRem(sh,c){const L=ML(sh),q=sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);return tr(L,'mPickRem',c.nome,q,sh.dest||tr(L,'dest'),dDay(L,sh.arr),sign())}
+function msgDelay(sh,c){const L=ML(sh);return tr(L,'mDelay',c.nome,sh.nome,dDay(L,sh.eta),sign())}
+function alertsDlg(){
+  const al=allAlerts(),col={3:'var(--red)',2:'var(--warn)',1:'var(--blue)'};
+  const multi=S.list.length>1;
+  const act=a=>{const c=a.c,sh=a.sh,i=S.list.indexOf(sh);const id=`${i}|${c?esc(c.id):''}`;
+    const wa=(txt,k)=>c?.wa?`<a href="${esc(waLink(c.wa,txt))}" target="_blank" rel="noopener" data-rem="${k}|${id}"><button tabindex="-1">${t('sendRem')}</button></a>`:'';
+    const tel=c&&(c.tel||c.wa)?`<a href="tel:${esc((c.tel||c.wa).replace(/[^\d+]/g,''))}"><button tabindex="-1">${t('call')} ${esc(c.tel||c.wa)}</button></a>`:'';
+    if(a.k==='delay'||a.k==='soon')return`<button data-aeta="${i}">${t('updEta')}</button><button data-aarr="${i}">${t('markArr')}</button>`;
+    if(a.k==='notif')return(c.wa?`<a href="${esc(waLink(c.wa,msgArrivo(sh,c)))}" target="_blank" rel="noopener" data-rem="avv|${id}"><button tabindex="-1">${t('waNotify')}</button></a>`:'')+tel;
+    if(a.k==='pick')return wa(msgPickRem(sh,c),'pick')+tel;
+    if(a.k==='pay')return wa(msgPayRem(sh,c),'pay')+tel+`<button data-apay="${id}">${t('addPay')}</button>`;
+    return''};
+  openDlg(`<h3>${t('alT')}</h3>
+  <div style="display:grid;gap:10px">${al.map(a=>`<div class="al" style="--c:${col[a.lv]}"><div><b>${esc(a.title)}</b><br><span class="small">${multi?esc(a.sh.nome)+' · ':''}${esc(a.sub)}</span>${a.rem?`<br><span class="small mut">${t('lastRem',dt(a.rem))}</span>`:''}</div><div class="row">${act(a)}</div></div>`).join('')||`<p>${t('noAl')}</p>`}</div>
+  <p class="note">${t('remNote')}</p><div class="row" style="margin-top:10px"><button class="p" id="alX">${t('close')}</button></div>`,()=>{
+    $('alX').onclick=()=>{closeDlg();render()};
+    $('dlgBody').onclick=ev=>{let el;
+      if(el=ev.target.closest('[data-rem]')){const [k,i,cid]=el.dataset.rem.split('|'),sh=S.list[+i];
+        if(k==='avv')markAvv(sh,cid);
+        else if(k==='pick'){sh.remP=sh.remP||{};sh.remP[cid]=Date.now();save(sh,false)}
+        else if(k==='pay'){const f=F(sh);f.remPay=f.remPay||{};f.remPay[cid]=Date.now();save(sh,false)}
+        setTimeout(alertsDlg,400);return}
+      if(el=ev.target.closest('[data-apay]')){const [i,cid]=el.dataset.apay.split('|'),sh=S.list[+i];payDlg(sh,cliOf(sh,cid));return}
+      if(el=ev.target.closest('[data-aarr]')){const sh=S.list[+el.dataset.aarr];sh.arr=today();save(sh,false);toast(t('arrSaved'));alertsDlg();return}
+      if(el=ev.target.closest('[data-aeta]')){etaDlg(S.list[+el.dataset.aeta]);return}
+    };
+  });
+}
+function etaDlg(sh){
+  openDlg(`<h3>${t('updEta')}</h3><p class="small mut">${esc(sh.nome)}</p>
+  <form class="form" id="etaForm" style="background:none;padding:0;box-shadow:none"><label class="full">${t('newEta')}<input id="eEta" type="date" required value="${esc(sh.eta||today())}"></label>
+  <div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="eX">${t('cancel')}</button></div></form>`,()=>{
+    $('eX').onclick=alertsDlg;
+    $('etaForm').onsubmit=e=>{e.preventDefault();sh.eta=$('eEta').value;save(sh,false);toast(t('etaSaved'));
+      const cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id));
+      openDlg(`<h3>${t('notifyDelay')}</h3><p class="small mut">${t('notifyTxt')}</p><div style="display:grid;gap:8px">${cl.map(c=>c.wa?`<a href="${esc(waLink(c.wa,msgDelay(sh,c)))}" target="_blank" rel="noopener" data-dl="1"><button style="width:100%" tabindex="-1">${esc(c.nome)} · ${esc(c.wa)}</button></a>`:`<div class="small">${esc(c.nome)}: ${t('noWa')}${c.tel?' · '+esc(c.tel):''}</div>`).join('')}</div><p><button class="p" id="dlX">${t('done')}</button></p>`,()=>{
+        $('dlgBody').onclick=ev=>{const a=ev.target.closest('[data-dl]');if(a){const b=a.querySelector('button');if(!b.textContent.endsWith('✓'))b.textContent+=' ✓'}};
+        $('dlX').onclick=()=>{closeDlg();render()}});
+    };
+  });
+}
+
+const PORTAL=()=>new URL('cliente.html',location.href).href.split('?')[0].split('#')[0];
+function portalDlg(sh,c){
+  if(!c)return;ensureTok(sh);const link=PORTAL()+'?k='+c.tok,L=ML(sh);
+  const msg=tr(L,'mPortal',c.nome,sh.nome,link,sign());
+  openDlg(`<h3>${t('portalT',esc(c.nome))}</h3><p class="small mut">${t('portalTxt')}</p>
+  <input readonly id="pLink" value="${esc(link)}">
+  <div class="row" style="margin-top:10px"><button class="p" id="pCopy">${t('portalCopy')}</button>${c.wa?`<a href="${esc(waLink(c.wa,msg))}" target="_blank" rel="noopener"><button tabindex="-1">${t('portalWa')}</button></a>`:''}<a href="${esc(link)}" target="_blank" rel="noopener"><button tabindex="-1">↗</button></a><button id="pX">${t('close')}</button></div>`,()=>{
+    $('pX').onclick=closeDlg;
+    $('pCopy').onclick=()=>{const i=$('pLink');i.select();(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>toast(t('portalCopied')),()=>{try{document.execCommand('copy');toast(t('portalCopied'))}catch(e){}})};
+  });
+  writePortals(sh);
+}
+function ensureTok(sh){let ch=false;for(const c of sh.clients)if(!c.tok){const a=new Uint8Array(12);crypto.getRandomValues(a);c.tok=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');ch=true}if(ch)save(sh,false);}
+function portalDoc(sh,c){
+  const NU=nums(sh),r=sh.ric?.[c.id]||{},co=CO(),items=[];
+  sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont,kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`})});
+  const d={upd:Date.now(),lang:ML(sh),tt:NU.tot[c.id]||0,co:{nome:co.nome||'',tel:co.tel||'',em:co.em||'',addr:co.addr||''},cli:{nome:c.nome},
+    ship:{nome:sh.nome,dest:sh.dest||'',etd:sh.etd||'',eta:sh.eta||'',arr:sh.arr||''},colli:items,ric:{avv:r.avv||0,ok:r.ok||0,nome:r.nome||'',colli:r.colli||[],part:!!r.part}};
+  if(OWNER){const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);d.fin={cur:F(sh).cur||'XOF',tot:tt,paid:p,due:Math.max(0,tt-p),inv:F(sh).inv?.[c.id]?.num||''}}
+  return JSON.parse(JSON.stringify(d));
+}
+const pendP={};
+function writePortals(sh){
+  if(!db||sh.sample)return;clearTimeout(pendP[sh.id]);
+  pendP[sh.id]=setTimeout(()=>{for(const c of sh.clients)if(c.tok&&sh.boxes.some(b=>b.cli===c.id))db.doc('sc_portale/'+c.tok).set(portalDoc(sh,c),{merge:true}).catch(()=>{})},1500);
+}
+
+/* ================= MESSAGGI ================= */
+const waLink=(n,x)=>{let d=String(n).replace(/[^\d+]/g,'');if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);return'https://wa.me/'+d+'?text='+encodeURIComponent(x)};
+function msgArrivo(sh,c){const L=ML(sh),NU=nums(sh),bs=sh.boxes.filter(b=>b.cli===c.id),q=bs.reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);
+  const res=cliTot(sh,c.id)-cliPaid(sh,c.id);
+  return tr(L,'mArr',c.nome,sh.dest||tr(L,'dest'),sh.nome,q,bs.map(b=>{const n=Math.max(1,Math.round(num(b.q)));return`• N° ${rng(NU.st[b.id],NU.st[b.id]+n-1)} · ${b.cod} (${n}x) – ${b.cont}`}).join('\n'),sign(),OWNER&&res>0.5?tr(L,'mDue',fmtML(L,res,F(sh).cur)):'')}
+function msgRicevuta(sh,c,r){const L=ML(sh);return tr(L,'mRec',c.nome,dtL(L,r.ok),r.nome,(r.colli||[]).join(', '),sign())}
+function msgFattura(sh,c){const L=ML(sh),iv=invOf(sh,c),tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);
+  return tr(L,'mInv',c.nome,iv.num,dDay(L,iv.data),sh.nome,fmtML(L,tt,F(sh).cur),fmtML(L,p,F(sh).cur),fmtML(L,Math.max(0,tt-p),F(sh).cur),sign())}
+function invOf(sh,c){F(sh).inv=F(sh).inv||{};if(!F(sh).inv[c.id]){const co=CO();co.n=(co.n||0)+1;co.upd=Date.now();saveCo();F(sh).inv[c.id]={num:new Date().getFullYear()+'-'+String(co.n).padStart(4,'0'),data:today()};save(sh,false)}return F(sh).inv[c.id]}
+
+/* ================= DIALOGHI ================= */
+const dlg=$('dlg');
+function openDlg(html,onOpen){$('dlgBody').innerHTML=html;$('dlgBody').onclick=null;try{if(!dlg.open)dlg.showModal()}catch(e){dlg.setAttribute('open','')}onOpen&&onOpen();hydrate()}
+function closeDlg(){try{dlg.close()}catch(e){dlg.removeAttribute('open')}}
+function ask(title,text,yes,cb){openDlg(`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="row"><button class="p" id="dYes">${esc(yes)}</button><button id="dNo">${t('cancel')}</button></div>`,()=>{$('dYes').onclick=()=>{closeDlg();cb()};$('dNo').onclick=closeDlg})}
+function toast(x){const d=document.createElement('div');d.className='toast';d.textContent=x;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+function shipDlg(sh,isNew){
+  const s=sh||{nome:'',dest:'',cont:'40HC',custom:{L:1203,W:235,H:269,kg:26500},lang:UI==='zh'?'fr':UI},fs=sh?F(sh):{cur:'XOF'};
+  openDlg(`<h3>${isNew?t('newShip'):t('editShipT')}</h3>
+  <form class="form" id="shipForm" style="background:none;padding:0;box-shadow:none">
+    <label class="full">${t('sNome')}<input id="sNome" required value="${esc(s.nome)}" placeholder="${esc(t('sNomePh'))}"></label>
+    <label class="full">${t('sDest')}<input id="sDest" value="${esc(s.dest)}" placeholder="Ouagadougou"></label>
+    <label class="full">${t('sCont')}<select id="sCont">${Object.entries(CONT).map(([k,v])=>`<option value="${k}"${s.cont===k?' selected':''}>${k==='C'?t('custom'):esc(v.n)+` – ${v.L}×${v.W}×${v.H} cm, ${fmt(v.kg)} kg`}</option>`).join('')}</select></label>
+    <label>${t('sL')}<input id="sL" type="number" value="${esc(s.custom.L)}"></label>
+    <label>${t('sW')}<input id="sW" type="number" value="${esc(s.custom.W)}"></label>
+    <label>${t('sH')}<input id="sH" type="number" value="${esc(s.custom.H)}"></label>
+    <label>${t('sKg')}<input id="sKg" type="number" value="${esc(s.custom.kg)}"></label>
+    <p class="note full">${t('customNote')}</p>
+    ${OWNER?`<label>${t('sCur')}<select id="sCur">${Object.keys(CURS).map(k=>`<option value="${k}"${(fs.cur||'XOF')===k?' selected':''}>${k==='XOF'?'FCFA':k}</option>`).join('')}</select></label>
+    <label>${t('sTarM3')}<input id="sTarM3" type="number" min="0" step="any" value="${esc(fs.tarM3||'')}"></label>
+    <label>${t('sTarKg')}<input id="sTarKg" type="number" min="0" step="any" value="${esc(fs.tarKg||'')}"></label>
+    <p class="note full">${t('tarNote')}</p>`:''}
+    <h3 class="full" style="font-size:15px;margin-top:6px">${t('sDates')}</h3>
+    <label>${t('sEtd')}<input id="sEtd" type="date" value="${esc(s.etd||'')}"></label>
+    <label>${t('sEta')}<input id="sEta" type="date" value="${esc(s.eta||'')}"></label>
+    <label>${t('sArr')}<input id="sArr" type="date" value="${esc(s.arr||'')}"></label>
+    <label>${t('sPickDays')}<input id="sPick" type="number" min="1" step="1" value="${esc(s.pickDays||5)}"></label>
+    ${OWNER?`<label>${t('sPayDue')}<input id="sPayDue" type="date" value="${esc(fs.payDue||'')}"></label><p class="note full">${t('payDueNote')}</p>`:''}
+    <label class="full">${t('sLang')}<select id="sLang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${ML(s)===k?' selected':''}>${v}</option>`).join('')}</select></label>
+    <div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="sCancel">${t('cancel')}</button>${!isNew&&S.list.length>1?`<button type="button" id="sDel">${t('delShip')}</button>`:''}</div>
+  </form>`,()=>{
+    $('sCancel').onclick=closeDlg;
+    $('sDel')&&($('sDel').onclick=()=>{closeDlg();ask(t('delShipQ'),t('delShipT',s.nome),t('del'),()=>{S.list=S.list.filter(x=>x.id!==s.id);S.cur=S.list[0].id;saveLocal();if(db)db.doc('sc_spedizioni/'+s.id).delete().catch(()=>{});render()})});
+    $('shipForm').onsubmit=e=>{e.preventDefault();
+      const x=isNew?{id:uid(),clients:[],boxes:[],ric:{}}:sh;
+      Object.assign(x,{nome:$('sNome').value.trim(),dest:$('sDest').value.trim(),cont:$('sCont').value,lang:$('sLang').value,etd:$('sEtd').value,eta:$('sEta').value,arr:$('sArr').value,pickDays:Math.max(1,num($('sPick').value)||5),custom:{L:num($('sL').value),W:num($('sW').value),H:num($('sH').value),kg:num($('sKg').value)}});
+      if(OWNER&&$('sCur'))Object.assign(F(x),{payDue:$('sPayDue')?.value||'',cur:$('sCur').value,tarM3:num($('sTarM3').value),tarKg:num($('sTarKg').value)});
+      if(isNew){S.list.push(x);S.cur=x.id;TAB='clienti'}
+      save(x);closeDlg();STEP=null;render()};
+  });
+}
+
+function ricDlg(sh,c){
+  const NU=nums(sh),items=[];sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q;i++){const nr=NU.st[b.id]+i;items.push({cod:'N° '+nr,lab:t('nOf',nr,NU.tot[c.id])+' · '+b.cod,cont:b.cont})}});
+  openDlg(`<h3>${t('ricT',esc(c.nome))}</h3>
+  <form id="ricForm">
+    <p class="small mut" style="margin:0 0 6px">${t('tick',items.length)}</p>
+    <div style="max-height:180px;overflow:auto;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin-bottom:10px">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" class="ck" id="rAll" checked> ${t('all')}</label>
+      ${items.map(it=>`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="rIt ck" value="${esc(it.cod)}" checked> ${esc(it.lab)} <span class="small mut">${esc(it.cont)}</span></label>`).join('')}
+    </div>
+    <label class="small mut">${t('who')}<input id="rNome" required value="${esc(c.nome)}"></label>
+    <label class="small mut" style="display:block;margin-top:8px">${t('notes')}<input id="rNote" placeholder="${esc(t('notePh'))}"></label>
+    <p class="small mut" style="margin:10px 0 4px">${t('cliSign')}</p>
+    <canvas id="sigpad"></canvas>
+    <div class="row" style="margin-top:10px"><button class="p" type="submit">${t('confirmPick')}</button><button type="button" id="rClr">${t('clrSign')}</button><button type="button" id="rCancel">${t('cancel')}</button></div>
+  </form>`,()=>{
+    const cv=$('sigpad'),r=cv.getBoundingClientRect();cv.width=Math.round(r.width);cv.height=170;
+    const g=cv.getContext('2d');g.lineWidth=2.5;g.lineCap='round';g.strokeStyle='#111';let dn=false,signed=false;
+    const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+    cv.onpointerdown=e=>{dn=true;signed=true;cv.setPointerCapture(e.pointerId);const p=pt(e);g.beginPath();g.moveTo(...p)};
+    cv.onpointermove=e=>{if(!dn)return;const p=pt(e);g.lineTo(...p);g.stroke()};
+    cv.onpointerup=()=>dn=false;
+    $('rClr').onclick=()=>{g.clearRect(0,0,cv.width,cv.height);signed=false};
+    $('rCancel').onclick=closeDlg;
+    $('rAll').onchange=e=>document.querySelectorAll('.rIt').forEach(x=>x.checked=e.target.checked);
+    $('ricForm').onsubmit=e=>{e.preventDefault();
+      const colli=[...document.querySelectorAll('.rIt:checked')].map(x=>x.value);
+      if(!colli.length){toast(t('needOne'));return}
+      if(!signed){toast(t('needSign'));return}
+      const sm=document.createElement('canvas');sm.width=320;sm.height=Math.round(320*cv.height/cv.width);
+      const sg=sm.getContext('2d');sg.fillStyle='#fff';sg.fillRect(0,0,sm.width,sm.height);sg.drawImage(cv,0,0,sm.width,sm.height);
+      sh.ric=sh.ric||{};
+      sh.ric[c.id]={...(sh.ric[c.id]||{}),ok:Date.now(),nome:$('rNome').value.trim(),note:$('rNote').value.trim(),colli,part:colli.length<items.length,sig:sm.toDataURL('image/jpeg',0.6)};
+      save(sh,false);closeDlg();render();toast(t('pickDone'));
+    };
+  });
+}
+
+/* ================= EXCEL, ETICHETTE, DOWNLOAD ================= */
+const libs={};
+function lib(url,test){if(test())return Promise.resolve();return libs[url]||(libs[url]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=url;s.onload=ok;s.onerror=()=>{delete libs[url];ko(new Error(t('libOff')))};document.head.appendChild(s)}))}
+const XLSXURL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',QRURL='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+let DL=null,ASSETS=null;
+async function download(filename,data,type){
+  const blob=data instanceof Blob?data:new Blob([data],{type});
+  if(!DL){toast(t('dlNo'));return false}
+  try{await DL.save({filename,data:blob});return true}catch(e){toast(t('dlCancel'));return false}
+}
+const safe=s=>String(s||'B2A').normalize('NFD').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'B2A';
+const XT='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+async function exportXlsx(sh){
+  try{await lib(XLSXURL,()=>window.XLSX)}catch(e){toast(e.message);return}
+  const pl=plan(sh),X=XLSX,wb=X.utils.book_new(),y=v=>v?t('yes'):'';
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hPlan'),...pl.P.map(p=>[p.n,p.it.nr+'/'+p.it.tt,cliOf(sh,p.it.cli)?.nome||'',p.it.b.cod,p.it.b.cont,p.dx,p.dy,p.dz,p.it.kg,Math.round(p.x),Math.round(p.y),Math.round(p.z),y(p.rot),y(p.it.fr),y(p.it.ns)])]),t('shPlan').slice(0,31));
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([OWNER?t('hBoxes'):t('hBoxes').slice(0,11),...sh.boxes.map(b=>[cliOf(sh,b.cli)?.nome||'',b.cod,num(b.l),num(b.w),num(b.h),num(b.kg),num(b.q),b.cont,b.fr?t('yes'):t('no'),b.ns?t('no'):t('yes'),b.up?t('yes'):t('no'),...(OWNER?[priceOf(sh,b),num(PR(sh,b).val)||'']:[])])]),t('shBoxes'));
+  if(OWNER)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hConti'),...sh.clients.map(c=>{const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);return[c.nome,sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0),tt,p,Math.max(0,tt-p),t(payState(sh,c.id)),F(sh).inv?.[c.id]?.num||'']})]),t('shConti'));
+  if(OWNER)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hPay'),...sh.clients.flatMap(c=>(F(sh).pay?.[c.id]||[]).map(x=>[c.nome,x.data,num(x.imp),methName(x.met),x.note||'']))]),t('shPay'));
+  if(OWNER)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hCosti'),...(F(sh).costs||[]).map(x=>[x.voce,num(x.imp),x.data,x.pag?t('yes'):t('no')])]),t('shCosti'));
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([[...t('hCli'),...t('hCliCo'),...t('hCliX')],...sh.clients.map(c=>{const r=sh.ric?.[c.id]||{},bs=sh.boxes.filter(b=>b.cli===c.id);
+    return[c.nome,c.tel,c.wa,c.email,c.citta,c.imp||'',c.rccm||'',c.ifu||'',c.addr||'',bs.reduce((a,b)=>a+num(b.q),0),bs.reduce((a,b)=>a+num(b.q)*num(b.kg),0),r.ok?(r.part?t('stPart'):t('stOk')):r.avv?t('stAvv'):t('stTo'),dt(r.avv),dt(r.ok),r.nome||'',(r.colli||[]).join(', '),r.note||'']})]),t('shCli'));
+  if(pl.U.length)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hNot'),...pl.U.map(u=>[u.it.cod,cliOf(sh,u.it.cli)?.nome||'',t(u.why)])]),t('shNot'));
+  if(await download('Packing-list-'+safe(sh.nome)+'.xlsx',X.write(wb,{bookType:'xlsx',type:'array'}),XT))toast(t('plReady'));
+}
+async function template(){
+  try{await lib(XLSXURL,()=>window.XLSX)}catch(e){toast(e.message);return}
+  const X=XLSX,wb=X.utils.book_new();
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hBoxes'),['Client A','AB-01',60,40,40,20,10,'…',t('no'),t('yes'),t('no'),25000,150000]]),t('shBoxes'));
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hCli'),['Client A','+226 70 00 00 00','+226 70 00 00 00','','Ouagadougou']]),t('shCli'));
+  await download('Modello-B2A-'+UI+'.xlsx',X.write(wb,{bookType:'xlsx',type:'array'}),XT);
+}
+async function importFile(file){
+  const sh=cur();
+  try{await lib(XLSXURL,()=>window.XLSX)}catch(e){toast(e.message);return}
+  try{
+    const wb=XLSX.read(await file.arrayBuffer());
+    const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}]/gu,'');
+    const rows=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}).map(r=>{const o={};for(const k in r)o[norm(k)]=r[k];return o});
+    const pick=(o,...ks)=>{for(const k of ks)for(const ok in o)if(ok.startsWith(k))return o[ok];return''};
+    const yes=v=>/^(s|si|sì|y|yes|oui|x|1|true|vero|是|对)$/i.test(String(v).trim());
+    const cliSheet=wb.SheetNames.find(n=>/^(client|客户)/.test(norm(n)));
+    const boxSheet=wb.SheetNames.find(n=>n!==cliSheet&&/pacc|colis|box|pack|包裹|箱/.test(norm(n)))||wb.SheetNames.find(n=>n!==cliSheet);
+    const getCli=name=>{name=String(name||t('noCliName')).trim();let c=sh.clients.find(x=>x.nome.toLowerCase()===name.toLowerCase());if(!c){c={id:uid(),nome:name,tel:'',wa:'',email:'',citta:''};sh.clients.push(c)}return c};
+    let nc=0,nb=0;
+    if(cliSheet)for(const r of rows(cliSheet)){const nm=pick(r,'cliente','client','nome','nom','name','客户','名称','姓名');if(!nm)continue;const c=getCli(nm);
+      c.tel=String(pick(r,'telefono','telephone','tel','phone','电话','手机')||c.tel);c.wa=String(pick(r,'whatsapp','wa')||c.wa||c.tel);c.email=String(pick(r,'email','mail','邮箱')||c.email);c.citta=String(pick(r,'citta','ville','city','城市')||c.citta);c.imp=String(pick(r,'impresa','entreprise','societe','company','公司')||c.imp||'');c.rccm=String(pick(r,'rccm')||c.rccm||'');c.ifu=String(pick(r,'ifu','nif','taxid','税号')||c.ifu||'');c.addr=String(pick(r,'indirizzo','adresse','address','地址')||c.addr||'');nc++}
+    if(boxSheet)for(const r of rows(boxSheet)){
+      const l=num(pick(r,'lunghezza','longueur','length','长')),w=num(pick(r,'larghezza','largeur','width','profondita','宽')),h=num(pick(r,'altezza','hauteur','height','高'));
+      if(!l&&!w&&!h)continue;
+      const c=getCli(pick(r,'cliente','client','客户')),sov=pick(r,'sovrapponibile','empilable','stackable','可堆叠');
+      sh.boxes.push({id:uid(),cli:c.id,cod:String(pick(r,'codice','code','cod','编号','代码','箱号')||('IMP-'+(sh.boxes.length+1))),l,w,h,kg:num(pick(r,'peso','poids','weight','kg','重量','毛重')),q:Math.max(1,Math.round(num(pick(r,'quantita','qta','quantite','qte','quantity','qty','colli','数量','件数'))||1)),cont:String(pick(r,'contenuto','contenu','contents','content','descrizione','description','内容','品名','货物')),fr:yes(pick(r,'fragile','易碎')),ns:sov!==''&&!yes(sov),up:yes(pick(r,'versoalto','haut','thissideup','up','朝上'))});if(OWNER){const pp=PR(sh,sh.boxes[sh.boxes.length-1]);pp.pr=num(pick(r,'prezzo','prix','price','运费','价格'));pp.val=num(pick(r,'valore','valeur','value','货值'))}nb++}
+    save(sh);STEP=null;render();toast(t('imported',nb,nc));
+  }catch(e){toast(t('badFile'))}
+}
+async function labels(sh){
+  try{await lib(QRURL,()=>window.qrcode)}catch(e){toast(e.message);return}
+  if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+  const L=ML(sh),l=k=>tr(L,k),pl=plan(sh),seqOf={},NU=nums(sh),co=CO();pl.P.forEach(p=>seqOf[p.it.key]=p.n);
+  const items=[];sh.boxes.forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=1;i<=q;i++)items.push({b,key:b.id+'#'+i,nr:NU.st[b.id]+i-1,tt:NU.tot[b.cli]})});
+  const lab=it=>{const c=cliOf(sh,it.b.cli)||{},nn=tr(L,'nOf',it.nr,it.tt);
+    const txt=`${co.nome}\n${l('lBox')} ${nn} (${it.b.cod})\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('lCont')}: ${it.b.cont}\n${l('lW')}: ${num(it.b.kg)} kg\n${l('lSize')}: ${it.b.l}x${it.b.w}x${it.b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}`;
+    let svg='';try{const q=qrcode(0,'M');q.addData(txt.slice(0,700));q.make();svg=q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){}
+    return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">B2A · ${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
+  const body=items.map(lab).join('');
+  openDlg(`<h3>${t('lblT',items.length)}</h3><p class="small mut" style="margin-top:0">${t('lblTxt')}</p><div class="row" style="margin-bottom:10px"><button class="p" id="lDl">${t('lblDl')}</button><button id="lX">${t('close')}</button></div><div class="lbls">${body}</div>`,()=>{
+    $('lX').onclick=closeDlg;
+    $('lDl').onclick=()=>download('Etichette-'+safe(sh.nome)+'.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>B2A ${esc(sh.nome)}</title><style>body{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:10mm}.lbls{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm}.lbl{border:2px solid #111;padding:4mm;display:grid;grid-template-columns:1fr 34mm;gap:3mm;break-inside:avoid}.lbl svg{width:34mm;height:34mm}.cod{font-size:22pt;font-weight:900}p{margin:0;font-size:10pt}</style></head><body><div class="lbls">${body}</div><script>print()<\/script></body></html>`,'text/html').then(ok=>ok&&toast(t('lblDone')));
+  });
+}
+
+/* ================= EVENTI ================= */
+document.querySelector('.bnav').addEventListener('click',e=>{const x=e.target.closest('[data-t]');if(!x)return;TAB=x.dataset.t;EDITBOX=EDITCLI=null;render();scrollTo(0,0)});
+$('shipSel').onchange=e=>{S.cur=e.target.value;STEP=null;saveLocal();render()};
+$('shipEdit').onclick=()=>shipDlg(cur(),false);
+$('shipNew').onclick=()=>shipDlg(null,true);
+$('alBtn').onclick=()=>alertsDlg();
+$('langSel').onchange=e=>{LMODE=e.target.value;UI=LMODE==='auto'?devLang():LMODE;for(const k in PLANS)delete PLANS[k];try{localStorage.setItem('b2a-sc-lang',LMODE)}catch(x){}render()};
+$('fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)};
+const markAvv=(sh,id)=>{sh.ric=sh.ric||{};sh.ric[id]={...(sh.ric[id]||{}),avv:Date.now()};save(sh,false)};
+
+const m=$('main');
+m.addEventListener('click',e=>{
+  const sh=cur(),x=e.target;let el;
+  if(el=x.closest('[data-go]')){TAB=el.dataset.go;render();return}
+  if(el=x.closest('[data-seq]')){STEP=+el.dataset.seq;render();$('cv')?.scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(x.closest('#stPrev')){const pl=plan(sh);STEP=Math.max(0,(STEP??pl.P.length)-1);render();return}
+  if(x.closest('#stNext')){const pl=plan(sh);STEP=Math.min(pl.P.length,(STEP??pl.P.length)+1);if(STEP===pl.P.length)STEP=null;render();return}
+  if(x.closest('#flip')){FLIP=!FLIP;render();return}
+  if(el=x.closest('[data-ebox]')){EDITBOX=el.dataset.ebox;render();$('boxForm').scrollIntoView({behavior:'smooth'});return}
+  if(el=x.closest('[data-dbox]')){const id=el.dataset.dbox,b=sh.boxes.find(y=>y.id===id);ask(t('delBoxQ'),`${b.cod} – ${b.cont}`,t('del'),()=>{sh.boxes=sh.boxes.filter(y=>y.id!==id);save(sh);STEP=null;render()});return}
+  if(el=x.closest('[data-ecli]')){EDITCLI=el.dataset.ecli;render();$('cliForm').scrollIntoView({behavior:'smooth'});return}
+  if(el=x.closest('[data-dcli]')){const id=el.dataset.dcli,c=cliOf(sh,id),n=sh.boxes.filter(b=>b.cli===id).length;ask(t('delCliQ'),n?t('delCliT',c.nome,n):c.nome,t('del'),()=>{sh.clients=sh.clients.filter(y=>y.id!==id);sh.boxes=sh.boxes.filter(b=>b.cli!==id);if(sh.ric)delete sh.ric[id];save(sh);render()});return}
+  if(el=x.closest('[data-avv]')){markAvv(sh,el.dataset.avv);setTimeout(render,300);return}
+  if(el=x.closest('[data-avvmark]')){markAvv(sh,el.dataset.avvmark);render();return}
+  if(el=x.closest('[data-ric]')){ricDlg(sh,cliOf(sh,el.dataset.ric));return}
+  if(el=x.closest('[data-tdel]')){const em=el.dataset.tdel;ask(t('del')+'?',em,t('del'),()=>{TEAM.staff=(TEAM.staff||[]).filter(y=>y!==em);db.doc('sc_config/team').set({staff:TEAM.staff}).catch(()=>{});render()});return}
+  if(el=x.closest('[data-portal]')){portalDlg(sh,cliOf(sh,el.dataset.portal));return}
+  if(el=x.closest('[data-media]')){mediaDlg(sh,sh.boxes.find(y=>y.id===el.dataset.media));return}
+  if(el=x.closest('[data-pay]')){payDlg(sh,cliOf(sh,el.dataset.pay));return}
+  if(el=x.closest('[data-inv]')){invDlg(sh,cliOf(sh,el.dataset.inv));return}
+  if(el=x.closest('[data-dpay]')){const [c,p]=el.dataset.dpay.split('|');ask(t('delPayQ'),'',t('del'),()=>{F(sh).pay[c]=(F(sh).pay[c]||[]).filter(y=>y.id!==p);save(sh,false);render()});return}
+  if(el=x.closest('[data-cpag]')){const k=(F(sh).costs||[]).find(y=>y.id===el.dataset.cpag);if(k){k.pag=!k.pag;save(sh,false);render()}return}
+  if(el=x.closest('[data-dcost]')){const id=el.dataset.dcost,k=(F(sh).costs||[]).find(y=>y.id===id);ask(t('del')+'?',k?k.voce:'',t('del'),()=>{F(sh).costs=F(sh).costs.filter(y=>y.id!==id);save(sh,false);render()});return}
+  if(el=x.closest('[data-unric]')){const id=el.dataset.unric;ask(t('undoQ'),t('undoT'),t('undoPick'),()=>{sh.ric[id]={avv:sh.ric[id].avv};save(sh,false);render()});return}
+  if(el=x.closest('[data-copy]')){const c=cliOf(sh,el.dataset.copy),r=sh.ric?.[c.id],txt=r?.ok?msgRicevuta(sh,c,r):msgArrivo(sh,c);
+    const show=()=>openDlg(`<h3>${t('msg')}</h3><textarea rows="10">${esc(txt)}</textarea><p><button id="mX">${t('close')}</button></p>`,()=>$('mX').onclick=closeDlg);
+    navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),show):show();return}
+  if(el=x.closest('[data-act]')){const a=el.dataset.act;
+    if(a==='import')$('fileIn').click();
+    if(a==='template')template();
+    if(a==='xlsx')exportXlsx(sh);
+    if(a==='labels')labels(sh);
+    if(a==='cancelBox'){EDITBOX=null;render()}
+    if(a==='cancelCli'){EDITCLI=null;render()}
+    if(a==='coEdit')coDlg();
+    if(a==='alerts')alertsDlg();
+    if(a==='avvisaTutti'){if(!sh.arr){sh.arr=today();save(sh,false)}const cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id)&&!sh.ric?.[c.id]?.ok);
+      openDlg(`<h3>${t('notifyT')}</h3><p class="small mut">${t('notifyTxt')}</p><div style="display:grid;gap:8px">${cl.map(c=>c.wa?`<a href="${esc(waLink(c.wa,msgArrivo(sh,c)))}" target="_blank" rel="noopener" data-avvd="${esc(c.id)}"><button style="width:100%" tabindex="-1">${esc(c.nome)} · ${esc(c.wa)}${sh.ric?.[c.id]?.avv?' ✓':''}</button></a>`:`<div class="small">${esc(c.nome)}: ${t('noWa')}${c.tel?' · '+t('cTel')+' '+esc(c.tel):''}</div>`).join('')}</div><p><button class="p" id="avvX">${t('done')}</button></p>`,()=>{
+        $('dlgBody').onclick=ev=>{const a=ev.target.closest('[data-avvd]');if(a){markAvv(sh,a.dataset.avvd);const b=a.querySelector('button');if(!b.textContent.endsWith('✓'))b.textContent+=' ✓'}};
+        $('avvX').onclick=()=>{closeDlg();render()}})}
+  }
+});
+m.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.alband'))alertsDlg()});
+m.addEventListener('input',e=>{if(e.target.id==='stRange'){const pl=plan(cur()),v=+e.target.value;STEP=v>=pl.P.length?null:v;document.querySelector('.step').textContent=t('step',STEP??pl.P.length,pl.P.length);draw()}});
+m.addEventListener('change',e=>{if(e.target.id==='stRange')render()});
+m.addEventListener('submit',e=>{
+  e.preventDefault();const sh=cur();
+  if(e.target.id==='boxForm'){
+    const v={cli:$('bCli').value,cod:$('bCod').value.trim(),q:Math.max(1,Math.round(num($('bQ').value))),l:num($('bL').value),w:num($('bW').value),h:num($('bH').value),kg:num($('bKg').value),cont:$('bCont').value.trim(),fr:$('bFr').checked,ns:$('bNs').checked,up:$('bUp').checked};
+    let bx;if(EDITBOX){bx=sh.boxes.find(x=>x.id===EDITBOX);Object.assign(bx,v)}else{bx={id:uid(),photos:[],...v};sh.boxes.push(bx)}
+    if(OWNER&&$('bPr')){const pp=PR(sh,bx);pp.pr=num($('bPr').value);pp.val=num($('bVal').value)}
+    const isNewBox=!EDITBOX;EDITBOX=null;save(sh);STEP=null;render();toast(t('boxSaved'));if(isNewBox&&ASSETS)mediaDlg(sh,bx);
+  }
+  if(e.target.id==='teamForm'){const em=$('tmEm').value.trim().toLowerCase();if(em&&!(TEAM.staff||[]).includes(em)){TEAM.staff=[...(TEAM.staff||[]),em];db.doc('sc_config/team').set({staff:TEAM.staff}).catch(()=>toast(t('upErr')));render()}}
+  if(e.target.id==='costForm'){
+    F(sh).costs=F(sh).costs||[];F(sh).costs.push({id:uid(),voce:$('kVoce').value.trim(),imp:num($('kImp').value),data:$('kData').value||today(),pag:$('kPag').checked});
+    save(sh,false);render();
+  }
+  if(e.target.id==='cliForm'){
+    const v={nome:$('cNome').value.trim(),tel:$('cTel').value.trim(),wa:$('cWa').value.trim()||$('cTel').value.trim(),email:$('cEm').value.trim(),citta:$('cCit').value.trim(),imp:$('cImp').value.trim(),rccm:$('cRccm').value.trim(),ifu:$('cIfu').value.trim(),addr:$('cAddr').value.trim()};
+    if(EDITCLI)Object.assign(cliOf(sh,EDITCLI),v);else sh.clients.push({id:uid(),...v});
+    EDITCLI=null;save(sh);render();toast(t('cliSaved'));
+  }
+});
+const ro=new ResizeObserver(()=>TAB==='carico'&&draw());ro.observe(m);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+
+/* ================= AVVIO + SINCRONIZZAZIONE ================= */
+/* ================= AVVIO: FIREBASE ================= */
+const FBC=window.B2A_FIREBASE||null,OWNER_EMAIL=String(window.B2A_OWNER_EMAIL||'').trim().toLowerCase();
+const fbOK=!!(FBC&&FBC.apiKey&&!/INSERISCI/i.test(FBC.apiKey)&&window.firebase);
+let TEAM={staff:[]},AUTH=null,FS=null;
+const FILES={};
+const toDataURL=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(b)});
+async function fileUrl(key){if(key in FILES)return FILES[key];if(!db)return'';const [k,id]=key.split('|');
+  try{const s=await db.collection(k==='f'?'sc_files_f':'sc_files_p').doc(id).get();FILES[key]=s.exists?s.data().d||'':''}catch(e){FILES[key]=''}return FILES[key]}
+function hydrate(){document.querySelectorAll('img[data-fid]:not([src])').forEach(async im=>{const u=await fileUrl(im.dataset.fid);if(u)im.src=u})}
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-fopen]');if(!a)return;e.preventDefault();
+  const w=window.open('','_blank');const u=await fileUrl(a.dataset.fopen);if(!u){w&&w.close();return}
+  try{const b=await (await fetch(u)).blob();const o=URL.createObjectURL(b);if(w)w.location=o;else location.href=o}catch(er){w&&w.close()}});
+DL={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
+const idle=()=>!document.querySelector('dialog[open]')&&!document.activeElement?.closest('form');
+
+function loginTexts(){$('tPw').textContent='Password';$('lIn').textContent=t('signIn');$('lUp').textContent=t('signUp');$('lFg').textContent=t('forgot');
+  $('outBtn').textContent=t('logout');$('lVok').textContent=t('verifyOk');$('lVre').textContent=t('verifyRe');$('lVout').textContent=t('logout')}
+function showLogin(mode,email){loginTexts();$('login').hidden=false;$('lForm').hidden=mode!=='form';$('lVer').hidden=mode==='form';
+  if(mode==='verify'){$('lVerTxt').textContent=t('verifyMsg',email);$('lVok').hidden=false;$('lVre').hidden=false}
+  if(mode==='team'){$('lVerTxt').textContent=t('notTeam',email);$('lVok').hidden=true;$('lVre').hidden=true}}
+const lmsg=x=>{$('lMsg').textContent=x||''};
+
+function startSync(){
+  db.doc('sc_config/impresa').onSnapshot(s=>{
+    if(s.exists){const v=s.data();if((v.upd||0)>(S.co.upd||0)){S.co=JSON.parse(JSON.stringify(v));saveLocal();if(idle())render()}}
+    else if(!s.metadata?.fromCache&&S.co.upd&&OWNER)saveCo();
+  },()=>{});
+  db.doc('sc_config/team').onSnapshot(s=>{TEAM=s.exists?{staff:(s.data().staff||[])}:{staff:[]};if(OWNER&&TAB==='conti'&&idle())render()},()=>{});
+  db.collection('sc_spedizioni').onSnapshot(snap=>{
+    if(snap.metadata?.fromCache&&!snap.docs.length)return;
+    let ch=false;const ids=new Set();
+    for(const d of snap.docs){const v=d.data();if(!v?.id)continue;ids.add(v.id);
+      const i=S.list.findIndex(s=>s.id===v.id),cp=JSON.parse(JSON.stringify(v));
+      if(i<0||(v.upd||0)>(S.list[i].upd||0)){splitFin(cp);if(i<0)S.list.push(cp);else S.list[i]=cp;delete PLANS[v.id];ch=true}}
+    if(!snap.metadata?.fromCache){
+      for(const s of S.list)if(!ids.has(s.id)&&s.upd&&!s.sample)writeRemote(s);
+      if(snap.docs.length&&S.list.some(s=>s.sample)){S.list.filter(s=>s.sample).forEach(s=>delete S.fin[s.id]);S.list=S.list.filter(s=>!s.sample);if(!S.list.find(s=>s.id===S.cur))S.cur=S.list[0].id;ch=true}}
+    if(ch){saveLocal();if(idle())render()}
+  },()=>{});
+  if(OWNER)db.collection('sc_conti').onSnapshot(snap=>{
+    if(snap.metadata?.fromCache&&!snap.docs.length)return;
+    let ch=false;const ids=new Set();
+    for(const d of snap.docs){const v=d.data();if(!v?.id)continue;ids.add(v.id);
+      if((v.upd||0)>(S.fin[v.id]?.upd||0)){const cp=JSON.parse(JSON.stringify(v));delete cp.id;S.fin[v.id]=cp;ch=true}}
+    if(!snap.metadata?.fromCache)for(const id in S.fin)if(!ids.has(id)&&S.fin[id].upd&&!S.fin[id].sample)writeFin(id);
+    if(ch){saveLocal();if(idle())render()}
+  },()=>{});
+}
+
+if(fbOK){
+  firebase.initializeApp(FBC);AUTH=firebase.auth();FS=firebase.firestore();
+  FS.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  $('outBtn').hidden=false;loginTexts();
+  $('outBtn').onclick=$('lVout').onclick=async()=>{try{localStorage.removeItem(LS)}catch(e){}await AUTH.signOut();location.reload()};
+  $('lForm').onsubmit=async e=>{e.preventDefault();lmsg('');try{await AUTH.signInWithEmailAndPassword($('lEm').value.trim(),$('lPw').value)}catch(er){lmsg(t('authErr'))}};
+  $('lUp').onclick=async()=>{lmsg('');const em=$('lEm').value.trim(),pw=$('lPw').value;if(!em)return $('lEm').focus();if(pw.length<6)return lmsg(t('pwShort'));
+    try{const r=await AUTH.createUserWithEmailAndPassword(em,pw);await r.user.sendEmailVerification()}catch(er){lmsg(er?.message||t('authErr'))}};
+  $('lFg').onclick=async()=>{const em=$('lEm').value.trim();if(!em)return $('lEm').focus();try{await AUTH.sendPasswordResetEmail(em);lmsg('');toast(t('resetSent'))}catch(er){lmsg(er?.message||t('authErr'))}};
+  $('lVre').onclick=async()=>{try{await AUTH.currentUser.sendEmailVerification();toast(t('verifySent'))}catch(er){toast(er?.message||'')}};
+  $('lVok').onclick=()=>location.reload();
+  render();showLogin('form');
+  AUTH.onAuthStateChanged(async u=>{
+    if(!u){db=null;showLogin('form');return}
+    try{await u.reload()}catch(e){}
+    if(!u.emailVerified){showLogin('verify',u.email);return}
+    const em=String(u.email||'').toLowerCase();OWNER=em===OWNER_EMAIL;
+    if(!OWNER){try{const s=await FS.doc('sc_config/team').get();TEAM=s.exists?{staff:s.data().staff||[]}:{staff:[]}}catch(e){TEAM={staff:[]}}
+      if(!TEAM.staff.map(x=>String(x).toLowerCase()).includes(em)){showLogin('team',u.email);return}
+      S.fin={};saveLocal()}
+    db=FS;
+    ASSETS={upload:async(blob,kind)=>{if(blob.size>700e3)throw new Error(t('tooBig'));const d=await toDataURL(blob),id=uid();
+        await db.collection(kind==='f'?'sc_files_f':'sc_files_p').doc(id).set({d,n:blob.name||'',ty:blob.type||'',upd:Date.now()});FILES[kind+'|'+id]=d;return{id,url:d,contentType:blob.type}},
+      delete:async(id,kind)=>{delete FILES[kind+'|'+id];await db.collection(kind==='f'?'sc_files_f':'sc_files_p').doc(id).delete()}};
+    $('login').hidden=true;startSync();render();
+  });
+}else{
+  render();setTimeout(()=>toast(t('localMode')),600);
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

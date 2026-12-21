@@ -357,3 +357,34 @@ test("B2A Smart Electrical : chacun crée et lit seulement sa propre inscription
   await assertFails(as("bob").collection("elettrico_utenti").get());
   await assertSucceeds(as("x", ADMIN).collection("elettrico_utenti").get());
 });
+
+test("B2A Smart Container : conti solo al proprietario, dipendenti sui dati di lavoro, clienti solo sul proprio link", async () => {
+  const OWN = { email: "azizyou2005@yahoo.fr", email_verified: true };
+  const STAFF = { email: "dip@b2a.test", email_verified: true };
+  const STAFF_NV = { email: "dip@b2a.test", email_verified: false };
+  const ALTRO = { email: "altro@b2a.test", email_verified: true };
+  await setup(async db => {
+    await db.doc("sc_config/team").set({ staff: ["dip@b2a.test"] });
+    await db.doc("sc_portale/abcdef0123456789").set({ cli: { nome: "C" }, fin: { due: 1000 } });
+  });
+  // spedizioni: proprietario e dipendente sì, altri no
+  await assertSucceeds(as("o", OWN).doc("sc_spedizioni/s1").set({ id: "s1", nome: "Test" }));
+  await assertSucceeds(as("d", STAFF).doc("sc_spedizioni/s1").get());
+  await assertFails(as("d2", STAFF_NV).doc("sc_spedizioni/s1").get());
+  await assertFails(as("a", ALTRO).doc("sc_spedizioni/s1").get());
+  await assertFails(as("alice").doc("sc_spedizioni/s1").get());
+  // conti: solo proprietario
+  await assertSucceeds(as("o", OWN).doc("sc_conti/s1").set({ id: "s1", pay: {} }));
+  await assertFails(as("d", STAFF).doc("sc_conti/s1").get());
+  await assertFails(as("d", STAFF).doc("sc_files_f/f1").set({ d: "x" }));
+  // lista dipendenti: la modifica solo il proprietario
+  await assertFails(as("d", STAFF).doc("sc_config/team").set({ staff: ["dip@b2a.test", "altro@b2a.test"] }));
+  await assertSucceeds(as("o", OWN).doc("sc_config/team").set({ staff: ["dip@b2a.test"] }));
+  // pagina cliente: lettura col codice, mai elenco; il dipendente non cambia la parte economica
+  await assertSucceeds(anon().doc("sc_portale/abcdef0123456789").get());
+  await assertFails(anon().collection("sc_portale").get());
+  await assertFails(anon().doc("sc_portale/abcdef0123456789").set({ cli: { nome: "X" } }));
+  await assertSucceeds(as("d", STAFF).doc("sc_portale/abcdef0123456789").set({ ric: { ok: 1 } }, { merge: true }));
+  await assertFails(as("d", STAFF).doc("sc_portale/abcdef0123456789").set({ fin: { due: 0 } }, { merge: true }));
+  await assertSucceeds(as("o", OWN).doc("sc_portale/abcdef0123456789").set({ fin: { due: 0 } }, { merge: true }));
+});
