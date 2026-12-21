@@ -256,6 +256,37 @@
    "publie": true
   },
   {
+   "id": "poisson-aliment-video",
+   "type": "video",
+   "titre": "Nourrir le tilapia à moindre coût",
+   "desc": "Profiter de la nourriture naturelle de l'étang, fabriquer un aliment avec des produits locaux, calculer la ration et éviter le gaspillage.",
+   "duree": 2,
+   "taille": 2651318,
+   "url": "https://azizyou2005.github.io/b2a-smart-farming/formations/videos/poisson-aliment.mp4",
+   "ordre": 4,
+   "especes": [
+    "poisson"
+   ],
+   "semDe": null,
+   "semA": null,
+   "publie": true
+  },
+  {
+   "id": "poisson-aliment-pdf",
+   "type": "pdf",
+   "titre": "Fiche : Nourrir le tilapia à moindre coût",
+   "desc": "Profiter de la nourriture naturelle de l'étang, fabriquer un aliment avec des produits locaux, calculer la ration et éviter le gaspillage.",
+   "taille": 72436,
+   "url": "https://azizyou2005.github.io/b2a-smart-farming/formations/pdf/poisson-aliment.pdf",
+   "ordre": 5,
+   "especes": [
+    "poisson"
+   ],
+   "semDe": null,
+   "semA": null,
+   "publie": true
+  },
+  {
    "id": "pondeuse-demarrage-video",
    "type": "video",
    "titre": "Pondeuses : réussir le démarrage des poussins",
