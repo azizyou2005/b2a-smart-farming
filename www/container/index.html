@@ -163,7 +163,7 @@ dialog h3{font-size:21px;margin-bottom:12px}
 .toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;max-width:92vw}
 </style>
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
-<input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden>
+<input type="file" id="fileIn" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
 <style>
 .login{position:fixed;inset:0;z-index:40;background:var(--blue);display:grid;place-items:center;padding:16px}
 .login[hidden],.lbox [hidden]{display:none!important}
@@ -526,6 +526,19 @@ trT:'集装箱行程',trNone:'尚未记录行程。添加第一个节点后，�
 mTrk:'{0} 您好，\n货运“{1}”的集装箱最新动态：\n📍 {2}\n{3}\n{4}',mTrkAll:'您好，\n货运“{0}”的集装箱最新动态：\n📍 {1}\n{2}\n{3}',
 ckT:'到货检查',ckStaff:'员工核对',ckCli:'客户核对',ckStaffTxt:'在到货点，员工扫描每件卸下包裹的二维码。',ckCliTxt:'客户通过自己的链接扫描包裹：绿色即确认收货。',ckScan:'📷 扫描包裹',ckList:'核对清单',ckSend:'向客户发送链接',ckN:'{0} / {1}',ckDmgN:'{0} 件损坏',ckMissN:'{0} 件尚未核对',ckAll:'所有包裹均已核对。',ckOk:'已到',ckDmg:'损坏',ckNote:'描述损坏情况',ckOnly:'仅显示未核对',ckAllCli:'全部已到',ckHint:'对准标签上的二维码',ckYes:'已核对',ckAgain:'已核对过',ckNo:'不属于此集装箱',ckNoSub:'不在任何货运中。',ckOther:'属于货运：{0}',ckBadQr:'无法识别二维码',ckBadSub:'这不是 B2A 标签。',ckLastDmg:'⚠ 上一件已损坏',ckDmgSet:'已标记为损坏',camErr:'无法打开相机。请在浏览器中允许使用相机，或使用核对清单。',ckNoBox:'此货运没有包裹。',
 aMiss:'{0} 件到货尚未核对',aDmg:'{0} 件到货损坏',shChk:'到货核对',hChk:['客户','件号','编号','内容','员工核对','日期','核对人','备注','客户核对']});
+/* importazione del packing list cinese (Shipping Mark, CTNs, pcs/ctn, foto…) */
+Object.assign(D.it,{plT:'Importa packing list',plSum:'{0} righe · {1} colli · {2} m³ · {3} kg',plWhere:'Dove importare',plNew:'Nuova spedizione',plCur:'In «{0}» (aggiorna i colli già presenti)',plGroup:'Unisci le marche numerate in un solo cliente ({0})',plMoney:'Valuta dei prezzi della merce',plPhotos:'Importa anche le {0} foto',plNoPh:'Le {0} foto si importano solo dopo l’accesso con il tuo account.',plClis:'Clienti trovati',plWarn:'Da controllare nel foglio',plGo:'Importa',plPh:'Foto {0} di {1}…',plDone:'Importati {0} colli di {1} clienti',plPhErr:'{0} foto non caricate: puoi aggiungerle dal pulsante Foto.',
+wRow:'Riga {0}',wEst:'nessuna misura L×l×H: ho stimato un cubo dal volume, inserisci le misure vere',wNoDim:'mancano misure e volume',wNoKg:'manca il peso',wQty:'{0} colli × {1} pz = {2}, ma il foglio dice {3} pz',wTotV:'Volume: il totale del foglio è {0} m³, ma la somma delle righe è {1} m³',wTotK:'Peso: il totale del foglio è {0} kg, ma la somma delle righe è {1} kg',wTotC:'Colli: il totale del foglio è {0}, ma la somma delle righe è {1}',wNoTot:'totale di volume o peso non compilato nel foglio (l’app lo calcola)',wOverV:'Il volume ({0} m³) supera quello del container ({1} m³)',wOverK:'Il peso ({0} kg) supera la portata impostata ({1} kg)',
+fPz:'Pezzi per collo',fShop:'Negozio / fornitore',fPu:'Prezzo di acquisto al pezzo ({0})',pz:'pz',estT:'misure stimate',plNote:'Il modello è un packing list con le colonne: Item No, Shipping Mark (cliente), foto, descrizione, CTNs, pcs/ctn, quantità, prezzo, importo, volume, misure del collo, peso e negozio. Puoi importare direttamente i fogli dei fornitori cinesi con questa struttura, foto comprese.'});
+Object.assign(D.fr,{plT:'Importer la packing list',plSum:'{0} lignes · {1} colis · {2} m³ · {3} kg',plWhere:'Où importer',plNew:'Nouvel envoi',plCur:'Dans « {0} » (met à jour les colis déjà présents)',plGroup:'Réunir les marques numérotées en un seul client ({0})',plMoney:'Devise des prix de la marchandise',plPhotos:'Importer aussi les {0} photos',plNoPh:'Les {0} photos s’importent seulement une fois connecté à votre compte.',plClis:'Clients trouvés',plWarn:'À vérifier dans la feuille',plGo:'Importer',plPh:'Photo {0} sur {1}…',plDone:'{0} colis de {1} clients importés',plPhErr:'{0} photos non chargées : ajoutez-les avec le bouton Photos.',
+wRow:'Ligne {0}',wEst:'pas de dimensions L×l×H : cube estimé à partir du volume, saisissez les vraies dimensions',wNoDim:'dimensions et volume manquants',wNoKg:'poids manquant',wQty:'{0} colis × {1} pcs = {2}, mais la feuille indique {3} pcs',wTotV:'Volume : le total de la feuille est {0} m³, mais la somme des lignes est {1} m³',wTotK:'Poids : le total de la feuille est {0} kg, mais la somme des lignes est {1} kg',wTotC:'Colis : le total de la feuille est {0}, mais la somme des lignes est {1}',wNoTot:'total de volume ou de poids non rempli dans la feuille (l’application le calcule)',wOverV:'Le volume ({0} m³) dépasse celui du conteneur ({1} m³)',wOverK:'Le poids ({0} kg) dépasse la charge définie ({1} kg)',
+fPz:'Pièces par colis',fShop:'Boutique / fournisseur',fPu:'Prix d’achat par pièce ({0})',pz:'pcs',estT:'dimensions estimées',plNote:'Le modèle est une packing list avec les colonnes : Item No, Shipping Mark (client), photo, description, CTNs, pcs/ctn, quantité, prix, montant, volume, dimensions du colis, poids et boutique. Vous pouvez importer directement les feuilles des fournisseurs chinois de cette forme, photos comprises.'});
+Object.assign(D.en,{plT:'Import packing list',plSum:'{0} rows · {1} boxes · {2} m³ · {3} kg',plWhere:'Import into',plNew:'New shipment',plCur:'"{0}" (updates boxes already there)',plGroup:'Merge numbered marks into one client ({0})',plMoney:'Currency of the goods prices',plPhotos:'Also import the {0} photos',plNoPh:'The {0} photos can be imported only after signing in.',plClis:'Clients found',plWarn:'To check in the sheet',plGo:'Import',plPh:'Photo {0} of {1}…',plDone:'Imported {0} boxes for {1} clients',plPhErr:'{0} photos not uploaded: add them with the Photos button.',
+wRow:'Row {0}',wEst:'no L×W×H: I estimated a cube from the volume, enter the real size',wNoDim:'size and volume missing',wNoKg:'weight missing',wQty:'{0} boxes × {1} pcs = {2}, but the sheet says {3} pcs',wTotV:'Volume: the sheet total is {0} m³, but the rows add up to {1} m³',wTotK:'Weight: the sheet total is {0} kg, but the rows add up to {1} kg',wTotC:'Boxes: the sheet total is {0}, but the rows add up to {1}',wNoTot:'total volume or weight not filled in on the sheet (the app calculates it)',wOverV:'The volume ({0} m³) exceeds the container ({1} m³)',wOverK:'The weight ({0} kg) exceeds the set payload ({1} kg)',
+fPz:'Pieces per box',fShop:'Shop / supplier',fPu:'Purchase price per piece ({0})',pz:'pcs',estT:'estimated size',plNote:'The template is a packing list with the columns: Item No, Shipping Mark (client), picture, description, CTNs, pcs/ctn, quantity, price, amount, volume, box size, weight and shop. You can import Chinese supplier sheets with this layout directly, photos included.'});
+Object.assign(D.zh,{plT:'导入装箱单',plSum:'{0} 行 · {1} 件 · {2} m³ · {3} kg',plWhere:'导入到',plNew:'新货运',plCur:'“{0}”（更新已有包裹）',plGroup:'将带编号的唛头合并为一个客户（{0}）',plMoney:'货物价格币种',plPhotos:'同时导入 {0} 张图片',plNoPh:'登录账号后才能导入 {0} 张图片。',plClis:'识别到的客户',plWarn:'表格中需核对',plGo:'导入',plPh:'图片 {0}/{1}…',plDone:'已导入 {1} 位客户的 {0} 件包裹',plPhErr:'{0} 张图片未上传：可用“照片”按钮添加。',
+wRow:'第 {0} 行',wEst:'没有长宽高：已按体积估算为立方体，请填写实际尺寸',wNoDim:'缺少尺寸和体积',wNoKg:'缺少重量',wQty:'{0} 件 × {1} 个 = {2}，但表格写的是 {3} 个',wTotV:'体积：表格合计 {0} m³，但各行相加为 {1} m³',wTotK:'重量：表格合计 {0} kg，但各行相加为 {1} kg',wTotC:'件数：表格合计 {0}，但各行相加为 {1}',wNoTot:'表格未填总体积或总毛重（应用会计算）',wOverV:'体积（{0} m³）超过集装箱容积（{1} m³）',wOverK:'重量（{0} kg）超过设定载重（{1} kg）',
+fPz:'每件数量',fShop:'店面 / 供应商',fPu:'采购单价（{0}）',pz:'个',estT:'估算尺寸',plNote:'模板为装箱单格式：货号、唛头（客户）、图片、品名描述、总件数、装箱数、数量、单价、金额、体积、外箱尺寸、毛重和店面号。可直接导入此格式的供应商表格，包括图片。'});
 let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
 if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
 let UI=LMODE==='auto'?devLang():LMODE;
@@ -609,6 +622,10 @@ const sign=()=>[CO().nome,CO().tel].filter(Boolean).join(' · ');
 function nums(sh){const st={},tot={};for(const b of sh.boxes){const q=Math.max(1,Math.round(num(b.q)));st[b.id]=(tot[b.cli]||0)+1;tot[b.cli]=(tot[b.cli]||0)+q}return{st,tot}}
 const rng=(a,b)=>a===b?String(a):a+'–'+b;
 /* prezzi e conti */
+/* pezzi e prezzo di acquisto della merce (il prezzo sta nei conti: solo proprietario) */
+const pcsOf=b=>num(b.qt)||num(b.pz)*Math.max(1,Math.round(num(b.q)));
+const curOf=pp=>pp.mc||'CNY';
+const goodsTxt=(sh,b)=>{const n=pcsOf(b),pp=OWNER?PR(sh,b):{};return[n?`${num(b.pz)?fmt(num(b.pz))+' '+t('pz')+' × '+fmt(num(b.q))+' = ':''}<b>${fmt(n)} ${t('pz')}</b>`:'',num(pp.pu)?`${fmtML(UI,pp.pu,curOf(pp))}/${t('pz')}${n?' = <b>'+fmtML(UI,pp.pu*n,curOf(pp))+'</b>':''}`:'',b.shop?t('fShop')+': '+esc(b.shop):''].filter(Boolean).join('<br>')};
 const autoPr=(sh,b)=>Math.round(Math.max(num(b.l)*num(b.w)*num(b.h)/1e6*num(F(sh).tarM3),num(b.kg)*num(F(sh).tarKg)));
 const priceOf=(sh,b)=>num(PR(sh,b).pr)>0?num(PR(sh,b).pr):autoPr(sh,b);
 const cliTot=(sh,id)=>sh.boxes.filter(b=>b.cli===id).reduce((a,b)=>a+num(b.q)*priceOf(sh,b),0);
@@ -699,32 +716,38 @@ async function writeRemote(sh){
 }
 
 /* ================= ALGORITMO DI CARICO ================= */
-function orients(it){
+function orients(it,wall){
   const {l,w,h}=it,a=[[l,w,h],[w,l,h]];
   if(!it.up)a.push([l,h,w],[h,l,w],[w,h,l],[h,w,l]);
-  const seen=new Set();return a.filter(o=>{const k=o.join();if(seen.has(k))return false;seen.add(k);return true}).sort((p,q)=>p[2]-q[2]||q[0]-p[0]);
+  const seen=new Set();return a.filter(o=>{const k=o.join();if(seen.has(k))return false;seen.add(k);return true}).sort((p,q)=>p[2]-q[2]||(wall?0:q[0]-p[0]));
 }
 function pack(sh){
   const C=dims(sh),items=[],NU=nums(sh);
   for(const b of sh.boxes){const q=Math.max(1,Math.round(num(b.q)));for(let i=1;i<=q;i++){const nr=NU.st[b.id]+i-1,tt=NU.tot[b.cli];items.push({b,key:b.id+'#'+i,nr,tt,cod:t('nOf',nr,tt),l:num(b.l),w:num(b.w),h:num(b.h),kg:num(b.kg),fr:!!b.fr,ns:!!b.ns,up:!!b.up,cli:b.cli})}}
   // più pesanti prima (vanno sotto), fragili e non sovrapponibili per ultimi (sopra)
   items.sort((a,b)=>(+(a.fr||a.ns))-(+(b.fr||b.ns))||b.kg-a.kg||(b.l*b.w*b.h)-(a.l*a.w*a.h));
-  const P=[],U=[];let pts=[[0,0,0]],kg=0,vol=0;
-  for(const it of items){
-    if(!(it.l>0&&it.w>0&&it.h>0)){U.push({it,why:'wMis'});continue}
-    if(kg+it.kg>C.kg){U.push({it,why:'wKg'});continue}
-    const os=orients(it);
-    if(!os.some(o=>o[0]<=C.L+E&&o[1]<=C.W+E&&o[2]<=C.H+E)){U.push({it,why:'wBig'});continue}
-    pts.sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1]-b[1]);
-    let done=null;
-    for(const p of pts){for(const o of os){const r=tryAt(p,o,it,P,C);if(r){done=r;break}}if(done)break}
-    if(!done){U.push({it,why:'wSpace'});continue}
-    P.push(done);kg+=it.kg;vol+=done.dx*done.dy*done.dz;
-    const {x,y,z,dx,dy,dz}=done;
-    pts.push([x+dx,y,z],[x,y+dy,z],[x,y,z+dz]);
-    pts=pts.filter(p=>p[0]<C.L-E&&p[1]<C.W-E&&p[2]<C.H-E&&!P.some(q=>p[0]>=q.x-E&&p[0]<q.x+q.dx-E&&p[1]>=q.y-E&&p[1]<q.y+q.dy-E&&p[2]>=q.z-E&&p[2]<q.z+q.dz-E));
-    const k=new Set();pts=pts.filter(p=>{const s=p.map(v=>Math.round(v*10)).join();if(k.has(s))return false;k.add(s);return true});
-  }
+  // carico quasi pieno: riempie a pareti dal fondo (entra di più); altrimenti distribuisce sul pavimento (più equilibrato)
+  const tv=items.reduce((a,i)=>a+i.l*i.w*i.h,0),full=tv>.6*C.L*C.W*C.H;
+  const run=wall=>{
+    const P=[],U=[],G=Array.from({length:40},()=>[]),gi=x=>Math.min(39,Math.max(0,Math.floor(x/C.L*40))),nf=new Map(),mk=new Int32Array(items.length);let stamp=0,pts=[[0,0,0]],kg=0,vol=0;
+    const ord=wall?(a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]:(a,b)=>a[2]-b[2]||a[0]-b[0]||a[1]-b[1];
+    for(const it of items){
+      if(!(it.l>0&&it.w>0&&it.h>0)){U.push({it,why:'wMis'});continue}
+      if(kg+it.kg>C.kg){U.push({it,why:'wKg'});continue}
+      const os=orients(it,wall).filter(o=>o[0]<=C.L+E&&o[1]<=C.W+E&&o[2]<=C.H+E);
+      if(!os.length){U.push({it,why:'wBig'});continue}
+      if(nf.get(it.b.id)===P.length){U.push({it,why:'wSpace'});continue}
+      let done=null;
+      for(const p of pts){for(const o of os){if(p[0]+o[0]>C.L+E||p[1]+o[1]>C.W+E||p[2]+o[2]>C.H+E)continue;const near=[],y0=p[1],y1=p[1]+o[1];stamp++;for(let g=gi(p[0]),e=gi(p[0]+o[0]);g<=e;g++)for(const i of G[g]){if(mk[i]===stamp)continue;mk[i]=stamp;const q=P[i];if(q.y<y1&&q.y+q.dy>y0)near.push(i)}const r=tryAt(p,o,it,P,C,near);if(r){done=r;break}}if(done)break}
+      if(!done){nf.set(it.b.id,P.length);U.push({it,why:'wSpace'});continue}
+      const {x,y,z,dx,dy,dz}=done;for(let g=gi(x);g<=gi(x+dx);g++)G[g].push(P.length);
+      for(const i of done.ab)P[i].sup.push(P.length); // collo infilato sotto un altro: va caricato prima
+      P.push(done);kg+=it.kg;vol+=dx*dy*dz;
+      const k=new Set();pts=pts.concat([[x+dx,y,z],[x,y+dy,z],[x,y,z+dz]]).filter(p=>{if(!(p[0]<C.L-E&&p[1]<C.W-E&&p[2]<C.H-E)||(p[0]>=x-E&&p[0]<x+dx-E&&p[1]>=y-E&&p[1]<y+dy-E&&p[2]>=z-E&&p[2]<z+dz-E))return false;const s=p.map(v=>Math.round(v*10)).join();if(k.has(s))return false;k.add(s);return true}).sort(ord);
+    }
+    return{P,U,kg,vol}};
+  let R=run(full);if(full&&items.length<=400&&R.U.some(u=>u.why==='wSpace')){const q=run(false);if(q.vol>R.vol)R=q}
+  const {P,U,kg,vol}=R;
   // sequenza: dal fondo verso la porta, i supporti sempre prima
   const seq=[],ok=new Set(),rest=P.map((p,i)=>i);
   while(rest.length){
@@ -739,19 +762,20 @@ function pack(sh){
   const gx=kg?P.reduce((s,p)=>s+p.it.kg*(p.x+p.dx/2),0)/kg:C.L/2,gy=kg?P.reduce((s,p)=>s+p.it.kg*(p.y+p.dy/2),0)/kg:C.W/2;
   return {C,P:S2,U,kg,vol,gx,gy,tot:items.length};
 }
-function tryAt(p,o,it,P,C){
+function tryAt(p,o,it,P,C,near){
   const [x,y,z]=p,[dx,dy,dz]=o;
   if(x+dx>C.L+E||y+dy>C.W+E||z+dz>C.H+E)return null;
-  for(const q of P)if(x<q.x+q.dx-E&&x+dx>q.x+E&&y<q.y+q.dy-E&&y+dy>q.y+E&&z<q.z+q.dz-E&&z+dz>q.z+E)return null;
-  const sup=[];
+  for(const i of near){const q=P[i];if(x<q.x+q.dx-E&&x+dx>q.x+E&&y<q.y+q.dy-E&&y+dy>q.y+E&&z<q.z+q.dz-E&&z+dz>q.z+E)return null}
+  const sup=[],ab=[];
+  for(const i of near){const q=P[i];if(Math.abs(z+dz-q.z)<=E&&Math.min(x+dx,q.x+q.dx)-Math.max(x,q.x)>E&&Math.min(y+dy,q.y+q.dy)-Math.max(y,q.y)>E){if(it.fr||it.ns||it.kg+E<q.it.kg)return null;ab.push(i)}}
   if(z>E){let area=0;
-    for(let i=0;i<P.length;i++){const q=P[i];if(Math.abs(q.z+q.dz-z)>E)continue;
+    for(const i of near){const q=P[i];if(Math.abs(q.z+q.dz-z)>E)continue;
       const ox=Math.min(x+dx,q.x+q.dx)-Math.max(x,q.x),oy=Math.min(y+dy,q.y+q.dy)-Math.max(y,q.y);
       if(ox<=E||oy<=E)continue;
       if(q.it.fr||q.it.ns||q.it.kg+E<it.kg)return null;
       area+=ox*oy;sup.push(i)}
     if(area<0.8*dx*dy)return null}
-  return {it,x,y,z,dx,dy,dz,sup,rot:!(dx===it.l&&dy===it.w&&dz===it.h)};
+  return {it,x,y,z,dx,dy,dz,sup,ab,rot:!(dx===it.l&&dy===it.w&&dz===it.h)};
 }
 const plan=sh=>PLANS[sh.id]||(PLANS[sh.id]=pack(sh));
 
@@ -867,10 +891,13 @@ function vPacchi(sh){
     <label class="full">${t('fCli')}<select id="bCli" required>${sh.clients.map(c=>`<option value="${esc(c.id)}"${b?.cli===c.id?' selected':''}>${esc(c.nome)}</option>`).join('')}</select></label>
     <label>${t('fCod')}<input id="bCod" required value="${esc(b?.cod??nextCod())}"></label>
     <label>${t('fQ')}<input id="bQ" type="number" min="1" step="1" inputmode="numeric" required value="${esc(b?.q??1)}"></label>
-    <label>${t('fL')}<input id="bL" type="number" min="1" step="0.1" inputmode="decimal" required value="${esc(b?.l??'')}"></label>
-    <label>${t('fW')}<input id="bW" type="number" min="1" step="0.1" inputmode="decimal" required value="${esc(b?.w??'')}"></label>
-    <label>${t('fH')}<input id="bH" type="number" min="1" step="0.1" inputmode="decimal" required value="${esc(b?.h??'')}"></label>
-    <label>${t('fKg')}<input id="bKg" type="number" min="0" step="0.1" inputmode="decimal" required value="${esc(b?.kg??'')}"></label>
+    <label>${t('fL')}<input id="bL" type="number" min="1" step="any" inputmode="decimal" required value="${esc(b?.l??'')}"></label>
+    <label>${t('fW')}<input id="bW" type="number" min="1" step="any" inputmode="decimal" required value="${esc(b?.w??'')}"></label>
+    <label>${t('fH')}<input id="bH" type="number" min="1" step="any" inputmode="decimal" required value="${esc(b?.h??'')}"></label>
+    <label>${t('fKg')}<input id="bKg" type="number" min="0" step="any" inputmode="decimal" required value="${esc(b?.kg??'')}"></label>
+    <label>${t('fPz')}<input id="bPz" type="number" min="0" step="any" inputmode="numeric" value="${esc(b?.pz||'')}"></label>
+    <label>${t('fShop')}<input id="bShop" value="${esc(b?.shop||'')}"></label>
+    ${OWNER?`<label>${t('fPu',CURS[b?curOf(PR(sh,b)):'CNY'])}<input id="bPu" type="number" min="0" step="any" inputmode="decimal" value="${esc((b&&PR(sh,b).pu)||'')}"></label>`:''}
     <label>${t('fInd')}<input id="bInd" type="date" max="${today()}" value="${esc(b?.ind||today())}"></label>
     ${OWNER?`<label>${t('fPr',CURS[F(sh).cur||'XOF'])}<input id="bPr" type="number" min="0" step="any" inputmode="decimal" value="${esc((b&&PR(sh,b).pr)||'')}" placeholder="${esc(t('fPrPh',b?money(autoPr(sh,b),sh):'—'))}"></label>
     <label>${t('fVal',CURS[F(sh).cur||'XOF'])}<input id="bVal" type="number" min="0" step="any" inputmode="decimal" value="${esc((b&&PR(sh,b).val)||'')}"></label>`:''}
@@ -884,10 +911,10 @@ function vPacchi(sh){
   </form>
   <div class="panel">
   ${sh.boxes.length?`<table class="stack"><thead><tr><th>${t('fCod')}</th><th>${t('thCli')}</th><th>${t('thQ')}</th><th>${t('thSize')}</th><th>${t('thW')}</th>${OWNER?`<th>${t('thPr')}</th>`:''}<th>${t('thCont')}</th><th></th></tr></thead><tbody>
-  ${sh.boxes.map(x=>{const q=Math.max(1,Math.round(num(x.q))),s0=NU.st[x.id];return`<tr><td><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.ns?` <span class="tag">${t('nNs')}</span>`:''}${x.up?' <span class="tag">↑</span>':''}${inStock(sh)&&stockAge(x)>=stockDays(sh)?` <span class="tag ${stockAge(x)>=stockDays(sh)*2?'r':'w'}">⏳ ${t('nDays',stockAge(x))}</span>`:''}</td><td><span class="dot" style="--c:${colOf(sh,x.cli)}"></span>${esc(cliOf(sh,x.cli)?.nome||'?')}</td><td><b>${esc(q)}</b> · N° ${rng(s0,s0+q-1)} / ${NU.tot[x.cli]}</td><td>${esc(x.l)}×${esc(x.w)}×${esc(x.h)}</td><td>${fmt(num(x.kg),1)} kg</td>${OWNER?`<td>${money(priceOf(sh,x),sh)}${num(PR(sh,x).pr)>0?'':` <span class="tag">${t('auto')}</span>`}${q>1?`<br><span class="small mut">× ${q} = ${money(q*priceOf(sh,x),sh)}</span>`:''}</td>`:''}<td>${esc(x.cont)}${OWNER&&num(PR(sh,x).val)>0?`<br><span class="small mut">${t('goodsVal')}: ${money(num(PR(sh,x).val),sh)}</span>`:''}</td><td><div class="row"><button data-media="${esc(x.id)}">${t('photos')}${(x.photos||[]).length||(OWNER&&(PR(sh,x).fat||[]).length)?' ('+((x.photos||[]).length+(OWNER?(PR(sh,x).fat||[]).length:0))+')':''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button><button data-dbox="${esc(x.id)}">${t('del')}</button></div></td></tr>`}).join('')}
+  ${sh.boxes.map(x=>{const q=Math.max(1,Math.round(num(x.q))),s0=NU.st[x.id];return`<tr><td><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.ns?` <span class="tag">${t('nNs')}</span>`:''}${x.up?' <span class="tag">↑</span>':''}${inStock(sh)&&stockAge(x)>=stockDays(sh)?` <span class="tag ${stockAge(x)>=stockDays(sh)*2?'r':'w'}">⏳ ${t('nDays',stockAge(x))}</span>`:''}</td><td><span class="dot" style="--c:${colOf(sh,x.cli)}"></span>${esc(cliOf(sh,x.cli)?.nome||'?')}</td><td><b>${esc(q)}</b> · N° ${rng(s0,s0+q-1)} / ${NU.tot[x.cli]}</td><td>${esc(x.l)}×${esc(x.w)}×${esc(x.h)}${x.est?`<br><span class="tag w">${t('estT')}</span>`:''}</td><td>${fmt(num(x.kg),1)} kg</td>${OWNER?`<td>${money(priceOf(sh,x),sh)}${num(PR(sh,x).pr)>0?'':` <span class="tag">${t('auto')}</span>`}${q>1?`<br><span class="small mut">× ${q} = ${money(q*priceOf(sh,x),sh)}</span>`:''}</td>`:''}<td>${esc(x.cont)}${goodsTxt(sh,x)?`<br><span class="small mut">${goodsTxt(sh,x)}</span>`:''}${OWNER&&num(PR(sh,x).val)>0?`<br><span class="small mut">${t('goodsVal')}: ${money(num(PR(sh,x).val),sh)}</span>`:''}</td><td><div class="row"><button data-media="${esc(x.id)}">${t('photos')}${(x.photos||[]).length||(OWNER&&(PR(sh,x).fat||[]).length)?' ('+((x.photos||[]).length+(OWNER?(PR(sh,x).fat||[]).length:0))+')':''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button><button data-dbox="${esc(x.id)}">${t('del')}</button></div></td></tr>`}).join('')}
   </tbody></table>`:`<p class="mut" style="margin:10px">${t('noBoxYet')}</p>`}
   </div></div>
-  <p class="note">${esc(t('xlsNote',t('hBoxes').join(', '),t('shCli'),t('hCli').join(', ')))}</p>`;
+  <p class="note">${esc(t('plNote'))}</p>`;
 }
 
 function vClienti(sh){
@@ -1094,7 +1121,7 @@ function mediaDlg(sh,b){
     $('dlgBody').onclick=ev=>{const d=ev.target.closest('[data-mdel]');if(!d)return;const [kind,id]=d.dataset.mdel.split('|');
       ask(t('delFileQ'),'',t('del'),async()=>{
         if(kind==='p')b.photos=b.photos.filter(p=>p.id!==id);else pp.fat=pp.fat.filter(p=>p.id!==id);
-        try{await ASSETS?.delete(id,kind)}catch(e){}
+        if(!(kind==='p'&&S.list.some(z=>z.boxes.some(y=>(y.photos||[]).some(p=>p.id===id)))))try{await ASSETS?.delete(id,kind)}catch(e){}
         save(sh,false);mediaDlg(sh,b)})};
   });
 }
@@ -1301,7 +1328,7 @@ function portalDlg(sh,c){
 function ensureTok(sh){let ch=false;for(const c of sh.clients)if(!c.tok){const a=new Uint8Array(12);crypto.getRandomValues(a);c.tok=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');ch=true}if(ch)save(sh,false);}
 function portalDoc(sh,c){
   const NU=nums(sh),r=sh.ric?.[c.id]||{},co=CO(),items=[];
-  sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({k:b.id+'#'+(i+1),nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont,kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`,ck:ckOf(sh,b.id+'#'+(i+1))?.e||''})});
+  sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({k:b.id+'#'+(i+1),nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont+(num(b.pz)?' · '+num(b.pz)+' '+tr(ML(sh),'pz'):''),kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`,ck:ckOf(sh,b.id+'#'+(i+1))?.e||''})});
   const d={upd:Date.now(),lang:ML(sh),tt:NU.tot[c.id]||0,co:{nome:co.nome||'',tel:co.tel||'',em:co.em||'',addr:co.addr||''},cli:{nome:c.nome},
     ship:{nome:sh.nome,dest:sh.dest||'',etd:sh.etd||'',eta:sh.eta||'',arr:sh.arr||''},trk:{ev:trkEvA(sh).map(e=>({s:e.s,d:e.d,l:e.l||'',n:e.n||''})),nc:sh.trk?.nc||'',nave:sh.trk?.nave||'',car:carUrl(sh.trk||{}),mappa:sh.trk?.nave?shipUrl(sh.trk.nave):'',link:sh.trk?.link||''},colli:items,ks:items.map(x=>x.k),ric:{avv:r.avv||0,ok:r.ok||0,nome:r.nome||'',colli:r.colli||[],part:!!r.part}};
   if(OWNER){const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);d.fin={cur:F(sh).cur||'XOF',tot:tt,paid:p,due:Math.max(0,tt-p),inv:F(sh).inv?.[c.id]?.num||''}}
@@ -1441,6 +1468,7 @@ const XT='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 async function exportXlsx(sh){
   try{await lib(XLSXURL,()=>window.XLSX)}catch(e){toast(e.message);return}
   const pl=plan(sh),X=XLSX,wb=X.utils.book_new(),y=v=>v?t('yes'):'';
+  X.utils.book_append_sheet(wb,plSheet(sh),'Packing list');
   X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hPlan'),...pl.P.map(p=>[p.n,p.it.nr+'/'+p.it.tt,cliOf(sh,p.it.cli)?.nome||'',p.it.b.cod,p.it.b.cont,p.dx,p.dy,p.dz,p.it.kg,Math.round(p.x),Math.round(p.y),Math.round(p.z),y(p.rot),y(p.it.fr),y(p.it.ns)])]),t('shPlan').slice(0,31));
   X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([OWNER?t('hBoxes'):t('hBoxes').slice(0,11),...sh.boxes.map(b=>[cliOf(sh,b.cli)?.nome||'',b.cod,num(b.l),num(b.w),num(b.h),num(b.kg),num(b.q),b.cont,b.fr?t('yes'):t('no'),b.ns?t('no'):t('yes'),b.up?t('yes'):t('no'),...(OWNER?[priceOf(sh,b),num(PR(sh,b).val)||'']:[])])]),t('shBoxes'));
   if(OWNER)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hConti'),...sh.clients.map(c=>{const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);return[c.nome,sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0),tt,p,Math.max(0,tt-p),t(payState(sh,c.id)),F(sh).inv?.[c.id]?.num||'']})]),t('shConti'));
@@ -1452,18 +1480,135 @@ async function exportXlsx(sh){
   if(pl.U.length)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hNot'),...pl.U.map(u=>[u.it.cod,cliOf(sh,u.it.cli)?.nome||'',t(u.why)])]),t('shNot'));
   if(await download('Packing-list-'+safe(sh.nome)+'.xlsx',X.write(wb,{bookType:'xlsx',type:'array'}),XT))toast(t('plReady'));
 }
+/* ================= PACKING LIST (formato fornitori cinesi) ================= */
+const xNorm=v=>String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}]/gu,'');
+const oneLn=v=>String(v??'').replace(/\s*\n\s*/g,' ').trim();
+/* ordine importante: i totali prima dei valori unitari (总体积 contiene 体积) */
+const PLH=[['mark',/^shippingmark|^marks?$|唛头/],['item',/^[il]temno|^itemn|货号/],['pcs',/^pcs(per)?ctn|装箱数/],['tqty',/^(t|total)qty|总共数量|总数量/],['tvol',/^(t|total)(volume|cbm)|总体积/],['tkg',/^(t|total)(gw|weight)|总毛重|总重/],['ctn',/^ctns?$|^cartons?$|总件数|^件数|箱数/],['price',/^(unit)?price$|单价/],['amt',/^(total)?amount$|总金额|^金额/],['size',/^boxsize|^ctnsize|外箱尺寸/],['vol',/^volume|^cbm$|体积/],['kg',/^(gross)?weight|^gw$|毛重/],['shop',/^shopno|^shop|店面|店铺/],['desc',/^description|品名/]];
+function readPL(wb){
+  const X=XLSX;
+  for(const [si,n] of wb.SheetNames.entries()){const ws=wb.Sheets[n];if(!ws['!ref'])continue;
+    const rg=X.utils.decode_range(ws['!ref']),at=(r,c)=>ws[X.utils.encode_cell({r,c})]?.v??'';
+    let hr=-1,col={};
+    for(let r=rg.s.r;r<=Math.min(rg.e.r,rg.s.r+15);r++){const o={};for(let c=rg.s.c;c<=rg.e.c;c++){const x=xNorm(at(r,c));if(!x)continue;const k=PLH.find(([k,re])=>re.test(x));if(k&&!(k[0] in o))o[k[0]]=c}
+      if('ctn' in o&&'mark' in o&&('desc' in o||'item' in o)){hr=r;col=o;break}}
+    if(hr<0)continue;
+    if('size' in col)Object.assign(col,{l:col.size,w:col.size+1,h:col.size+2});
+    else for(let r=hr;r<=hr+1;r++)for(let c=rg.s.c;c<=rg.e.c;c++){const x=xNorm(at(r,c));if(/^(l|length|长)$/.test(x))col.l=col.l??c;if(/^(w|width|宽)$/.test(x))col.w=col.w??c;if(/^(h|height|高)$/.test(x))col.h=col.h??c}
+    const mg=ws['!merges']||[],mAt=(r,c)=>{const m=mg.find(m=>r>=m.s.r&&r<=m.e.r&&c>=m.s.c&&c<=m.e.c);return m?at(m.s.r,m.s.c):at(r,c)};
+    const g=(r,k)=>k in col?at(r,col[k]):'',N=(r,k)=>num(g(r,k)),rows=[],warn=[];let sum=null;
+    for(let r=hr+1;r<=rg.e.r;r++){
+      const first=[0,1,2,3].map(i=>oneLn(at(r,rg.s.c+i))).find(Boolean)||'';
+      if(/^(合计|总计|total|totale|sous-?total)/i.test(first)){sum={ctn:N(r,'ctn'),vol:N(r,'tvol'),kg:N(r,'tkg')};break}
+      const q=Math.round(N(r,'ctn'));if(!(q>0))continue;
+      const mark=oneLn('mark' in col?mAt(r,col.mark):''),W=x=>warn.push(`${t('wRow',r+1)}${mark?' ('+mark+')':''}: ${x}`);
+      let l=N(r,'l'),w=N(r,'w'),h=N(r,'h'),est=false;const v=N(r,'vol')||N(r,'tvol')/q;
+      if(!(l>0&&w>0&&h>0)){if(v>0){l=w=h=Math.round(Math.cbrt(v)*1000)/10;est=true;W(t('wEst'))}else W(t('wNoDim'))}
+      const kg=Math.round((N(r,'kg')||N(r,'tkg')/q)*100)/100;if(!kg)W(t('wNoKg'));
+      const pz=N(r,'pcs'),qty=N(r,'tqty');let qt=0;
+      if(qty&&qty!==pz*q){qt=qty;if(pz)W(t('wQty',q,fmt(pz),fmt(pz*q),fmt(qty)))}
+      if((l&&'tvol' in col&&!N(r,'tvol'))||(kg&&'tkg' in col&&!N(r,'tkg')))W(t('wNoTot'));
+      const n=qt||pz*q,pu=N(r,'price')||(n?N(r,'amt')/n:0);
+      rows.push({r,mark,item:oneLn(g(r,'item')),cont:oneLn(g(r,'desc')),q,l,w,h,est,kg,pz,qt,pu,shop:oneLn('shop' in col?mAt(r,col.shop):'')})}
+    if(!rows.length)continue;
+    const tot={q:0,v:0,kg:0};for(const x of rows){tot.q+=x.q;tot.v+=x.q*x.l*x.w*x.h/1e6;tot.kg+=x.q*x.kg}
+    if(sum){if(sum.ctn&&sum.ctn!==tot.q)warn.unshift(t('wTotC',fmt(sum.ctn),fmt(tot.q)));if(sum.vol&&Math.abs(sum.vol-tot.v)>.1)warn.unshift(t('wTotV',fmt(sum.vol,2),fmt(tot.v,2)));if(sum.kg&&Math.abs(sum.kg-tot.kg)>2)warn.unshift(t('wTotK',fmt(sum.kg,1),fmt(tot.kg,1)))}
+    // marche come OMAR-156, OMAR-157: stesso cliente se la parte prima del numero si ripete
+    const base=m=>m.replace(/[-_ ]\d+$/,''),bs={};for(const m of new Set(rows.map(x=>x.mark)))(bs[base(m).toLowerCase()]=bs[base(m).toLowerCase()]||[]).push(m);
+    for(const x of rows)x.grp=x.mark&&bs[base(x.mark).toLowerCase()].length>1?base(x.mark):x.mark;
+    return{rows,warn,tot,si,merges:mg}}
+  return null}
+/* foto dentro il file: riga del foglio -> immagine */
+function readPics(buf,pl){
+  const out=[];try{
+    const z=XLSX.CFB.read(new Uint8Array(buf),{type:'array'}),get=p=>{const i=z.FullPaths.findIndex(x=>x.replace(/^Root Entry\//,'').replace(/^\//,'')===p);return i<0?null:z.FileIndex[i].content};
+    const xml=p=>{const c=get(p);return c?new DOMParser().parseFromString(new TextDecoder().decode(Uint8Array.from(c)),'text/xml'):null};
+    const rels=p=>{const i=p.lastIndexOf('/'),dir=p.slice(0,i),d=xml(dir+'/_rels/'+p.slice(i+1)+'.rels'),o={};
+      if(d)for(const e of d.getElementsByTagName('Relationship')){const tg=e.getAttribute('Target');let q=tg.startsWith('/')?tg.slice(1):dir+'/'+tg;while(/[^/]+\/\.\.\//.test(q))q=q.replace(/[^/]+\/\.\.\//,'');o[e.getAttribute('Id')]={p:q,ty:e.getAttribute('Type')}}return o};
+    const NR='http://schemas.openxmlformats.org/officeDocument/2006/relationships',shs=xml('xl/workbook.xml').getElementsByTagNameNS('*','sheet');
+    const sp=rels('xl/workbook.xml')[shs[pl.si].getAttributeNS(NR,'id')].p,dr=Object.values(rels(sp)).find(x=>/\/drawing$/.test(x.ty));if(!dr)return out;
+    const rr=rels(dr.p),d=xml(dr.p);
+    for(const nm of['twoCellAnchor','oneCellAnchor'])for(const a of d.getElementsByTagNameNS('*',nm)){
+      const f=a.getElementsByTagNameNS('*','from')[0],bl=a.getElementsByTagNameNS('*','blip')[0],R=bl&&rr[bl.getAttributeNS(NR,'embed')];if(!f||!R)continue;
+      const row=+f.getElementsByTagNameNS('*','row')[0].textContent,cl=+f.getElementsByTagNameNS('*','col')[0].textContent;
+      const ext=R.p.split('.').pop().toLowerCase(),ty={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',bmp:'image/bmp'}[ext];if(!ty)continue;
+      const m=pl.merges.find(m=>row>=m.s.r&&row<=m.e.r&&cl>=m.s.c&&cl<=m.e.c),rs=pl.rows.filter(x=>m?x.r>=m.s.r&&x.r<=m.e.r:x.r===row).map(x=>x.r);
+      if(rs.length)out.push({rs,p:R.p,ty,blob:()=>new Blob([Uint8Array.from(get(R.p))],{type:ty})})}
+  }catch(e){}
+  return out}
+async function picSmall(b){const bm=await createImageBitmap(b),z=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bm.width*z));c.height=Math.max(1,Math.round(bm.height*z));
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bm,0,0,c.width,c.height);bm.close&&bm.close();return new Promise((ok,ko)=>c.toBlob(x=>x?ok(x):ko(),'image/jpeg',.75))}
+function plDlg(pl,buf,fname,wb){
+  const sh0=cur(),pics=readPics(buf,pl),grp=[...new Set(pl.rows.filter(x=>x.grp!==x.mark).map(x=>x.grp))],base=fname.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim(),
+    nome=/^\d+\s*container$/i.test(base)?'Container '+parseInt(base):base,ct=pl.tot.v>67?'40HC':pl.tot.v>33?'40':'20';
+  openDlg(`<h3>${t('plT')}</h3><p><b>${t('plSum',pl.rows.length,fmt(pl.tot.q),fmt(pl.tot.v,2),fmt(pl.tot.kg,1))}</b></p>
+  <form class="form" id="plF" style="background:none;padding:0;box-shadow:none">
+    <label class="full">${t('plWhere')}<select id="plW"><option value="new">${t('plNew')}</option>${sh0.sample?'':`<option value="cur">${esc(t('plCur',sh0.nome))}</option>`}</select></label>
+    <div class="full form" id="plN" style="padding:0;box-shadow:none;background:none"><label class="full">${t('sNome')}<input id="plNm" required value="${esc(nome)}"></label><label>${t('sDest')}<input id="plDs" value="${esc(sh0.dest||'Ouagadougou')}"></label>
+    <label>${t('sCont')}<select id="plCt">${Object.entries(CONT).filter(([k])=>k!=='C').map(([k,v])=>`<option value="${k}"${k===ct?' selected':''}>${esc(v.n)}</option>`).join('')}</select></label></div>
+    ${OWNER&&pl.rows.some(x=>x.pu)?`<label class="full">${t('plMoney')}<select id="plM">${['CNY','USD','EUR','XOF'].map(k=>`<option value="${k}">${k==='XOF'?'FCFA':k+' '+CURS[k]}</option>`).join('')}</select></label>`:''}
+    <div class="checks">${grp.length?`<label><input type="checkbox" id="plG" checked> ${esc(t('plGroup',grp.join(', ')))}</label>`:''}${pics.length&&ASSETS?`<label><input type="checkbox" id="plP" checked> ${t('plPhotos',pics.length)}</label>`:''}</div>
+    ${pics.length&&!ASSETS?`<p class="note full">${t('plNoPh',pics.length)}</p>`:''}
+    <div class="full"><b>${t('plClis')}</b><div id="plC" class="small"></div></div>
+    <div class="full warnbox" id="plWn" style="margin:0"></div>
+    <p class="full small" id="plS" aria-live="polite" style="margin:0"></p>
+    <div class="acts"><button class="p" type="submit" id="plGo">${t('plGo')}</button><button type="button" id="plX">${t('cancel')}</button></div></form>`,()=>{
+    const key=x=>($('plG')?.checked?x.grp:x.mark)||t('noCliName'),dm=()=>$('plW').value==='new'?CONT[$('plCt').value]:dims(sh0);
+    const upd=()=>{$('plN').hidden=$('plW').value!=='new';$('plN').style.display=$('plN').hidden?'none':'';$('plNm').required=!$('plN').hidden;
+      const o={};for(const x of pl.rows)o[key(x)]=(o[key(x)]||0)+x.q;$('plC').innerHTML=Object.entries(o).map(([k,q])=>`<span class="tag" style="margin:3px 4px 0 0">${esc(k)} · ${fmt(q)}</span>`).join('');
+      const C=dm(),V=C.L*C.W*C.H/1e6,w=[...pl.warn];if(pl.tot.kg>C.kg)w.unshift(t('wOverK',fmt(pl.tot.kg,1),fmt(C.kg)));if(pl.tot.v>V)w.unshift(t('wOverV',fmt(pl.tot.v,2),fmt(V,2)));
+      $('plWn').hidden=!w.length;$('plWn').innerHTML=`<b>${t('plWarn')}</b><ul class="small" style="margin:6px 0 0;padding-left:18px">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
+    upd();$('plW').onchange=$('plCt').onchange=upd;if($('plG'))$('plG').onchange=upd;$('plX').onclick=closeDlg;
+    $('plF').onsubmit=async e=>{e.preventDefault();$('plGo').disabled=$('plX').disabled=true;
+      const isNew=$('plW').value==='new',mc=$('plM')?.value||'CNY';
+      const sh=isNew?{id:uid(),nome:$('plNm').value.trim(),dest:$('plDs').value.trim(),cont:$('plCt').value,custom:{L:1203,W:235,H:269,kg:26500},lang:sh0.lang||'fr',clients:[],boxes:[],ric:{},etd:'',eta:'',arr:'',pickDays:5,stockDays:30}:byId(sh0.id);
+      if(isNew){S.list.push(sh);S.cur=sh.id;F(sh).cur=F(sh0).cur||'XOF'}
+      // cliente già usato in un'altra spedizione: riprende i suoi contatti
+      const getCli=nm=>{nm=String(nm||t('noCliName')).trim();const eq=c=>c.nome.toLowerCase()===nm.toLowerCase();let c=sh.clients.find(eq);if(!c){const o=S.list.filter(x=>!x.sample).flatMap(x=>x.clients).find(eq)||{};c={id:uid(),nome:nm};for(const k of['tel','wa','email','citta','imp','rccm','ifu','addr'])c[k]=o[k]||'';sh.clients.push(c)}return c};
+      readCli(wb,getCli);
+      const free=new Set(sh.boxes),cnt={},ids={},prv=new Set();
+      for(const x of pl.rows){const c=getCli(key(x));prv.add(c.id);let cod=x.item;
+        if(!cod){if(/[-_ ]\d+$/.test(x.mark)&&x.grp!==x.mark)cod=x.mark;else{const p=c.nome.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').slice(0,3).toUpperCase()||'PK';cnt[c.id]=(cnt[c.id]||0)+1;cod=p+'-'+String(cnt[c.id]).padStart(2,'0')}}
+        let b=[...free].find(y=>y.cli===c.id&&y.cod===cod);if(b)free.delete(b);else{b={id:uid(),ind:today(),photos:[],fr:false,ns:false,up:false};sh.boxes.push(b)}
+        Object.assign(b,{cli:c.id,cod,mk:x.mark,q:x.q,kg:x.kg,cont:x.cont,pz:x.pz,qt:x.qt,shop:x.shop});
+        if(!(x.est&&b.l&&!b.est))Object.assign(b,{l:x.l,w:x.w,h:x.h,est:x.est});
+        if(OWNER){const pp=PR(sh,b);pp.pu=Math.round(x.pu*1e4)/1e4;pp.mc=mc}ids[x.r]=b.id}
+      save(sh);STEP=null;let bad=0;
+      if($('plP')?.checked){const todo=pics.filter(p=>p.rs.some(r=>!(sh.boxes.find(b=>b.id===ids[r])?.photos||[]).length)),done={};let k=0;
+        for(const p of todo){$('plS').textContent=t('plPh',++k,todo.length);
+          try{const n=done[p.p]||(done[p.p]=await ASSETS.upload(await picSmall(p.blob()),'p').then(r=>({id:r.id,n:p.p.split('/').pop(),ty:'image/jpeg'})));
+            for(const r of p.rs){const b=byId(sh.id)?.boxes.find(b=>b.id===ids[r]);if(b)(b.photos=b.photos||[]).push({...n})}}catch(er){bad++}
+          if(k%10===0&&byId(sh.id))save(byId(sh.id),false)}
+        if(byId(sh.id))save(byId(sh.id),false)}
+      closeDlg();TAB='pacchi';render();scrollTo(0,0);toast(bad?t('plPhErr',bad):t('plDone',fmt(pl.tot.q),prv.size))}
+  })}
+/* foglio nello stesso formato, con le formule */
+function plSheet(sh){
+  const X=XLSX,A=[[oneLn(sh?sh.nome:'')],[],['Item No','Shipping Mark','Picture','Description','CTNs','pcs/ctn','T.Qty','Price','Amount','Volume','T.Volume','BOX SIZE','','','Weight','T.weight','Shop No'],['货号','唛头','图片','品名描述','总件数','装箱数','总共数量','单价','总金额','体积','总体积','L','W','H','毛重','总毛重','店面号']];
+  const bx=sh?sh.boxes:[{cod:'AB-01',mk:'CLIENT A',cont:'…',q:10,pz:50,l:60,w:40,h:40,kg:20,shop:''}],f=x=>({t:'n',f:x});
+  bx.forEach((b,i)=>{const r=i+5,pp=sh&&OWNER?PR(sh,b):{},nm=b.mk||cliOf(sh,b.cli)?.nome||'';
+    A.push([b.cod===nm?'':b.cod,nm,'',b.cont,num(b.q),num(b.pz)||'',num(b.qt)||(num(b.pz)?f(`E${r}*F${r}`):''),num(pp.pu)||'',num(pp.pu)?f(`G${r}*H${r}`):'',f(`L${r}*M${r}*N${r}/1000000`),f(`J${r}*E${r}`),num(b.l),num(b.w),num(b.h),num(b.kg),f(`O${r}*E${r}`),b.shop||''])});
+  const e=bx.length+4;A.push(['合计 / Total','','','',f(`SUM(E5:E${e})`),'','','',f(`SUM(I5:I${e})`),'',f(`SUM(K5:K${e})`),'','','','',f(`SUM(P5:P${e})`),'']);
+  const ws=X.utils.aoa_to_sheet(A);ws['!merges']=[{s:{r:2,c:11},e:{r:2,c:13}}];ws['!cols']=[14,16,10,30,8,9,9,9,11,9,10,7,7,7,9,10,24].map(wch=>({wch}));return ws}
+function readCli(wb,getCli){
+  const n=wb.SheetNames.find(n=>/^(client|客户)/.test(xNorm(n)));if(!n)return 0;let nc=0;
+  const pick=(o,...ks)=>{for(const k of ks)for(const ok in o)if(ok.startsWith(k))return o[ok];return''};
+  for(const r0 of XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''})){const r={};for(const k in r0)r[xNorm(k)]=r0[k];const nm=pick(r,'cliente','client','nome','nom','name','客户','名称','姓名');if(!nm)continue;const c=getCli(nm);
+      c.tel=String(pick(r,'telefono','telephone','tel','phone','电话','手机')||c.tel);c.wa=String(pick(r,'whatsapp','wa')||c.wa||c.tel);c.email=String(pick(r,'email','mail','邮箱')||c.email);c.citta=String(pick(r,'citta','ville','city','城市')||c.citta);c.imp=String(pick(r,'impresa','entreprise','societe','company','公司')||c.imp||'');c.rccm=String(pick(r,'rccm')||c.rccm||'');c.ifu=String(pick(r,'ifu','nif','taxid','税号')||c.ifu||'');c.addr=String(pick(r,'indirizzo','adresse','address','地址')||c.addr||'');nc++}
+  return nc}
 async function template(){
   try{await lib(XLSXURL,()=>window.XLSX)}catch(e){toast(e.message);return}
   const X=XLSX,wb=X.utils.book_new();
-  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hBoxes'),['Client A','AB-01',60,40,40,20,10,'…',t('no'),t('yes'),t('no'),25000,150000]]),t('shBoxes'));
-  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hCli'),['Client A','+226 70 00 00 00','+226 70 00 00 00','','Ouagadougou']]),t('shCli'));
+  X.utils.book_append_sheet(wb,plSheet(null),'Packing list');
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hCli'),['CLIENT A','+226 70 00 00 00','+226 70 00 00 00','','Ouagadougou']]),t('shCli'));
   await download('Modello-B2A-'+UI+'.xlsx',X.write(wb,{bookType:'xlsx',type:'array'}),XT);
 }
 async function importFile(file){
   const sh=cur();
   try{await lib(XLSXURL,()=>window.XLSX)}catch(e){toast(e.message);return}
   try{
-    const wb=XLSX.read(await file.arrayBuffer());
+    const buf=await file.arrayBuffer(),wb=XLSX.read(buf),pl=readPL(wb);
+    if(pl){plDlg(pl,buf,file.name,wb);return}
     const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}]/gu,'');
     const rows=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}).map(r=>{const o={};for(const k in r)o[norm(k)]=r[k];return o});
     const pick=(o,...ks)=>{for(const k of ks)for(const ok in o)if(ok.startsWith(k))return o[ok];return''};
@@ -1472,8 +1617,7 @@ async function importFile(file){
     const boxSheet=wb.SheetNames.find(n=>n!==cliSheet&&/pacc|colis|box|pack|包裹|箱/.test(norm(n)))||wb.SheetNames.find(n=>n!==cliSheet);
     const getCli=name=>{name=String(name||t('noCliName')).trim();let c=sh.clients.find(x=>x.nome.toLowerCase()===name.toLowerCase());if(!c){c={id:uid(),nome:name,tel:'',wa:'',email:'',citta:''};sh.clients.push(c)}return c};
     let nc=0,nb=0;
-    if(cliSheet)for(const r of rows(cliSheet)){const nm=pick(r,'cliente','client','nome','nom','name','客户','名称','姓名');if(!nm)continue;const c=getCli(nm);
-      c.tel=String(pick(r,'telefono','telephone','tel','phone','电话','手机')||c.tel);c.wa=String(pick(r,'whatsapp','wa')||c.wa||c.tel);c.email=String(pick(r,'email','mail','邮箱')||c.email);c.citta=String(pick(r,'citta','ville','city','城市')||c.citta);c.imp=String(pick(r,'impresa','entreprise','societe','company','公司')||c.imp||'');c.rccm=String(pick(r,'rccm')||c.rccm||'');c.ifu=String(pick(r,'ifu','nif','taxid','税号')||c.ifu||'');c.addr=String(pick(r,'indirizzo','adresse','address','地址')||c.addr||'');nc++}
+    nc=readCli(wb,getCli);
     if(boxSheet)for(const r of rows(boxSheet)){
       const l=num(pick(r,'lunghezza','longueur','length','长')),w=num(pick(r,'larghezza','largeur','width','profondita','宽')),h=num(pick(r,'altezza','hauteur','height','高'));
       if(!l&&!w&&!h)continue;
@@ -1490,7 +1634,7 @@ async function labels(sh){
   const lab=it=>{const c=cliOf(sh,it.b.cli)||{},nn=tr(L,'nOf',it.nr,it.tt);
     const txt=`${co.nome}\n${l('lBox')} ${nn} (${it.b.cod})\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('lCont')}: ${it.b.cont}\n${l('lW')}: ${num(it.b.kg)} kg\n${l('lSize')}: ${it.b.l}x${it.b.w}x${it.b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\nSC:${it.key}`;
     let svg='';try{const q=qrcode(0,'M');q.addData(txt.length>700?txt.slice(0,660)+'\nSC:'+it.key:txt);q.make();svg=q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){}
-    return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
+    return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}${num(it.b.pz)?' · '+num(it.b.pz)+' '+l('pz'):''}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
   const body=items.map(lab).join('');
   openDlg(`<h3>${t('lblT',items.length)}</h3><p class="small mut" style="margin-top:0">${t('lblTxt')}</p><div class="row" style="margin-bottom:10px"><button class="p" id="lDl">${t('lblDl')}</button><button id="lX">${t('close')}</button></div><div class="lbls">${body}</div>`,()=>{
     $('lX').onclick=closeDlg;
@@ -1577,9 +1721,9 @@ m.addEventListener('change',e=>{if(e.target.id==='stRange')render()});
 m.addEventListener('submit',e=>{
   e.preventDefault();const sh=cur();
   if(e.target.id==='boxForm'){
-    const v={cli:$('bCli').value,cod:$('bCod').value.trim(),q:Math.max(1,Math.round(num($('bQ').value))),l:num($('bL').value),w:num($('bW').value),h:num($('bH').value),kg:num($('bKg').value),cont:$('bCont').value.trim(),fr:$('bFr').checked,ns:$('bNs').checked,up:$('bUp').checked,ind:$('bInd').value||today()};
-    let bx;if(EDITBOX){bx=sh.boxes.find(x=>x.id===EDITBOX);Object.assign(bx,v)}else{bx={id:uid(),photos:[],...v};sh.boxes.push(bx)}
-    if(OWNER&&$('bPr')){const pp=PR(sh,bx);pp.pr=num($('bPr').value);pp.val=num($('bVal').value)}
+    const v={cli:$('bCli').value,cod:$('bCod').value.trim(),q:Math.max(1,Math.round(num($('bQ').value))),l:num($('bL').value),w:num($('bW').value),h:num($('bH').value),kg:num($('bKg').value),cont:$('bCont').value.trim(),fr:$('bFr').checked,ns:$('bNs').checked,up:$('bUp').checked,ind:$('bInd').value||today(),pz:num($('bPz').value),shop:$('bShop').value.trim()};
+    let bx;if(EDITBOX){bx=sh.boxes.find(x=>x.id===EDITBOX);if(num(bx.pz)!==v.pz||num(bx.q)!==v.q)bx.qt=0;if(num(bx.l)!==v.l||num(bx.w)!==v.w||num(bx.h)!==v.h)bx.est=false;Object.assign(bx,v)}else{bx={id:uid(),photos:[],...v};sh.boxes.push(bx)}
+    if(OWNER&&$('bPr')){const pp=PR(sh,bx);pp.pr=num($('bPr').value);pp.val=num($('bVal').value);pp.pu=num($('bPu').value)}
     const isNewBox=!EDITBOX;EDITBOX=null;save(sh);STEP=null;render();toast(t('boxSaved'));if(isNewBox&&ASSETS)mediaDlg(sh,bx);
   }
   if(e.target.id==='teamForm'){const em=$('tmEm').value.trim().toLowerCase();if(em&&!(TEAM.staff||[]).includes(em)){db.doc('sc_membri/'+em).set({aid:AID,upd:Date.now()}).then(()=>{TEAM.staff=[...(TEAM.staff||[]),em];return db.doc(AP('')).set({staff:TEAM.staff},{merge:true})}).then(render).catch(()=>toast(t('teamTaken')))}}
