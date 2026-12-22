@@ -135,6 +135,7 @@ h3{font-size:18px;margin:0 0 6px}
 .scan .mid{position:relative;overflow:hidden}
 .scan .frame{position:absolute;left:50%;top:50%;width:min(70vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid rgb(255 255 255/.85);border-radius:18px;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}
 .scan .bot{padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#0a4fa6;font-weight:600;text-align:center;display:grid;gap:10px}
+.scan .res .qp{display:grid;gap:10px;justify-items:center;max-width:320px}.scan .res .qp input{width:130px;min-height:60px;font-size:30px;text-align:center;background:#fff;color:#0d1b2e;border:0;border-radius:12px}.scan .res .qp button{width:100%;min-height:50px;border:1.5px solid rgb(255 255 255/.7);border-radius:12px;background:transparent;color:#fff;font:600 17px/1.2 Inter,system-ui,sans-serif}.scan .res .qp button.w{background:#fff!important;color:#0a5a26!important}
 .scan .res{position:absolute;inset:0;z-index:2;display:none;place-items:center;text-align:center;padding:24px;font-family:var(--hd)}
 .scan .res.on{display:grid}.scan .res.g{background:rgb(10 125 50/.94)}.scan .res.r{background:rgb(228 0 43/.94)}.scan .res.y{background:rgb(176 98 0/.94)}
 .scan .res b{display:block;font-size:80px;line-height:1}.scan .res strong{display:block;font-size:clamp(24px,7vw,34px);margin-top:10px}.scan .res span{display:block;font:500 18px/1.4 Inter,system-ui,sans-serif;margin-top:8px}
@@ -539,6 +540,11 @@ fPz:'Pieces per box',fShop:'Shop / supplier',fPu:'Purchase price per piece ({0})
 Object.assign(D.zh,{plT:'导入装箱单',plSum:'{0} 行 · {1} 件 · {2} m³ · {3} kg',plWhere:'导入到',plNew:'新货运',plCur:'“{0}”（更新已有包裹）',plGroup:'将带编号的唛头合并为一个客户（{0}）',plMoney:'货物价格币种',plPhotos:'同时导入 {0} 张图片',plNoPh:'登录账号后才能导入 {0} 张图片。',plClis:'识别到的客户',plWarn:'表格中需核对',plGo:'导入',plPh:'图片 {0}/{1}…',plDone:'已导入 {1} 位客户的 {0} 件包裹',plPhErr:'{0} 张图片未上传：可用“照片”按钮添加。',
 wRow:'第 {0} 行',wEst:'没有长宽高：已按体积估算为立方体，请填写实际尺寸',wNoDim:'缺少尺寸和体积',wNoKg:'缺少重量',wQty:'{0} 件 × {1} 个 = {2}，但表格写的是 {3} 个',wTotV:'体积：表格合计 {0} m³，但各行相加为 {1} m³',wTotK:'重量：表格合计 {0} kg，但各行相加为 {1} kg',wTotC:'件数：表格合计 {0}，但各行相加为 {1}',wNoTot:'表格未填总体积或总毛重（应用会计算）',wOverV:'体积（{0} m³）超过集装箱容积（{1} m³）',wOverK:'重量（{0} kg）超过设定载重（{1} kg）',
 fPz:'每件数量',fShop:'店面 / 供应商',fPu:'采购单价（{0}）',pz:'个',estT:'估算尺寸',plNote:'模板为装箱单格式：货号、唛头（客户）、图片、品名描述、总件数、装箱数、数量、单价、金额、体积、外箱尺寸、毛重和店面号。可直接导入此格式的供应商表格，包括图片。'});
+/* QR unico per cliente oppure uno per collo */
+Object.assign(D.it,{qrT:'Tipo di QR',qrBox:'Un QR diverso per ogni collo',qrBoxN:'Una scansione = quel collo preciso. Se ne manca uno, sai quale.',qrCli:'Lo stesso QR per tutti i colli di un cliente',qrCliN:'Alla scansione indichi quanti colli hai davanti. Se ne manca uno, sai quanti ma non quale.',qrHow:'Quanti colli di questo cliente hai davanti?',qrLeft:'{0} su {1} già controllati',qrOk:'Conferma',qrAll:'Tutti i {0} rimasti',qrSkip:'Annulla',qrDone:'{0} colli controllati',qrNone:'Tutti i suoi colli sono già controllati',qrTot:'Totale colli del cliente'});
+Object.assign(D.fr,{qrT:'Type de QR',qrBox:'Un QR différent pour chaque colis',qrBoxN:'Un scan = ce colis précis. S’il en manque un, vous savez lequel.',qrCli:'Le même QR pour tous les colis d’un client',qrCliN:'Au scan, vous indiquez combien de colis vous avez devant vous. S’il en manque un, vous savez combien mais pas lequel.',qrHow:'Combien de colis de ce client avez-vous devant vous ?',qrLeft:'{0} sur {1} déjà contrôlés',qrOk:'Confirmer',qrAll:'Les {0} restants',qrSkip:'Annuler',qrDone:'{0} colis contrôlés',qrNone:'Tous ses colis sont déjà contrôlés',qrTot:'Total des colis du client'});
+Object.assign(D.en,{qrT:'QR type',qrBox:'A different QR for each box',qrBoxN:'One scan = that exact box. If one is missing, you know which.',qrCli:'The same QR for all boxes of a client',qrCliN:'When scanning you enter how many boxes are in front of you. If one is missing, you know how many but not which.',qrHow:'How many boxes of this client are in front of you?',qrLeft:'{0} of {1} already checked',qrOk:'Confirm',qrAll:'All {0} remaining',qrSkip:'Cancel',qrDone:'{0} boxes checked',qrNone:'All their boxes are already checked',qrTot:'Total boxes of the client'});
+Object.assign(D.zh,{qrT:'二维码类型',qrBox:'每件包裹使用不同的二维码',qrBoxN:'扫描一次即对应该件包裹。如有缺失，可知是哪一件。',qrCli:'同一客户的所有包裹使用同一个二维码',qrCliN:'扫描后填写面前有多少件。如有缺失，只知数量，不知是哪一件。',qrHow:'您面前有该客户的多少件包裹？',qrLeft:'已核对 {0}/{1} 件',qrOk:'确认',qrAll:'剩余 {0} 件全部',qrSkip:'取消',qrDone:'已核对 {0} 件',qrNone:'该客户的包裹已全部核对',qrTot:'客户包裹总数'});
 let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
 if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
 let UI=LMODE==='auto'?devLang():LMODE;
@@ -1279,6 +1285,8 @@ function ckDlg(id){const sh=byId(id);if(!sh)return;if(!sh.boxes.length){toast(t(
   })}
 /* scansione QR del personale al punto di arrivo */
 function ckMatch(sh,txt){
+  const g=/SCC:([A-Za-z0-9_-]+)/.exec(txt);
+  if(g){if(sh.boxes.some(b=>b.cli===g[1]))return{grp:g[1]};return{no:1,o:S.list.find(s=>s.id!==sh.id&&s.boxes.some(b=>b.cli===g[1]))}}
   const m=/SC:([A-Za-z0-9_-]+#\d+)/.exec(txt);
   if(m){const x=unitsOf(sh).find(u=>u.k===m[1]);if(x)return x;const o=S.list.find(s=>s.id!==sh.id&&unitsOf(s).some(u=>u.k===m[1]));return{no:1,o}}
   // etichette stampate prima dei codici SC: numero del collo, codice e nome del cliente
@@ -1289,6 +1297,8 @@ function beep(ok){try{ACX=ACX||new (window.AudioContext||window.webkitAudioConte
   try{navigator.vibrate&&navigator.vibrate(ok?80:[200,100,200])}catch(e){}}
 function ckCode(id,txt){const sh=byId(id),x=sh&&ckMatch(sh,txt);
   if(!x)return{cls:'y',ic:'?',a:t('ckBadQr'),b:t('ckBadSub')};
+  if(x.grp){const nm=cliOf(sh,x.grp)?.nome||'',q=unitsOf(sh,x.grp),left=q.filter(u=>!ckOf(sh,u.k));
+    return left.length?{cls:'g',grp:x.grp,nm,left:left.length,tot:q.length}:{cls:'g',ic:'✓',a:t('qrNone'),b:nm+' · '+q.length+'/'+q.length}}
   if(x.no)return{cls:'r',ic:'✗',a:t('ckNo'),b:x.o?t('ckOther',x.o.nome):t('ckNoSub')};
   const b=(cliOf(sh,x.cli)?.nome||'')+' · N° '+x.nr+'/'+x.tt;
   if(ckOf(sh,x.k))return{cls:'g',ic:'✓',a:t('ckAgain'),b,k:x.k};
@@ -1307,7 +1317,16 @@ async function ckScan(id){
   if(!det)try{await lib('jsQR.js',()=>window.jsQR)}catch(e){q('#csB').textContent=t('camErr');return}
   const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
   const read=async()=>{if(det)return(await det.detect(v))[0]?.rawValue||'';const w=v.videoWidth,h=v.videoHeight;if(!w)return'';const z=Math.min(1,720/Math.max(w,h));cv.width=w*z;cv.height=h*z;cx.drawImage(v,0,0,cv.width,cv.height);return jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'})?.data||''};
+  // QR unico del cliente: si chiede quanti colli
+  const askN=r=>{busyR=true;R.className='res on g';R.innerHTML=`<form class="qp"><strong style="margin:0">${esc(r.nm)}</strong><span style="margin:0">${esc(t('qrLeft',r.tot-r.left,r.tot))}</span><label>${esc(t('qrHow'))}<br><input type="number" inputmode="numeric" min="1" max="${r.left}" step="1" value="1" required style="margin-top:8px"></label><button class="w" type="submit">${esc(t('qrOk'))}</button>${r.left>1?`<button type="button" data-all>${esc(t('qrAll',r.left))}</button>`:''}<button type="button" data-no>${esc(t('qrSkip'))}</button></form>`;
+    const end=()=>{lastT=Date.now();R.className='res';busyR=false},go=n=>{const s=byId(id);if(!s)return end();s.chk=s.chk||{};const u=unitsOf(s,r.grp).filter(y=>!ckOf(s,y.k)).slice(0,n);
+      for(const y of u)s.chk[y.k]={e:'ok',n:'',by:ME_EMAIL||'',t:Date.now()};save(s,false);prog();
+      if(u.length){lk=u[u.length-1].k;q('#csB').textContent=q('#csB').dataset.b=r.nm+' · '+t('qrDone',u.length);q('#csD').hidden=false}
+      R.innerHTML=`<div><b>✓</b><strong>${esc(t('qrDone',u.length))}</strong><span>${esc(r.nm)}</span></div>`;setTimeout(end,1200)};
+    const f=R.querySelector('form');f.onsubmit=e=>{e.preventDefault();go(Math.min(r.left,Math.max(1,Math.round(num(f.querySelector('input').value)))))};
+    f.querySelector('[data-no]').onclick=end;const a=f.querySelector('[data-all]');if(a)a.onclick=()=>go(r.left)};
   const on=x=>{const now=Date.now();if(x===last&&now-lastT<3500)return;last=x;lastT=now;const r=ckCode(id,x);beep(r.cls==='g');
+    if(r.grp){askN(r);return}
     R.className='res on '+r.cls;R.innerHTML=`<div><b>${r.ic}</b><strong>${esc(r.a)}</strong><span>${esc(r.b)}</span></div>`;busyR=true;setTimeout(()=>{R.className='res';busyR=false},r.cls==='r'?2600:1300);
     if(r.k){lk=r.k;q('#csB').textContent=q('#csB').dataset.b=r.b;q('#csD').hidden=ckOf(byId(id),r.k)?.e==='dmg'}else{lk='';q('#csD').hidden=true}prog()};
   const loop=async()=>{if(stop)return;if(!busyR&&v.readyState>=2)try{const x=await read();if(x&&!stop)on(x)}catch(e){}setTimeout(loop,180)};loop();
@@ -1329,7 +1348,7 @@ function ensureTok(sh){let ch=false;for(const c of sh.clients)if(!c.tok){const a
 function portalDoc(sh,c){
   const NU=nums(sh),r=sh.ric?.[c.id]||{},co=CO(),items=[];
   sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({k:b.id+'#'+(i+1),nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont+(num(b.pz)?' · '+num(b.pz)+' '+tr(ML(sh),'pz'):''),kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`,ck:ckOf(sh,b.id+'#'+(i+1))?.e||''})});
-  const d={upd:Date.now(),lang:ML(sh),tt:NU.tot[c.id]||0,co:{nome:co.nome||'',tel:co.tel||'',em:co.em||'',addr:co.addr||''},cli:{nome:c.nome},
+  const d={upd:Date.now(),lang:ML(sh),tt:NU.tot[c.id]||0,co:{nome:co.nome||'',tel:co.tel||'',em:co.em||'',addr:co.addr||''},cli:{nome:c.nome},qc:c.id,
     ship:{nome:sh.nome,dest:sh.dest||'',etd:sh.etd||'',eta:sh.eta||'',arr:sh.arr||''},trk:{ev:trkEvA(sh).map(e=>({s:e.s,d:e.d,l:e.l||'',n:e.n||''})),nc:sh.trk?.nc||'',nave:sh.trk?.nave||'',car:carUrl(sh.trk||{}),mappa:sh.trk?.nave?shipUrl(sh.trk.nave):'',link:sh.trk?.link||''},colli:items,ks:items.map(x=>x.k),ric:{avv:r.avv||0,ok:r.ok||0,nome:r.nome||'',colli:r.colli||[],part:!!r.part}};
   if(OWNER){const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);d.fin={cur:F(sh).cur||'XOF',tot:tt,paid:p,due:Math.max(0,tt-p),inv:F(sh).inv?.[c.id]?.num||''}}
   return JSON.parse(JSON.stringify(d));
@@ -1631,13 +1650,19 @@ async function labels(sh){
   if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
   const L=ML(sh),l=k=>tr(L,k),pl=plan(sh),seqOf={},NU=nums(sh),co=CO();pl.P.forEach(p=>seqOf[p.it.key]=p.n);
   const items=[];sh.boxes.forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=1;i<=q;i++)items.push({b,key:b.id+'#'+i,nr:NU.st[b.id]+i-1,tt:NU.tot[b.cli]})});
+  const one=sh.qrm==='cli',svgC={},mkQr=(x,code)=>{try{const q=qrcode(0,'M');q.addData(x.length>700?x.slice(0,660)+'\n'+code:x);q.make();return q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){return''}};
+  const cliQr=(id,c,tt)=>svgC[id]??(svgC[id]=mkQr(`${co.nome}\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('qrTot')}: ${tt}\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\nSCC:${id}`,'SCC:'+id));
   const lab=it=>{const c=cliOf(sh,it.b.cli)||{},nn=tr(L,'nOf',it.nr,it.tt);
     const txt=`${co.nome}\n${l('lBox')} ${nn} (${it.b.cod})\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('lCont')}: ${it.b.cont}\n${l('lW')}: ${num(it.b.kg)} kg\n${l('lSize')}: ${it.b.l}x${it.b.w}x${it.b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\nSC:${it.key}`;
-    let svg='';try{const q=qrcode(0,'M');q.addData(txt.length>700?txt.slice(0,660)+'\nSC:'+it.key:txt);q.make();svg=q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){}
+    const svg=one?cliQr(it.b.cli,c,it.tt):mkQr(txt,'SC:'+it.key);
     return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}${num(it.b.pz)?' · '+num(it.b.pz)+' '+l('pz'):''}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
   const body=items.map(lab).join('');
-  openDlg(`<h3>${t('lblT',items.length)}</h3><p class="small mut" style="margin-top:0">${t('lblTxt')}</p><div class="row" style="margin-bottom:10px"><button class="p" id="lDl">${t('lblDl')}</button><button id="lX">${t('close')}</button></div><div class="lbls">${body}</div>`,()=>{
+  openDlg(`<h3>${t('lblT',items.length)}</h3><p class="small mut" style="margin-top:0">${t('lblTxt')}</p>
+  <fieldset style="border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px;display:grid;gap:8px"><legend><b>${t('qrT')}</b></legend>
+  ${[['box','qrBox','qrBoxN'],['cli','qrCli','qrCliN']].map(([v,a,n])=>`<label style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center"><input type="radio" class="ck" name="qrm" value="${v}"${(one?'cli':'box')===v?' checked':''}><b>${t(a)}</b><span></span><span class="small mut">${t(n)}</span></label>`).join('')}</fieldset>
+  <div class="row" style="margin-bottom:10px"><button class="p" id="lDl">${t('lblDl')}</button><button id="lX">${t('close')}</button></div><div class="lbls">${body}</div>`,()=>{
     $('lX').onclick=closeDlg;
+    document.querySelectorAll('[name=qrm]').forEach(r=>r.onchange=()=>{const x=byId(sh.id);if(!x)return;x.qrm=r.value;save(x,false);labels(x)});
     $('lDl').onclick=()=>download('Etichette-'+safe(sh.nome)+'.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>B2A ${esc(sh.nome)}</title><style>body{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:10mm}.lbls{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm}.lbl{border:2px solid #111;padding:4mm;display:grid;grid-template-columns:1fr 34mm;gap:3mm;break-inside:avoid}.lbl svg{width:34mm;height:34mm}.cod{font-size:22pt;font-weight:900}p{margin:0;font-size:10pt}</style></head><body><div class="lbls">${body}</div><script>print()<\/script></body></html>`,'text/html').then(ok=>ok&&toast(t('lblDone')));
   });
 }
