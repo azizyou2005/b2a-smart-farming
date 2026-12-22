@@ -145,6 +145,7 @@ h3{font-size:18px;margin:0 0 6px}
 <style>
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--blue);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgb(0 0 0/.18)}
 .bnav button{flex:1 1 0;max-width:180px;border:0;border-radius:0;background:none;color:rgb(255 255 255/.72)!important;display:grid;justify-items:center;gap:2px;padding:7px 4px 9px;font-size:12px;min-height:58px}
+.bnav button[hidden]{display:none}
 .bnav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bnav button[aria-selected=true]{color:#fff!important;background:var(--blue2);box-shadow:inset 0 3px 0 #fff}
 </style>
@@ -178,12 +179,15 @@ dialog h3{font-size:21px;margin-bottom:12px}
 <div id="login" class="login" hidden><div class="lbox">
   <div class="row" style="align-items:center"><span class="logo" style="background:var(--blue);color:#fff">B2A</span><h2>Smart Container</h2></div>
   <form id="lForm">
+    <p id="lInfo" class="small" style="margin:0"></p>
     <label><span id="tEm">Email</span><input id="lEm" type="email" autocomplete="username" required></label>
-    <label><span id="tPw">Password</span><input id="lPw" type="password" autocomplete="current-password" minlength="6"></label>
+    <label id="lPwL" hidden><span id="tPw">Password</span><input id="lPw" type="password" autocomplete="current-password" minlength="6"></label>
     <p id="lMsg" class="small" aria-live="polite"></p>
     <button class="p" type="submit" id="lIn">Accedi</button>
-    <button type="button" id="lUp">Crea account</button>
-    <button type="button" id="lFg" class="link">Password dimenticata?</button>
+    <button type="button" id="lUp" hidden>Crea account</button>
+    <button type="button" id="lFg" class="link" hidden>Password dimenticata?</button>
+    <label id="lPasL" hidden><span id="tPas"></span><input id="lPas" type="url" autocomplete="off" placeholder="https://…"></label>
+    <button type="button" id="lMode" class="link"></button>
   </form>
   <div id="lVer" hidden style="display:grid;gap:10px"><p id="lVerTxt"></p><button class="p" type="button" id="lVok"></button><button type="button" id="lVre"></button><button type="button" class="link" id="lVout"></button></div>
 </div></div>
@@ -506,6 +510,11 @@ notTeam:'您的账号（{0}）尚未开通。请让老板把您的邮箱加入�
 teamT:'员工',teamTxt:'只有这些邮箱可以使用应用（看不到账目）。每位员工用同一邮箱注册账号。',teamPh:'email@example.com',teamAdd:'添加',noTeam:'没有员工。',
 portalLink:'客户链接',portalT:'{0} 的链接',portalTxt:'客户通过此链接只能看到自己的包裹、集装箱状态和待付金额。到货时扫描每件包裹的二维码：是自己的显示绿色，不是则显示红色；每次绿色都会作为收货确认发给您。',portalCopy:'复制链接',portalWa:'通过 WhatsApp 发送',portalCopied:'链接已复制',
 mPortal:'{0} 您好，\n这是查看您包裹的链接（货运“{1}”）：\n{2}\n\n{3}',localMode:'本地模式：尚未配置 Firebase，数据只保存在此设备上。',tooBig:'文件太大（最大 700 KB）。'});
+/* invito automatico dei dipendenti + accesso con link via email */
+Object.assign(D.it,{teamTxt:'Solo queste email possono usare l’app (senza vedere i conti). Quando aggiungi un’email, l’invito parte da solo: il dipendente apre il link ricevuto ed entra solo con la sua email, senza password.',invSent:'Invito inviato a {0}.',invFail:'{0} è in elenco, ma l’invito non è partito.',invRe:'Reinvia invito',lnkTxt:'Scrivi la tua email: ti mandiamo un link per entrare, senza password.',lnkGet:'Ricevi il link di accesso',lnkSent:'Link inviato a {0}. Apri l’email e tocca il link (guarda anche nello spam).',lnkIn:'Conferma la tua email (quella che ha ricevuto l’invito) per entrare.',lnkGo:'Entra',lnkSwap:'Su questo dispositivo è già aperto l’account {0}: entrando con un’altra email verrà chiuso.',lnkStay:'Resta con {0}',lnkBad:'Link scaduto o già usato: chiedine uno nuovo qui sotto.',lnkEm:'Questa non è l’email che ha ricevuto il link.',lnkPaste:'App sulla schermata Home? Copia il link dall’email e incollalo qui',usePw:'Accedi con la password',useLnk:'Accedi con il link via email',lnkOff:'Il link via email non è ancora attivo in Firebase: per ora usa la password.',lnkMax:'Numero massimo di email per oggi raggiunto: riprova domani.'});
+Object.assign(D.fr,{teamTxt:'Seules ces adresses peuvent utiliser l’application (sans voir les comptes). Dès que vous ajoutez une adresse, l’invitation part toute seule : l’employé ouvre le lien reçu et entre avec son e-mail, sans mot de passe.',invSent:'Invitation envoyée à {0}.',invFail:'{0} est dans la liste, mais l’invitation n’est pas partie.',invRe:'Renvoyer l’invitation',lnkTxt:'Écrivez votre e-mail : nous vous envoyons un lien pour entrer, sans mot de passe.',lnkGet:'Recevoir le lien de connexion',lnkSent:'Lien envoyé à {0}. Ouvrez l’e-mail et touchez le lien (regardez aussi dans les spams).',lnkIn:'Confirmez votre e-mail (celui qui a reçu l’invitation) pour entrer.',lnkGo:'Entrer',lnkSwap:'Le compte {0} est déjà ouvert sur cet appareil : il sera fermé si vous entrez avec un autre e-mail.',lnkStay:'Rester avec {0}',lnkBad:'Lien expiré ou déjà utilisé : demandez-en un nouveau ci-dessous.',lnkEm:'Ce n’est pas l’e-mail qui a reçu le lien.',lnkPaste:'Application sur l’écran d’accueil ? Copiez le lien de l’e-mail et collez-le ici',usePw:'Se connecter avec le mot de passe',useLnk:'Se connecter avec le lien par e-mail',lnkOff:'Le lien par e-mail n’est pas encore activé dans Firebase : utilisez le mot de passe pour l’instant.',lnkMax:'Nombre maximal d’e-mails atteint pour aujourd’hui : réessayez demain.'});
+Object.assign(D.en,{teamTxt:'Only these emails can use the app (without seeing the accounts). When you add an email, the invitation is sent automatically: the employee opens the link and enters with their email only, no password.',invSent:'Invitation sent to {0}.',invFail:'{0} is on the list, but the invitation was not sent.',invRe:'Resend invitation',lnkTxt:'Enter your email: we will send you a sign-in link, no password needed.',lnkGet:'Get the sign-in link',lnkSent:'Link sent to {0}. Open the email and tap the link (check spam too).',lnkIn:'Confirm your email (the one that received the invitation) to enter.',lnkGo:'Enter',lnkSwap:'Account {0} is already open on this device: it will be closed if you enter with another email.',lnkStay:'Stay with {0}',lnkBad:'Link expired or already used: request a new one below.',lnkEm:'This is not the email that received the link.',lnkPaste:'App on your Home Screen? Copy the link from the email and paste it here',usePw:'Sign in with password',useLnk:'Sign in with an email link',lnkOff:'Email links are not enabled in Firebase yet: use the password for now.',lnkMax:'Daily email limit reached: try again tomorrow.'});
+Object.assign(D.zh,{teamTxt:'只有这些邮箱可以使用应用（看不到账目）。添加邮箱后会自动发送邀请：员工打开邮件中的链接，只用邮箱即可进入，无需密码。',invSent:'邀请已发送至 {0}。',invFail:'{0} 已加入名单，但邀请邮件未发出。',invRe:'重新发送邀请',lnkTxt:'请输入邮箱：我们会发送登录链接，无需密码。',lnkGet:'获取登录链接',lnkSent:'链接已发送至 {0}。请打开邮件并点击链接（也请查看垃圾邮件）。',lnkIn:'请确认您的邮箱（收到邀请的邮箱）以进入。',lnkGo:'进入',lnkSwap:'此设备已登录账号 {0}：用其他邮箱进入后将退出该账号。',lnkStay:'继续使用 {0}',lnkBad:'链接已过期或已使用：请在下方重新获取。',lnkEm:'这不是收到链接的邮箱。',lnkPaste:'应用在主屏幕上？请复制邮件中的链接并粘贴到这里',usePw:'使用密码登录',useLnk:'使用邮件链接登录',lnkOff:'Firebase 尚未开启邮件链接登录：请暂时使用密码。',lnkMax:'今日邮件数量已达上限：请明天再试。'});
 /* tracking del container + controllo merce all'arrivo */
 Object.assign(D.it,{g_wh:'In magazzino',g_load:'Caricato nel container',g_port:'Al porto di partenza',g_sea:'In mare',g_trans:'Trasbordo in un altro porto',g_disc:'Sbarcato al porto di arrivo',g_cust:'In dogana',g_road:'In camion verso la destinazione',g_arr:'Arrivato a destinazione',
 trT:'Viaggio del container',trNone:'Nessuna tappa registrata. Aggiungi la prima: i clienti la vedranno subito sul loro link.',trAdd:'Aggiorna tappa',trData:'Dati di tracking',trAll:'Vedi tutte le tappe',trStage:'Tappa',trDate:'Data',trPlace:'Luogo',trNote:'Nota (visibile ai clienti)',trSaved:'Tappa salvata: i clienti la vedono sul loro link',trNc:'N° container',trNcPh:'Es. MSKU1234565',trNcBad:'Il numero non torna con la cifra di controllo: ricontrollalo sulla polizza di carico. Puoi salvarlo lo stesso.',trCar:'Compagnia marittima',trNave:'Nome della nave',trBl:'N° polizza di carico (B/L)',trSeal:'N° sigillo',trLink:'Altro link di tracking (https://…)',trLinkBad:'Il link deve iniziare con https://',trPriv:'B/L e sigillo restano interni: i clienti non li vedono.',trOther:'Altra / non so',trOpen:'Segui su {0}',trShip:'Nave sulla mappa',trCopied:'N° container copiato: incollalo se il sito lo chiede',trTell:'Avvisa i clienti',trTellT:'Aggiorna i clienti sul viaggio',trGrp:'WhatsApp: un messaggio per tutti',trOne:'Uno per uno, con il link personale',trEta:'Arrivo previsto: {0}',trFollow:'Segua il viaggio qui: {0}',delTr:'Eliminare questa tappa?',
@@ -1038,7 +1047,7 @@ function vConti(sh){
     <div class="row"><button data-act="coEdit">${t('edit')}</button></div>
   </div>
   ${db&&OWNER?`<h2>${t('teamT')}</h2><div class="card" style="--c:var(--blue);max-width:620px"><p class="small mut" style="margin:0">${t('teamTxt')}</p>
-    ${(TEAM.staff||[]).map(e=>`<div class="row" style="justify-content:space-between;align-items:center"><span>${esc(e)}</span><button data-tdel="${esc(e)}" style="min-height:34px;padding:2px 10px">${t('del')}</button></div>`).join('')||`<p class="small mut">${t('noTeam')}</p>`}
+    ${(TEAM.staff||[]).map(e=>`<div class="row" style="justify-content:space-between;align-items:center"><span style="overflow-wrap:anywhere">${esc(e)}</span><span class="row"><button data-tinv="${esc(e)}" style="min-height:34px;padding:2px 10px">${t('invRe')}</button><button data-tdel="${esc(e)}" style="min-height:34px;padding:2px 10px">${t('del')}</button></span></div>`).join('')||`<p class="small mut">${t('noTeam')}</p>`}
     <form id="teamForm" class="row"><input id="tmEm" type="email" required placeholder="${esc(t('teamPh'))}" style="flex:1 1 200px;width:auto"><button class="p" type="submit">${t('teamAdd')}</button></form></div>`:''}
   <div class="tools"><button data-act="xlsx">${t('expPL')}</button></div>`;
 }
@@ -1438,7 +1447,7 @@ const dlg=$('dlg');
 function openDlg(html,onOpen){$('dlgBody').innerHTML=html;$('dlgBody').onclick=null;try{if(!dlg.open)dlg.showModal()}catch(e){dlg.setAttribute('open','')}onOpen&&onOpen();hydrate()}
 function closeDlg(){try{dlg.close()}catch(e){dlg.removeAttribute('open')}}
 function ask(title,text,yes,cb){openDlg(`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="row"><button class="p" id="dYes">${esc(yes)}</button><button id="dNo">${t('cancel')}</button></div>`,()=>{$('dYes').onclick=()=>{closeDlg();cb()};$('dNo').onclick=closeDlg})}
-function toast(x){const d=document.createElement('div');d.className='toast';d.textContent=x;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function toast(x,ms){const d=document.createElement('div');d.className='toast';d.textContent=x;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2600)}
 
 function shipDlg(sh,isNew){
   const s=sh||{nome:'',dest:'',cont:'40HC',custom:{L:1203,W:235,H:269,kg:26500},lang:UI==='zh'?'fr':UI},fs=sh?F(sh):{cur:'XOF'};
@@ -1735,6 +1744,7 @@ m.addEventListener('click',e=>{
   if(el=x.closest('[data-avv]')){markAvv(sh,el.dataset.avv);setTimeout(render,300);return}
   if(el=x.closest('[data-avvmark]')){markAvv(sh,el.dataset.avvmark);render();return}
   if(el=x.closest('[data-ric]')){ricDlg(sh,cliOf(sh,el.dataset.ric));return}
+  if(el=x.closest('[data-tinv]')){el.disabled=true;invite(el.dataset.tinv).finally(()=>{el.disabled=false});return}
   if(el=x.closest('[data-tdel]')){const em=el.dataset.tdel;ask(t('del')+'?',em,t('del'),()=>{TEAM.staff=(TEAM.staff||[]).filter(y=>y!==em);db.doc(AP('')).set({staff:TEAM.staff},{merge:true}).catch(()=>{});db.doc('sc_membri/'+em).delete().catch(()=>{});render()});return}
   if(el=x.closest('[data-portal]')){portalDlg(sh,cliOf(sh,el.dataset.portal));return}
   if(el=x.closest('[data-media]')){mediaDlg(sh,sh.boxes.find(y=>y.id===el.dataset.media));return}
@@ -1797,7 +1807,7 @@ m.addEventListener('submit',e=>{
     if(OWNER&&$('bPr')){const pp=PR(sh,bx);pp.pr=num($('bPr').value);pp.val=num($('bVal').value);pp.pu=num($('bPu').value)}
     const isNewBox=!EDITBOX;EDITBOX=null;save(sh);STEP=null;render();toast(t('boxSaved'));if(isNewBox&&ASSETS)mediaDlg(sh,bx);
   }
-  if(e.target.id==='teamForm'){const em=$('tmEm').value.trim().toLowerCase();if(em&&!(TEAM.staff||[]).includes(em)){db.doc('sc_membri/'+em).set({aid:AID,upd:Date.now()}).then(()=>{TEAM.staff=[...(TEAM.staff||[]),em];return db.doc(AP('')).set({staff:TEAM.staff},{merge:true})}).then(render).catch(()=>toast(t('teamTaken')))}}
+  if(e.target.id==='teamForm'){const em=$('tmEm').value.trim().toLowerCase();if(em&&!(TEAM.staff||[]).includes(em)){db.doc('sc_membri/'+em).set({aid:AID,upd:Date.now()}).then(()=>{TEAM.staff=[...(TEAM.staff||[]),em];return db.doc(AP('')).set({staff:TEAM.staff},{merge:true})}).then(()=>{render();invite(em)}).catch(()=>toast(t('teamTaken')))}}
   if(e.target.id==='costForm'){
     F(sh).costs=F(sh).costs||[];F(sh).costs.push({id:uid(),voce:$('kVoce').value.trim(),imp:num($('kImp').value),data:$('kData').value||today(),pag:$('kPag').checked});
     save(sh,false);render();
@@ -1828,12 +1838,24 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-fope
 DL={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
 const idle=()=>!document.querySelector('dialog[open]')&&!document.activeElement?.closest('form');
 
-function loginTexts(){$('tPw').textContent='Password';$('lIn').textContent=t('signIn');$('lUp').textContent=t('signUp');$('lFg').textContent=t('forgot');
+/* accesso con link via email: niente password; il link vale una volta sola e solo per l'email che l'ha ricevuto */
+const APP_URL='https://azizyou2005.github.io/b2a-smart-farming/container/',LK='b2a-sc-link-em';
+let LINK='',PWM=false;
+const sendLink=em=>{AUTH.languageCode=UI==='zh'?'zh-CN':UI;return AUTH.sendSignInLinkToEmail(em,{url:APP_URL,handleCodeInApp:true})};
+const linkErr=er=>{const c=String(er?.code||'').replace('auth/','');
+  return c==='operation-not-allowed'||c==='unauthorized-continue-uri'?t('lnkOff'):c==='quota-exceeded'?t('lnkMax'):c==='invalid-action-code'||c==='expired-action-code'?t('lnkBad'):c==='invalid-email'&&LINK?t('lnkEm'):aerr(er)};
+async function invite(em){try{await sendLink(em);toast(t('invSent',em))}catch(er){toast(t('invFail',em)+' '+linkErr(er),6000)}}
+function loginTexts(){const cu=AUTH?.currentUser?.email||'';
+  $('tPw').textContent='Password';$('lUp').textContent=t('signUp');$('lFg').textContent=t('forgot');$('tPas').textContent=t('lnkPaste');
+  $('lIn').textContent=LINK?t('lnkGo'):PWM?t('signIn'):t('lnkGet');
+  $('lInfo').textContent=LINK?t('lnkIn')+(cu?' '+t('lnkSwap',cu):''):PWM?'':t('lnkTxt');
+  $('lPwL').hidden=$('lUp').hidden=$('lFg').hidden=!PWM||!!LINK;if(PWM||LINK)$('lPasL').hidden=true;
+  $('lMode').textContent=cu?t('lnkStay',cu):PWM?t('useLnk'):t('usePw');$('lMode').hidden=!!LINK&&!cu;
   $('outBtn').textContent=t('logout');$('lVok').textContent=t('verifyOk');$('lVre').textContent=t('verifyRe');$('lVout').textContent=t('logout')}
 function showLogin(mode,email){loginTexts();$('login').hidden=false;$('lForm').hidden=mode!=='form';$('lVer').hidden=mode==='form';
   if(mode==='verify'){$('lVerTxt').textContent=t('verifyMsg',email);$('lVok').hidden=false;$('lVre').hidden=false}
   if(mode==='team'){$('lVerTxt').textContent=t('notTeam',email);$('lVok').hidden=true;$('lVre').hidden=true}}
-const lmsg=x=>{$('lMsg').textContent=x||''};
+const lmsg=(x,ok)=>{$('lMsg').textContent=x||'';$('lMsg').style.color=ok?'var(--ok)':''};
 let verSent=0;async function sendVer(u){if(Date.now()-verSent<60000)return;verSent=Date.now();try{await u.sendEmailVerification()}catch(e){}}
 const AE={
  it:{'email-already-in-use':'Questa email ha già un account (forse di B2A Smart Farming): premi «Accedi» con la stessa password, oppure «Password dimenticata?».','invalid-email':'Email non valida.','weak-password':'Password troppo debole: almeno 6 caratteri.','invalid-credential':'Email o password errata. Se non hai ancora un account premi «Crea account».','wrong-password':'Password errata.','user-not-found':'Nessun account con questa email: premi «Crea account».','too-many-requests':'Troppi tentativi: riprova tra qualche minuto.','network-request-failed':'Nessuna connessione internet.','operation-not-allowed':'Accesso con email non attivo nel progetto Firebase.'},
@@ -1881,7 +1903,21 @@ if(fbOK){
   FS.enablePersistence({synchronizeTabs:true}).catch(()=>{});
   $('outBtn').hidden=false;loginTexts();
   $('outBtn').onclick=$('lVout').onclick=async()=>{try{localStorage.removeItem(LS)}catch(e){}await AUTH.signOut();location.reload()};
-  $('lForm').onsubmit=async e=>{e.preventDefault();lmsg('');try{await AUTH.signInWithEmailAndPassword($('lEm').value.trim(),$('lPw').value)}catch(er){lmsg(aerr(er))}};
+  const cleanUrl=()=>history.replaceState(null,'',location.pathname);
+  if(AUTH.isSignInWithEmailLink(location.href)){LINK=location.href;cleanUrl()}
+  try{const k=localStorage.getItem(LK);if(k)$('lEm').value=k}catch(e){}
+  $('lMode').onclick=()=>{if(LINK||AUTH.currentUser)return location.reload();PWM=!PWM;lmsg('');loginTexts()};
+  $('lPas').oninput=()=>{const v=$('lPas').value.trim();if(AUTH.isSignInWithEmailLink(v)){LINK=v;$('lPas').value='';lmsg('');loginTexts()}};
+  $('lForm').onsubmit=async e=>{e.preventDefault();lmsg('');const em=$('lEm').value.trim().toLowerCase(),bt=$('lIn');bt.disabled=true;
+    try{
+      if(LINK){await AUTH.signInWithEmailLink(em,LINK);try{localStorage.removeItem(LK)}catch(x){}location.reload();return}
+      if(PWM)await AUTH.signInWithEmailAndPassword(em,$('lPw').value);
+      else{await sendLink(em);try{localStorage.setItem(LK,em)}catch(x){}lmsg(t('lnkSent',em),true);$('lPasL').hidden=false}
+    }catch(er){const c=String(er?.code||''),m=PWM&&!LINK?aerr(er):linkErr(er);
+      if(/(invalid|expired)-action-code/.test(c))LINK='';
+      if(!PWM&&!LINK&&/operation-not-allowed|unauthorized-continue-uri/.test(c))PWM=true;
+      loginTexts();lmsg(m)}
+    bt.disabled=false};
   $('lUp').onclick=async()=>{lmsg('');const em=$('lEm').value.trim(),pw=$('lPw').value;if(!em)return $('lEm').focus();if(pw.length<6)return lmsg(t('pwShort'));
     try{const r=await AUTH.createUserWithEmailAndPassword(em,pw);await r.user.sendEmailVerification()}catch(er){lmsg(aerr(er))}};
   $('lFg').onclick=async()=>{const em=$('lEm').value.trim();if(!em)return $('lEm').focus();try{await AUTH.sendPasswordResetEmail(em);lmsg(t('resetSent'))}catch(er){lmsg(aerr(er))}};
@@ -1889,6 +1925,7 @@ if(fbOK){
   $('lVok').onclick=()=>location.reload();
   render();showLogin('form');
   AUTH.onAuthStateChanged(async u=>{
+    if(LINK){showLogin('form');return}   // link di invito aperto: prima si conferma l'email
     if(!u){db=null;showLogin('form');return}
     try{await u.reload()}catch(e){}
     const em=String(u.email||'').toLowerCase();ME_EMAIL=em;
