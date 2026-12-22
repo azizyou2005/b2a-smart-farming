@@ -93,6 +93,7 @@ h2{font-size:clamp(21px,4.4vw,28px);margin:22px 0 8px}
 h3{font-size:18px;margin:0 0 6px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;padding:14px;background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
+.form[hidden]{display:none}
 .form label{display:grid;gap:3px;font-size:13px;color:var(--mut)}
 .form .full{grid-column:1/-1}
 .checks{display:flex;flex-wrap:wrap;gap:6px 18px;grid-column:1/-1}
@@ -147,9 +148,18 @@ h3{font-size:18px;margin:0 0 6px}
 .bnav button{flex:1 1 0;max-width:180px;border:0;border-radius:0;background:none;color:rgb(255 255 255/.72)!important;display:grid;justify-items:center;gap:2px;padding:7px 4px 9px;font-size:12px;min-height:58px}
 .bnav button[hidden]{display:none}
 .bnav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav button span{white-space:nowrap}@media(max-width:520px){.bnav button{font-size:10px;padding-inline:1px}}
+.mbar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:5;background:var(--card);border:2px solid var(--blue);border-radius:14px;padding:10px 12px;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;box-shadow:0 4px 18px rgb(4 20 45/.3)}
+.mg{background:var(--card);border-radius:14px;border-left:6px solid var(--c);margin-bottom:10px;padding:4px 12px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
+.mh{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.mh button,:root[data-theme=dark] .mh button:not(.p){border:0;background:none;color:var(--ink);text-align:start;padding:8px 0;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.mr{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.mr>label{cursor:pointer}.mr .row{grid-column:2/-1}.mr .row button{min-height:36px;padding:4px 12px;font-size:13px}
+.mr .qn{width:92px;text-align:center;font-weight:700}.mg [hidden],.mg[hidden]{display:none}
 .bnav button[aria-selected=true]{color:#fff!important;background:var(--blue2);box-shadow:inset 0 3px 0 #fff}
 </style>
 <nav class="bnav" role="tablist">
+  <button role="tab" data-t="mag"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg><span>Magazzino</span></button>
   <button role="tab" data-t="carico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Carico</span></button>
   <button role="tab" data-t="pacchi"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M3 11h18M9 7V4h6v3"/></svg><span>Pacchi</span></button>
   <button role="tab" data-t="clienti"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></svg><span>Clienti</span></button>
@@ -563,6 +573,11 @@ Object.assign(D.it,{rdBtn:'Proponi colli più piccoli',rdT:'Far entrare i colli 
 Object.assign(D.fr,{rdBtn:'Proposer des colis plus petits',rdT:'Faire entrer les colis restés dehors',rdTxt:'L’application réduit les colis choisis et recalcule le chargement. Cochez seulement ceux qu’on peut vraiment comprimer ou réemballer.',rdOut:'Colis non chargés',rdSoft:'Marchandise souple déjà chargée : la comprimer fait de la place aux autres',rdRest:'Autres colis',rdRig:'rigide',rdN:'{0} colis, {1} dehors',rdGo:'Calculer les propositions',rdRun:'Essai −{0} % par côté…',rdNow:'Actuellement : {0} colis sur {1}',rdRes:'−{0} % par côté (−{1} % de volume)',rdGain:'{0} sur {1} chargés (+{2})',rdNo:'Avec ces colis, aucune réduction jusqu’à 30 % par côté ne fait entrer davantage. Cochez-en d’autres ou choisissez un conteneur plus grand.',rdKg:'{0} colis restent dehors à cause du poids : réduire les dimensions n’y change rien, il faut enlever du poids.',rdNew:'Nouvelles dimensions à demander',rdApply:'Appliquer ces dimensions',rdDone:'Dimensions réduites appliquées',rdBack:'Recommencer',rdPick:'Choisissez au moins un colis',rdWarn:'Avant de fermer le conteneur, vérifiez que l’entrepôt a vraiment réemballé les colis à ces dimensions.',rdTag:'à réduire : avant {0}',rdBox:'{0} colis à réemballer avant le chargement',rdCopy:'Copier la liste pour l’entrepôt',rdUndo:'Revenir aux dimensions d’origine',rdCopied:'Liste copiée',rdUndone:'Dimensions d’origine rétablies'});
 Object.assign(D.en,{rdBtn:'Suggest smaller boxes',rdT:'Fit in the boxes left out',rdTxt:'The app shrinks the chosen boxes and recalculates the load. Tick only those that can really be compressed or repacked.',rdOut:'Boxes not loaded',rdSoft:'Soft goods already loaded: compressing them makes room for the others',rdRest:'Other boxes',rdRig:'rigid',rdN:'{0} boxes, {1} left out',rdGo:'Calculate suggestions',rdRun:'Trying −{0}% per side…',rdNow:'Now: {0} of {1} boxes',rdRes:'−{0}% per side (−{1}% volume)',rdGain:'{0} of {1} loaded (+{2})',rdNo:'With these boxes, no reduction up to 30% per side fits more in. Tick others or choose a bigger container.',rdKg:'{0} boxes stay out because of weight: smaller sizes do not help, weight must be removed.',rdNew:'New sizes to request',rdApply:'Apply these sizes',rdDone:'Reduced sizes applied',rdBack:'Start again',rdPick:'Choose at least one box',rdWarn:'Before closing the container, check that the warehouse has really repacked the boxes to these sizes.',rdTag:'to shrink: was {0}',rdBox:'{0} boxes to repack before loading',rdCopy:'Copy the list for the warehouse',rdUndo:'Restore original sizes',rdCopied:'List copied',rdUndone:'Original sizes restored'});
 Object.assign(D.zh,{rdBtn:'建议缩小包裹尺寸',rdT:'让未装入的包裹装进去',rdTxt:'应用会缩小所选包裹并重新计算装箱。请只勾选确实可以压缩或重新包装的包裹。',rdOut:'未装入的包裹',rdSoft:'已装入的软货：压缩后可为其他包裹腾出空间',rdRest:'其他包裹',rdRig:'硬质',rdN:'{0} 件，{1} 件未装入',rdGo:'计算方案',rdRun:'正在尝试每边 −{0}%…',rdNow:'当前：{0}/{1} 件',rdRes:'每边 −{0}%（体积 −{1}%）',rdGain:'可装 {0}/{1} 件（+{2}）',rdNo:'即使每边缩小 30%，所选包裹也无法装入更多。请勾选其他包裹或选择更大的集装箱。',rdKg:'{0} 件因超重未装入：缩小尺寸无效，需要减重。',rdNew:'需要的新尺寸',rdApply:'应用这些尺寸',rdDone:'已应用缩小后的尺寸',rdBack:'重新开始',rdPick:'请至少选择一种包裹',rdWarn:'关闭集装箱前，请确认仓库已按这些尺寸重新包装。',rdTag:'需缩小：原 {0}',rdBox:'{0} 件需在装箱前重新包装',rdCopy:'复制给仓库的清单',rdUndo:'恢复原始尺寸',rdCopied:'清单已复制',rdUndone:'已恢复原始尺寸'});
+/* magazzino */
+Object.assign(D.it,{"tMag": "Magazzino", "mgCli": "Clienti con merce", "mgAdd": "Nuovo collo", "mgFind": "Cerca cliente, codice o contenuto", "mgAll": "Seleziona tutto", "mgNone": "Deseleziona", "mgEmpty": "Magazzino vuoto", "mgEmptyT": "Aggiungi i colli che ricevi o importa il file Excel. Poi scegli quali mettere in ogni container.", "mgSel": "{0} colli scelti", "mgSelS": "{0} m³ · {1} kg", "mgPut": "Metti in un container", "mgClear": "Annulla selezione", "mgT": "In quale container?", "mgHow": "{0} colli: {1} m³, {2} kg", "mgVol": "Volume: {0}% → {1}%", "mgKg": "Peso: {0}% → {1}%", "mgNewC": "Nuovo container", "mgNewB": "Crea e metti qui", "mgOver": "Oltre la capacità: una parte resterà fuori", "mgCurW": "I prezzi del magazzino sono in {0}, quelli di questo container in {1}: ricontrolla i prezzi.", "mgDone": "{0} colli messi in «{1}»", "mgChk": "Controllo se entra tutto…", "mgFit": "✓ Tutti i {0} colli del container entrano", "mgNoFit": "⚠ {0} colli su {1} non entrano. Apri il carico: da lì puoi rimetterli in magazzino.", "mgSee": "Vedi il carico", "mgStay": "Resta in magazzino", "mgWait": "Dati del magazzino non ancora scaricati: controlla la connessione e riprova tra poco.", "mgBackU": "Rimetti questi {0} colli in magazzino", "mgBackQ": "I colli non caricati torneranno in magazzino, sotto il loro cliente.", "mgBackOk": "{0} colli tornati in magazzino", "mgBackA": "Rimetti tutto in magazzino", "mgBackAQ": "Tutti i {0} colli di «{1}» torneranno in magazzino.", "mgBack1": "In magazzino", "mgNewCli": "＋ Nuovo cliente", "mgNmReq": "Scrivi il nome del cliente", "mgEdCli": "Modifica cliente", "mgImp": "Importa Excel", "mgQty": "Quanti?", "mgHere": "in magazzino", "mgLblN": "Il numero dei colli (N° 1/n) può cambiare: stampa le etichette dopo aver scelto il container.", "mgNoHit": "Nessun risultato", "mgPl": "Magazzino (decido dopo il container)", "mgOpen": "Mostra o nascondi i colli di {0}"});
+Object.assign(D.fr,{"tMag": "Magasin", "mgCli": "Clients avec marchandise", "mgAdd": "Nouveau colis", "mgFind": "Chercher client, code ou contenu", "mgAll": "Tout sélectionner", "mgNone": "Tout désélectionner", "mgEmpty": "Magasin vide", "mgEmptyT": "Ajoutez les colis que vous recevez ou importez le fichier Excel. Ensuite, choisissez lesquels mettre dans chaque conteneur.", "mgSel": "{0} colis choisis", "mgSelS": "{0} m³ · {1} kg", "mgPut": "Mettre dans un conteneur", "mgClear": "Annuler la sélection", "mgT": "Dans quel conteneur ?", "mgHow": "{0} colis : {1} m³, {2} kg", "mgVol": "Volume : {0} % → {1} %", "mgKg": "Poids : {0} % → {1} %", "mgNewC": "Nouveau conteneur", "mgNewB": "Créer et mettre ici", "mgOver": "Au-delà de la capacité : une partie restera dehors", "mgCurW": "Les prix du magasin sont en {0}, ceux de ce conteneur en {1} : vérifiez les prix.", "mgDone": "{0} colis mis dans « {1} »", "mgChk": "Vérification : est-ce que tout rentre ?…", "mgFit": "✓ Les {0} colis du conteneur rentrent tous", "mgNoFit": "⚠ {0} colis sur {1} ne rentrent pas. Ouvrez le chargement : vous pourrez les remettre au magasin.", "mgSee": "Voir le chargement", "mgStay": "Rester au magasin", "mgWait": "Données du magasin pas encore téléchargées : vérifiez la connexion et réessayez dans un instant.", "mgBackU": "Remettre ces {0} colis au magasin", "mgBackQ": "Les colis non chargés retourneront au magasin, sous leur client.", "mgBackOk": "{0} colis remis au magasin", "mgBackA": "Tout remettre au magasin", "mgBackAQ": "Les {0} colis de « {1} » retourneront tous au magasin.", "mgBack1": "Au magasin", "mgNewCli": "＋ Nouveau client", "mgNmReq": "Écrivez le nom du client", "mgEdCli": "Modifier le client", "mgImp": "Importer Excel", "mgQty": "Combien ?", "mgHere": "au magasin", "mgLblN": "Le numéro des colis (N° 1/n) peut changer : imprimez les étiquettes après avoir choisi le conteneur.", "mgNoHit": "Aucun résultat", "mgPl": "Magasin (je choisis le conteneur plus tard)", "mgOpen": "Afficher ou masquer les colis de {0}"});
+Object.assign(D.en,{"tMag": "Warehouse", "mgCli": "Clients with goods", "mgAdd": "New box", "mgFind": "Search client, code or contents", "mgAll": "Select all", "mgNone": "Deselect all", "mgEmpty": "Warehouse is empty", "mgEmptyT": "Add the boxes you receive or import the Excel file. Then choose which ones go in each container.", "mgSel": "{0} boxes selected", "mgSelS": "{0} m³ · {1} kg", "mgPut": "Put in a container", "mgClear": "Clear selection", "mgT": "Which container?", "mgHow": "{0} boxes: {1} m³, {2} kg", "mgVol": "Volume: {0}% → {1}%", "mgKg": "Weight: {0}% → {1}%", "mgNewC": "New container", "mgNewB": "Create and put here", "mgOver": "Over capacity: some will be left out", "mgCurW": "Warehouse prices are in {0}, this container uses {1}: check the prices.", "mgDone": "{0} boxes put in “{1}”", "mgChk": "Checking whether everything fits…", "mgFit": "✓ All {0} boxes in the container fit", "mgNoFit": "⚠ {0} of {1} boxes do not fit. Open the load: from there you can return them to the warehouse.", "mgSee": "See the load", "mgStay": "Stay in warehouse", "mgWait": "Warehouse data not downloaded yet: check the connection and try again shortly.", "mgBackU": "Return these {0} boxes to the warehouse", "mgBackQ": "The boxes not loaded will go back to the warehouse, under their client.", "mgBackOk": "{0} boxes returned to the warehouse", "mgBackA": "Return everything to the warehouse", "mgBackAQ": "All {0} boxes of “{1}” will go back to the warehouse.", "mgBack1": "To warehouse", "mgNewCli": "＋ New client", "mgNmReq": "Enter the client name", "mgEdCli": "Edit client", "mgImp": "Import Excel", "mgQty": "How many?", "mgHere": "in warehouse", "mgLblN": "Box numbers (No. 1/n) can change: print labels after choosing the container.", "mgNoHit": "No results", "mgPl": "Warehouse (I choose the container later)", "mgOpen": "Show or hide the boxes of {0}"});
+Object.assign(D.zh,{"tMag": "仓库", "mgCli": "有货客户", "mgAdd": "新增包裹", "mgFind": "搜索客户、编号或内容", "mgAll": "全选", "mgNone": "取消全选", "mgEmpty": "仓库为空", "mgEmptyT": "添加收到的包裹或导入 Excel 文件，然后选择哪些装入各集装箱。", "mgSel": "已选 {0} 件", "mgSelS": "{0} m³ · {1} kg", "mgPut": "装入集装箱", "mgClear": "取消选择", "mgT": "装入哪个集装箱？", "mgHow": "{0} 件：{1} m³，{2} kg", "mgVol": "体积：{0}% → {1}%", "mgKg": "重量：{0}% → {1}%", "mgNewC": "新集装箱", "mgNewB": "创建并装入", "mgOver": "超出容量：部分将无法装入", "mgCurW": "仓库价格为 {0}，此集装箱为 {1}：请核对价格。", "mgDone": "{0} 件已放入“{1}”", "mgChk": "正在检查是否全部装得下…", "mgFit": "✓ 集装箱内 {0} 件全部装得下", "mgNoFit": "⚠ {1} 件中有 {0} 件装不下。请打开装箱页，可将其退回仓库。", "mgSee": "查看装箱", "mgStay": "留在仓库", "mgWait": "仓库数据尚未下载：请检查网络，稍后重试。", "mgBackU": "将这 {0} 件退回仓库", "mgBackQ": "未装入的包裹将退回仓库，归入各自客户。", "mgBackOk": "{0} 件已退回仓库", "mgBackA": "全部退回仓库", "mgBackAQ": "“{1}”的全部 {0} 件将退回仓库。", "mgBack1": "退回仓库", "mgNewCli": "＋ 新客户", "mgNmReq": "请填写客户名称", "mgEdCli": "编辑客户", "mgImp": "导入 Excel", "mgQty": "多少件？", "mgHere": "在仓库", "mgLblN": "包裹编号（第 1/n 件）可能变化：请选好集装箱后再打印标签。", "mgNoHit": "无结果", "mgPl": "仓库（稍后再选集装箱）", "mgOpen": "显示或隐藏 {0} 的包裹"});
 let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
 if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
 let UI=LMODE==='auto'?devLang():LMODE;
@@ -615,6 +630,7 @@ let TAB='carico',STEP=null,FLIP=false,EDITBOX=null,EDITCLI=null;
 const PLANS={};
 try{const raw=localStorage.getItem(LS);if(raw)S=JSON.parse(raw)}catch(e){}
 if(!S.list||!S.list.length)S={list:[sample()],cur:'esempio'};
+if(!S.list.some(s=>!s.wh)){S.list.push(sample());S.cur='esempio'}
 S.fin=S.fin||{};
 var OWNER=true;
 S.list=S.list.map(s=>{if(s.sample){delete S.fin[s.id];return sample()}return s});
@@ -629,9 +645,16 @@ function splitFin(s){
 }
 S.list.forEach(splitFin);
 const F=sh=>S.fin[sh.id]||(S.fin[sh.id]={cur:'XOF',tarM3:0,tarKg:0,prices:{},pay:{},costs:[],inv:{},upd:0});
-const PR=(sh,b)=>{const f=F(sh);f.prices=f.prices||{};return f.prices[b.id]||(f.prices[b.id]={pr:0,val:0,fat:[]})};
-if(!S.list.find(s=>s.id===S.cur))S.cur=S.list[0].id;
-const cur=()=>S.list.find(s=>s.id===S.cur);
+/* se un dipendente sposta un collo, i prezzi restano nei conti di prima: il proprietario li ritrova con l'id (o con quello della riga da cui è stato diviso) */
+const PR=(sh,b)=>{const f=F(sh);f.prices=f.prices||{};if(f.prices[b.id])return f.prices[b.id];
+  let o=null;for(const k of[b.id,...(b.pid||[])])if(k&&!o)for(const id in S.fin)if(o=S.fin[id].prices?.[k])break;
+  return f.prices[b.id]=o?JSON.parse(JSON.stringify(o)):{pr:0,val:0,fat:[]}};
+/* magazzino: una «spedizione» speciale (wh) che non parte mai; i colli passano da qui ai container e viceversa */
+const ships=()=>S.list.filter(s=>!s.wh);
+const fixCur=()=>{if(!ships().some(s=>s.id===S.cur))S.cur=ships()[0].id};fixCur();
+function WH(){let w=S.list.find(s=>s.wh);if(!w){w={id:'magazzino',wh:true,dest:'',cont:'40HC',custom:{L:1203,W:235,H:269,kg:26500},lang:'fr',clients:[],boxes:[],ric:{},etd:'',eta:'',arr:'',pickDays:5,stockDays:30,upd:0};S.list.push(w)}w.nome=t('tMag');return w}
+const ship=()=>S.list.find(s=>s.id===S.cur);
+const cur=()=>TAB==='mag'?WH():ship();
 const dims=sh=>sh.cont==='C'?{n:t('custom'),L:num(sh.custom.L),W:num(sh.custom.W),H:num(sh.custom.H),kg:num(sh.custom.kg)}:CONT[sh.cont];
 const cliOf=(sh,id)=>sh.clients.find(c=>c.id===id);
 const colOf=(sh,id)=>{const i=sh.clients.findIndex(c=>c.id===id);return i<0?'#888':COLS[i%COLS.length]};
@@ -715,7 +738,7 @@ function setCk(sh,k,e,n){sh.chk=sh.chk||{};sh.chk[k]={e,n:n||'',by:ME_EMAIL||'',
 /* unione di mappe modificate da più telefoni: vince la voce più recente. need = il remoto non ha tutto */
 function mergeT(loc,rem){const o={...(rem||{})};let need=false,ch=false;for(const k in loc||{})if(!o[k]||(loc[k].t||0)>(o[k].t||0)){o[k]=loc[k];need=true}
   for(const k in rem||{})if(!loc?.[k]||(rem[k].t||0)>(loc[k].t||0))ch=true;return{o,need,ch}}
-const allAlerts=()=>S.list.filter(s=>!s.sample||S.list.length===1).flatMap(alertsOf).sort((a,b)=>b.lv-a.lv);
+const allAlerts=()=>S.list.filter(s=>!s.sample||ships().length===1).flatMap(alertsOf).sort((a,b)=>b.lv-a.lv);
 
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 let db=null;const pend={},busy={};
@@ -847,17 +870,18 @@ function chrome(){
   document.documentElement.lang=UI==='zh'?'zh-CN':UI;
 $('shipEdit').textContent=t('edit');$('shipNew').setAttribute('aria-label',t('newShip'));$('shipNew').title=t('newShip');
   $('shipSel').setAttribute('aria-label',t('ship'));$('langSel').setAttribute('aria-label',t('lang'));$('langSel').value=LMODE;
-  const tabs={carico:'tCarico',pacchi:'tPacchi',clienti:'tClienti',consegne:'tConsegne',conti:'tConti'};
+  const tabs={mag:'tMag',carico:'tCarico',pacchi:'tPacchi',clienti:'tClienti',consegne:'tConsegne',conti:'tConti'};
   document.querySelectorAll('.bnav [data-t]').forEach(b=>{b.querySelector('span').textContent=t(tabs[b.dataset.t]);b.setAttribute('aria-selected',b.dataset.t===TAB);if(b.dataset.t==='conti')b.hidden=!OWNER});
   if(TAB==='conti'&&!OWNER)TAB='carico';
-  $('shipSel').innerHTML=S.list.map(s=>`<option value="${esc(s.id)}"${s.id===S.cur?' selected':''}>${esc(s.nome||t('noName'))}</option>`).join('');
+  $('shipSel').innerHTML=ships().map(s=>`<option value="${esc(s.id)}"${s.id===S.cur?' selected':''}>${esc(s.nome||t('noName'))}</option>`).join('');
 }
 function render(){
   chrome();
   const sh=cur();
   const al=allAlerts(),nA=al.filter(a=>a.lv>1).length;$('alCnt').textContent=nA||'';$('alBtn').setAttribute('aria-label',t('alT'));$('alBtn').title=t('alT');
-  $('main').innerHTML=(nA?`<div class="alband" data-act="alerts" role="button" tabindex="0"><span><b style="color:var(--red)">${t('alN',nA)}</b> · ${esc(al.find(a=>a.lv>1).title)}</span><span aria-hidden="true">›</span></div>`:'')+({carico:vCarico,pacchi:vPacchi,clienti:vClienti,consegne:vConsegne,conti:vConti})[TAB](sh);
+  $('main').innerHTML=(nA?`<div class="alband" data-act="alerts" role="button" tabindex="0"><span><b style="color:var(--red)">${t('alN',nA)}</b> · ${esc(al.find(a=>a.lv>1).title)}</span><span aria-hidden="true">›</span></div>`:'')+({mag:vMag,carico:vCarico,pacchi:vPacchi,clienti:vClienti,consegne:vConsegne,conti:vConti})[TAB](sh);
   if(TAB==='carico')requestAnimationFrame(draw);
+  if(TAB==='mag')mgAfter();
   hydrate();
 }
 
@@ -890,7 +914,7 @@ function vCarico(sh){
     </div>
   </div>
   ${cb?`<div class="now"><b>${t('stepBox',cb.n,esc(cb.it.cod))}</b> <span class="small mut">(${esc(cb.it.b.cod)})</span> · ${esc(cliOf(sh,cb.it.cli)?.nome||'')} · ${fmt(cb.it.kg,1)} kg<br><span class="small">${t('pos',fmt(cb.x),fmt(cb.y),cb.z>E?t('onTop',fmt(cb.z)):t('onFloor'))} · ${cb.rot?'<b>'+t('rotated')+'</b> ':''}${fmt(cb.dx)}×${fmt(cb.dy)}×${fmt(cb.dz)} cm${cb.it.fr?' · <b style="color:var(--red)">'+t('fragile')+'</b>':''}</span><br><span class="small mut">${esc(cb.it.b.cont)}</span>${(cb.it.b.photos||[]).length?`<div class="row" style="margin-top:6px">${cb.it.b.photos.slice(0,4).map(p=>`<img data-fid="p|${esc(p.id)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px">`).join('')}</div>`:''}</div>`:''}
-  ${pl.U.length?`<div class="warnbox"><b>${t('notLoaded',pl.U.length)}</b><br>${Object.entries(why).map(([w,c])=>`${t(w)}: ${esc(c.slice(0,12).join('; '))}${c.length>12?' …':''}`).join('<br>')}${why.wSpace?`<p style="margin:10px 0 0"><button class="p" data-act="rdOpen">${t('rdBtn')}</button></p>`:''}</div>`:''}
+  ${pl.U.length?`<div class="warnbox"><b>${t('notLoaded',pl.U.length)}</b><br>${Object.entries(why).map(([w,c])=>`${t(w)}: ${esc(c.slice(0,12).join('; '))}${c.length>12?' …':''}`).join('<br>')}<div class="row" style="margin-top:10px">${why.wSpace?`<button class="p" data-act="rdOpen">${t('rdBtn')}</button>`:''}${sh.sample?'':`<button data-act="whU">${t('mgBackU',pl.U.length)}</button>`}</div></div>`:''}
   ${od.length?`<div class="warnbox"><b>${t('rdBox',fmt(od.reduce((a,b)=>a+num(b.q),0)))}</b><ul class="small" style="margin:6px 0 10px;padding-left:18px">${od.map(b=>`<li>${rdLine(sh,b)}</li>`).join('')}</ul><div class="row"><button data-act="rdCopy">${t('rdCopy')}</button><button data-act="rdUndo">${t('rdUndo')}</button></div></div>`:''}
   ${!bal?`<div class="warnbox">${t('unbal',Math.abs(dxp)>10?(dxp>0?t('sDoor'):t('sBack')):(dyp>0?t('sRight'):t('sLeft')))}</div>`:''}
   <h2>${t('seqT')}</h2>
@@ -902,18 +926,14 @@ function vCarico(sh){
   <p class="note">${t('contNote')}</p>`;
 }
 
-function vPacchi(sh){
-  const b=EDITBOX?sh.boxes.find(x=>x.id===EDITBOX):null,NU=nums(sh);
-  const tot=sh.boxes.reduce((a,x)=>a+num(x.q),0),kg=sh.boxes.reduce((a,x)=>a+num(x.q)*num(x.kg),0),vol=sh.boxes.reduce((a,x)=>a+num(x.q)*num(x.l)*num(x.w)*num(x.h),0)/1e6;
+function boxFormH(sh,b){
   const nextCod=()=>{const c=cliOf(sh,sh.clients[0]?.id);const pre=(c?.nome||'PK').normalize('NFD').replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()||'PK';let i=1;while(sh.boxes.some(x=>x.cod===pre+'-'+String(i).padStart(2,'0')))i++;return pre+'-'+String(i).padStart(2,'0')};
-  return `
-  <div class="stats"><div><strong>${fmt(tot)}</strong><span>${t('totBoxes')}</span></div><div><strong>${fmt(kg)} kg</strong><span>${t('totW')}</span></div><div><strong>${fmt(vol,1)} m³</strong><span>${t('totV')}</span></div>${OWNER?`<div><strong style="font-size:clamp(19px,4vw,26px)">${money(sh.clients.reduce((a,c)=>a+cliTot(sh,c.id),0),sh)}</strong><span>${t('billed')}</span></div>`:''}</div>
-  <div class="tools"><button data-act="import">${t('imp')}</button><button data-act="template">${t('tpl')}</button><button data-act="xlsx">${t('expPL')}</button><button data-act="labels">${t('labelsBtn')}</button></div>
-  <div class="grid2">
-  <form class="form" id="boxForm">
+  const cl=sh.wh?allCli(sh):sh.clients;
+  return `<form class="form" id="boxForm">
     <h3 class="full">${b?t('editBox'):t('newBox')}</h3>
-    ${sh.clients.length?'':`<p class="full warnbox" style="margin:0">${t('needCli')}</p>`}
-    <label class="full">${t('fCli')}<select id="bCli" required>${sh.clients.map(c=>`<option value="${esc(c.id)}"${b?.cli===c.id?' selected':''}>${esc(c.nome)}</option>`).join('')}</select></label>
+    ${cl.length||sh.wh?'':`<p class="full warnbox" style="margin:0">${t('needCli')}</p>`}
+    <label class="full">${t('fCli')}<select id="bCli" required>${cl.map(c=>`<option value="${esc(c.id)}"${b?.cli===c.id?' selected':''}>${esc(c.nome)}</option>`).join('')}${sh.wh?`<option value="+">${t('mgNewCli')}</option>`:''}</select></label>
+    ${sh.wh?`<div class="full form" id="bNc" style="padding:0;box-shadow:none;background:none"${cl.length?' hidden':''}><label class="full">${t('cNome')}<input id="bNcN"></label><label class="full">${t('cWa')}<input id="bNcW" type="tel" inputmode="tel" placeholder="+226 70 00 00 00"></label></div>`:''}
     <label>${t('fCod')}<input id="bCod" required value="${esc(b?.cod??nextCod())}"></label>
     <label>${t('fQ')}<input id="bQ" type="number" min="1" step="1" inputmode="numeric" required value="${esc(b?.q??1)}"></label>
     <label>${t('fL')}<input id="bL" type="number" min="1" step="any" inputmode="decimal" required value="${esc(b?.l??'')}"></label>
@@ -932,11 +952,107 @@ function vPacchi(sh){
       <label><input type="checkbox" id="bNs"${b?.ns?' checked':''}> ${t('fNs')}</label>
       <label><input type="checkbox" id="bUp"${b?.up?' checked':''}> ${t('fUp')}</label>
     </div>
-    <div class="acts"><button class="p" type="submit"${sh.clients.length?'':' disabled'}>${b?t('saveEdit'):t('addBox')}</button>${b?`<button type="button" data-act="cancelBox">${t('cancel')}</button>`:''}</div>
-  </form>
+    <div class="acts"><button class="p" type="submit"${cl.length||sh.wh?'':' disabled'}>${b?t('saveEdit'):t('addBox')}</button>${b||sh.wh?`<button type="button" data-act="cancelBox">${t('cancel')}</button>`:''}</div>
+  </form>`}
+
+/* ================= MAGAZZINO ================= */
+let MADD=false,MQ='',WHOK=false;const SEL=new Map(),MCL=new Set();
+const qn=b=>Math.max(1,Math.round(num(b.q))),m3=b=>num(b.l)*num(b.w)*num(b.h)/1e6,lc=x=>String(x||'').trim().toLowerCase();
+/* prima di scrivere nel magazzino condiviso bisogna averlo scaricato, altrimenti si cancellerebbe quello degli altri */
+const whReady=()=>{if(!db||WHOK||WH().upd)return true;toast(t('mgWait'),4500);return false};
+/* clienti del magazzino più quelli già usati nei container */
+function allCli(w){const o=[...w.clients],k=new Set(o.map(c=>lc(c.nome)));for(const s of ships())if(!s.sample)for(const c of s.clients)if(!k.has(lc(c.nome))&&!o.some(x=>x.id===c.id)){k.add(lc(c.nome));o.push(c)}return o.sort((a,b)=>String(a.nome).localeCompare(String(b.nome)))}
+const cpCli=c=>{const x=JSON.parse(JSON.stringify(c));delete x.tok;return x};
+/* sposta n colli per riga; una riga divisa si riunisce se i pezzi tornano insieme */
+function moveUnits(from,to,list){
+  if((to.wh||from.wh)&&!whReady())return 0;
+  let tot=0;const root=x=>x.org||x.id,same=(a,b)=>root(a)===root(b)&&a.cli===b.cli&&a.cod===b.cod&&['l','w','h','kg','pz'].every(k=>num(a[k])===num(b[k]))&&JSON.stringify(a.od||0)===JSON.stringify(b.od||0);
+  for(const[id,n0]of list){const b=from.boxes.find(x=>x.id===id);if(!b)continue;
+    const q=qn(b),n=Math.min(q,Math.max(1,Math.round(num(n0)))),all=n===q,c=cliOf(from,b.cli);
+    let tc=to.clients.find(x=>x.id===b.cli)||(c&&to.clients.find(x=>lc(x.nome)===lc(c.nome)));if(!tc){tc=c?cpCli(c):{id:b.cli,nome:'?'};to.clients.push(tc)}
+    const pp=OWNER?JSON.parse(JSON.stringify(PR(from,b))):null,mv=JSON.parse(JSON.stringify(b)),qt=num(b.qt);mv.cli=tc.id;mv.q=n;
+    if(all)from.boxes=from.boxes.filter(x=>x.id!==id);
+    else{mv.id=uid();mv.org=root(b);mv.pid=[b.id,...(b.pid||[])].slice(0,8);mv.qt=qt?Math.round(qt*n/q):0;b.q=q-n;if(qt)b.qt=qt-mv.qt}
+    const y=to.boxes.find(x=>same(x,mv));
+    if(y){if(num(y.qt)||num(mv.qt))y.qt=pcsOf(y)+pcsOf(mv);y.q=qn(y)+n;if(mv.ind&&(!y.ind||mv.ind<y.ind))y.ind=mv.ind}else to.boxes.push(mv);
+    if(OWNER){if(!y){const ft=F(to);(ft.prices=ft.prices||{})[mv.id]=pp}if(all&&F(from).prices)delete F(from).prices[id]}
+    tot+=n}
+  if(tot){save(from);save(to);STEP=null}
+  return tot}
+const selSum=w=>{let n=0,v=0,kg=0;for(const[id,k]of SEL){const b=w.boxes.find(x=>x.id===id);if(!b)continue;n+=k;v+=k*m3(b);kg+=k*num(b.kg)}return{n,v,kg}};
+const barH=w=>{const s=selSum(w);return`<span><b>${t('mgSel',fmt(s.n))}</b><br><span class="small mut">${t('mgSelS',fmt(s.v,2),fmt(s.kg))}</span></span><button data-mg="clear" aria-label="${t('mgClear')}" title="${t('mgClear')}">✕</button><button class="p" data-mg="put" style="flex:1 1 100%">${t('mgPut')}</button>`};
+function vMag(w){
+  for(const[id,k]of[...SEL]){const b=w.boxes.find(x=>x.id===id);if(!b)SEL.delete(id);else if(k>qn(b))SEL.set(id,qn(b))}
+  const b=EDITBOX?w.boxes.find(x=>x.id===EDITBOX):null,cl=w.clients.filter(c=>w.boxes.some(x=>x.cli===c.id)).sort((a,b)=>String(a.nome).localeCompare(String(b.nome)));
+  const sum=bs=>bs.reduce((a,x)=>({q:a.q+qn(x),kg:a.kg+qn(x)*num(x.kg),v:a.v+qn(x)*m3(x)}),{q:0,kg:0,v:0}),T=sum(w.boxes);
+  const row=(x,c)=>{const on=SEL.has(x.id),q=qn(x),nf=(x.photos||[]).length+(OWNER?(PR(w,x).fat||[]).length:0),old=stockAge(x)>=stockDays(w);
+    return`<div class="mr" data-s="${esc(lc(c.nome+' '+x.cod+' '+x.cont+' '+(x.mk||'')))}"><input type="checkbox" class="ck" id="k_${esc(x.id)}" data-msel="${esc(x.id)}"${on?' checked':''}>
+    <label for="k_${esc(x.id)}"><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.est?` <span class="tag w">${t('estT')}</span>`:''}${old?` <span class="tag w">⏳ ${t('nDays',stockAge(x))}</span>`:''}<br>${esc(x.cont)}<br><span class="small mut">${dimT(x)} cm · ${fmt(num(x.kg),1)} kg · ${fmt(q*m3(x),2)} m³</span></label>
+    <div style="text-align:center">${on&&q>1?`<input class="qn" type="number" inputmode="numeric" min="1" max="${q}" step="1" data-qn="${esc(x.id)}" value="${SEL.get(x.id)}" aria-label="${t('mgQty')}"><div class="small mut">/ ${fmt(q)}</div>`:`<b style="font-size:20px">${fmt(q)}</b><div class="small mut">${t('mgHere')}</div>`}</div>
+    <div class="row"><button data-media="${esc(x.id)}">${t('photos')}${nf?` (${nf})`:''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button><button data-dbox="${esc(x.id)}">${t('del')}</button></div></div>`};
+  return`<div class="stats"><div><strong>${fmt(T.q)}</strong><span>${t('totBoxes')}</span></div><div><strong>${fmt(cl.length)}</strong><span>${t('mgCli')}</span></div><div><strong>${fmt(T.v,1)} m³</strong><span>${t('totV')}</span></div><div><strong>${fmt(T.kg)} kg</strong><span>${t('totW')}</span></div></div>
+  <div class="tools"><button class="p" data-mg="add">${t('mgAdd')}</button><button data-act="import">${t('mgImp')}</button>${T.q?`<button data-mg="all">${SEL.size===w.boxes.length?t('mgNone'):t('mgAll')}</button>`:''}</div>
+  ${MADD||b?`<div style="margin-bottom:12px">${boxFormH(w,b)}</div>`:''}
+  ${T.q?`<input id="mgQ" type="search" placeholder="${esc(t('mgFind'))}" aria-label="${esc(t('mgFind'))}" value="${esc(MQ)}" style="margin-bottom:10px">
+  ${cl.map(c=>{const bs=w.boxes.filter(x=>x.cli===c.id),z=sum(bs),n=bs.filter(x=>SEL.has(x.id)).length,op=!MCL.has(c.id);
+    return`<section class="mg" style="--c:${colOf(w,c.id)}"><div class="mh"><input type="checkbox" class="ck" data-mcli="${esc(c.id)}"${n===bs.length?' checked':''}${n&&n<bs.length?' data-part':''} aria-label="${esc(t('mgAll')+' – '+c.nome)}">
+    <button data-mtog="${esc(c.id)}" aria-expanded="${op}" aria-label="${esc(t('mgOpen',c.nome))}"><span><b style="font-size:17px">${esc(c.nome)}</b><br><span class="small mut">${t('mgHow',fmt(z.q),fmt(z.v,2),fmt(z.kg))}</span></span><span aria-hidden="true">${op?'▾':'▸'}</span></button></div>
+    <div class="mb"${op?'':' hidden'}>${bs.map(x=>row(x,c)).join('')}<div class="row" style="padding:6px 0 10px;border-top:1px solid var(--line)"><button data-mecli="${esc(c.id)}" style="min-height:36px;padding:4px 12px;font-size:13px">${t('mgEdCli')}</button></div></div></section>`}).join('')}
+  <p class="empty" id="mgNo" hidden>${t('mgNoHit')}</p><p class="note">${t('mgLblN')}</p>`:MADD?'':`<div class="empty"><h2>${t('mgEmpty')}</h2><p class="mut">${t('mgEmptyT')}</p></div>`}
+  ${SEL.size?`<div class="mbar" id="mgBar">${barH(w)}</div>`:''}`}
+function mgAfter(){document.querySelectorAll('[data-part]').forEach(x=>x.indeterminate=true);mgFilter()}
+function mgFilter(){const k=lc(MQ).split(/\s+/).filter(Boolean);let any=false;document.querySelectorAll('.mg').forEach(g=>{let n=0;g.querySelectorAll('.mr').forEach(r=>{const ok=k.every(x=>r.dataset.s.includes(x));r.hidden=!ok;if(ok)n++});g.hidden=!n;if(n)any=true;
+    const b=g.querySelector('.mb');b.hidden=!k.length&&MCL.has(g.querySelector('[data-mtog]').dataset.mtog)});if($('mgNo'))$('mgNo').hidden=any}
+/* righe visibili con la ricerca attiva: «seleziona tutto» tocca solo quelle */
+const mgVis=cid=>{const k=lc(MQ).split(/\s+/).filter(Boolean),w=WH();return w.boxes.filter(x=>(!cid||x.cli===cid)&&k.every(z=>lc((cliOf(w,x.cli)?.nome||'')+' '+x.cod+' '+x.cont+' '+(x.mk||'')).includes(z)))};
+function mgClick(el){const a=el.dataset.mg,w=WH();
+  if(a==='add'){MADD=true;EDITBOX=null;render();$('boxForm').scrollIntoView({behavior:'smooth'})}
+  if(a==='clear'){SEL.clear();render()}
+  if(a==='all'){const v=mgVis();if(v.every(b=>SEL.has(b.id)))v.forEach(b=>SEL.delete(b.id));else v.forEach(b=>SEL.has(b.id)||SEL.set(b.id,qn(b)));render()}
+  if(a==='put'&&SEL.size)putDlg()}
+function putDlg(){
+  const w=WH(),s=selSum(w),tg=ships().filter(x=>!x.sample&&inStock(x)),ct=s.v>67?'40HC':s.v>33?'40':'20';
+  const fill=x=>{const C=dims(x),V=C.L*C.W*C.H/1e6||1,K=C.kg||1,v=x.boxes.reduce((a,b)=>a+qn(b)*m3(b),0),kg=x.boxes.reduce((a,b)=>a+qn(b)*num(b.kg),0),p=(n,d)=>Math.round(n/d*100);
+    return{v0:p(v,V),v1:p(v+s.v,V),k0:p(kg,K),k1:p(kg+s.kg,K),over:v+s.v>V||kg+s.kg>K}};
+  openDlg(`<h3>${t('mgT')}</h3><p><b>${t('mgHow',fmt(s.n),fmt(s.v,2),fmt(s.kg))}</b></p>
+  <div style="display:grid;gap:8px">${tg.map(x=>{const f=fill(x),c0=F(w).cur||'XOF',c1=F(x).cur||'XOF';return`<button data-put="${esc(x.id)}" style="text-align:start;display:grid;gap:4px;padding:12px 14px"><b>${esc(x.nome||t('noName'))}</b><span class="small mut" style="font-weight:500">${esc(dims(x).n)}${x.dest?' → '+esc(x.dest):''}${x.etd?' · '+t('sEtd')+' '+esc(dDay(UI,x.etd)):''}</span>
+    <span class="small" style="color:var(--ink);font-weight:500">${t('mgVol',f.v0,f.v1)} · ${t('mgKg',f.k0,f.k1)}</span><span class="bar" style="display:block;margin:0"><i class="${f.over?'r':''}" style="width:${Math.min(100,Math.max(f.v1,f.k1))}%"></i></span>
+    ${f.over?`<span class="small" style="color:var(--red)">${t('mgOver')}</span>`:''}${OWNER&&c0!==c1?`<span class="small" style="color:var(--warn);font-weight:500">${t('mgCurW',CURS[c0],CURS[c1])}</span>`:''}</button>`}).join('')}</div>
+  <details style="margin-top:12px"${tg.length?'':' open'}><summary style="cursor:pointer;padding:8px 0"><b>＋ ${t('mgNewC')}</b></summary>
+  <form class="form" id="mgF" style="background:none;padding:0;box-shadow:none"><label class="full">${t('sNome')}<input id="mgN" required></label><label>${t('sDest')}<input id="mgD" value="${esc(ship().dest||'Ouagadougou')}"></label>
+  <label>${t('sCont')}<select id="mgC">${Object.entries(CONT).filter(([k])=>k!=='C').map(([k,v])=>`<option value="${k}"${k===ct?' selected':''}>${esc(v.n)}</option>`).join('')}</select></label><div class="acts"><button class="p" type="submit">${t('mgNewB')}</button></div></form></details>
+  <div class="row" style="margin-top:12px"><button id="mgX">${t('cancel')}</button></div>`,()=>{
+    $('mgX').onclick=closeDlg;
+    const go=x=>{const n=moveUnits(WH(),x,[...SEL]);if(!n)return false;SEL.clear();S.cur=x.id;saveLocal();render();putDone(x,n);return true};
+    $('dlgBody').onclick=ev=>{const el=ev.target.closest('[data-put]');if(!el)return;const x=byId(el.dataset.put);if(x)go(x)};
+    $('mgF').onsubmit=e=>{e.preventDefault();if(!whReady())return;
+      const x={id:uid(),nome:$('mgN').value.trim(),dest:$('mgD').value.trim(),cont:$('mgC').value,custom:{L:1203,W:235,H:269,kg:26500},lang:ML(ship()),clients:[],boxes:[],ric:{},etd:'',eta:'',arr:'',pickDays:5,stockDays:30};
+      S.list.push(x);F(x).cur=F(WH()).cur||'XOF';go(x)}})}
+function putDone(x,n){let W=null;
+  openDlg(`<h3>${t('mgDone',fmt(n),esc(x.nome))}</h3><p id="mgR" aria-live="polite">${t('mgChk')}</p><div class="row"><button class="p" id="mgV">${t('mgSee')}</button><button id="mgS">${t('mgStay')}</button></div>`,()=>{
+    const end=()=>{W&&W.end();W=null};dlg.addEventListener('close',end,{once:true});
+    $('mgS').onclick=closeDlg;$('mgV').onclick=()=>{closeDlg();TAB='carico';STEP=null;render();scrollTo(0,0)};
+    try{W=packWorker();const me=W;me.run(dims(x),x.boxes.map(b=>({id:b.id,cli:b.cli,q:b.q,kg:b.kg,fr:b.fr,ns:b.ns,up:b.up,l:b.l,w:b.w,h:b.h}))).then(r=>{if(W!==me)return;$('mgR').textContent=r.n===r.tot?t('mgFit',fmt(r.tot)):t('mgNoFit',fmt(r.tot-r.n),fmt(r.tot));end()},()=>{if(W===me&&$('mgR'))$('mgR').textContent=''})}catch(e){$('mgR').textContent=''}})}
+function whCliDlg(id){const c=cliOf(WH(),id);if(!c)return;
+  openDlg(`<h3>${t('mgEdCli')}</h3><form class="form" id="mcF" style="background:none;padding:0;box-shadow:none"><label class="full">${t('cNome')}<input id="mcN" required value="${esc(c.nome)}"></label><label>${t('cTel')}<input id="mcT" type="tel" value="${esc(c.tel||'')}"></label><label>${t('cWa')}<input id="mcW" type="tel" value="${esc(c.wa||'')}"></label><div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="mcX">${t('cancel')}</button></div></form>`,()=>{
+    $('mcX').onclick=closeDlg;$('mcF').onsubmit=e=>{e.preventDefault();const w=WH(),k=cliOf(w,id);if(k){k.nome=$('mcN').value.trim();k.tel=$('mcT').value.trim();k.wa=$('mcW').value.trim()||k.tel;save(w,false)}closeDlg();render()}})}
+/* dal container al magazzino */
+function toWh(sh,list){const n=moveUnits(sh,WH(),list);if(n){render();toast(t('mgBackOk',fmt(n)))}}
+function whOne(sh,id){const b=sh.boxes.find(x=>x.id===id);if(!b)return;const q=qn(b);
+  openDlg(`<h3>${t('mgBack1')}: ${esc(b.cod)}</h3><p class="small mut">${esc(cliOf(sh,b.cli)?.nome||'')} · ${esc(b.cont)}</p><form id="woF"><label class="small mut">${t('mgQty')} (1–${q})<input id="woQ" type="number" inputmode="numeric" min="1" max="${q}" step="1" required value="${q}"></label><div class="row" style="margin-top:12px"><button class="p" type="submit">${t('mgBack1')}</button><button type="button" id="woX">${t('cancel')}</button></div></form>`,()=>{
+    $('woX').onclick=closeDlg;$('woF').onsubmit=e=>{e.preventDefault();const n=+$('woQ').value;closeDlg();toWh(byId(sh.id),[[id,n]])}})}
+
+function vPacchi(sh){
+  const b=EDITBOX?sh.boxes.find(x=>x.id===EDITBOX):null,NU=nums(sh);
+  const tot=sh.boxes.reduce((a,x)=>a+num(x.q),0),kg=sh.boxes.reduce((a,x)=>a+num(x.q)*num(x.kg),0),vol=sh.boxes.reduce((a,x)=>a+num(x.q)*num(x.l)*num(x.w)*num(x.h),0)/1e6;
+  return `
+  <div class="stats"><div><strong>${fmt(tot)}</strong><span>${t('totBoxes')}</span></div><div><strong>${fmt(kg)} kg</strong><span>${t('totW')}</span></div><div><strong>${fmt(vol,1)} m³</strong><span>${t('totV')}</span></div>${OWNER?`<div><strong style="font-size:clamp(19px,4vw,26px)">${money(sh.clients.reduce((a,c)=>a+cliTot(sh,c.id),0),sh)}</strong><span>${t('billed')}</span></div>`:''}</div>
+  <div class="tools"><button data-act="import">${t('imp')}</button><button data-act="template">${t('tpl')}</button><button data-act="xlsx">${t('expPL')}</button><button data-act="labels">${t('labelsBtn')}</button>${sh.boxes.length&&!sh.sample&&inStock(sh)?`<button data-act="whAll">${t('mgBackA')}</button>`:''}</div>
+  <div class="grid2">
+  ${boxFormH(sh,b)}
   <div class="panel">
   ${sh.boxes.length?`<table class="stack"><thead><tr><th>${t('fCod')}</th><th>${t('thCli')}</th><th>${t('thQ')}</th><th>${t('thSize')}</th><th>${t('thW')}</th>${OWNER?`<th>${t('thPr')}</th>`:''}<th>${t('thCont')}</th><th></th></tr></thead><tbody>
-  ${sh.boxes.map(x=>{const q=Math.max(1,Math.round(num(x.q))),s0=NU.st[x.id];return`<tr><td><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.ns?` <span class="tag">${t('nNs')}</span>`:''}${x.up?' <span class="tag">↑</span>':''}${inStock(sh)&&stockAge(x)>=stockDays(sh)?` <span class="tag ${stockAge(x)>=stockDays(sh)*2?'r':'w'}">⏳ ${t('nDays',stockAge(x))}</span>`:''}</td><td><span class="dot" style="--c:${colOf(sh,x.cli)}"></span>${esc(cliOf(sh,x.cli)?.nome||'?')}</td><td><b>${esc(q)}</b> · N° ${rng(s0,s0+q-1)} / ${NU.tot[x.cli]}</td><td>${esc(x.l)}×${esc(x.w)}×${esc(x.h)}${x.est?`<br><span class="tag w">${t('estT')}</span>`:''}${x.od?`<br><span class="small" style="color:var(--warn)">${t('rdTag',dimT(x.od))}</span>`:''}</td><td>${fmt(num(x.kg),1)} kg</td>${OWNER?`<td>${money(priceOf(sh,x),sh)}${num(PR(sh,x).pr)>0?'':` <span class="tag">${t('auto')}</span>`}${q>1?`<br><span class="small mut">× ${q} = ${money(q*priceOf(sh,x),sh)}</span>`:''}</td>`:''}<td>${esc(x.cont)}${goodsTxt(sh,x)?`<br><span class="small mut">${goodsTxt(sh,x)}</span>`:''}${OWNER&&num(PR(sh,x).val)>0?`<br><span class="small mut">${t('goodsVal')}: ${money(num(PR(sh,x).val),sh)}</span>`:''}</td><td><div class="row"><button data-media="${esc(x.id)}">${t('photos')}${(x.photos||[]).length||(OWNER&&(PR(sh,x).fat||[]).length)?' ('+((x.photos||[]).length+(OWNER?(PR(sh,x).fat||[]).length:0))+')':''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button><button data-dbox="${esc(x.id)}">${t('del')}</button></div></td></tr>`}).join('')}
+  ${sh.boxes.map(x=>{const q=Math.max(1,Math.round(num(x.q))),s0=NU.st[x.id];return`<tr><td><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.ns?` <span class="tag">${t('nNs')}</span>`:''}${x.up?' <span class="tag">↑</span>':''}${inStock(sh)&&stockAge(x)>=stockDays(sh)?` <span class="tag ${stockAge(x)>=stockDays(sh)*2?'r':'w'}">⏳ ${t('nDays',stockAge(x))}</span>`:''}</td><td><span class="dot" style="--c:${colOf(sh,x.cli)}"></span>${esc(cliOf(sh,x.cli)?.nome||'?')}</td><td><b>${esc(q)}</b> · N° ${rng(s0,s0+q-1)} / ${NU.tot[x.cli]}</td><td>${esc(x.l)}×${esc(x.w)}×${esc(x.h)}${x.est?`<br><span class="tag w">${t('estT')}</span>`:''}${x.od?`<br><span class="small" style="color:var(--warn)">${t('rdTag',dimT(x.od))}</span>`:''}</td><td>${fmt(num(x.kg),1)} kg</td>${OWNER?`<td>${money(priceOf(sh,x),sh)}${num(PR(sh,x).pr)>0?'':` <span class="tag">${t('auto')}</span>`}${q>1?`<br><span class="small mut">× ${q} = ${money(q*priceOf(sh,x),sh)}</span>`:''}</td>`:''}<td>${esc(x.cont)}${goodsTxt(sh,x)?`<br><span class="small mut">${goodsTxt(sh,x)}</span>`:''}${OWNER&&num(PR(sh,x).val)>0?`<br><span class="small mut">${t('goodsVal')}: ${money(num(PR(sh,x).val),sh)}</span>`:''}</td><td><div class="row"><button data-media="${esc(x.id)}">${t('photos')}${(x.photos||[]).length||(OWNER&&(PR(sh,x).fat||[]).length)?' ('+((x.photos||[]).length+(OWNER?(PR(sh,x).fat||[]).length:0))+')':''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button>${inStock(sh)&&!sh.sample?`<button data-towh="${esc(x.id)}">→ ${t('mgBack1')}</button>`:''}<button data-dbox="${esc(x.id)}">${t('del')}</button></div></td></tr>`}).join('')}
   </tbody></table>`:`<p class="mut" style="margin:10px">${t('noBoxYet')}</p>`}
   </div></div>
   <p class="note">${esc(t('plNote'))}</p>`;
@@ -1146,7 +1262,7 @@ function mediaDlg(sh,b){
     $('dlgBody').onclick=ev=>{const d=ev.target.closest('[data-mdel]');if(!d)return;const [kind,id]=d.dataset.mdel.split('|');
       ask(t('delFileQ'),'',t('del'),async()=>{
         if(kind==='p')b.photos=b.photos.filter(p=>p.id!==id);else pp.fat=pp.fat.filter(p=>p.id!==id);
-        if(!(kind==='p'&&S.list.some(z=>z.boxes.some(y=>(y.photos||[]).some(p=>p.id===id)))))try{await ASSETS?.delete(id,kind)}catch(e){}
+        if(!(kind==='p'?S.list.some(z=>z.boxes.some(y=>(y.photos||[]).some(p=>p.id===id))):Object.values(S.fin).some(f=>Object.values(f.prices||{}).some(y=>(y.fat||[]).some(p=>p.id===id)))))try{await ASSETS?.delete(id,kind)}catch(e){}
         save(sh,false);mediaDlg(sh,b)})};
   });
 }
@@ -1157,17 +1273,14 @@ function msgStockRem(sh,c){const L=ML(sh),old=sh.boxes.filter(b=>b.cli===c.id&&s
 function stockOutDlg(sh,cid){const c=cliOf(sh,cid),old=sh.boxes.filter(b=>b.cli===cid&&stockAge(b)>=stockDays(sh));if(!c||!old.length)return;
   ask(t('stockOutQ'),t('stockOutT',c.nome,old.length),t('stockOut'),()=>{const ids=new Set(old.map(b=>b.id));sh.boxes=sh.boxes.filter(b=>!ids.has(b.id));if(OWNER)for(const id of ids)delete F(sh).prices?.[id];save(sh);toast(t('stockOutDone'));render()})}
 function moveDlg(sh,cid){const c=cliOf(sh,cid),bs=sh.boxes.filter(b=>b.cli===cid);if(!c||!bs.length)return;
-  const tg=S.list.filter(x=>x.id!==sh.id&&!x.sample&&inStock(x));
+  if(!sh.wh&&!sh.sample)WH();const tg=S.list.filter(x=>x.id!==sh.id&&!x.sample&&inStock(x));
   if(!tg.length){toast(t('noOtherShip'));return}
   openDlg(`<h3>${t('moveT',esc(c.nome))}</h3><p class="small mut">${t('moveTxt',bs.length)}</p>
   <div style="display:grid;gap:8px">${tg.map(x=>`<button data-mv="${esc(x.id)}" style="text-align:left">${esc(x.nome)}${x.dest?' → '+esc(x.dest):''}${x.etd?' · '+t('sEtd')+' '+esc(dDay(UI,x.etd)):''}</button>`).join('')}</div>
   <div class="row" style="margin-top:10px"><button id="mvX">${t('cancel')}</button></div>`,()=>{
     $('mvX').onclick=closeDlg;
     $('dlgBody').onclick=ev=>{const el=ev.target.closest('[data-mv]');if(!el)return;const to=S.list.find(x=>x.id===el.dataset.mv);if(!to)return;
-      if(!to.clients.some(x=>x.id===cid)){const cp=JSON.parse(JSON.stringify(c));delete cp.tok;to.clients.push(cp)}
-      const ids=new Set(bs.map(b=>b.id));to.boxes.push(...bs);sh.boxes=sh.boxes.filter(b=>!ids.has(b.id));
-      if(OWNER){const fs=F(sh),ft=F(to);ft.prices=ft.prices||{};for(const id of ids)if(fs.prices?.[id]){ft.prices[id]=fs.prices[id];delete fs.prices[id]}}
-      save(sh);save(to);closeDlg();toast(t('moved',bs.length,to.nome));render()};
+      if(!moveUnits(sh,to,bs.map(b=>[b.id,qn(b)])))return;closeDlg();toast(t('moved',bs.length,to.nome));render()};
   });
 }
 function msgPickRem(sh,c){const L=ML(sh),q=sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);return tr(L,'mPickRem',c.nome,q,sh.dest||tr(L,'dest'),dDay(L,sh.arr),sign())}
@@ -1477,10 +1590,10 @@ function shipDlg(sh,isNew){
     <label>${t('sStockDays')}<input id="sStock" type="number" min="1" step="1" value="${esc(s.stockDays||30)}"></label>
     ${OWNER?`<label>${t('sPayDue')}<input id="sPayDue" type="date" value="${esc(fs.payDue||'')}"></label><p class="note full">${t('payDueNote')}</p>`:''}
     <label class="full">${t('sLang')}<select id="sLang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${ML(s)===k?' selected':''}>${v}</option>`).join('')}</select></label>
-    <div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="sCancel">${t('cancel')}</button>${!isNew&&S.list.length>1?`<button type="button" id="sDel">${t('delShip')}</button>`:''}</div>
+    <div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="sCancel">${t('cancel')}</button>${!isNew&&ships().length>1?`<button type="button" id="sDel">${t('delShip')}</button>`:''}</div>
   </form>`,()=>{
     $('sCancel').onclick=closeDlg;
-    $('sDel')&&($('sDel').onclick=()=>{closeDlg();ask(t('delShipQ'),t('delShipT',s.nome),t('del'),()=>{S.list=S.list.filter(x=>x.id!==s.id);S.cur=S.list[0].id;saveLocal();if(db)db.doc(AP('spedizioni/'+s.id)).delete().catch(()=>{});render()})});
+    $('sDel')&&($('sDel').onclick=()=>{closeDlg();ask(t('delShipQ'),t('delShipT',s.nome),t('del'),()=>{S.list=S.list.filter(x=>x.id!==s.id);S.cur=ships()[0].id;saveLocal();if(db)db.doc(AP('spedizioni/'+s.id)).delete().catch(()=>{});render()})});
     $('shipForm').onsubmit=e=>{e.preventDefault();
       const x=isNew?{id:uid(),clients:[],boxes:[],ric:{}}:sh;
       Object.assign(x,{nome:$('sNome').value.trim(),dest:$('sDest').value.trim(),cont:$('sCont').value,lang:$('sLang').value,etd:$('sEtd').value,eta:$('sEta').value,arr:$('sArr').value,pickDays:Math.max(1,num($('sPick').value)||5),stockDays:Math.max(1,num($('sStock').value)||30),custom:{L:num($('sL').value),W:num($('sW').value),H:num($('sH').value),kg:num($('sKg').value)}});
@@ -1614,11 +1727,11 @@ function readPics(buf,pl){
 async function picSmall(b){const bm=await createImageBitmap(b),z=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bm.width*z));c.height=Math.max(1,Math.round(bm.height*z));
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bm,0,0,c.width,c.height);bm.close&&bm.close();return new Promise((ok,ko)=>c.toBlob(x=>x?ok(x):ko(),'image/jpeg',.75))}
 function plDlg(pl,buf,fname,wb){
-  const sh0=cur(),pics=readPics(buf,pl),grp=[...new Set(pl.rows.filter(x=>x.grp!==x.mark).map(x=>x.grp))],base=fname.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim(),
+  const sh0=ship(),inW=TAB==='mag',pics=readPics(buf,pl),grp=[...new Set(pl.rows.filter(x=>x.grp!==x.mark).map(x=>x.grp))],base=fname.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim(),
     nome=/^\d+\s*container$/i.test(base)?'Container '+parseInt(base):base,ct=pl.tot.v>67?'40HC':pl.tot.v>33?'40':'20';
   openDlg(`<h3>${t('plT')}</h3><p><b>${t('plSum',pl.rows.length,fmt(pl.tot.q),fmt(pl.tot.v,2),fmt(pl.tot.kg,1))}</b></p>
   <form class="form" id="plF" style="background:none;padding:0;box-shadow:none">
-    <label class="full">${t('plWhere')}<select id="plW"><option value="new">${t('plNew')}</option>${sh0.sample?'':`<option value="cur">${esc(t('plCur',sh0.nome))}</option>`}</select></label>
+    <label class="full">${t('plWhere')}<select id="plW"><option value="wh"${inW?' selected':''}>${t('mgPl')}</option><option value="new"${inW?'':' selected'}>${t('plNew')}</option>${sh0.sample?'':`<option value="cur">${esc(t('plCur',sh0.nome))}</option>`}</select></label>
     <div class="full form" id="plN" style="padding:0;box-shadow:none;background:none"><label class="full">${t('sNome')}<input id="plNm" required value="${esc(nome)}"></label><label>${t('sDest')}<input id="plDs" value="${esc(sh0.dest||'Ouagadougou')}"></label>
     <label>${t('sCont')}<select id="plCt">${Object.entries(CONT).filter(([k])=>k!=='C').map(([k,v])=>`<option value="${k}"${k===ct?' selected':''}>${esc(v.n)}</option>`).join('')}</select></label></div>
     ${OWNER&&pl.rows.some(x=>x.pu)?`<label class="full">${t('plMoney')}<select id="plM">${['CNY','USD','EUR','XOF'].map(k=>`<option value="${k}">${k==='XOF'?'FCFA':k+' '+CURS[k]}</option>`).join('')}</select></label>`:''}
@@ -1631,12 +1744,12 @@ function plDlg(pl,buf,fname,wb){
     const key=x=>($('plG')?.checked?x.grp:x.mark)||t('noCliName'),dm=()=>$('plW').value==='new'?CONT[$('plCt').value]:dims(sh0);
     const upd=()=>{$('plN').hidden=$('plW').value!=='new';$('plN').style.display=$('plN').hidden?'none':'';$('plNm').required=!$('plN').hidden;
       const o={};for(const x of pl.rows)o[key(x)]=(o[key(x)]||0)+x.q;$('plC').innerHTML=Object.entries(o).map(([k,q])=>`<span class="tag" style="margin:3px 4px 0 0">${esc(k)} · ${fmt(q)}</span>`).join('');
-      const C=dm(),V=C.L*C.W*C.H/1e6,w=[...pl.warn];if(pl.tot.kg>C.kg)w.unshift(t('wOverK',fmt(pl.tot.kg,1),fmt(C.kg)));if(pl.tot.v>V)w.unshift(t('wOverV',fmt(pl.tot.v,2),fmt(V,2)));
+      const C=dm(),V=C.L*C.W*C.H/1e6,w=[...pl.warn],nw=$('plW').value!=='wh';if(nw&&pl.tot.kg>C.kg)w.unshift(t('wOverK',fmt(pl.tot.kg,1),fmt(C.kg)));if(nw&&pl.tot.v>V)w.unshift(t('wOverV',fmt(pl.tot.v,2),fmt(V,2)));
       $('plWn').hidden=!w.length;$('plWn').innerHTML=`<b>${t('plWarn')}</b><ul class="small" style="margin:6px 0 0;padding-left:18px">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
     upd();$('plW').onchange=$('plCt').onchange=upd;if($('plG'))$('plG').onchange=upd;$('plX').onclick=closeDlg;
-    $('plF').onsubmit=async e=>{e.preventDefault();$('plGo').disabled=$('plX').disabled=true;
+    $('plF').onsubmit=async e=>{e.preventDefault();if($('plW').value==='wh'&&!whReady())return;$('plGo').disabled=$('plX').disabled=true;
       const isNew=$('plW').value==='new',mc=$('plM')?.value||'CNY';
-      const sh=isNew?{id:uid(),nome:$('plNm').value.trim(),dest:$('plDs').value.trim(),cont:$('plCt').value,custom:{L:1203,W:235,H:269,kg:26500},lang:sh0.lang||'fr',clients:[],boxes:[],ric:{},etd:'',eta:'',arr:'',pickDays:5,stockDays:30}:byId(sh0.id);
+      const sh=isNew?{id:uid(),nome:$('plNm').value.trim(),dest:$('plDs').value.trim(),cont:$('plCt').value,custom:{L:1203,W:235,H:269,kg:26500},lang:sh0.lang||'fr',clients:[],boxes:[],ric:{},etd:'',eta:'',arr:'',pickDays:5,stockDays:30}:$('plW').value==='wh'?WH():byId(sh0.id);
       if(isNew){S.list.push(sh);S.cur=sh.id;F(sh).cur=F(sh0).cur||'XOF'}
       // cliente già usato in un'altra spedizione: riprende i suoi contatti
       const getCli=nm=>{nm=String(nm||t('noCliName')).trim();const eq=c=>c.nome.toLowerCase()===nm.toLowerCase();let c=sh.clients.find(eq);if(!c){const o=S.list.filter(x=>!x.sample).flatMap(x=>x.clients).find(eq)||{};c={id:uid(),nome:nm};for(const k of['tel','wa','email','citta','imp','rccm','ifu','addr'])c[k]=o[k]||'';sh.clients.push(c)}return c};
@@ -1655,7 +1768,7 @@ function plDlg(pl,buf,fname,wb){
             for(const r of p.rs){const b=byId(sh.id)?.boxes.find(b=>b.id===ids[r]);if(b)(b.photos=b.photos||[]).push({...n})}}catch(er){bad++}
           if(k%10===0&&byId(sh.id))save(byId(sh.id),false)}
         if(byId(sh.id))save(byId(sh.id),false)}
-      closeDlg();TAB='pacchi';render();scrollTo(0,0);toast(bad?t('plPhErr',bad):t('plDone',fmt(pl.tot.q),prv.size))}
+      closeDlg();TAB=sh.wh?'mag':'pacchi';render();scrollTo(0,0);toast(bad?t('plPhErr',bad):t('plDone',fmt(pl.tot.q),prv.size))}
   })}
 /* foglio nello stesso formato, con le formule */
 function plSheet(sh){
@@ -1679,7 +1792,7 @@ async function template(){
   await download('Modello-B2A-'+UI+'.xlsx',X.write(wb,{bookType:'xlsx',type:'array'}),XT);
 }
 async function importFile(file){
-  const sh=cur();
+  const sh=cur();if(sh.wh&&!whReady())return;
   try{await lib(XLSXURL,()=>window.XLSX)}catch(e){toast(e.message);return}
   try{
     const buf=await file.arrayBuffer(),wb=XLSX.read(buf),pl=readPL(wb);
@@ -1727,9 +1840,9 @@ async function labels(sh){
 }
 
 /* ================= EVENTI ================= */
-document.querySelector('.bnav').addEventListener('click',e=>{const x=e.target.closest('[data-t]');if(!x)return;TAB=x.dataset.t;EDITBOX=EDITCLI=null;render();scrollTo(0,0)});
-$('shipSel').onchange=e=>{S.cur=e.target.value;STEP=null;saveLocal();render()};
-$('shipEdit').onclick=()=>shipDlg(cur(),false);
+document.querySelector('.bnav').addEventListener('click',e=>{const x=e.target.closest('[data-t]');if(!x)return;TAB=x.dataset.t;EDITBOX=EDITCLI=null;MADD=false;render();scrollTo(0,0)});
+$('shipSel').onchange=e=>{S.cur=e.target.value;if(TAB==='mag')TAB='carico';STEP=null;saveLocal();render()};
+$('shipEdit').onclick=()=>shipDlg(ship(),false);
 $('shipNew').onclick=()=>shipDlg(null,true);
 $('alBtn').onclick=()=>alertsDlg();
 $('langSel').onchange=e=>{LMODE=e.target.value;UI=LMODE==='auto'?devLang():LMODE;for(const k in PLANS)delete PLANS[k];try{localStorage.setItem('b2a-sc-lang',LMODE)}catch(x){}render()};
@@ -1739,6 +1852,10 @@ const markAvv=(sh,id)=>{sh.ric=sh.ric||{};sh.ric[id]={...(sh.ric[id]||{}),avv:Da
 const m=$('main');
 m.addEventListener('click',e=>{
   const sh=cur(),x=e.target;let el;
+  if(el=x.closest('[data-mg]')){mgClick(el);return}
+  if(el=x.closest('[data-mtog]')){const k=el.dataset.mtog;MCL.has(k)?MCL.delete(k):MCL.add(k);render();return}
+  if(el=x.closest('[data-mecli]')){whCliDlg(el.dataset.mecli);return}
+  if(el=x.closest('[data-towh]')){whOne(sh,el.dataset.towh);return}
   if(el=x.closest('[data-go]')){TAB=el.dataset.go;render();return}
   if(el=x.closest('[data-seq]')){STEP=+el.dataset.seq;render();$('cv')?.scrollIntoView({block:'center',behavior:'smooth'});return}
   if(x.closest('#stPrev')){const pl=plan(sh);STEP=Math.max(0,(STEP??pl.P.length)-1);render();return}
@@ -1767,6 +1884,8 @@ m.addEventListener('click',e=>{
   if(el=x.closest('[data-nc]')){navigator.clipboard?.writeText(el.dataset.nc).then(()=>toast(t('trCopied')),()=>{});return}
   if(el=x.closest('[data-trdel]')){const k=el.dataset.trdel,id=sh.id;ask(t('delTr'),'',t('del'),()=>{const s=byId(id),e=s?.trk?.ev?.[k];if(!e)return;if(e.s==='arr'&&s.arr===e.d)s.arr='';s.trk.ev[k]={x:1,t:Date.now()};save(s,false);render()});return}
   if(el=x.closest('[data-act]')){const a=el.dataset.act;
+    if(a==='whU')ask(t('mgBackU',plan(sh).U.length),t('mgBackQ'),t('mgBack1'),()=>{const s=byId(sh.id),o={};plan(s).U.forEach(u=>o[u.it.b.id]=(o[u.it.b.id]||0)+1);toWh(s,Object.entries(o))});
+    if(a==='whAll')ask(t('mgBackA')+'?',t('mgBackAQ',fmt(sh.boxes.reduce((n,b)=>n+qn(b),0)),sh.nome),t('mgBack1'),()=>{const s=byId(sh.id);toWh(s,s.boxes.map(b=>[b.id,qn(b)]));});
     if(a==='rdOpen')rdDlg(sh.id);
     if(a==='rdCopy')rdCopy(sh);
     if(a==='rdUndo')rdUndo(sh);
@@ -1780,7 +1899,7 @@ m.addEventListener('click',e=>{
     if(a==='template')template();
     if(a==='xlsx')exportXlsx(sh);
     if(a==='labels')labels(sh);
-    if(a==='cancelBox'){EDITBOX=null;render()}
+    if(a==='cancelBox'){EDITBOX=null;MADD=false;render()}
     if(a==='cancelCli'){EDITCLI=null;render()}
     if(a==='coEdit')coDlg();
     if(a==='alerts')alertsDlg();
@@ -1805,14 +1924,25 @@ m.addEventListener('click',e=>{
 });
 m.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.alband'))alertsDlg()});
 m.addEventListener('input',e=>{if(e.target.id==='stRange'){const pl=plan(cur()),v=+e.target.value;STEP=v>=pl.P.length?null:v;document.querySelector('.step').textContent=t('step',STEP??pl.P.length,pl.P.length);draw()}});
-m.addEventListener('change',e=>{if(e.target.id==='stRange')render()});
+m.addEventListener('change',e=>{const x=e.target,d=x.dataset;if(x.id==='stRange')render();
+  if(x.id==='bCli'&&$('bNc'))$('bNc').hidden=x.value!=='+';
+  if(d.msel){const b=WH().boxes.find(y=>y.id===d.msel);if(b){x.checked?SEL.set(b.id,qn(b)):SEL.delete(b.id);render();$('k_'+b.id)?.focus({preventScroll:true})}}
+  if(d.mcli){const v=mgVis(d.mcli);v.forEach(b=>x.checked?SEL.has(b.id)||SEL.set(b.id,qn(b)):SEL.delete(b.id));render()}
+  if(d.qn&&SEL.has(d.qn))x.value=SEL.get(d.qn)});
+m.addEventListener('input',e=>{const x=e.target;if(x.id==='mgQ'){MQ=x.value;mgFilter()}
+  if(x.dataset.qn){const w=WH(),b=w.boxes.find(y=>y.id===x.dataset.qn);if(b){SEL.set(b.id,Math.min(qn(b),Math.max(1,Math.round(num(x.value))||1)));if($('mgBar'))$('mgBar').innerHTML=barH(w)}}});
 m.addEventListener('submit',e=>{
   e.preventDefault();const sh=cur();
   if(e.target.id==='boxForm'){
-    const v={cli:$('bCli').value,cod:$('bCod').value.trim(),q:Math.max(1,Math.round(num($('bQ').value))),l:num($('bL').value),w:num($('bW').value),h:num($('bH').value),kg:num($('bKg').value),cont:$('bCont').value.trim(),fr:$('bFr').checked,ns:$('bNs').checked,up:$('bUp').checked,ind:$('bInd').value||today(),pz:num($('bPz').value),shop:$('bShop').value.trim()};
+    let cid=$('bCli').value;
+    if(sh.wh){if(!whReady())return;
+      if(cid==='+'){const nm=$('bNcN').value.trim(),wa=$('bNcW').value.trim();if(!nm){toast(t('mgNmReq'));$('bNcN').focus();return}
+        const o=allCli(sh).find(c=>lc(c.nome)===lc(nm));if(o)cid=o.id;else{cid=uid();sh.clients.push({id:cid,nome:nm,tel:wa,wa,email:'',citta:''})}}
+      if(!cliOf(sh,cid))sh.clients.push(cpCli(allCli(sh).find(c=>c.id===cid)))}
+    const v={cli:cid,cod:$('bCod').value.trim(),q:Math.max(1,Math.round(num($('bQ').value))),l:num($('bL').value),w:num($('bW').value),h:num($('bH').value),kg:num($('bKg').value),cont:$('bCont').value.trim(),fr:$('bFr').checked,ns:$('bNs').checked,up:$('bUp').checked,ind:$('bInd').value||today(),pz:num($('bPz').value),shop:$('bShop').value.trim()};
     let bx;if(EDITBOX){bx=sh.boxes.find(x=>x.id===EDITBOX);if(num(bx.pz)!==v.pz||num(bx.q)!==v.q)bx.qt=0;if(num(bx.l)!==v.l||num(bx.w)!==v.w||num(bx.h)!==v.h){bx.est=false;delete bx.od}Object.assign(bx,v)}else{bx={id:uid(),photos:[],...v};sh.boxes.push(bx)}
     if(OWNER&&$('bPr')){const pp=PR(sh,bx);pp.pr=num($('bPr').value);pp.val=num($('bVal').value);pp.pu=num($('bPu').value)}
-    const isNewBox=!EDITBOX;EDITBOX=null;save(sh);STEP=null;render();toast(t('boxSaved'));if(isNewBox&&ASSETS)mediaDlg(sh,bx);
+    const isNewBox=!EDITBOX;EDITBOX=null;MADD=false;save(sh);STEP=null;render();toast(t('boxSaved'));if(isNewBox&&ASSETS)mediaDlg(sh,bx);
   }
   if(e.target.id==='teamForm'){const em=$('tmEm').value.trim().toLowerCase();if(em&&!(TEAM.staff||[]).includes(em)){db.doc('sc_membri/'+em).set({aid:AID,upd:Date.now()}).then(()=>{TEAM.staff=[...(TEAM.staff||[]),em];return db.doc(AP('')).set({staff:TEAM.staff},{merge:true})}).then(()=>{render();invite(em)}).catch(()=>toast(t('teamTaken')))}}
   if(e.target.id==='costForm'){
@@ -1843,7 +1973,7 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-fope
   const w=window.open('','_blank');const u=await fileUrl(a.dataset.fopen);if(!u){w&&w.close();return}
   try{const b=await (await fetch(u)).blob();const o=URL.createObjectURL(b);if(w)w.location=o;else location.href=o}catch(er){w&&w.close()}});
 DL={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
-const idle=()=>!document.querySelector('dialog[open]')&&!document.activeElement?.closest('form');
+const idle=()=>!document.querySelector('dialog[open]')&&!document.activeElement?.closest('form,.qn,#mgQ');
 
 /* accesso con link via email: niente password; il link vale una volta sola e solo per l'email che l'ha ricevuto */
 const APP_URL='https://azizyou2005.github.io/b2a-smart-farming/container/',LK='b2a-sc-link-em';
@@ -1880,7 +2010,7 @@ function startSync(){
   },()=>{});
   db.collection(AP('spedizioni')).onSnapshot(snap=>{
     if(snap.metadata?.fromCache&&!snap.docs.length)return;
-    let ch=false;const ids=new Set(),resave=[];
+    let ch=false;const ids=new Set(),resave=[];if(!snap.metadata?.fromCache||snap.docs.some(d=>d.data().wh))WHOK=true;
     for(const d of snap.docs){const v=d.data();if(!v?.id)continue;ids.add(v.id);
       const i=S.list.findIndex(s=>s.id===v.id),cp=JSON.parse(JSON.stringify(v));
       const lo=i<0?null:S.list[i],mc=lo&&!lo.sample?mergeT(lo.chk,v.chk):null,me=mc?mergeT(lo.trk?.ev,v.trk?.ev):null;
@@ -1889,7 +2019,7 @@ function startSync(){
       else if(mc&&(mc.ch||me.ch)){put(lo);ch=true;resave.push(v.id)}}
     if(!snap.metadata?.fromCache){
       for(const s of S.list)if(!ids.has(s.id)&&s.upd&&!s.sample)writeRemote(s);
-      if(snap.docs.length&&S.list.some(s=>s.sample)){S.list.filter(s=>s.sample).forEach(s=>delete S.fin[s.id]);S.list=S.list.filter(s=>!s.sample);if(!S.list.find(s=>s.id===S.cur))S.cur=S.list[0].id;ch=true}}
+      if(snap.docs.some(d=>!d.data().wh)&&S.list.some(s=>s.sample)){S.list.filter(s=>s.sample).forEach(s=>delete S.fin[s.id]);S.list=S.list.filter(s=>!s.sample);fixCur();ch=true}}
     if(ch){saveLocal();if(idle())render()}
     for(const id of resave){const s=S.list.find(x=>x.id===id);if(s)save(s,false)}
     if(!snap.metadata?.fromCache)migrateInd();
