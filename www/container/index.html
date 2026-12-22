@@ -113,6 +113,31 @@ h3{font-size:18px;margin:0 0 6px}
 .lbl p{margin:0;font-size:13px}
 .empty{padding:30px;text-align:center;background:var(--card);border-radius:14px}
 .note{font-size:13px;color:var(--mut);margin:6px 0 0}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:12px}
+.duo .panel{display:grid;gap:8px;align-content:start}
+.seg{display:flex;gap:3px}.seg i{flex:1;height:7px;border-radius:4px;background:var(--line)}.seg i.d{background:var(--ok)}.seg i.c{background:var(--blue)}
+.tl{list-style:none;margin:8px 0 0;padding:0}
+.tl li{position:relative;padding:0 0 14px 28px}
+.tl li::before{content:"";position:absolute;left:4px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--card);border:2.5px solid var(--line);z-index:1}
+.tl li::after{content:"";position:absolute;left:10.5px;top:10px;bottom:-6px;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl li.d::before{background:var(--ok);border-color:var(--ok)}.tl li.d::after{background:var(--ok)}
+.tl li.c::before{background:var(--blue);border-color:var(--blue)}.tl li.n{color:var(--mut)}
+.tl button{min-height:32px;padding:2px 10px;font-size:13px}
+.abtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid light-dark(var(--blue),#3d6bb3);border-radius:10px;font-weight:600;text-decoration:none;color:light-dark(var(--blue),#8fb8ff)}
+.ckr{display:grid;grid-template-columns:1fr auto auto;gap:6px 8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ckr input{grid-column:1/-1}@media(max-width:520px){.ckr{grid-template-columns:1fr 1fr}.ckr>div{grid-column:1/-1}}.ckr button{padding:6px 10px;font-size:14px}
+.ckr button[aria-pressed=true].o{background:var(--ok);border-color:var(--ok);color:#fff}.ckr button[aria-pressed=true].k{background:var(--warn);border-color:var(--warn);color:#fff}
+.scan{position:fixed;inset:0;z-index:60;background:#000;display:grid;grid-template-rows:auto 1fr auto;color:#fff}
+.scan video{width:100%;height:100%;object-fit:cover}
+.scan .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#0a4fa6}
+.scan button,:root[data-theme=dark] .scan button:not(.p){background:transparent;color:#fff;border-color:rgb(255 255 255/.6)}
+.scan .mid{position:relative;overflow:hidden}
+.scan .frame{position:absolute;left:50%;top:50%;width:min(70vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid rgb(255 255 255/.85);border-radius:18px;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}
+.scan .bot{padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#0a4fa6;font-weight:600;text-align:center;display:grid;gap:10px}
+.scan .res{position:absolute;inset:0;z-index:2;display:none;place-items:center;text-align:center;padding:24px;font-family:var(--hd)}
+.scan .res.on{display:grid}.scan .res.g{background:rgb(10 125 50/.94)}.scan .res.r{background:rgb(228 0 43/.94)}.scan .res.y{background:rgb(176 98 0/.94)}
+.scan .res b{display:block;font-size:80px;line-height:1}.scan .res strong{display:block;font-size:clamp(24px,7vw,34px);margin-top:10px}.scan .res span{display:block;font:500 18px/1.4 Inter,system-ui,sans-serif;margin-top:8px}
 </style>
 <main class="wrap" id="main"><p class="mut">…</p></main>
 
@@ -480,6 +505,27 @@ notTeam:'您的账号（{0}）尚未开通。请让老板把您的邮箱加入�
 teamT:'员工',teamTxt:'只有这些邮箱可以使用应用（看不到账目）。每位员工用同一邮箱注册账号。',teamPh:'email@example.com',teamAdd:'添加',noTeam:'没有员工。',
 portalLink:'客户链接',portalT:'{0} 的链接',portalTxt:'客户通过此链接只能看到自己的包裹、集装箱状态和待付金额。到货时扫描每件包裹的二维码：是自己的显示绿色，不是则显示红色；每次绿色都会作为收货确认发给您。',portalCopy:'复制链接',portalWa:'通过 WhatsApp 发送',portalCopied:'链接已复制',
 mPortal:'{0} 您好，\n这是查看您包裹的链接（货运“{1}”）：\n{2}\n\n{3}',localMode:'本地模式：尚未配置 Firebase，数据只保存在此设备上。',tooBig:'文件太大（最大 700 KB）。'});
+/* tracking del container + controllo merce all'arrivo */
+Object.assign(D.it,{g_wh:'In magazzino',g_load:'Caricato nel container',g_port:'Al porto di partenza',g_sea:'In mare',g_trans:'Trasbordo in un altro porto',g_disc:'Sbarcato al porto di arrivo',g_cust:'In dogana',g_road:'In camion verso la destinazione',g_arr:'Arrivato a destinazione',
+trT:'Viaggio del container',trNone:'Nessuna tappa registrata. Aggiungi la prima: i clienti la vedranno subito sul loro link.',trAdd:'Aggiorna tappa',trData:'Dati di tracking',trAll:'Vedi tutte le tappe',trStage:'Tappa',trDate:'Data',trPlace:'Luogo',trNote:'Nota (visibile ai clienti)',trSaved:'Tappa salvata: i clienti la vedono sul loro link',trNc:'N° container',trNcPh:'Es. MSKU1234565',trNcBad:'Il numero non torna con la cifra di controllo: ricontrollalo sulla polizza di carico. Puoi salvarlo lo stesso.',trCar:'Compagnia marittima',trNave:'Nome della nave',trBl:'N° polizza di carico (B/L)',trSeal:'N° sigillo',trLink:'Altro link di tracking (https://…)',trLinkBad:'Il link deve iniziare con https://',trPriv:'B/L e sigillo restano interni: i clienti non li vedono.',trOther:'Altra / non so',trOpen:'Segui su {0}',trShip:'Nave sulla mappa',trCopied:'N° container copiato: incollalo se il sito lo chiede',trTell:'Avvisa i clienti',trTellT:'Aggiorna i clienti sul viaggio',trGrp:'WhatsApp: un messaggio per tutti',trOne:'Uno per uno, con il link personale',trEta:'Arrivo previsto: {0}',trFollow:'Segua il viaggio qui: {0}',delTr:'Eliminare questa tappa?',
+mTrk:'Buongiorno {0},\naggiornamento sul container della spedizione "{1}":\n📍 {2}\n{3}\n{4}',mTrkAll:'Buongiorno,\naggiornamento sul container della spedizione "{0}":\n📍 {1}\n{2}\n{3}',
+ckT:'Controllo merce all’arrivo',ckStaff:'Verifica del personale',ckCli:'Verifica del cliente',ckStaffTxt:'Al punto di arrivo, il personale scansiona il QR di ogni collo scaricato.',ckCliTxt:'Il cliente scansiona i suoi colli dal suo link: ogni verde conferma la ricevuta.',ckScan:'📷 Scansiona i colli',ckList:'Lista di controllo',ckSend:'Invia i link ai clienti',ckN:'{0} su {1}',ckDmgN:'{0} danneggiati',ckMissN:'{0} non ancora controllati',ckAll:'Tutti i colli sono stati controllati.',ckOk:'Arrivato',ckDmg:'Danneggiato',ckNote:'Descrivi il danno',ckOnly:'Mostra solo i non controllati',ckAllCli:'Tutti arrivati',ckHint:'Inquadra il QR dell’etichetta',ckYes:'Controllato',ckAgain:'Già controllato',ckNo:'Non è in questo container',ckNoSub:'Non risulta in nessuna spedizione.',ckOther:'Appartiene alla spedizione: {0}',ckBadQr:'QR non riconosciuto',ckBadSub:'Non è un’etichetta B2A.',ckLastDmg:'⚠ L’ultimo collo è danneggiato',ckDmgSet:'Segnato come danneggiato',camErr:'Impossibile aprire la fotocamera. Consenti l’accesso nel browser, oppure usa la lista di controllo.',ckNoBox:'Nessun collo in questa spedizione.',
+aMiss:'{0} colli non ancora controllati all’arrivo',aDmg:'{0} colli danneggiati all’arrivo',shChk:'Controllo arrivo',hChk:['Cliente','Collo','Codice','Contenuto','Verifica personale','Data','Controllato da','Nota','Verifica cliente']});
+Object.assign(D.fr,{g_wh:'À l’entrepôt',g_load:'Chargé dans le conteneur',g_port:'Au port de départ',g_sea:'En mer',g_trans:'Transbordement dans un autre port',g_disc:'Déchargé au port d’arrivée',g_cust:'En douane',g_road:'En camion vers la destination',g_arr:'Arrivé à destination',
+trT:'Voyage du conteneur',trNone:'Aucune étape enregistrée. Ajoutez la première : les clients la verront tout de suite sur leur lien.',trAdd:'Mettre à jour l’étape',trData:'Données de suivi',trAll:'Voir toutes les étapes',trStage:'Étape',trDate:'Date',trPlace:'Lieu',trNote:'Note (visible par les clients)',trSaved:'Étape enregistrée : les clients la voient sur leur lien',trNc:'N° de conteneur',trNcPh:'Ex. MSKU1234565',trNcBad:'Le numéro ne correspond pas à son chiffre de contrôle : vérifiez-le sur le connaissement. Vous pouvez quand même l’enregistrer.',trCar:'Compagnie maritime',trNave:'Nom du navire',trBl:'N° de connaissement (B/L)',trSeal:'N° de scellé',trLink:'Autre lien de suivi (https://…)',trLinkBad:'Le lien doit commencer par https://',trPriv:'Le B/L et le scellé restent internes : les clients ne les voient pas.',trOther:'Autre / je ne sais pas',trOpen:'Suivre sur {0}',trShip:'Navire sur la carte',trCopied:'N° de conteneur copié : collez-le si le site le demande',trTell:'Prévenir les clients',trTellT:'Informer les clients du voyage',trGrp:'WhatsApp : un message pour tous',trOne:'Un par un, avec le lien personnel',trEta:'Arrivée prévue : {0}',trFollow:'Suivez le voyage ici : {0}',delTr:'Supprimer cette étape ?',
+mTrk:'Bonjour {0},\nnouvelles du conteneur de l’envoi « {1} » :\n📍 {2}\n{3}\n{4}',mTrkAll:'Bonjour,\nnouvelles du conteneur de l’envoi « {0} » :\n📍 {1}\n{2}\n{3}',
+ckT:'Contrôle de la marchandise à l’arrivée',ckStaff:'Vérification par le personnel',ckCli:'Vérification par le client',ckStaffTxt:'Au point d’arrivée, le personnel scanne le QR de chaque colis déchargé.',ckCliTxt:'Le client scanne ses colis depuis son lien : chaque vert confirme la réception.',ckScan:'📷 Scanner les colis',ckList:'Liste de contrôle',ckSend:'Envoyer les liens aux clients',ckN:'{0} sur {1}',ckDmgN:'{0} endommagés',ckMissN:'{0} pas encore contrôlés',ckAll:'Tous les colis ont été contrôlés.',ckOk:'Arrivé',ckDmg:'Endommagé',ckNote:'Décrivez le dommage',ckOnly:'Afficher seulement les non contrôlés',ckAllCli:'Tous arrivés',ckHint:'Cadrez le QR de l’étiquette',ckYes:'Contrôlé',ckAgain:'Déjà contrôlé',ckNo:'Pas dans ce conteneur',ckNoSub:'Il ne figure dans aucun envoi.',ckOther:'Il appartient à l’envoi : {0}',ckBadQr:'QR non reconnu',ckBadSub:'Ce n’est pas une étiquette B2A.',ckLastDmg:'⚠ Le dernier colis est endommagé',ckDmgSet:'Marqué comme endommagé',camErr:'Impossible d’ouvrir la caméra. Autorisez l’accès dans le navigateur, ou utilisez la liste de contrôle.',ckNoBox:'Aucun colis dans cet envoi.',
+aMiss:'{0} colis pas encore contrôlés à l’arrivée',aDmg:'{0} colis endommagés à l’arrivée',shChk:'Contrôle arrivée',hChk:['Client','Colis','Code','Contenu','Vérification personnel','Date','Contrôlé par','Note','Vérification client']});
+Object.assign(D.en,{g_wh:'In the warehouse',g_load:'Loaded in the container',g_port:'At the departure port',g_sea:'At sea',g_trans:'Transshipment at another port',g_disc:'Unloaded at the arrival port',g_cust:'In customs',g_road:'On the truck to destination',g_arr:'Arrived at destination',
+trT:'Container journey',trNone:'No stage recorded. Add the first one: clients will see it on their link right away.',trAdd:'Update stage',trData:'Tracking details',trAll:'See all stages',trStage:'Stage',trDate:'Date',trPlace:'Place',trNote:'Note (visible to clients)',trSaved:'Stage saved: clients see it on their link',trNc:'Container No.',trNcPh:'E.g. MSKU1234565',trNcBad:'The number does not match its check digit: check it on the bill of lading. You can still save it.',trCar:'Shipping line',trNave:'Vessel name',trBl:'Bill of lading No. (B/L)',trSeal:'Seal No.',trLink:'Other tracking link (https://…)',trLinkBad:'The link must start with https://',trPriv:'B/L and seal stay internal: clients do not see them.',trOther:'Other / not sure',trOpen:'Track on {0}',trShip:'Vessel on the map',trCopied:'Container No. copied: paste it if the site asks',trTell:'Notify clients',trTellT:'Update clients on the journey',trGrp:'WhatsApp: one message for all',trOne:'One by one, with the personal link',trEta:'Expected arrival: {0}',trFollow:'Follow the journey here: {0}',delTr:'Delete this stage?',
+mTrk:'Hello {0},\nupdate on the container for shipment "{1}":\n📍 {2}\n{3}\n{4}',mTrkAll:'Hello,\nupdate on the container for shipment "{0}":\n📍 {1}\n{2}\n{3}',
+ckT:'Goods check on arrival',ckStaff:'Staff check',ckCli:'Client check',ckStaffTxt:'At the arrival point, staff scan the QR of every unloaded box.',ckCliTxt:'Clients scan their boxes from their link: every green confirms receipt.',ckScan:'📷 Scan the boxes',ckList:'Checklist',ckSend:'Send the links to clients',ckN:'{0} of {1}',ckDmgN:'{0} damaged',ckMissN:'{0} not checked yet',ckAll:'All boxes have been checked.',ckOk:'Arrived',ckDmg:'Damaged',ckNote:'Describe the damage',ckOnly:'Show only unchecked boxes',ckAllCli:'All arrived',ckHint:'Point at the label QR',ckYes:'Checked',ckAgain:'Already checked',ckNo:'Not in this container',ckNoSub:'It is not in any shipment.',ckOther:'It belongs to shipment: {0}',ckBadQr:'QR not recognised',ckBadSub:'This is not a B2A label.',ckLastDmg:'⚠ The last box is damaged',ckDmgSet:'Marked as damaged',camErr:'Could not open the camera. Allow access in the browser, or use the checklist.',ckNoBox:'No boxes in this shipment.',
+aMiss:'{0} boxes not checked on arrival yet',aDmg:'{0} boxes damaged on arrival',shChk:'Arrival check',hChk:['Client','Box','Code','Contents','Staff check','Date','Checked by','Note','Client check']});
+Object.assign(D.zh,{g_wh:'在仓库',g_load:'已装入集装箱',g_port:'在起运港',g_sea:'海运中',g_trans:'在其他港口中转',g_disc:'已在目的港卸船',g_cust:'清关中',g_road:'卡车运往目的地',g_arr:'已到达目的地',
+trT:'集装箱行程',trNone:'尚未记录行程。添加第一个节点后，客户可立即在链接中看到。',trAdd:'更新节点',trData:'跟踪信息',trAll:'查看全部节点',trStage:'节点',trDate:'日期',trPlace:'地点',trNote:'备注（客户可见）',trSaved:'已保存：客户可在链接中看到',trNc:'集装箱号',trNcPh:'例如 MSKU1234565',trNcBad:'箱号与校验码不符：请核对提单。仍可保存。',trCar:'船公司',trNave:'船名',trBl:'提单号 (B/L)',trSeal:'封条号',trLink:'其他跟踪链接 (https://…)',trLinkBad:'链接必须以 https:// 开头',trPriv:'提单号和封条号仅内部可见，客户看不到。',trOther:'其他 / 不确定',trOpen:'在 {0} 上跟踪',trShip:'在地图上查看船舶',trCopied:'集装箱号已复制：如网站要求请粘贴',trTell:'通知客户',trTellT:'向客户更新行程',trGrp:'WhatsApp：群发一条消息',trOne:'逐个发送，附个人链接',trEta:'预计到达：{0}',trFollow:'在此跟踪行程：{0}',delTr:'删除此节点？',
+mTrk:'{0} 您好，\n货运“{1}”的集装箱最新动态：\n📍 {2}\n{3}\n{4}',mTrkAll:'您好，\n货运“{0}”的集装箱最新动态：\n📍 {1}\n{2}\n{3}',
+ckT:'到货检查',ckStaff:'员工核对',ckCli:'客户核对',ckStaffTxt:'在到货点，员工扫描每件卸下包裹的二维码。',ckCliTxt:'客户通过自己的链接扫描包裹：绿色即确认收货。',ckScan:'📷 扫描包裹',ckList:'核对清单',ckSend:'向客户发送链接',ckN:'{0} / {1}',ckDmgN:'{0} 件损坏',ckMissN:'{0} 件尚未核对',ckAll:'所有包裹均已核对。',ckOk:'已到',ckDmg:'损坏',ckNote:'描述损坏情况',ckOnly:'仅显示未核对',ckAllCli:'全部已到',ckHint:'对准标签上的二维码',ckYes:'已核对',ckAgain:'已核对过',ckNo:'不属于此集装箱',ckNoSub:'不在任何货运中。',ckOther:'属于货运：{0}',ckBadQr:'无法识别二维码',ckBadSub:'这不是 B2A 标签。',ckLastDmg:'⚠ 上一件已损坏',ckDmgSet:'已标记为损坏',camErr:'无法打开相机。请在浏览器中允许使用相机，或使用核对清单。',ckNoBox:'此货运没有包裹。',
+aMiss:'{0} 件到货尚未核对',aDmg:'{0} 件到货损坏',shChk:'到货核对',hChk:['客户','件号','编号','内容','员工核对','日期','核对人','备注','客户核对']});
 let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
 if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
 let UI=LMODE==='auto'?devLang():LMODE;
@@ -520,6 +566,7 @@ function sample(){
       b('k2','KI-01',100,60,60,140,8,'Moteurs électriques x 4'),b('k2','KI-02',80,60,50,60,14,'Outillage quincaillerie assorti'),b('k2','KI-03',60,40,40,18,20,'Assiettes et verres',true,true,true),
       b('k1','OC-01',70,50,50,45,16,'Casseroles inox x 12'),b('k1','OC-02',60,45,40,25,24,'Chaussures x 30 paires'),b('k1','OC-03',55,40,35,15,18,'Sacs x 25'),b('k1','OC-04',80,60,60,30,10,'Ventilateurs x 6',false,false,true),
       b('k4','TT-01',90,60,50,55,20,'Tissus wax x 40 pièces'),b('k4','TT-02',70,50,45,28,22,'Vêtements mixtes x 80'),b('k4','TT-03',60,40,40,14,16,'Fils et accessoires couture')],
+    trk:{nc:'CSQU3054383',car:'cma',nave:'',ev:{e1:{s:'load',d:dAdd(-42),l:'Yiwu',n:'',t:1},e2:{s:'port',d:dAdd(-40),l:'Ningbo',n:'',t:2},e3:{s:'sea',d:dAdd(-38),l:'Ningbo',n:'',t:3},e4:{s:'disc',d:dAdd(-5),l:'Lomé',n:'',t:4}}},
     ric:{k1:{avv:Date.now()-3600e3*20}},etd:dAdd(-38),eta:dAdd(-2),arr:'',pickDays:5,payDue:dAdd(-4),cur:'XOF',tarM3:150000,tarKg:0,
     costs:[{id:'c1',voce:'Fret conteneur 40HC Ningbo → Lomé',imp:4200000,data:today(),pag:true},{id:'c2',voce:'Douane et transit',imp:2800000,data:today(),pag:false},{id:'c3',voce:'Camion Lomé → Ouagadougou',imp:1300000,data:today(),pag:false}],
     pay:{k1:[{id:'p1',imp:1000000,data:today(),met:'om',note:''}],k3:[{id:'p2',imp:1088100,data:today(),met:'cash',note:''}]},inv:{}};
@@ -592,12 +639,41 @@ function alertsOf(sh){
     for(const c of cl){const old=sh.boxes.filter(b=>b.cli===c.id&&stockAge(b)>=th);if(!old.length)continue;
       const age=Math.max(...old.map(stockAge)),q=old.reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);
       A.push({lv:age>=th*2?3:2,k:'stock',sh,c,title:t('aStock',age),sub:c.nome+' · '+t('aStockSub',q),rem:(sh.remS||{})[c.id]})}}
+  if(sh.arr&&Object.values(sh.chk||{}).some(c=>c.e)){const q=ckSum(sh);
+    if(q.miss)A.push({lv:2,k:'chk',sh,title:t('aMiss',q.miss),sub:t('ckStaff')+': '+t('ckN',q.n,q.tot)});
+    if(q.dm)A.push({lv:2,k:'chk',sh,title:t('aDmg',q.dm),sub:unitsOf(sh).filter(x=>ckOf(sh,x.k)?.e==='dmg').slice(0,4).map(x=>(cliOf(sh,x.cli)?.nome||'')+' N° '+x.nr).join(', ')})}
   for(const c of cl){const r=sh.ric?.[c.id];if(r?.qr&&now-r.qr<48*36e5)A.push({lv:1,k:'qr',sh,c,title:r.part?t('aQrPart'):t('aQr'),sub:c.nome+' · '+t('qrN',(r.colli||[]).length,sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0))})}
   if(OWNER){const due=F(sh).payDue||sh.arr;
     if(due)for(const c of cl){const res=cliTot(sh,c.id)-cliPaid(sh,c.id);if(res<=0.5)continue;const late=days(pD(due),now);if(late<0)continue;
       A.push({lv:late>0?3:2,k:'pay',sh,c,title:t('aPay',money(res,sh)),sub:c.nome+' · '+(late>0?t('aPaySub',late):t('aPayToday')),rem:(F(sh).remPay||{})[c.id]})}}
   return A;
 }
+/* ================= TRACKING E CONTROLLO ALL'ARRIVO (dati) ================= */
+const STG=['wh','load','port','sea','trans','disc','cust','road','arr'];
+/* n: nome, u: pagina di tracking ufficiale, p: true se il numero si può mettere in fondo all'indirizzo */
+const CARR={maersk:{n:'Maersk',u:'https://www.maersk.com/tracking/',p:true},msc:{n:'MSC',u:'https://www.msc.com/en/track-a-shipment'},cma:{n:'CMA CGM',u:'https://www.cma-cgm.com/ebusiness/tracking'},cosco:{n:'COSCO',u:'https://elines.coscoshipping.com/ebusiness/cargotracking'},hapag:{n:'Hapag-Lloyd',u:'https://www.hapag-lloyd.com/en/online-business/track/track-by-container-solution.html'},one:{n:'ONE',u:'https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking'},pil:{n:'PIL',u:'https://www.pilship.com/'},ever:{n:'Evergreen',u:'https://www.evergreen-marine.com/'},zim:{n:'ZIM',u:'https://www.zim.com/tools/track-a-shipment'},x:{n:'track-trace.com',u:'https://www.track-trace.com/container'}};
+const carUrl=k=>{const c=CARR[k.car]||CARR.x;return{n:c.n,u:c.u+(c.p?encodeURIComponent(k.nc||''):'')}};
+const shipUrl=n=>'https://www.vesselfinder.com/vessels?name='+encodeURIComponent(n);
+/* cifra di controllo ISO 6346 */
+function ncOk(x){if(!/^[A-Z]{4}\d{7}$/.test(x))return false;let v=10,m={};for(const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){if(v%11===0)v++;m[c]=v++}
+  let q=0;for(let i=0;i<10;i++)q+=(m[x[i]]??+x[i])*2**i;return q%11%10===+x[10]}
+/* tappe: mappa id -> {s,d,l,n,t}; x = eliminata (serve per unire le modifiche di più telefoni) */
+const trkEv=sh=>Object.entries(sh.trk?.ev||{}).filter(([,e])=>e&&!e.x&&STG.includes(e.s)).map(([id,e])=>({id,...e})).sort((a,b)=>String(a.d).localeCompare(String(b.d))||STG.indexOf(a.s)-STG.indexOf(b.s)||a.t-b.t);
+function trkEvA(sh){const ev=trkEv(sh);if(sh.arr&&!ev.some(e=>e.s==='arr'))ev.push({id:'',s:'arr',d:sh.arr,l:sh.dest||'',n:'',t:0});return ev}
+function trkRows(sh){const ev=trkEvA(sh),last=ev[ev.length-1],ci=last?STG.indexOf(last.s):-1;
+  return{last,ci,rows:STG.filter(k=>k!=='trans'||ev.some(e=>e.s==='trans')).map(k=>{const i=STG.indexOf(k),es=ev.filter(e=>e.s===k);return{k,es,st:i<ci||(i===ci&&k==='arr')?'d':i===ci?'c':'n'}})}}
+const evTxt=(L,e)=>[tr(L,'g_'+e.s),e.l,dDay(L,e.d)].filter(Boolean).join(' · ')+(e.n?'\n'+e.n:'');
+/* controllo del personale: mappa collo -> {e:'ok'|'dmg',n,by,t}; e:'' = annullato */
+function unitsOf(sh,cid){const NU=nums(sh),o=[];for(const b of sh.boxes){if(cid&&b.cli!==cid)continue;const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q;i++)o.push({k:b.id+'#'+(i+1),nr:NU.st[b.id]+i,tt:NU.tot[b.cli],b,cli:b.cli})}return o}
+const ckOf=(sh,k)=>{const c=sh.chk?.[k];return c&&c.e?c:null};
+function ckSum(sh,cid){const u=unitsOf(sh,cid);let n=0,dm=0,cl=0,miss=0;const cq={},got={};
+  for(const x of u){const c=ckOf(sh,x.k),r=sh.ric?.[x.cli]||{};cq[x.cli]=cq[x.cli]||new Set(r.cq||[]);got[x.cli]=got[x.cli]||new Set(r.colli||[]);
+    if(c){n++;if(c.e==='dmg')dm++}else if(!got[x.cli].has('N° '+x.nr))miss++;if(cq[x.cli].has(x.k))cl++}
+  return{tot:u.length,n,dm,cl,miss}}
+function setCk(sh,k,e,n){sh.chk=sh.chk||{};sh.chk[k]={e,n:n||'',by:ME_EMAIL||'',t:Date.now()};save(sh,false)}
+/* unione di mappe modificate da più telefoni: vince la voce più recente. need = il remoto non ha tutto */
+function mergeT(loc,rem){const o={...(rem||{})};let need=false,ch=false;for(const k in loc||{})if(!o[k]||(loc[k].t||0)>(o[k].t||0)){o[k]=loc[k];need=true}
+  for(const k in rem||{})if(!loc?.[k]||(rem[k].t||0)>(loc[k].t||0))ch=true;return{o,need,ch}}
 const allAlerts=()=>S.list.filter(s=>!s.sample||S.list.length===1).flatMap(alertsOf).sort((a,b)=>b.lv-a.lv);
 
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
@@ -851,6 +927,7 @@ function vConsegne(sh){
     <div><strong style="color:var(--warn)">${avN}</strong><span>${t('waiting')}</span></div>
     <div><strong>${cl.length-okN-avN}</strong><span>${t('toNotify')}</span></div>
   </div>
+  ${vTrk(sh)}${vChk(sh)}
   <div class="tools"><button class="p" data-act="avvisaTutti">${t('notifyAll')}</button></div>
   <p class="note" style="margin-bottom:12px">${t('msgLang',LANGS[ML(sh)])}</p>
   <div class="cards">
@@ -862,6 +939,7 @@ function vConsegne(sh){
       <div class="small">${t('colliKg',fmt(q),fmt(kg))} · ${esc(c.citta)}</div>
       ${OWNER?`<div class="small">${t('invoice')}: ${money(cliTot(sh,c.id),sh)} · <b style="color:${payState(sh,c.id)==='stPaid'?'var(--ok)':payState(sh,c.id)==='stPartPay'?'var(--warn)':'var(--red)'}">${t(payState(sh,c.id))}</b>${payState(sh,c.id)!=='stPaid'?` · ${t('resC')} ${money(Math.max(0,cliTot(sh,c.id)-cliPaid(sh,c.id)),sh)}`:''}</div>`:''}
       <div class="small">${tel?`${t('cTel')} <a href="tel:${esc(tel)}">${esc(c.tel||c.wa)}</a>`:`<span class="mut">${t('noTel')}</span>`}${c.wa?` · WhatsApp ${esc(c.wa)}`:''}</div>
+      ${(()=>{const k=ckSum(sh,c.id);return k.n||k.cl?`<div class="small">${t('ckStaff')}: <b>${t('ckN',k.n,k.tot)}</b>${k.dm?` · <b style="color:var(--warn)">${t('ckDmgN',k.dm)}</b>`:''}<br>${t('ckCli')}: <b>${t('ckN',k.cl,k.tot)}</b></div>`:''})()}
       ${r.avv?`<div class="small mut">${t('notifiedOn',dt(r.avv))}</div>`:''}
       ${r.ok?`<div class="small"><b>${t('pickedOn',dt(r.ok),esc(r.nome))}</b>${r.part?` · ${t('pickedN',(r.colli||[]).length,fmt(q))}`:''}${r.note?'<br>'+t('notes')+': '+esc(r.note):''}</div>${r.sig?`<img class="sig" alt="${t('sign')}" src="${esc(r.sig)}">`:''}`:''}
       <div class="row">
@@ -1049,6 +1127,7 @@ function alertsDlg(){
     const wa=(txt,k)=>c?.wa?`<a href="${esc(waLink(c.wa,txt))}" target="_blank" rel="noopener" data-rem="${k}|${id}"><button tabindex="-1">${t('sendRem')}</button></a>`:'';
     const tel=c&&(c.tel||c.wa)?`<a href="tel:${esc((c.tel||c.wa).replace(/[^\d+]/g,''))}"><button tabindex="-1">${t('call')} ${esc(c.tel||c.wa)}</button></a>`:'';
     if(a.k==='delay'||a.k==='soon')return`<button data-aeta="${i}">${t('updEta')}</button><button data-aarr="${i}">${t('markArr')}</button>`;
+    if(a.k==='chk')return`<button data-achk="${i}">${t('ckList')}</button>`;
     if(a.k==='notif')return(c.wa?`<a href="${esc(waLink(c.wa,msgArrivo(sh,c)))}" target="_blank" rel="noopener" data-rem="avv|${id}"><button tabindex="-1">${t('waNotify')}</button></a>`:'')+tel;
     if(a.k==='pick')return wa(msgPickRem(sh,c),'pick')+tel;
     if(a.k==='pay')return wa(msgPayRem(sh,c),'pay')+tel+`<button data-apay="${id}">${t('addPay')}</button>`;
@@ -1069,6 +1148,7 @@ function alertsDlg(){
       if(el=ev.target.closest('[data-aout]')){const [i,cid]=el.dataset.aout.split('|');stockOutDlg(S.list[+i],cid);return}
       if(el=ev.target.closest('[data-apay]')){const [i,cid]=el.dataset.apay.split('|'),sh=S.list[+i];payDlg(sh,cliOf(sh,cid));return}
       if(el=ev.target.closest('[data-aarr]')){const sh=S.list[+el.dataset.aarr];sh.arr=today();save(sh,false);toast(t('arrSaved'));alertsDlg();return}
+      if(el=ev.target.closest('[data-achk]')){ckDlg(S.list[+el.dataset.achk].id);return}
       if(el=ev.target.closest('[data-aeta]')){etaDlg(S.list[+el.dataset.aeta]);return}
     };
   });
@@ -1087,6 +1167,125 @@ function etaDlg(sh){
   });
 }
 
+/* ================= TRACKING E CONTROLLO ALL'ARRIVO (schermate) ================= */
+const byId=id=>S.list.find(s=>s.id===id);
+function tlHtml(sh,del){return`<ul class="tl">${trkRows(sh).rows.map(r=>`<li class="${r.st}"><b>${t('g_'+r.k)}</b>${r.es.map(e=>`<div class="small">${[dDay(UI,e.d),esc(e.l)].filter(Boolean).join(' · ')}${e.n?'<br>'+esc(e.n):''}${del&&e.id?` <button data-trdel="${esc(e.id)}" aria-label="${t('del')}">✕</button>`:''}</div>`).join('')}</li>`).join('')}</ul>`}
+function trkLinks(sh){const k=sh.trk||{},c=carUrl(k);return`${k.nc?`<a class="abtn" href="${esc(c.u)}" target="_blank" rel="noopener" data-nc="${esc(k.nc)}">${t('trOpen',esc(c.n))}</a>`:''}${k.nave?`<a class="abtn" href="${esc(shipUrl(k.nave))}" target="_blank" rel="noopener">${t('trShip')}</a>`:''}${/^https:\/\//.test(k.link||'')?`<a class="abtn" href="${esc(k.link)}" target="_blank" rel="noopener">Tracking ↗</a>`:''}`}
+function vTrk(sh){const {last,rows}=trkRows(sh),k=sh.trk||{};
+  return`<div class="panel" style="display:grid;gap:10px;margin-bottom:12px"><h3 style="margin:0">${t('trT')}</h3>
+  ${last?`<div><b style="font-size:18px">📍 ${t('g_'+last.s)}</b><br><span class="small mut">${[dDay(UI,last.d),esc(last.l),!sh.arr&&sh.eta?t('trEta',dDay(UI,sh.eta)):''].filter(Boolean).join(' · ')}</span></div><div class="seg" aria-hidden="true">${rows.map(r=>`<i class="${r.st}"></i>`).join('')}</div>
+  <details><summary class="small" style="cursor:pointer;padding:6px 0">${t('trAll')}</summary>${tlHtml(sh,true)}</details>`:`<p class="small mut" style="margin:0">${t('trNone')}</p>`}
+  ${k.nc||k.nave?`<div class="small">${[k.nc?t('trNc')+' <b>'+esc(k.nc)+'</b>':'',k.nave?t('trNave')+' <b>'+esc(k.nave)+'</b>':''].filter(Boolean).join(' · ')}</div>`:''}
+  <div class="row"><button class="p" data-act="trkAdd">${t('trAdd')}</button><button data-act="trkData">${t('trData')}</button>${last?`<button data-act="trkTell">${t('trTell')}</button>`:''}${trkLinks(sh)}</div></div>`}
+function vChk(sh){const q=ckSum(sh);if(!q.tot)return'';const bar=(n,c)=>`<div class="bar" style="margin:0"><i style="width:${n/q.tot*100}%;background:${c}"></i></div>`;
+  return`<h3 style="margin:16px 0 8px">${t('ckT')}</h3><div class="duo">
+  <div class="panel"><div class="row" style="justify-content:space-between"><b>1 · ${t('ckStaff')}</b><b>${t('ckN',q.n,q.tot)}</b></div>${bar(q.n,'var(--ok)')}
+    <p class="small mut" style="margin:0">${q.n?[q.miss?t('ckMissN',q.miss):t('ckAll'),q.dm?`<b style="color:var(--warn)">${t('ckDmgN',q.dm)}</b>`:''].filter(Boolean).join(' · '):t('ckStaffTxt')}</p>
+    <div class="row"><button class="p" data-act="ckScan">${t('ckScan')}</button><button data-act="ckList">${t('ckList')}</button></div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><b>2 · ${t('ckCli')}</b><b>${t('ckN',q.cl,q.tot)}</b></div>${bar(q.cl,'var(--ok)')}
+    <p class="small mut" style="margin:0">${t('ckCliTxt')}</p>
+    <div class="row"><button data-act="ckSend">${t('ckSend')}</button></div></div></div>`}
+const PLACES=['Yiwu','Ningbo','Shanghai','Shenzhen','Guangzhou','Qingdao','Singapore','Tanger Med','Lomé','Tema','Abidjan','Cotonou','Cinkassé','Ouagadougou','Bobo-Dioulasso'];
+function trkDlg(id){const sh=byId(id);if(!sh)return;const {ci}=trkRows(sh);let nx=STG[Math.min(ci+1,STG.length-1)];if(nx==='trans')nx='disc';
+  openDlg(`<h3>${t('trAdd')}</h3><form class="form" id="trForm" style="background:none;padding:0;box-shadow:none">
+    <label class="full">${t('trStage')}<select id="trS">${STG.map(k=>`<option value="${k}"${k===nx?' selected':''}>${t('g_'+k)}</option>`).join('')}</select></label>
+    <label>${t('trDate')}<input id="trD" type="date" required value="${today()}"></label>
+    <label>${t('trPlace')}<input id="trL" list="trPl" autocomplete="off"><datalist id="trPl">${PLACES.map(p=>`<option value="${p}">`).join('')}</datalist></label>
+    <label class="full">${t('newEta')}<input id="trE" type="date" value="${esc(sh.eta||'')}"></label>
+    <label class="full">${t('trNote')}<input id="trN" maxlength="200"></label>
+    <div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="trX">${t('cancel')}</button></div></form>`,()=>{
+    $('trX').onclick=closeDlg;
+    $('trForm').onsubmit=e=>{e.preventDefault();const s=byId(id);if(!s)return closeDlg();
+      const v={s:$('trS').value,d:$('trD').value,l:$('trL').value.trim(),n:$('trN').value.trim(),t:Date.now()};
+      s.trk=s.trk||{};s.trk.ev={...(s.trk.ev||{}),[uid()]:v};
+      s.eta=$('trE').value;if(v.s==='arr'&&!s.arr)s.arr=v.d;if(v.s==='sea'&&!s.etd)s.etd=v.d;
+      save(s,false);render();toast(t('trSaved'));tellDlg(id,'trk')};
+  })}
+function trkDataDlg(id){const sh=byId(id);if(!sh)return;const k=sh.trk||{};
+  openDlg(`<h3>${t('trData')}</h3><form class="form" id="tdForm" style="background:none;padding:0;box-shadow:none">
+    <label class="full">${t('trNc')}<input id="tdNc" autocapitalize="characters" autocomplete="off" placeholder="${esc(t('trNcPh'))}" value="${esc(k.nc||'')}"></label>
+    <p class="small full" id="tdW" style="color:var(--warn);margin:0" aria-live="polite" hidden>${t('trNcBad')}</p>
+    <label>${t('trCar')}<select id="tdC">${Object.entries(CARR).map(([i,c])=>`<option value="${i}"${(k.car||'x')===i?' selected':''}>${i==='x'?t('trOther'):c.n}</option>`).join('')}</select></label>
+    <label>${t('trNave')}<input id="tdV" value="${esc(k.nave||'')}"></label>
+    <label>${t('trBl')}<input id="tdB" value="${esc(k.bl||'')}"></label>
+    <label>${t('trSeal')}<input id="tdS" value="${esc(k.seal||'')}"></label>
+    <label class="full">${t('trLink')}<input id="tdL" inputmode="url" value="${esc(k.link||'')}"></label>
+    <p class="note full">${t('trPriv')}</p>
+    <div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="tdX">${t('cancel')}</button></div></form>`,()=>{
+    const nc=()=>$('tdNc').value.toUpperCase().replace(/[^A-Z0-9]/g,'');const ck=()=>{const v=nc();$('tdW').hidden=!v||ncOk(v)};ck();$('tdNc').onchange=ck;
+    $('tdX').onclick=closeDlg;
+    $('tdForm').onsubmit=e=>{e.preventDefault();const s=byId(id),lk=$('tdL').value.trim();if(!s)return closeDlg();if(lk&&!/^https:\/\/\S+$/.test(lk)){toast(t('trLinkBad'));return}
+      s.trk={...(s.trk||{}),nc:nc(),car:$('tdC').value,nave:$('tdV').value.trim(),bl:$('tdB').value.trim(),seal:$('tdS').value.trim(),link:lk};
+      save(s,false);closeDlg();render()};
+  })}
+/* messaggi ai clienti: aggiornamento del viaggio ('trk') oppure invio del link personale ('link') */
+function tellDlg(id,mode){const sh=byId(id);if(!sh)return;if(db)ensureTok(sh);
+  const L=ML(sh),cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id)),{last}=trkRows(sh),lk=c=>db&&c.tok?PORTAL()+'?k='+c.tok:'';
+  if(mode==='trk'&&!last)return;
+  const eta=!sh.arr&&sh.eta?tr(L,'trEta',dDay(L,sh.eta)):'',cln=x=>x.replace(/\n{2,}/g,'\n').trim();
+  const one=c=>mode==='trk'?cln(tr(L,'mTrk',c.nome,sh.nome,evTxt(L,last),[eta,lk(c)?tr(L,'trFollow',lk(c)):''].filter(Boolean).join('\n'),sign())):tr(L,'mPortal',c.nome,sh.nome,lk(c),sign());
+  const grp=mode==='trk'?cln(tr(L,'mTrkAll',sh.nome,evTxt(L,last),eta,sign())):'';
+  if(mode==='link'&&!db){toast(t('localMode'));return}
+  openDlg(`<h3>${mode==='trk'?t('trTellT'):t('ckSend')}</h3>
+  ${grp?`<textarea id="tlM" rows="6">${esc(grp)}</textarea><p style="margin:8px 0 14px"><button class="p" id="tlG">${t('trGrp')}</button></p><b>${t('trOne')}</b>`:''}
+  <div style="display:grid;gap:8px;margin-top:8px">${cl.map(c=>c.wa?`<a href="${esc(waLink(c.wa,one(c)))}" target="_blank" rel="noopener" data-tl><button style="width:100%" tabindex="-1">${esc(c.nome)} · ${esc(c.wa)}</button></a>`:`<div class="small">${esc(c.nome)}: ${t('noWa')}</div>`).join('')||t('noCliBoxes')}</div>
+  <p><button id="tlX">${t('done')}</button></p>`,()=>{
+    $('dlgBody').onclick=ev=>{const b=ev.target.closest('[data-tl]')?.querySelector('button');if(b&&!b.textContent.endsWith('✓'))b.textContent+=' ✓'};
+    if($('tlG'))$('tlG').onclick=()=>{const u='https://wa.me/?text='+encodeURIComponent($('tlM').value);if(!window.open(u,'_blank'))location.href=u};
+    $('tlX').onclick=()=>{closeDlg();render()}});
+  if(db)writePortals(sh)}
+/* lista di controllo del personale */
+function ckDlg(id){const sh=byId(id);if(!sh)return;if(!sh.boxes.length){toast(t('ckNoBox'));return}
+  const row=x=>{const c=ckOf(byId(id),x.k);return`<div class="ckr" data-k="${esc(x.k)}"><div><b>N° ${x.nr}/${x.tt}</b> · ${esc(x.b.cod)}<br><span class="small mut">${esc(x.b.cont)}</span></div>
+    <button type="button" class="o" aria-pressed="${c?.e==='ok'}">✓ ${t('ckOk')}</button><button type="button" class="k" aria-pressed="${c?.e==='dmg'}">⚠ ${t('ckDmg')}</button>${c?.e==='dmg'?`<input maxlength="200" placeholder="${esc(t('ckNote'))}" aria-label="${esc(t('ckNote'))}" value="${esc(c.n)}">`:''}</div>`};
+  const U=()=>unitsOf(byId(id)),list=()=>{const only=$('ckO').checked,s=byId(id),u=U().filter(x=>!only||!ckOf(s,x.k));
+    $('ckL').innerHTML=s.clients.map(c=>{const m=u.filter(x=>x.cli===c.id);return m.length?`<div class="row" style="justify-content:space-between;align-items:center;margin-top:14px"><b>${esc(c.nome)}</b><button type="button" data-ckall="${esc(c.id)}">✓ ${t('ckAllCli')}</button></div>${m.map(row).join('')}`:''}).join('')||`<p>${t('ckAll')}</p>`;head()};
+  const head=()=>{const q=ckSum(byId(id));$('ckH').innerHTML=`<b>${t('ckN',q.n,q.tot)}</b>${q.dm?' · '+t('ckDmgN',q.dm):''}`};
+  openDlg(`<h3>${t('ckList')}</h3><div class="row" style="justify-content:space-between;align-items:center"><span id="ckH"></span><button class="p" id="ckX">${t('done')}</button></div>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" class="ck" id="ckO"> ${t('ckOnly')}</label><div id="ckL"></div>`,()=>{
+    list();$('ckO').onchange=list;$('ckX').onclick=()=>{closeDlg();render()};
+    $('ckL').onchange=e=>{const r=e.target.closest('.ckr');if(r&&e.target.matches('input'))setCk(byId(id),r.dataset.k,'dmg',e.target.value.trim())};
+    $('ckL').onclick=e=>{const a=e.target.closest('[data-ckall]');
+      if(a){const s=byId(id);s.chk=s.chk||{};for(const x of unitsOf(s,a.dataset.ckall))if(!ckOf(s,x.k))s.chk[x.k]={e:'ok',n:'',by:ME_EMAIL||'',t:Date.now()};save(s,false);list();return}
+      const b=e.target.closest('.ckr button');if(!b)return;const r=b.closest('.ckr'),s=byId(id),k=r.dataset.k,w=b.classList.contains('o')?'ok':'dmg',on=ckOf(s,k)?.e===w;
+      setCk(s,k,on?'':w,'');const x=U().find(y=>y.k===k);r.outerHTML=row(x);head();if(!on&&w==='dmg')$('ckL').querySelector(`[data-k="${CSS.escape(k)}"] input`)?.focus()};
+  })}
+/* scansione QR del personale al punto di arrivo */
+function ckMatch(sh,txt){
+  const m=/SC:([A-Za-z0-9_-]+#\d+)/.exec(txt);
+  if(m){const x=unitsOf(sh).find(u=>u.k===m[1]);if(x)return x;const o=S.list.find(s=>s.id!==sh.id&&unitsOf(s).some(u=>u.k===m[1]));return{no:1,o}}
+  // etichette stampate prima dei codici SC: numero del collo, codice e nome del cliente
+  const ln=txt.split('\n'),n=/(\d+)\s*\/\s*\d+/.exec(ln[1]||''),cod=/\(([^)]+)\)\s*$/.exec(ln[1]||'');if(!n||!cod)return null;
+  return unitsOf(sh).find(u=>String(u.nr)===n[1]&&u.b.cod===cod[1]&&ln.slice(2,4).some(l=>l.trim().toLowerCase().endsWith(': '+String(cliOf(sh,u.cli)?.nome||'').trim().toLowerCase())))||{no:1}}
+let ACX=null;
+function beep(ok){try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const o=ACX.createOscillator(),g=ACX.createGain();o.type=ok?'sine':'square';o.frequency.value=ok?1200:220;g.gain.value=.15;o.connect(g);g.connect(ACX.destination);o.start();o.stop(ACX.currentTime+(ok?.15:.5))}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(ok?80:[200,100,200])}catch(e){}}
+function ckCode(id,txt){const sh=byId(id),x=sh&&ckMatch(sh,txt);
+  if(!x)return{cls:'y',ic:'?',a:t('ckBadQr'),b:t('ckBadSub')};
+  if(x.no)return{cls:'r',ic:'✗',a:t('ckNo'),b:x.o?t('ckOther',x.o.nome):t('ckNoSub')};
+  const b=(cliOf(sh,x.cli)?.nome||'')+' · N° '+x.nr+'/'+x.tt;
+  if(ckOf(sh,x.k))return{cls:'g',ic:'✓',a:t('ckAgain'),b,k:x.k};
+  setCk(sh,x.k,'ok');return{cls:'g',ic:'✓',a:t('ckYes'),b,k:x.k}}
+async function ckScan(id){
+  if(!byId(id)?.boxes.length){toast(t('ckNoBox'));return}
+  const ov=document.createElement('div');ov.className='scan';
+  ov.innerHTML=`<div class="top"><b id="csP"></b><button id="csX">${t('close')}</button></div><div class="mid"><video playsinline muted autoplay></video><div class="frame"></div><div class="res" id="csR" aria-live="assertive"></div></div><div class="bot"><span id="csB">${t('ckHint')}</span><button id="csD" hidden>${t('ckLastDmg')}</button></div>`;
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const q=x=>ov.querySelector(x),v=q('video'),R=q('#csR');let stream=null,stop=false,busyR=false,last='',lastT=0,lk='';
+  const prog=()=>{const s=ckSum(byId(id)||{boxes:[]});q('#csP').textContent=t('ckStaff')+': '+t('ckN',s.n,s.tot)};prog();
+  q('#csX').onclick=()=>{stop=true;try{stream&&stream.getTracks().forEach(x=>x.stop())}catch(e){}ov.remove();document.body.style.overflow='';render()};
+  q('#csD').onclick=()=>{const s=byId(id);if(lk&&s){setCk(s,lk,'dmg',s.chk?.[lk]?.n);q('#csB').textContent=q('#csB').dataset.b+' – '+t('ckDmgSet');q('#csD').hidden=true}};
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(stop){stream.getTracks().forEach(x=>x.stop());return}v.srcObject=stream;await v.play()}catch(e){q('#csB').textContent=t('camErr');return}
+  let det=null;try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
+  if(!det)try{await lib('jsQR.js',()=>window.jsQR)}catch(e){q('#csB').textContent=t('camErr');return}
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const read=async()=>{if(det)return(await det.detect(v))[0]?.rawValue||'';const w=v.videoWidth,h=v.videoHeight;if(!w)return'';const z=Math.min(1,720/Math.max(w,h));cv.width=w*z;cv.height=h*z;cx.drawImage(v,0,0,cv.width,cv.height);return jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'})?.data||''};
+  const on=x=>{const now=Date.now();if(x===last&&now-lastT<3500)return;last=x;lastT=now;const r=ckCode(id,x);beep(r.cls==='g');
+    R.className='res on '+r.cls;R.innerHTML=`<div><b>${r.ic}</b><strong>${esc(r.a)}</strong><span>${esc(r.b)}</span></div>`;busyR=true;setTimeout(()=>{R.className='res';busyR=false},r.cls==='r'?2600:1300);
+    if(r.k){lk=r.k;q('#csB').textContent=q('#csB').dataset.b=r.b;q('#csD').hidden=ckOf(byId(id),r.k)?.e==='dmg'}else{lk='';q('#csD').hidden=true}prog()};
+  const loop=async()=>{if(stop)return;if(!busyR&&v.readyState>=2)try{const x=await read();if(x&&!stop)on(x)}catch(e){}setTimeout(loop,180)};loop();
+}
+
 const PORTAL=()=>new URL('cliente.html',location.href).href.split('?')[0].split('#')[0];
 function portalDlg(sh,c){
   if(!c)return;ensureTok(sh);const link=PORTAL()+'?k='+c.tok,L=ML(sh);
@@ -1102,9 +1301,9 @@ function portalDlg(sh,c){
 function ensureTok(sh){let ch=false;for(const c of sh.clients)if(!c.tok){const a=new Uint8Array(12);crypto.getRandomValues(a);c.tok=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');ch=true}if(ch)save(sh,false);}
 function portalDoc(sh,c){
   const NU=nums(sh),r=sh.ric?.[c.id]||{},co=CO(),items=[];
-  sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({k:b.id+'#'+(i+1),nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont,kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`})});
+  sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({k:b.id+'#'+(i+1),nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont,kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`,ck:ckOf(sh,b.id+'#'+(i+1))?.e||''})});
   const d={upd:Date.now(),lang:ML(sh),tt:NU.tot[c.id]||0,co:{nome:co.nome||'',tel:co.tel||'',em:co.em||'',addr:co.addr||''},cli:{nome:c.nome},
-    ship:{nome:sh.nome,dest:sh.dest||'',etd:sh.etd||'',eta:sh.eta||'',arr:sh.arr||''},colli:items,ks:items.map(x=>x.k),ric:{avv:r.avv||0,ok:r.ok||0,nome:r.nome||'',colli:r.colli||[],part:!!r.part}};
+    ship:{nome:sh.nome,dest:sh.dest||'',etd:sh.etd||'',eta:sh.eta||'',arr:sh.arr||''},trk:{ev:trkEvA(sh).map(e=>({s:e.s,d:e.d,l:e.l||'',n:e.n||''})),nc:sh.trk?.nc||'',nave:sh.trk?.nave||'',car:carUrl(sh.trk||{}),mappa:sh.trk?.nave?shipUrl(sh.trk.nave):'',link:sh.trk?.link||''},colli:items,ks:items.map(x=>x.k),ric:{avv:r.avv||0,ok:r.ok||0,nome:r.nome||'',colli:r.colli||[],part:!!r.part}};
   if(OWNER){const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);d.fin={cur:F(sh).cur||'XOF',tot:tt,paid:p,due:Math.max(0,tt-p),inv:F(sh).inv?.[c.id]?.num||''}}
   return JSON.parse(JSON.stringify(d));
 }
@@ -1123,11 +1322,11 @@ function applyScans(sid,cid,tok,arr){
   const sh=S.list.find(s=>s.id===sid),c=sh&&cliOf(sh,cid);if(!c)return;
   const NU=nums(sh),all=new Map();
   sh.boxes.filter(b=>b.cli===cid).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q;i++)all.set(b.id+'#'+(i+1),'N° '+(NU.st[b.id]+i))});
-  sh.ric=sh.ric||{};const r=sh.ric[cid]||{},have=new Set(r.colli||[]);let add=0;
-  for(const x of arr){const n=all.get(x.k);if(n&&!have.has(n)){have.add(n);add++}}
-  if(!add)return;
+  sh.ric=sh.ric||{};const r=sh.ric[cid]||{},have=new Set(r.colli||[]);let add=0;const cq=new Set(r.cq||[]),cq0=cq.size;
+  for(const x of arr){const n=all.get(x.k);if(n)cq.add(x.k);if(n&&!have.has(n)){have.add(n);add++}}
+  if(!add){if(cq.size>cq0){sh.ric[cid]={...r,cq:[...cq]};save(sh,false);if(idle())render()}return}
   const colli=[...have];
-  sh.ric[cid]={...r,ok:r.ok||Date.now(),nome:r.nome||c.nome,note:r.note||t('qrNote'),qr:Date.now(),colli,part:colli.length<all.size};
+  sh.ric[cid]={...r,ok:r.ok||Date.now(),nome:r.nome||c.nome,note:r.note||t('qrNote'),qr:Date.now(),cq:[...cq],colli,part:colli.length<all.size};
   save(sh,false);if(idle())render();toast(t('qrGot',c.nome,colli.length,all.size));
 }
 function writePortals(sh){
@@ -1190,7 +1389,7 @@ function shipDlg(sh,isNew){
 }
 
 function ricDlg(sh,c){
-  const NU=nums(sh),items=[];sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q;i++){const nr=NU.st[b.id]+i;items.push({cod:'N° '+nr,lab:t('nOf',nr,NU.tot[c.id])+' · '+b.cod,cont:b.cont})}});
+  const NU=nums(sh),items=[];sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q;i++){const nr=NU.st[b.id]+i;const k=ckOf(sh,b.id+'#'+(i+1));items.push({cod:'N° '+nr,lab:t('nOf',nr,NU.tot[c.id])+' · '+b.cod,cont:b.cont+(k?k.e==='dmg'?' · ⚠ '+t('ckDmg'):' · ✓ '+t('ckYes'):'')})}});
   openDlg(`<h3>${t('ricT',esc(c.nome))}</h3>
   <form id="ricForm">
     <p class="small mut" style="margin:0 0 6px">${t('tick',items.length)}</p>
@@ -1249,6 +1448,7 @@ async function exportXlsx(sh){
   if(OWNER)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hCosti'),...(F(sh).costs||[]).map(x=>[x.voce,num(x.imp),x.data,x.pag?t('yes'):t('no')])]),t('shCosti'));
   X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([[...t('hCli'),...t('hCliCo'),...t('hCliX')],...sh.clients.map(c=>{const r=sh.ric?.[c.id]||{},bs=sh.boxes.filter(b=>b.cli===c.id);
     return[c.nome,c.tel,c.wa,c.email,c.citta,c.imp||'',c.rccm||'',c.ifu||'',c.addr||'',bs.reduce((a,b)=>a+num(b.q),0),bs.reduce((a,b)=>a+num(b.q)*num(b.kg),0),r.ok?(r.part?t('stPart'):t('stOk')):r.avv?t('stAvv'):t('stTo'),dt(r.avv),dt(r.ok),r.nome||'',(r.colli||[]).join(', '),r.note||'']})]),t('shCli'));
+  if(Object.values(sh.chk||{}).some(c=>c.e)||sh.clients.some(c=>sh.ric?.[c.id]?.cq))X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hChk'),...unitsOf(sh).map(u=>{const c=ckOf(sh,u.k);return[cliOf(sh,u.cli)?.nome||'',u.nr+'/'+u.tt,u.b.cod,u.b.cont,c?t(c.e==='dmg'?'ckDmg':'ckOk'):'',c?dt(c.t):'',c?.by||'',c?.n||'',(sh.ric?.[u.cli]?.cq||[]).includes(u.k)?t('yes'):'']})]),t('shChk'));
   if(pl.U.length)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hNot'),...pl.U.map(u=>[u.it.cod,cliOf(sh,u.it.cli)?.nome||'',t(u.why)])]),t('shNot'));
   if(await download('Packing-list-'+safe(sh.nome)+'.xlsx',X.write(wb,{bookType:'xlsx',type:'array'}),XT))toast(t('plReady'));
 }
@@ -1335,7 +1535,15 @@ m.addEventListener('click',e=>{
   if(el=x.closest('[data-copy]')){const c=cliOf(sh,el.dataset.copy),r=sh.ric?.[c.id],txt=r?.ok?msgRicevuta(sh,c,r):msgArrivo(sh,c);
     const show=()=>openDlg(`<h3>${t('msg')}</h3><textarea rows="10">${esc(txt)}</textarea><p><button id="mX">${t('close')}</button></p>`,()=>$('mX').onclick=closeDlg);
     navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),show):show();return}
+  if(el=x.closest('[data-nc]')){navigator.clipboard?.writeText(el.dataset.nc).then(()=>toast(t('trCopied')),()=>{});return}
+  if(el=x.closest('[data-trdel]')){const k=el.dataset.trdel,id=sh.id;ask(t('delTr'),'',t('del'),()=>{const s=byId(id),e=s?.trk?.ev?.[k];if(!e)return;if(e.s==='arr'&&s.arr===e.d)s.arr='';s.trk.ev[k]={x:1,t:Date.now()};save(s,false);render()});return}
   if(el=x.closest('[data-act]')){const a=el.dataset.act;
+    if(a==='trkAdd')trkDlg(sh.id);
+    if(a==='trkData')trkDataDlg(sh.id);
+    if(a==='trkTell')tellDlg(sh.id,'trk');
+    if(a==='ckSend')tellDlg(sh.id,'link');
+    if(a==='ckList')ckDlg(sh.id);
+    if(a==='ckScan')ckScan(sh.id);
     if(a==='import')$('fileIn').click();
     if(a==='template')template();
     if(a==='xlsx')exportXlsx(sh);
@@ -1428,14 +1636,18 @@ function startSync(){
   },()=>{});
   db.collection(AP('spedizioni')).onSnapshot(snap=>{
     if(snap.metadata?.fromCache&&!snap.docs.length)return;
-    let ch=false;const ids=new Set();
+    let ch=false;const ids=new Set(),resave=[];
     for(const d of snap.docs){const v=d.data();if(!v?.id)continue;ids.add(v.id);
       const i=S.list.findIndex(s=>s.id===v.id),cp=JSON.parse(JSON.stringify(v));
-      if(i<0||(v.upd||0)>(S.list[i].upd||0)){splitFin(cp);if(i<0)S.list.push(cp);else S.list[i]=cp;delete PLANS[v.id];ch=true}}
+      const lo=i<0?null:S.list[i],mc=lo&&!lo.sample?mergeT(lo.chk,v.chk):null,me=mc?mergeT(lo.trk?.ev,v.trk?.ev):null;
+      const put=o=>{if(!mc)return;if(Object.keys(mc.o).length)o.chk=mc.o;if(Object.keys(me.o).length)o.trk={...(o.trk||{}),ev:me.o}};
+      if(i<0||(v.upd||0)>(lo.upd||0)){splitFin(cp);put(cp);if(i<0)S.list.push(cp);else S.list[i]=cp;delete PLANS[v.id];ch=true;if(mc&&(mc.need||me.need))resave.push(v.id)}
+      else if(mc&&(mc.ch||me.ch)){put(lo);ch=true;resave.push(v.id)}}
     if(!snap.metadata?.fromCache){
       for(const s of S.list)if(!ids.has(s.id)&&s.upd&&!s.sample)writeRemote(s);
       if(snap.docs.length&&S.list.some(s=>s.sample)){S.list.filter(s=>s.sample).forEach(s=>delete S.fin[s.id]);S.list=S.list.filter(s=>!s.sample);if(!S.list.find(s=>s.id===S.cur))S.cur=S.list[0].id;ch=true}}
     if(ch){saveLocal();if(idle())render()}
+    for(const id of resave){const s=S.list.find(x=>x.id===id);if(s)save(s,false)}
     if(!snap.metadata?.fromCache)migrateInd();
     syncScans();
   },()=>{});
