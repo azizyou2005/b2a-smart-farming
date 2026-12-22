@@ -545,6 +545,11 @@ Object.assign(D.it,{qrT:'Tipo di QR',qrBox:'Un QR diverso per ogni collo',qrBoxN
 Object.assign(D.fr,{qrT:'Type de QR',qrBox:'Un QR différent pour chaque colis',qrBoxN:'Un scan = ce colis précis. S’il en manque un, vous savez lequel.',qrCli:'Le même QR pour tous les colis d’un client',qrCliN:'Au scan, vous indiquez combien de colis vous avez devant vous. S’il en manque un, vous savez combien mais pas lequel.',qrHow:'Combien de colis de ce client avez-vous devant vous ?',qrLeft:'{0} sur {1} déjà contrôlés',qrOk:'Confirmer',qrAll:'Les {0} restants',qrSkip:'Annuler',qrDone:'{0} colis contrôlés',qrNone:'Tous ses colis sont déjà contrôlés',qrTot:'Total des colis du client'});
 Object.assign(D.en,{qrT:'QR type',qrBox:'A different QR for each box',qrBoxN:'One scan = that exact box. If one is missing, you know which.',qrCli:'The same QR for all boxes of a client',qrCliN:'When scanning you enter how many boxes are in front of you. If one is missing, you know how many but not which.',qrHow:'How many boxes of this client are in front of you?',qrLeft:'{0} of {1} already checked',qrOk:'Confirm',qrAll:'All {0} remaining',qrSkip:'Cancel',qrDone:'{0} boxes checked',qrNone:'All their boxes are already checked',qrTot:'Total boxes of the client'});
 Object.assign(D.zh,{qrT:'二维码类型',qrBox:'每件包裹使用不同的二维码',qrBoxN:'扫描一次即对应该件包裹。如有缺失，可知是哪一件。',qrCli:'同一客户的所有包裹使用同一个二维码',qrCliN:'扫描后填写面前有多少件。如有缺失，只知数量，不知是哪一件。',qrHow:'您面前有该客户的多少件包裹？',qrLeft:'已核对 {0}/{1} 件',qrOk:'确认',qrAll:'剩余 {0} 件全部',qrSkip:'取消',qrDone:'已核对 {0} 件',qrNone:'该客户的包裹已全部核对',qrTot:'客户包裹总数'});
+/* riduzione dei colli per far entrare quelli rimasti fuori */
+Object.assign(D.it,{rdBtn:'Proponi colli più piccoli',rdT:'Far entrare i colli rimasti fuori',rdTxt:'L’app prova a rimpicciolire i colli scelti e ricalcola il carico. Spunta solo quelli che si possono davvero comprimere o reimballare.',rdOut:'Colli non caricati',rdSoft:'Merce morbida già caricata: comprimerla fa spazio agli altri',rdRest:'Altri colli',rdRig:'rigido',rdN:'{0} colli, {1} fuori',rdGo:'Calcola le proposte',rdRun:'Prova −{0}% per lato…',rdNow:'Adesso: {0} colli su {1}',rdRes:'−{0}% per lato (−{1}% di volume)',rdGain:'{0} su {1} caricati (+{2})',rdNo:'Con questi colli nessuna riduzione fino al 30% per lato fa entrare di più. Spuntane altri, oppure scegli un container più grande.',rdKg:'{0} colli restano fuori per il peso: ridurre le misure non serve, bisogna togliere peso.',rdNew:'Nuove misure da chiedere',rdApply:'Applica queste misure',rdDone:'Misure ridotte applicate',rdBack:'Ricomincia',rdPick:'Scegli almeno un collo',rdWarn:'Prima di chiudere il container, controlla che il magazzino abbia davvero reimballato i colli con queste misure.',rdTag:'da ridurre: prima {0}',rdBox:'{0} colli da reimballare prima del carico',rdCopy:'Copia la lista per il magazzino',rdUndo:'Torna alle misure originali',rdCopied:'Lista copiata',rdUndone:'Misure originali ripristinate'});
+Object.assign(D.fr,{rdBtn:'Proposer des colis plus petits',rdT:'Faire entrer les colis restés dehors',rdTxt:'L’application réduit les colis choisis et recalcule le chargement. Cochez seulement ceux qu’on peut vraiment comprimer ou réemballer.',rdOut:'Colis non chargés',rdSoft:'Marchandise souple déjà chargée : la comprimer fait de la place aux autres',rdRest:'Autres colis',rdRig:'rigide',rdN:'{0} colis, {1} dehors',rdGo:'Calculer les propositions',rdRun:'Essai −{0} % par côté…',rdNow:'Actuellement : {0} colis sur {1}',rdRes:'−{0} % par côté (−{1} % de volume)',rdGain:'{0} sur {1} chargés (+{2})',rdNo:'Avec ces colis, aucune réduction jusqu’à 30 % par côté ne fait entrer davantage. Cochez-en d’autres ou choisissez un conteneur plus grand.',rdKg:'{0} colis restent dehors à cause du poids : réduire les dimensions n’y change rien, il faut enlever du poids.',rdNew:'Nouvelles dimensions à demander',rdApply:'Appliquer ces dimensions',rdDone:'Dimensions réduites appliquées',rdBack:'Recommencer',rdPick:'Choisissez au moins un colis',rdWarn:'Avant de fermer le conteneur, vérifiez que l’entrepôt a vraiment réemballé les colis à ces dimensions.',rdTag:'à réduire : avant {0}',rdBox:'{0} colis à réemballer avant le chargement',rdCopy:'Copier la liste pour l’entrepôt',rdUndo:'Revenir aux dimensions d’origine',rdCopied:'Liste copiée',rdUndone:'Dimensions d’origine rétablies'});
+Object.assign(D.en,{rdBtn:'Suggest smaller boxes',rdT:'Fit in the boxes left out',rdTxt:'The app shrinks the chosen boxes and recalculates the load. Tick only those that can really be compressed or repacked.',rdOut:'Boxes not loaded',rdSoft:'Soft goods already loaded: compressing them makes room for the others',rdRest:'Other boxes',rdRig:'rigid',rdN:'{0} boxes, {1} left out',rdGo:'Calculate suggestions',rdRun:'Trying −{0}% per side…',rdNow:'Now: {0} of {1} boxes',rdRes:'−{0}% per side (−{1}% volume)',rdGain:'{0} of {1} loaded (+{2})',rdNo:'With these boxes, no reduction up to 30% per side fits more in. Tick others or choose a bigger container.',rdKg:'{0} boxes stay out because of weight: smaller sizes do not help, weight must be removed.',rdNew:'New sizes to request',rdApply:'Apply these sizes',rdDone:'Reduced sizes applied',rdBack:'Start again',rdPick:'Choose at least one box',rdWarn:'Before closing the container, check that the warehouse has really repacked the boxes to these sizes.',rdTag:'to shrink: was {0}',rdBox:'{0} boxes to repack before loading',rdCopy:'Copy the list for the warehouse',rdUndo:'Restore original sizes',rdCopied:'List copied',rdUndone:'Original sizes restored'});
+Object.assign(D.zh,{rdBtn:'建议缩小包裹尺寸',rdT:'让未装入的包裹装进去',rdTxt:'应用会缩小所选包裹并重新计算装箱。请只勾选确实可以压缩或重新包装的包裹。',rdOut:'未装入的包裹',rdSoft:'已装入的软货：压缩后可为其他包裹腾出空间',rdRest:'其他包裹',rdRig:'硬质',rdN:'{0} 件，{1} 件未装入',rdGo:'计算方案',rdRun:'正在尝试每边 −{0}%…',rdNow:'当前：{0}/{1} 件',rdRes:'每边 −{0}%（体积 −{1}%）',rdGain:'可装 {0}/{1} 件（+{2}）',rdNo:'即使每边缩小 30%，所选包裹也无法装入更多。请勾选其他包裹或选择更大的集装箱。',rdKg:'{0} 件因超重未装入：缩小尺寸无效，需要减重。',rdNew:'需要的新尺寸',rdApply:'应用这些尺寸',rdDone:'已应用缩小后的尺寸',rdBack:'重新开始',rdPick:'请至少选择一种包裹',rdWarn:'关闭集装箱前，请确认仓库已按这些尺寸重新包装。',rdTag:'需缩小：原 {0}',rdBox:'{0} 件需在装箱前重新包装',rdCopy:'复制给仓库的清单',rdUndo:'恢复原始尺寸',rdCopied:'清单已复制',rdUndone:'已恢复原始尺寸'});
 let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
 if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
 let UI=LMODE==='auto'?devLang():LMODE;
@@ -632,7 +637,7 @@ const rng=(a,b)=>a===b?String(a):a+'–'+b;
 const pcsOf=b=>num(b.qt)||num(b.pz)*Math.max(1,Math.round(num(b.q)));
 const curOf=pp=>pp.mc||'CNY';
 const goodsTxt=(sh,b)=>{const n=pcsOf(b),pp=OWNER?PR(sh,b):{};return[n?`${num(b.pz)?fmt(num(b.pz))+' '+t('pz')+' × '+fmt(num(b.q))+' = ':''}<b>${fmt(n)} ${t('pz')}</b>`:'',num(pp.pu)?`${fmtML(UI,pp.pu,curOf(pp))}/${t('pz')}${n?' = <b>'+fmtML(UI,pp.pu*n,curOf(pp))+'</b>':''}`:'',b.shop?t('fShop')+': '+esc(b.shop):''].filter(Boolean).join('<br>')};
-const autoPr=(sh,b)=>Math.round(Math.max(num(b.l)*num(b.w)*num(b.h)/1e6*num(F(sh).tarM3),num(b.kg)*num(F(sh).tarKg)));
+const autoPr=(sh,b)=>Math.round(Math.max(num((b.od||b).l)*num((b.od||b).w)*num((b.od||b).h)/1e6*num(F(sh).tarM3),num(b.kg)*num(F(sh).tarKg)));
 const priceOf=(sh,b)=>num(PR(sh,b).pr)>0?num(PR(sh,b).pr):autoPr(sh,b);
 const cliTot=(sh,id)=>sh.boxes.filter(b=>b.cli===id).reduce((a,b)=>a+num(b.q)*priceOf(sh,b),0);
 const cliPaid=(sh,id)=>(F(sh).pay?.[id]||[]).reduce((a,p)=>a+num(p.imp),0);
@@ -752,7 +757,7 @@ function pack(sh){
       const k=new Set();pts=pts.concat([[x+dx,y,z],[x,y+dy,z],[x,y,z+dz]]).filter(p=>{if(!(p[0]<C.L-E&&p[1]<C.W-E&&p[2]<C.H-E)||(p[0]>=x-E&&p[0]<x+dx-E&&p[1]>=y-E&&p[1]<y+dy-E&&p[2]>=z-E&&p[2]<z+dz-E))return false;const s=p.map(v=>Math.round(v*10)).join();if(k.has(s))return false;k.add(s);return true}).sort(ord);
     }
     return{P,U,kg,vol}};
-  let R=run(full);if(full&&items.length<=400&&R.U.some(u=>u.why==='wSpace')){const q=run(false);if(q.vol>R.vol)R=q}
+  let R=run(full);if((!full||items.length<=400)&&R.U.some(u=>u.why==='wSpace')){const q=run(!full);if(q.vol>R.vol)R=q}
   const {P,U,kg,vol}=R;
   // sequenza: dal fondo verso la porta, i supporti sempre prima
   const seq=[],ok=new Set(),rest=P.map((p,i)=>i);
@@ -849,7 +854,7 @@ function vCarico(sh){
   const dxp=(pl.gx-C.L/2)/C.L*100,dyp=(pl.gy-C.W/2)/C.W*100,low=wp<10,bal=low||Math.abs(dxp)<=10&&Math.abs(dyp)<=10;
   const n=STEP==null?pl.P.length:STEP,cb=n>0?pl.P[n-1]:null;
   const cli=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id));
-  const sg=v=>(v>=0?'+':'')+fmt(v);
+  const od=sh.boxes.filter(b=>b.od),sg=v=>(v>=0?'+':'')+fmt(v);
   const why={};pl.U.forEach(u=>(why[u.why]=why[u.why]||[]).push((cliOf(sh,u.it.cli)?.nome||'')+' '+u.it.cod));
   return `
   ${sh.sample?`<p class="note">${t('sampleNote')}</p>`:''}
@@ -872,7 +877,8 @@ function vCarico(sh){
     </div>
   </div>
   ${cb?`<div class="now"><b>${t('stepBox',cb.n,esc(cb.it.cod))}</b> <span class="small mut">(${esc(cb.it.b.cod)})</span> · ${esc(cliOf(sh,cb.it.cli)?.nome||'')} · ${fmt(cb.it.kg,1)} kg<br><span class="small">${t('pos',fmt(cb.x),fmt(cb.y),cb.z>E?t('onTop',fmt(cb.z)):t('onFloor'))} · ${cb.rot?'<b>'+t('rotated')+'</b> ':''}${fmt(cb.dx)}×${fmt(cb.dy)}×${fmt(cb.dz)} cm${cb.it.fr?' · <b style="color:var(--red)">'+t('fragile')+'</b>':''}</span><br><span class="small mut">${esc(cb.it.b.cont)}</span>${(cb.it.b.photos||[]).length?`<div class="row" style="margin-top:6px">${cb.it.b.photos.slice(0,4).map(p=>`<img data-fid="p|${esc(p.id)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px">`).join('')}</div>`:''}</div>`:''}
-  ${pl.U.length?`<div class="warnbox"><b>${t('notLoaded',pl.U.length)}</b><br>${Object.entries(why).map(([w,c])=>`${t(w)}: ${esc(c.slice(0,12).join('; '))}${c.length>12?' …':''}`).join('<br>')}</div>`:''}
+  ${pl.U.length?`<div class="warnbox"><b>${t('notLoaded',pl.U.length)}</b><br>${Object.entries(why).map(([w,c])=>`${t(w)}: ${esc(c.slice(0,12).join('; '))}${c.length>12?' …':''}`).join('<br>')}${why.wSpace?`<p style="margin:10px 0 0"><button class="p" data-act="rdOpen">${t('rdBtn')}</button></p>`:''}</div>`:''}
+  ${od.length?`<div class="warnbox"><b>${t('rdBox',fmt(od.reduce((a,b)=>a+num(b.q),0)))}</b><ul class="small" style="margin:6px 0 10px;padding-left:18px">${od.map(b=>`<li>${rdLine(sh,b)}</li>`).join('')}</ul><div class="row"><button data-act="rdCopy">${t('rdCopy')}</button><button data-act="rdUndo">${t('rdUndo')}</button></div></div>`:''}
   ${!bal?`<div class="warnbox">${t('unbal',Math.abs(dxp)>10?(dxp>0?t('sDoor'):t('sBack')):(dyp>0?t('sRight'):t('sLeft')))}</div>`:''}
   <h2>${t('seqT')}</h2>
   <p class="note">${t('seqNote')}</p>
@@ -917,7 +923,7 @@ function vPacchi(sh){
   </form>
   <div class="panel">
   ${sh.boxes.length?`<table class="stack"><thead><tr><th>${t('fCod')}</th><th>${t('thCli')}</th><th>${t('thQ')}</th><th>${t('thSize')}</th><th>${t('thW')}</th>${OWNER?`<th>${t('thPr')}</th>`:''}<th>${t('thCont')}</th><th></th></tr></thead><tbody>
-  ${sh.boxes.map(x=>{const q=Math.max(1,Math.round(num(x.q))),s0=NU.st[x.id];return`<tr><td><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.ns?` <span class="tag">${t('nNs')}</span>`:''}${x.up?' <span class="tag">↑</span>':''}${inStock(sh)&&stockAge(x)>=stockDays(sh)?` <span class="tag ${stockAge(x)>=stockDays(sh)*2?'r':'w'}">⏳ ${t('nDays',stockAge(x))}</span>`:''}</td><td><span class="dot" style="--c:${colOf(sh,x.cli)}"></span>${esc(cliOf(sh,x.cli)?.nome||'?')}</td><td><b>${esc(q)}</b> · N° ${rng(s0,s0+q-1)} / ${NU.tot[x.cli]}</td><td>${esc(x.l)}×${esc(x.w)}×${esc(x.h)}${x.est?`<br><span class="tag w">${t('estT')}</span>`:''}</td><td>${fmt(num(x.kg),1)} kg</td>${OWNER?`<td>${money(priceOf(sh,x),sh)}${num(PR(sh,x).pr)>0?'':` <span class="tag">${t('auto')}</span>`}${q>1?`<br><span class="small mut">× ${q} = ${money(q*priceOf(sh,x),sh)}</span>`:''}</td>`:''}<td>${esc(x.cont)}${goodsTxt(sh,x)?`<br><span class="small mut">${goodsTxt(sh,x)}</span>`:''}${OWNER&&num(PR(sh,x).val)>0?`<br><span class="small mut">${t('goodsVal')}: ${money(num(PR(sh,x).val),sh)}</span>`:''}</td><td><div class="row"><button data-media="${esc(x.id)}">${t('photos')}${(x.photos||[]).length||(OWNER&&(PR(sh,x).fat||[]).length)?' ('+((x.photos||[]).length+(OWNER?(PR(sh,x).fat||[]).length:0))+')':''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button><button data-dbox="${esc(x.id)}">${t('del')}</button></div></td></tr>`}).join('')}
+  ${sh.boxes.map(x=>{const q=Math.max(1,Math.round(num(x.q))),s0=NU.st[x.id];return`<tr><td><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.ns?` <span class="tag">${t('nNs')}</span>`:''}${x.up?' <span class="tag">↑</span>':''}${inStock(sh)&&stockAge(x)>=stockDays(sh)?` <span class="tag ${stockAge(x)>=stockDays(sh)*2?'r':'w'}">⏳ ${t('nDays',stockAge(x))}</span>`:''}</td><td><span class="dot" style="--c:${colOf(sh,x.cli)}"></span>${esc(cliOf(sh,x.cli)?.nome||'?')}</td><td><b>${esc(q)}</b> · N° ${rng(s0,s0+q-1)} / ${NU.tot[x.cli]}</td><td>${esc(x.l)}×${esc(x.w)}×${esc(x.h)}${x.est?`<br><span class="tag w">${t('estT')}</span>`:''}${x.od?`<br><span class="small" style="color:var(--warn)">${t('rdTag',dimT(x.od))}</span>`:''}</td><td>${fmt(num(x.kg),1)} kg</td>${OWNER?`<td>${money(priceOf(sh,x),sh)}${num(PR(sh,x).pr)>0?'':` <span class="tag">${t('auto')}</span>`}${q>1?`<br><span class="small mut">× ${q} = ${money(q*priceOf(sh,x),sh)}</span>`:''}</td>`:''}<td>${esc(x.cont)}${goodsTxt(sh,x)?`<br><span class="small mut">${goodsTxt(sh,x)}</span>`:''}${OWNER&&num(PR(sh,x).val)>0?`<br><span class="small mut">${t('goodsVal')}: ${money(num(PR(sh,x).val),sh)}</span>`:''}</td><td><div class="row"><button data-media="${esc(x.id)}">${t('photos')}${(x.photos||[]).length||(OWNER&&(PR(sh,x).fat||[]).length)?' ('+((x.photos||[]).length+(OWNER?(PR(sh,x).fat||[]).length:0))+')':''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button><button data-dbox="${esc(x.id)}">${t('del')}</button></div></td></tr>`}).join('')}
   </tbody></table>`:`<p class="mut" style="margin:10px">${t('noBoxYet')}</p>`}
   </div></div>
   <p class="note">${esc(t('plNote'))}</p>`;
@@ -1332,6 +1338,43 @@ async function ckScan(id){
   const loop=async()=>{if(stop)return;if(!busyR&&v.readyState>=2)try{const x=await read();if(x&&!stop)on(x)}catch(e){}setTimeout(loop,180)};loop();
 }
 
+/* ================= RIDURRE I COLLI PER RIEMPIRE IL CONTAINER ================= */
+const RIGID=/玻璃|陶瓷|瓷|机|碗|盘|碟|杯|采血|注射|针|载玻|电池|摩丝|喷雾|肥皂|润滑|a[eé]rosol|spray|savon|sapone|soap|verre|bouteille|assiette|c[eé]rami|machine|moteur|onduleur|batterie|panneau|casserole|ventilat|vetro|bottigli|piatt|bicchier|motor|macchin|batteri|pannell|glass|bottle|plate|cup|engine|battery|panel|inverter/i;
+const SOFT=/包$|布|衣|服装|毛巾|被子|枕|窗帘|地毯|tissu|textile|v[eê]tement|habit|\bsacs?\b|couette|matelas|rideau|tessut|vestit|bors[ae]|materass|fabric|cloth|garment|\bbags?\b|mattress|\bwax\b/i;
+const isRig=b=>!!b.fr||(RIGID.test(b.cont)&&!SOFT.test(b.cont)),fD=v=>num(v).toLocaleString(LOC[UI],{maximumFractionDigits:1}),dimT=b=>`${fD(b.l)}×${fD(b.w)}×${fD(b.h)}`;
+const rdLine=(sh,b)=>`${esc(cliOf(sh,b.cli)?.nome||'')} · <b>${esc(b.cod)}</b> · ${esc(b.cont)}: ${fmt(num(b.q))} × ${dimT(b.od)} → <b>${dimT(b)} cm</b>`;
+/* centimetri interi, mai più grande dell'originale */
+const rdDim=(b,r)=>{const o=b.od||b,f=x=>Math.min(num(x),Math.max(1,Math.round(num(x)*(1-r/100))));return{l:f(o.l),w:f(o.w),h:f(o.h)}};
+/* il calcolo gira a parte, così il telefono non si blocca */
+function packWorker(){const src=`const E=${E};const num=${num.toString()};const t=()=>'';let C0;const dims=()=>C0;${nums.toString()};${orients.toString()};${tryAt.toString()};${pack.toString()};onmessage=e=>{C0=e.data.C;const r=pack({boxes:e.data.boxes});const w={};r.U.forEach(u=>w[u.why]=(w[u.why]||0)+1);postMessage({n:r.P.length,tot:r.tot,w})}`;
+  const u=URL.createObjectURL(new Blob([src],{type:'text/javascript'})),w=new Worker(u);URL.revokeObjectURL(u);
+  return{run:(C,boxes)=>new Promise((ok,ko)=>{w.onmessage=e=>ok(e.data);w.onerror=e=>ko(e);w.postMessage({C,boxes})}),end:()=>w.terminate()}}
+function rdDlg(id){const sh=byId(id);if(!sh)return;const pl=plan(sh),out={},n0=pl.P.length;pl.U.forEach(u=>{if(u.why==='wSpace')out[u.it.b.id]=(out[u.it.b.id]||0)+1});
+  const row=(b,on)=>`<label style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="ck" value="${esc(b.id)}"${on?' checked':''}><span class="small"><b>${esc(cliOf(sh,b.cli)?.nome||'')}</b> · ${esc(b.cod)} · ${esc(b.cont)}${isRig(b)?` <span class="tag">${t('rdRig')}</span>`:''}<br><span class="mut">${t('rdN',fmt(num(b.q)),out[b.id]||0)} · ${dimT(b)} cm</span></span></label>`;
+  const A=sh.boxes.filter(b=>out[b.id]),B=sh.boxes.filter(b=>!out[b.id]&&!isRig(b)&&SOFT.test(b.cont)),R=sh.boxes.filter(b=>!A.includes(b)&&!B.includes(b)&&num(b.l)>0);let W=null;
+  const sec=(ti,l,on)=>l.length?`<h3 style="font-size:16px;margin:14px 0 2px">${t(ti)}</h3>${l.map(b=>row(b,on&&!isRig(b))).join('')}`:'';
+  openDlg(`<h3>${t('rdT')}</h3><p class="small mut">${t('rdTxt')}</p><p><b>${t('rdNow',n0,pl.tot)}</b></p><div id="rdB">${sec('rdOut',A,true)}${sec('rdSoft',B,true)}${R.length?`<details style="margin-top:12px"><summary style="cursor:pointer;padding:6px 0"><b>${t('rdRest')} (${R.length})</b></summary>${R.map(b=>row(b,false)).join('')}</details>`:''}</div>
+  <p id="rdS" class="small" aria-live="polite"></p><div class="row" style="margin-top:12px;position:sticky;bottom:-18px;background:var(--card);padding:10px 0"><button class="p" id="rdGo">${t('rdGo')}</button><button id="rdX">${t('cancel')}</button></div>`,()=>{
+    const end=()=>{W&&W.end();W=null};$('rdX').onclick=()=>{end();closeDlg()};dlg.addEventListener('close',end,{once:true});
+    $('rdGo').onclick=async()=>{const ids=new Set([...document.querySelectorAll('#rdB input:checked')].map(x=>x.value));if(!ids.size){toast(t('rdPick'));return}
+      $('rdGo').disabled=true;const C=dims(sh),res=[];W=packWorker();const me=W;
+      try{for(const r of[5,10,15,20,25,30]){$('rdS').textContent=t('rdRun',r);
+        const x=await me.run(C,sh.boxes.map(b=>({id:b.id,cli:b.cli,q:b.q,kg:b.kg,fr:b.fr,ns:b.ns,up:b.up,...(ids.has(b.id)?rdDim(b,r):{l:b.l,w:b.w,h:b.h})})));if(W!==me)return;
+        if(x.n>Math.max(n0,...res.map(y=>y.n)))res.push({r,...x});if(!x.w.wSpace)break}}catch(e){}
+      end();show(ids,res)}});
+  const show=(ids,res)=>{if(!res.length){openDlg(`<h3>${t('rdT')}</h3><p>${t('rdNo')}</p><div class="row"><button class="p" id="rdR">${t('rdBack')}</button><button id="rdX">${t('close')}</button></div>`,()=>{$('rdR').onclick=()=>rdDlg(id);$('rdX').onclick=closeDlg});return}
+    openDlg(`<h3>${t('rdT')}</h3><p class="small mut">${t('rdNow',n0,pl.tot)}</p><div style="display:grid;gap:8px">${res.map((x,i)=>`<label style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 12px"><input type="radio" class="ck" name="rdr" value="${i}"${i===0?' checked':''}><span><b>${t('rdGain',fmt(x.n),fmt(x.tot),x.n-n0)}</b><br><span class="small mut">${t('rdRes',x.r,Math.round((1-(1-x.r/100)**3)*100))}</span></span></label>`).join('')}</div>
+    <p class="small" id="rdK"></p><h3 style="font-size:16px;margin:12px 0 4px">${t('rdNew')}</h3><ul class="small" id="rdL" style="margin:0;padding-left:18px"></ul><div class="warnbox small">${t('rdWarn')}</div>
+    <div class="row"><button class="p" id="rdA">${t('rdApply')}</button><button id="rdR">${t('rdBack')}</button><button id="rdX">${t('cancel')}</button></div>`,()=>{
+      const cur=()=>res[+document.querySelector('[name=rdr]:checked').value],upd=()=>{const x=cur();$('rdK').textContent=x.w.wKg?t('rdKg',x.w.wKg):'';$('rdL').innerHTML=sh.boxes.filter(b=>ids.has(b.id)).map(b=>`<li>${rdLine(sh,{...b,od:b.od||b,...rdDim(b,x.r)})}</li>`).join('')};
+      upd();document.querySelectorAll('[name=rdr]').forEach(r=>r.onchange=upd);$('rdR').onclick=()=>rdDlg(id);$('rdX').onclick=closeDlg;
+      $('rdA').onclick=()=>{const s=byId(id),r=cur().r;if(!s)return closeDlg();for(const b of s.boxes)if(ids.has(b.id)){const d=rdDim(b,r);b.od=b.od||{l:num(b.l),w:num(b.w),h:num(b.h)};Object.assign(b,d)}
+        save(s);STEP=null;closeDlg();render();toast(t('rdDone'))}})};
+}
+function rdCopy(sh){const x=(tr('zh','rdNew')+' / '+t('rdNew'))+' – '+sh.nome+'\n'+sh.boxes.filter(b=>b.od).map(b=>`• ${b.mk||cliOf(sh,b.cli)?.nome||''} · ${b.cod} · ${b.cont}: ${num(b.q)} × ${dimT(b.od)} → ${dimT(b)} cm`).join('\n');
+  const f=()=>openDlg(`<h3>${t('rdNew')}</h3><textarea rows="12">${esc(x)}</textarea><p><button id="mX">${t('close')}</button></p>`,()=>$('mX').onclick=closeDlg);navigator.clipboard?navigator.clipboard.writeText(x).then(()=>toast(t('rdCopied')),f):f()}
+function rdUndo(sh){for(const b of sh.boxes)if(b.od){Object.assign(b,b.od);delete b.od}save(sh);STEP=null;render();toast(t('rdUndone'))}
+
 const PORTAL=()=>new URL('cliente.html',location.href).href.split('?')[0].split('#')[0];
 function portalDlg(sh,c){
   if(!c)return;ensureTok(sh);const link=PORTAL()+'?k='+c.tok,L=ML(sh);
@@ -1590,7 +1633,7 @@ function plDlg(pl,buf,fname,wb){
         if(!cod){if(/[-_ ]\d+$/.test(x.mark)&&x.grp!==x.mark)cod=x.mark;else{const p=c.nome.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').slice(0,3).toUpperCase()||'PK';cnt[c.id]=(cnt[c.id]||0)+1;cod=p+'-'+String(cnt[c.id]).padStart(2,'0')}}
         let b=[...free].find(y=>y.cli===c.id&&y.cod===cod);if(b)free.delete(b);else{b={id:uid(),ind:today(),photos:[],fr:false,ns:false,up:false};sh.boxes.push(b)}
         Object.assign(b,{cli:c.id,cod,mk:x.mark,q:x.q,kg:x.kg,cont:x.cont,pz:x.pz,qt:x.qt,shop:x.shop});
-        if(!(x.est&&b.l&&!b.est))Object.assign(b,{l:x.l,w:x.w,h:x.h,est:x.est});
+        const same=b.od&&b.od.l===x.l&&b.od.w===x.w&&b.od.h===x.h;if(!same&&!(x.est&&b.l&&!b.est)){Object.assign(b,{l:x.l,w:x.w,h:x.h,est:x.est});delete b.od}
         if(OWNER){const pp=PR(sh,b);pp.pu=Math.round(x.pu*1e4)/1e4;pp.mc=mc}ids[x.r]=b.id}
       save(sh);STEP=null;let bad=0;
       if($('plP')?.checked){const todo=pics.filter(p=>p.rs.some(r=>!(sh.boxes.find(b=>b.id===ids[r])?.photos||[]).length)),done={};let k=0;
@@ -1655,7 +1698,7 @@ async function labels(sh){
   const lab=it=>{const c=cliOf(sh,it.b.cli)||{},nn=tr(L,'nOf',it.nr,it.tt);
     const txt=`${co.nome}\n${l('lBox')} ${nn} (${it.b.cod})\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('lCont')}: ${it.b.cont}\n${l('lW')}: ${num(it.b.kg)} kg\n${l('lSize')}: ${it.b.l}x${it.b.w}x${it.b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\nSC:${it.key}`;
     const svg=one?cliQr(it.b.cli,c,it.tt):mkQr(txt,'SC:'+it.key);
-    return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}${num(it.b.pz)?' · '+num(it.b.pz)+' '+l('pz'):''}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
+    return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}${num(it.b.pz)?' · '+num(it.b.pz)+' '+l('pz'):''}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm${it.b.od?' ('+esc(tr(L,'rdTag',dimT(it.b.od)))+')':''}</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
   const body=items.map(lab).join('');
   openDlg(`<h3>${t('lblT',items.length)}</h3><p class="small mut" style="margin-top:0">${t('lblTxt')}</p>
   <fieldset style="border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px;display:grid;gap:8px"><legend><b>${t('qrT')}</b></legend>
@@ -1707,6 +1750,9 @@ m.addEventListener('click',e=>{
   if(el=x.closest('[data-nc]')){navigator.clipboard?.writeText(el.dataset.nc).then(()=>toast(t('trCopied')),()=>{});return}
   if(el=x.closest('[data-trdel]')){const k=el.dataset.trdel,id=sh.id;ask(t('delTr'),'',t('del'),()=>{const s=byId(id),e=s?.trk?.ev?.[k];if(!e)return;if(e.s==='arr'&&s.arr===e.d)s.arr='';s.trk.ev[k]={x:1,t:Date.now()};save(s,false);render()});return}
   if(el=x.closest('[data-act]')){const a=el.dataset.act;
+    if(a==='rdOpen')rdDlg(sh.id);
+    if(a==='rdCopy')rdCopy(sh);
+    if(a==='rdUndo')rdUndo(sh);
     if(a==='trkAdd')trkDlg(sh.id);
     if(a==='trkData')trkDataDlg(sh.id);
     if(a==='trkTell')tellDlg(sh.id,'trk');
@@ -1747,7 +1793,7 @@ m.addEventListener('submit',e=>{
   e.preventDefault();const sh=cur();
   if(e.target.id==='boxForm'){
     const v={cli:$('bCli').value,cod:$('bCod').value.trim(),q:Math.max(1,Math.round(num($('bQ').value))),l:num($('bL').value),w:num($('bW').value),h:num($('bH').value),kg:num($('bKg').value),cont:$('bCont').value.trim(),fr:$('bFr').checked,ns:$('bNs').checked,up:$('bUp').checked,ind:$('bInd').value||today(),pz:num($('bPz').value),shop:$('bShop').value.trim()};
-    let bx;if(EDITBOX){bx=sh.boxes.find(x=>x.id===EDITBOX);if(num(bx.pz)!==v.pz||num(bx.q)!==v.q)bx.qt=0;if(num(bx.l)!==v.l||num(bx.w)!==v.w||num(bx.h)!==v.h)bx.est=false;Object.assign(bx,v)}else{bx={id:uid(),photos:[],...v};sh.boxes.push(bx)}
+    let bx;if(EDITBOX){bx=sh.boxes.find(x=>x.id===EDITBOX);if(num(bx.pz)!==v.pz||num(bx.q)!==v.q)bx.qt=0;if(num(bx.l)!==v.l||num(bx.w)!==v.w||num(bx.h)!==v.h){bx.est=false;delete bx.od}Object.assign(bx,v)}else{bx={id:uid(),photos:[],...v};sh.boxes.push(bx)}
     if(OWNER&&$('bPr')){const pp=PR(sh,bx);pp.pr=num($('bPr').value);pp.val=num($('bVal').value);pp.pu=num($('bPu').value)}
     const isNewBox=!EDITBOX;EDITBOX=null;save(sh);STEP=null;render();toast(t('boxSaved'));if(isNewBox&&ASSETS)mediaDlg(sh,bx);
   }
