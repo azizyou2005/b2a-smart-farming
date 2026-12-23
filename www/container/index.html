@@ -46,6 +46,7 @@ header .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding
 .hsel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1 1 380px;justify-content:flex-end}
 header select{background:var(--blue2);color:#fff;border-color:rgb(255 255 255/.35);width:auto;font-weight:600}
 header #shipSel{flex:1 1 180px}
+header a.hlp{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid rgb(255 255 255/.55);border-radius:10px;color:#fff;font-weight:800;font-size:18px;text-decoration:none}
 header button{background:transparent;color:#fff!important;border-color:rgb(255 255 255/.55)!important}
 .bell{position:relative}.bell b{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;font-size:12px;min-width:21px;height:21px;border-radius:11px;display:grid;place-items:center;padding:0 5px}.bell b:empty{display:none}
 .alband{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-left:5px solid var(--red);border-radius:10px;padding:8px 12px;margin-bottom:12px;cursor:pointer}
@@ -60,6 +61,7 @@ header button{background:transparent;color:#fff!important;border-color:rgb(255 2
     <button id="shipNew">+</button>
     <button id="outBtn" hidden></button>
     <button id="alBtn" class="bell"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="alCnt"></b></button>
+    <a id="hlpBtn" class="hlp" target="_blank" rel="noopener">?</a>
     <select id="langSel" aria-label="Lingua"><option value="auto">Auto</option><option value="it">IT</option><option value="fr">FR</option><option value="en">EN</option><option value="zh">中文</option></select>
   </div>
 </div></header>
@@ -198,6 +200,7 @@ dialog h3{font-size:21px;margin-bottom:12px}
     <button type="button" id="lFg" class="link" hidden>Password dimenticata?</button>
     <label id="lPasL" hidden><span id="tPas"></span><input id="lPas" type="url" autocomplete="off" placeholder="https://…"></label>
     <button type="button" id="lMode" class="link"></button>
+    <a id="lHlp" target="_blank" rel="noopener" style="text-align:center;padding:8px;font-weight:600;color:var(--blue)"></a>
   </form>
   <div id="lVer" hidden style="display:grid;gap:10px"><p id="lVerTxt"></p><button class="p" type="button" id="lVok"></button><button type="button" id="lVre"></button><button type="button" class="link" id="lVout"></button></div>
 </div></div>
@@ -578,6 +581,9 @@ Object.assign(D.it,{"tMag": "Magazzino", "mgCli": "Clienti con merce", "mgAdd": 
 Object.assign(D.fr,{"tMag": "Magasin", "mgCli": "Clients avec marchandise", "mgAdd": "Nouveau colis", "mgFind": "Chercher client, code ou contenu", "mgAll": "Tout sélectionner", "mgNone": "Tout désélectionner", "mgEmpty": "Magasin vide", "mgEmptyT": "Ajoutez les colis que vous recevez ou importez le fichier Excel. Ensuite, choisissez lesquels mettre dans chaque conteneur.", "mgSel": "{0} colis choisis", "mgSelS": "{0} m³ · {1} kg", "mgPut": "Mettre dans un conteneur", "mgClear": "Annuler la sélection", "mgT": "Dans quel conteneur ?", "mgHow": "{0} colis : {1} m³, {2} kg", "mgVol": "Volume : {0} % → {1} %", "mgKg": "Poids : {0} % → {1} %", "mgNewC": "Nouveau conteneur", "mgNewB": "Créer et mettre ici", "mgOver": "Au-delà de la capacité : une partie restera dehors", "mgCurW": "Les prix du magasin sont en {0}, ceux de ce conteneur en {1} : vérifiez les prix.", "mgDone": "{0} colis mis dans « {1} »", "mgChk": "Vérification : est-ce que tout rentre ?…", "mgFit": "✓ Les {0} colis du conteneur rentrent tous", "mgNoFit": "⚠ {0} colis sur {1} ne rentrent pas. Ouvrez le chargement : vous pourrez les remettre au magasin.", "mgSee": "Voir le chargement", "mgStay": "Rester au magasin", "mgWait": "Données du magasin pas encore téléchargées : vérifiez la connexion et réessayez dans un instant.", "mgBackU": "Remettre ces {0} colis au magasin", "mgBackQ": "Les colis non chargés retourneront au magasin, sous leur client.", "mgBackOk": "{0} colis remis au magasin", "mgBackA": "Tout remettre au magasin", "mgBackAQ": "Les {0} colis de « {1} » retourneront tous au magasin.", "mgBack1": "Au magasin", "mgNewCli": "＋ Nouveau client", "mgNmReq": "Écrivez le nom du client", "mgEdCli": "Modifier le client", "mgImp": "Importer Excel", "mgQty": "Combien ?", "mgHere": "au magasin", "mgLblN": "Le numéro des colis (N° 1/n) peut changer : imprimez les étiquettes après avoir choisi le conteneur.", "mgNoHit": "Aucun résultat", "mgPl": "Magasin (je choisis le conteneur plus tard)", "mgOpen": "Afficher ou masquer les colis de {0}"});
 Object.assign(D.en,{"tMag": "Warehouse", "mgCli": "Clients with goods", "mgAdd": "New box", "mgFind": "Search client, code or contents", "mgAll": "Select all", "mgNone": "Deselect all", "mgEmpty": "Warehouse is empty", "mgEmptyT": "Add the boxes you receive or import the Excel file. Then choose which ones go in each container.", "mgSel": "{0} boxes selected", "mgSelS": "{0} m³ · {1} kg", "mgPut": "Put in a container", "mgClear": "Clear selection", "mgT": "Which container?", "mgHow": "{0} boxes: {1} m³, {2} kg", "mgVol": "Volume: {0}% → {1}%", "mgKg": "Weight: {0}% → {1}%", "mgNewC": "New container", "mgNewB": "Create and put here", "mgOver": "Over capacity: some will be left out", "mgCurW": "Warehouse prices are in {0}, this container uses {1}: check the prices.", "mgDone": "{0} boxes put in “{1}”", "mgChk": "Checking whether everything fits…", "mgFit": "✓ All {0} boxes in the container fit", "mgNoFit": "⚠ {0} of {1} boxes do not fit. Open the load: from there you can return them to the warehouse.", "mgSee": "See the load", "mgStay": "Stay in warehouse", "mgWait": "Warehouse data not downloaded yet: check the connection and try again shortly.", "mgBackU": "Return these {0} boxes to the warehouse", "mgBackQ": "The boxes not loaded will go back to the warehouse, under their client.", "mgBackOk": "{0} boxes returned to the warehouse", "mgBackA": "Return everything to the warehouse", "mgBackAQ": "All {0} boxes of “{1}” will go back to the warehouse.", "mgBack1": "To warehouse", "mgNewCli": "＋ New client", "mgNmReq": "Enter the client name", "mgEdCli": "Edit client", "mgImp": "Import Excel", "mgQty": "How many?", "mgHere": "in warehouse", "mgLblN": "Box numbers (No. 1/n) can change: print labels after choosing the container.", "mgNoHit": "No results", "mgPl": "Warehouse (I choose the container later)", "mgOpen": "Show or hide the boxes of {0}"});
 Object.assign(D.zh,{"tMag": "仓库", "mgCli": "有货客户", "mgAdd": "新增包裹", "mgFind": "搜索客户、编号或内容", "mgAll": "全选", "mgNone": "取消全选", "mgEmpty": "仓库为空", "mgEmptyT": "添加收到的包裹或导入 Excel 文件，然后选择哪些装入各集装箱。", "mgSel": "已选 {0} 件", "mgSelS": "{0} m³ · {1} kg", "mgPut": "装入集装箱", "mgClear": "取消选择", "mgT": "装入哪个集装箱？", "mgHow": "{0} 件：{1} m³，{2} kg", "mgVol": "体积：{0}% → {1}%", "mgKg": "重量：{0}% → {1}%", "mgNewC": "新集装箱", "mgNewB": "创建并装入", "mgOver": "超出容量：部分将无法装入", "mgCurW": "仓库价格为 {0}，此集装箱为 {1}：请核对价格。", "mgDone": "{0} 件已放入“{1}”", "mgChk": "正在检查是否全部装得下…", "mgFit": "✓ 集装箱内 {0} 件全部装得下", "mgNoFit": "⚠ {1} 件中有 {0} 件装不下。请打开装箱页，可将其退回仓库。", "mgSee": "查看装箱", "mgStay": "留在仓库", "mgWait": "仓库数据尚未下载：请检查网络，稍后重试。", "mgBackU": "将这 {0} 件退回仓库", "mgBackQ": "未装入的包裹将退回仓库，归入各自客户。", "mgBackOk": "{0} 件已退回仓库", "mgBackA": "全部退回仓库", "mgBackAQ": "“{1}”的全部 {0} 件将退回仓库。", "mgBack1": "退回仓库", "mgNewCli": "＋ 新客户", "mgNmReq": "请填写客户名称", "mgEdCli": "编辑客户", "mgImp": "导入 Excel", "mgQty": "多少件？", "mgHere": "在仓库", "mgLblN": "包裹编号（第 1/n 件）可能变化：请选好集装箱后再打印标签。", "mgNoHit": "无结果", "mgPl": "仓库（稍后再选集装箱）", "mgOpen": "显示或隐藏 {0} 的包裹"});
+for(const[k,v]of Object.entries({it:'Manuale utente',fr:'Manuel utilisateur',en:'User manual',zh:'用户手册'}))D[k].help=v;
+/* il manuale sta fuori dalla cartella dell'app: su iPhone si apre con il pulsante per tornare indietro */
+const helpUrl=l=>'https://azizyou2005.github.io/b2a-smart-farming/store/manuel/b2a-smart-container-'+l+'.pdf';
 let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
 if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
 let UI=LMODE==='auto'?devLang():LMODE;
@@ -869,7 +875,7 @@ function draw(){
 function chrome(){
   document.documentElement.lang=UI==='zh'?'zh-CN':UI;
 $('shipEdit').textContent=t('edit');$('shipNew').setAttribute('aria-label',t('newShip'));$('shipNew').title=t('newShip');
-  $('shipSel').setAttribute('aria-label',t('ship'));$('langSel').setAttribute('aria-label',t('lang'));$('langSel').value=LMODE;
+  $('shipSel').setAttribute('aria-label',t('ship'));$('langSel').setAttribute('aria-label',t('lang'));$('hlpBtn').href=helpUrl(UI);$('hlpBtn').title=t('help');$('hlpBtn').setAttribute('aria-label',t('help'));$('langSel').value=LMODE;
   const tabs={mag:'tMag',carico:'tCarico',pacchi:'tPacchi',clienti:'tClienti',consegne:'tConsegne',conti:'tConti'};
   document.querySelectorAll('.bnav [data-t]').forEach(b=>{b.querySelector('span').textContent=t(tabs[b.dataset.t]);b.setAttribute('aria-selected',b.dataset.t===TAB);if(b.dataset.t==='conti')b.hidden=!OWNER});
   if(TAB==='conti'&&!OWNER)TAB='carico';
@@ -1983,7 +1989,7 @@ const linkErr=er=>{const c=String(er?.code||'').replace('auth/','');
   return c==='operation-not-allowed'||c==='unauthorized-continue-uri'?t('lnkOff'):c==='quota-exceeded'?t('lnkMax'):c==='invalid-action-code'||c==='expired-action-code'?t('lnkBad'):c==='invalid-email'&&LINK?t('lnkEm'):aerr(er)};
 async function invite(em){try{await sendLink(em);toast(t('invSent',em))}catch(er){toast(t('invFail',em)+' '+linkErr(er),6000)}}
 function loginTexts(){const cu=AUTH?.currentUser?.email||'';
-  $('tPw').textContent='Password';$('lUp').textContent=t('signUp');$('lFg').textContent=t('forgot');$('tPas').textContent=t('lnkPaste');
+  $('tPw').textContent='Password';$('lHlp').href=helpUrl(UI);$('lHlp').textContent=t('help');$('lUp').textContent=t('signUp');$('lFg').textContent=t('forgot');$('tPas').textContent=t('lnkPaste');
   $('lIn').textContent=LINK?t('lnkGo'):PWM?t('signIn'):t('lnkGet');
   $('lInfo').textContent=LINK?t('lnkIn')+(cu?' '+t('lnkSwap',cu):''):PWM?'':t('lnkTxt');
   $('lPwL').hidden=$('lUp').hidden=$('lFg').hidden=!PWM||!!LINK;if(PWM||LINK)$('lPasL').hidden=true;
