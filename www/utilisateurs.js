@@ -21,7 +21,7 @@ $("u-out").onclick=()=>auth.signOut();
 auth.onAuthStateChanged(u=>{const isMail=u&&!u.isAnonymous;$("u-login").hidden=isMail;$("u-main").hidden=!isMail;$("u-out").hidden=!isMail;
   if(off){off();off=null}
   if(!isMail)return;
-  off=db.collection("inscriptions").onSnapshot(s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));render()},
+  off=db.collection("inscriptions").onSnapshot(s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));render();document.dispatchEvent(new CustomEvent("b2a-inscrits",{detail:users}))},
     e=>{$("u-main").hidden=true;$("u-login").hidden=false;$("u-lmsg").textContent="Ce compte n'a pas le droit de voir les utilisateurs. Vérifiez les règles Firestore et l'e-mail du propriétaire.";$("u-lmsg").className="msg err"})});
 
 document.querySelectorAll("#u-filter .chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});

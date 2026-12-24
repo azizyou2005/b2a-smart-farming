@@ -30,6 +30,8 @@ jobs:
         run: node tests/run.mjs "Contrôles" node tests/static.mjs
       - name: Écrans (code lisible)
         run: node tests/run.mjs "Écrans" node tests/smoke.mjs
+      - name: Page d'administration (contacts des inscrits)
+        run: node tests/run.mjs "Contacts" node tests/admin-contacts.mjs
       - name: Écrans (code compressé, tel qu'il est publié)
         run: |
           cp -r www "$RUNNER_TEMP/publie"
