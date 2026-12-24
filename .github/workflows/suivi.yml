@@ -1,0 +1,29 @@
+name: Suivi des conteneurs (dates automatiques)
+
+# Deux fois par jour : dates de départ et d'arrivée prévue lues chez Traqo, puis écrites dans B2A Smart Container.
+on:
+  schedule:
+    - cron: "17 5,17 * * *"
+  push:
+    branches: [main]
+    paths: ['outils/suivi_conteneurs.py', '.github/workflows/suivi.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: suivi-conteneurs
+
+jobs:
+  suivi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install -q google-auth requests
+      - name: Mettre à jour les dates
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          TRAQO_API_KEY: ${{ secrets.TRAQO_API_KEY }}
+        run: python3 outils/suivi_conteneurs.py
