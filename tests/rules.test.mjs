@@ -387,6 +387,35 @@ test("B2A Smart Container : ogni azienda separata, conti solo al proprietario, c
   await assertFails(as("dip", STAFF).doc("sc_aziende/capo/files_f/f1").set({ d: "x" }));
   await assertFails(as("dip", STAFF).doc("sc_aziende/capo").set({ staff: [] }, { merge: true }));
   await assertFails(as("x", ALTRA).collection("sc_membri").get());
+  // comproprietario: stessi diritti sull'azienda, ma il ruolo lo dà solo chi l'ha creata
+  const SOCIO = { email: "socio@b2a.test", email_verified: true }, SOCIO_NV = { email: "socio@b2a.test", email_verified: false };
+  await assertFails(as("dip", STAFF).doc("sc_membri/dip@b2a.test").set({ aid: "capo", role: "prop" }));
+  await assertFails(as("socio", SOCIO).doc("sc_membri/socio@b2a.test").set({ aid: "capo", role: "prop" }));
+  await assertSucceeds(as("capo", OWN).doc("sc_membri/socio@b2a.test").set({ aid: "capo" }));
+  await assertFails(as("socio", SOCIO).doc("sc_aziende/capo/conti/s1").get());
+  await assertFails(as("socio", SOCIO).doc("sc_membri/socio@b2a.test").set({ role: "prop" }, { merge: true }));
+  await assertSucceeds(as("capo", OWN).doc("sc_membri/socio@b2a.test").set({ role: "prop" }, { merge: true }));
+  await assertSucceeds(as("socio", SOCIO).doc("sc_aziende/capo/conti/s1").get());
+  await assertFails(as("socio", SOCIO_NV).doc("sc_aziende/capo/conti/s1").get());
+  await assertSucceeds(as("socio", SOCIO).doc("sc_aziende/capo").set({ staff: ["dip@b2a.test"] }, { merge: true }));
+  await assertSucceeds(as("socio", SOCIO).doc("sc_membri/nuovodip@b2a.test").set({ aid: "capo" }));
+  await assertFails(as("socio", SOCIO).doc("sc_membri/nuovodip@b2a.test").set({ role: "prop" }, { merge: true }));
+  await assertFails(as("socio", SOCIO).doc("sc_membri/altro@b2a.test").set({ aid: "capo", role: "prop" }));
+  await assertSucceeds(as("socio", SOCIO).doc("sc_membri/nuovodip@b2a.test").delete());
+  await assertFails(as("socio", SOCIO).doc("sc_membri/socio@b2a.test").delete());
+  await assertFails(as("socio", SOCIO).doc("sc_aziende/nuovo").get());
+  // seconda email di Bayere: proprietaria solo dell'azienda creata con la sua prima email, e solo con email verificata
+  const GM = { email: "bayereabdoulaziz@gmail.com", email_verified: true }, YH = { email: "azizyou2005@yahoo.fr", email_verified: true };
+  await assertSucceeds(as("bay", GM).doc("sc_aziende/bay").set({ co: { nome: "B" }, ownerEmail: "bayereabdoulaziz@gmail.com" }));
+  await assertSucceeds(as("bay", GM).doc("sc_aziende/bay/conti/s1").set({ id: "s1" }));
+  await assertFails(as("yh", YH).doc("sc_aziende/bay/conti/s1").get());
+  await assertSucceeds(as("bay", GM).doc("sc_membri/azizyou2005@yahoo.fr").set({ aid: "bay" }));
+  await assertSucceeds(as("yh", YH).doc("sc_aziende/bay/conti/s1").get());
+  await assertFails(as("yh", { ...YH, email_verified: false }).doc("sc_aziende/bay/conti/s1").get());
+  await assertSucceeds(as("bay", GM).doc("sc_membri/azizyou2005@yahoo.fr").delete());
+  await assertSucceeds(as("capo", OWN).doc("sc_membri/azizyou2005@yahoo.fr").set({ aid: "capo" }));
+  await assertFails(as("yh", YH).doc("sc_aziende/capo/conti/s1").get());
+  await assertFails(as("altra", ALTRA).doc("sc_aziende/capo/conti/s1").get());
   // pagina cliente
   await assertSucceeds(as("capo", OWN).doc("sc_portale/abcdef0123456789").set({ aid: "capo", cli: { nome: "C" }, fin: { due: 1000 } }));
   await assertSucceeds(anon().doc("sc_portale/abcdef0123456789").get());

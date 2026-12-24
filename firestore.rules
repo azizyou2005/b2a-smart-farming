@@ -504,12 +504,16 @@ service cloud.firestore {
     }
     // ---------- B2A Smart Container (cartella www/container) ----------
     // Ogni azienda: documento sc_aziende/{aid} con aid = uid del proprietario.
-    // Dipendenti: sc_membri/{email} = { aid } scritto dal proprietario. Conti solo al proprietario.
+    // Dipendenti: sc_membri/{email} = { aid } scritto dal proprietario. Conti solo ai proprietari.
+    // Comproprietario: sc_membri/{email} = { aid, role: 'prop' }; solo chi ha creato l'azienda può dare o togliere questo ruolo.
     function scSigned()    { return request.auth != null && request.auth.token.email_verified == true; }
     function scEmail()     { return request.auth.token.email.lower(); }
-    function scOwner(aid)  { return request.auth != null && request.auth.uid == aid; }   // il proprietario non deve verificare l'email (l'azienda è legata al suo uid)
+    function scMain(aid)   { return request.auth != null && request.auth.uid == aid; }   // il proprietario non deve verificare l'email (l'azienda è legata al suo uid)
     function scMemDoc()    { return /databases/$(database)/documents/sc_membri/$(scEmail()); }
     function scStaff(aid)  { return scSigned() && exists(scMemDoc()) && get(scMemDoc()).data.aid == aid; }
+    // Bayere: la sua seconda email è proprietaria, ma solo dell'azienda creata con la sua prima email
+    function scBayere(aid) { return scEmail() == 'azizyou2005@yahoo.fr' && get(/databases/$(database)/documents/sc_aziende/$(aid)).data.get('ownerEmail', '') == 'bayereabdoulaziz@gmail.com'; }
+    function scOwner(aid)  { return scMain(aid) || (scStaff(aid) && (get(scMemDoc()).data.get('role', '') == 'prop' || scBayere(aid))); }
     function scTeam(aid)   { return scOwner(aid) || scStaff(aid); }
 
     match /sc_aziende/{aid} {
@@ -526,11 +530,13 @@ service cloud.firestore {
     // appartenenza dei dipendenti: la legge il dipendente stesso o il suo proprietario; mai in elenco
     match /sc_membri/{email} {
       // chi ha un account con questa email può sapere se è dipendente (per chiedergli la verifica); i dati dell'azienda richiedono l'email verificata
-      allow get: if (request.auth != null && request.auth.token.email != null && scEmail() == email) || (request.auth != null && resource.data.aid == request.auth.uid);
+      allow get: if (request.auth != null && request.auth.token.email != null && scEmail() == email) || (request.auth != null && scOwner(resource.data.aid));
       allow list: if false;
-      allow create: if request.auth != null && email == email.lower() && request.resource.data.aid == request.auth.uid;
-      allow update: if request.auth != null && resource.data.aid == request.auth.uid && request.resource.data.aid == request.auth.uid;
-      allow delete: if request.auth != null && resource.data.aid == request.auth.uid;
+      allow create: if email == email.lower() && scOwner(request.resource.data.aid)
+        && (scMain(request.resource.data.aid) || request.resource.data.get('role', '') == '');
+      allow update: if scOwner(resource.data.aid) && request.resource.data.aid == resource.data.aid
+        && (scMain(resource.data.aid) || (resource.data.get('role', '') == '' && request.resource.data.get('role', '') == ''));
+      allow delete: if scMain(resource.data.aid) || (scOwner(resource.data.aid) && resource.data.get('role', '') == '');
     }
     // pagina clienti: un documento per cliente, letto solo col codice segreto del link, mai in elenco;
     // i dipendenti non toccano la parte economica (fin)

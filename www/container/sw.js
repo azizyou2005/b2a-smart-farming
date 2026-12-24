@@ -1,5 +1,5 @@
 // B2A Smart Container – funzionamento offline
-const C = 'b2a-container-v11';
+const C = 'b2a-container-v12';
 const A = ['./', './index.html', './cliente.html', './firebase-config.js', './manifest.json', './icon-192.png', './icon-512.png', './jsQR.js', './modello.xlsx'];
 
 self.addEventListener('install', e => {

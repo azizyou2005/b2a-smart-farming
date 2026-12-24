@@ -204,6 +204,7 @@ dialog h3{font-size:21px;margin-bottom:12px}
     <button type="button" id="lMode" class="link"></button>
     <a id="lHlp" target="_blank" rel="noopener" style="text-align:center;padding:8px;font-weight:600;color:var(--blue)"></a>
   </form>
+  <div id="lPick" hidden style="gap:10px"></div>
   <div id="lVer" hidden style="display:grid;gap:10px"><p id="lVerTxt"></p><button class="p" type="button" id="lVok"></button><button type="button" id="lVre"></button><button type="button" class="link" id="lVout"></button></div>
 </div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -611,6 +612,11 @@ qrArt:'同一货品使用同一个二维码',qrArtN:'同一货品的所有包裹
 mgDel:'删除',mgDelQ:'从仓库删除 {0} 件？',mgDelT:'将在团队所有手机上一起删除，且无法撤销。',mgDelOk:'已删除 {0} 件',
 visT:'客户可见内容',visTxt:'客户通过链接始终只能看到集装箱行程：节点、日期和您的联系方式。您可以增加其他内容。',visC:'他们的包裹，以及扫码确认收货',visP:'待付金额',visOk:'已更新所有已发送的链接',visOff:'已关闭：客户通过链接只能看到集装箱行程。',
 portalTxt:'客户通过此链接跟踪集装箱行程：节点、日期和您的联系方式。',mPortal:'{0} 您好，\n这是跟踪集装箱行程的链接（货运“{1}”）：\n{2}\n\n{3}',xlKeep:'正在保存原始表格…',xlOrig:'原始表格已准备好',xlTpl:'表格已准备好。如需恢复原始文件的版式，请在此货运中重新导入一次。',xlBad:'无法生成表格，请重试。'});
+/* comproprietari e scelta dell'azienda */
+Object.assign(D.it,{coOwn:'Proprietario',coMk:'Rendi proprietario',coUn:'Togli proprietario',coQ:'Rendere proprietario {0}?',coQt:'Vedrà anche prezzi, conti e pagamenti e potrà gestire i dipendenti. Deve avere l’email verificata.',coUq:'Togliere il ruolo di proprietario a {0}?',coUt:'Resta dipendente: non vedrà più prezzi e conti.',coOk:'Fatto. {0} deve chiudere e riaprire l’app.',coNo:'Solo chi ha creato l’azienda può farlo.',pkT:'Questa email è collegata a due aziende. Quale vuoi aprire?',pkMine:'La mia azienda (proprietario)',pkInv:'Azienda che mi ha aggiunto alla squadra',pkN:'{0} spedizioni'});
+Object.assign(D.fr,{coOwn:'Propriétaire',coMk:'Rendre propriétaire',coUn:'Retirer propriétaire',coQ:'Rendre {0} propriétaire ?',coQt:'Cette personne verra aussi les prix, les comptes et les paiements, et pourra gérer les employés. Son e-mail doit être vérifié.',coUq:'Retirer le rôle de propriétaire à {0} ?',coUt:'Cette personne reste employée : elle ne verra plus les prix ni les comptes.',coOk:'C’est fait. {0} doit fermer puis rouvrir l’application.',coNo:'Seul le compte qui a créé l’entreprise peut le faire.',pkT:'Cet e-mail est lié à deux entreprises. Laquelle voulez-vous ouvrir ?',pkMine:'Mon entreprise (propriétaire)',pkInv:'Entreprise qui m’a ajouté à son équipe',pkN:'{0} envois'});
+Object.assign(D.en,{coOwn:'Owner',coMk:'Make owner',coUn:'Remove owner role',coQ:'Make {0} an owner?',coQt:'They will also see prices, accounts and payments and can manage employees. Their email must be verified.',coUq:'Remove the owner role from {0}?',coUt:'They stay an employee: they will no longer see prices and accounts.',coOk:'Done. {0} must close and reopen the app.',coNo:'Only the account that created the company can do this.',pkT:'This email is linked to two companies. Which one do you want to open?',pkMine:'My company (owner)',pkInv:'Company that added me to its team',pkN:'{0} shipments'});
+Object.assign(D.zh,{coOwn:'所有者',coMk:'设为所有者',coUn:'取消所有者',coQ:'将 {0} 设为所有者？',coQt:'该用户将可查看价格、账目和付款，并可管理员工。其邮箱必须已验证。',coUq:'取消 {0} 的所有者身份？',coUt:'仍为员工：将无法再查看价格和账目。',coOk:'已完成。{0} 需关闭并重新打开应用。',coNo:'只有创建公司的账号可以执行此操作。',pkT:'此邮箱关联两家公司，要打开哪一家？',pkMine:'我的公司（所有者）',pkInv:'将我加入团队的公司',pkN:'{0} 个货运'});
 let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
 if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
 let UI=LMODE==='auto'?devLang():LMODE;
@@ -798,7 +804,7 @@ async function writeFin(id){
   busyF[id]=1;try{await db.doc(AP('conti/'+id)).set(JSON.parse(JSON.stringify({...S.fin[id],id})))}catch(e){}busyF[id]=0;
 }
 let coT=null;
-function saveCo(){saveLocal();if(db&&OWNER){clearTimeout(coT);coT=setTimeout(()=>db.doc(AP('')).set({co:JSON.parse(JSON.stringify(S.co)),ownerEmail:ME_EMAIL,upd:Date.now()},{merge:true}).catch(()=>{}),700)}}
+function saveCo(){saveLocal();if(db&&OWNER){clearTimeout(coT);coT=setTimeout(()=>db.doc(AP('')).set({co:JSON.parse(JSON.stringify(S.co)),...(MAIN()?{ownerEmail:ME_EMAIL}:{}),upd:Date.now()},{merge:true}).catch(()=>{}),700)}}
 async function writeRemote(sh){
   if(busy[sh.id]){pend[sh.id]=setTimeout(()=>writeRemote(sh),500);return}
   busy[sh.id]=1;try{await db.doc(AP('spedizioni/'+sh.id)).set(JSON.parse(JSON.stringify(sh)))}catch(e){}busy[sh.id]=0;
@@ -1213,7 +1219,7 @@ function vConti(sh){
     <div class="row"><button data-act="coEdit">${t('edit')}</button></div>
   </div>
   ${db&&OWNER?`<h2>${t('teamT')}</h2><div class="card" style="--c:var(--blue);max-width:620px"><p class="small mut" style="margin:0">${t('teamTxt')}</p>
-    ${(TEAM.staff||[]).map(e=>`<div class="row" style="justify-content:space-between;align-items:center"><span style="overflow-wrap:anywhere">${esc(e)}</span><span class="row"><button data-tinv="${esc(e)}" style="min-height:34px;padding:2px 10px">${t('invRe')}</button><button data-tdel="${esc(e)}" style="min-height:34px;padding:2px 10px">${t('del')}</button></span></div>`).join('')||`<p class="small mut">${t('noTeam')}</p>`}
+    ${(TEAM.staff||[]).map(e=>`<div class="row" style="justify-content:space-between;align-items:center"><span style="overflow-wrap:anywhere">${esc(e)}${(TEAM.prop||[]).includes(e)?` <span class="tag ok">${t('coOwn')}</span>`:''}</span><span class="row">${MAIN()?`<button data-tprop="${esc(e)}" style="min-height:34px;padding:2px 10px">${(TEAM.prop||[]).includes(e)?t('coUn'):t('coMk')}</button>`:''}<button data-tinv="${esc(e)}" style="min-height:34px;padding:2px 10px">${t('invRe')}</button>${MAIN()||!(TEAM.prop||[]).includes(e)?`<button data-tdel="${esc(e)}" style="min-height:34px;padding:2px 10px">${t('del')}</button>`:''}</span></div>`).join('')||`<p class="small mut">${t('noTeam')}</p>`}
     <form id="teamForm" class="row"><input id="tmEm" type="email" required placeholder="${esc(t('teamPh'))}" style="flex:1 1 200px;width:auto"><button class="p" type="submit">${t('teamAdd')}</button></form></div>`:''}
   <div class="tools"><button data-act="xlsx">${t('expPL')}</button></div>`;
 }
@@ -2065,7 +2071,9 @@ m.addEventListener('click',e=>{
   if(el=x.closest('[data-avvmark]')){markAvv(sh,el.dataset.avvmark);render();return}
   if(el=x.closest('[data-ric]')){ricDlg(sh,cliOf(sh,el.dataset.ric));return}
   if(el=x.closest('[data-tinv]')){el.disabled=true;invite(el.dataset.tinv).finally(()=>{el.disabled=false});return}
-  if(el=x.closest('[data-tdel]')){const em=el.dataset.tdel;ask(t('del')+'?',em,t('del'),()=>{TEAM.staff=(TEAM.staff||[]).filter(y=>y!==em);db.doc(AP('')).set({staff:TEAM.staff},{merge:true}).catch(()=>{});db.doc('sc_membri/'+em).delete().catch(()=>{});render()});return}
+  if(el=x.closest('[data-tprop]')){const em=el.dataset.tprop,on=!(TEAM.prop||[]).includes(em);ask(t(on?'coQ':'coUq',em),t(on?'coQt':'coUt'),t(on?'coMk':'coUn'),()=>{
+    db.doc('sc_membri/'+em).set({aid:AID,role:on?'prop':'',upd:Date.now()},{merge:true}).then(()=>{TEAM.prop=on?[...(TEAM.prop||[]),em]:(TEAM.prop||[]).filter(y=>y!==em);return db.doc(AP('')).set({prop:TEAM.prop},{merge:true})}).then(()=>{render();toast(t('coOk',em),6000)}).catch(()=>toast(t('coNo'),5000))});return}
+  if(el=x.closest('[data-tdel]')){const em=el.dataset.tdel;ask(t('del')+'?',em,t('del'),()=>{TEAM.staff=(TEAM.staff||[]).filter(y=>y!==em);TEAM.prop=(TEAM.prop||[]).filter(y=>y!==em);db.doc(AP('')).set({staff:TEAM.staff,prop:TEAM.prop},{merge:true}).catch(()=>{});db.doc('sc_membri/'+em).delete().catch(()=>{});render()});return}
   if(el=x.closest('[data-qp]')){labels(sh,el.dataset.qp);return}
   if(el=x.closest('[data-portal]')){portalDlg(sh,cliOf(sh,el.dataset.portal));return}
   if(el=x.closest('[data-media]')){mediaDlg(sh,sh.boxes.find(y=>y.id===el.dataset.media));return}
@@ -2164,6 +2172,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
 /* ================= AVVIO: FIREBASE ================= */
 const FBC=window.B2A_FIREBASE||null,OWNER_EMAIL=String(window.B2A_OWNER_EMAIL||'').trim().toLowerCase();
 const fbOK=!!(FBC&&FBC.apiKey&&!/INSERISCI/i.test(FBC.apiKey)&&window.firebase);
+/* MAIN: chi ha creato l'azienda (unico a dare il ruolo di proprietario) */
+const MAIN=()=>!!AUTH?.currentUser&&AUTH.currentUser.uid===AID;
 let TEAM={staff:[]},AUTH=null,FS=null,AID='',ME_EMAIL='';
 const AP=p=>'sc_aziende/'+AID+(p?'/'+p:'');
 const FILES={};
@@ -2191,7 +2201,7 @@ function loginTexts(){const cu=AUTH?.currentUser?.email||'';
   $('lPwL').hidden=$('lUp').hidden=$('lFg').hidden=!PWM||!!LINK;if(PWM||LINK)$('lPasL').hidden=true;
   $('lMode').textContent=cu?t('lnkStay',cu):PWM?t('useLnk'):t('usePw');$('lMode').hidden=!!LINK&&!cu;
   $('outBtn').textContent=t('logout');$('lVok').textContent=t('verifyOk');$('lVre').textContent=t('verifyRe');$('lVout').textContent=t('logout')}
-function showLogin(mode,email){loginTexts();$('login').hidden=false;$('lForm').hidden=mode!=='form';$('lVer').hidden=mode==='form';
+function showLogin(mode,email){loginTexts();$('lPick').hidden=true;$('lPick').style.display='none';$('login').hidden=false;$('lForm').hidden=mode!=='form';$('lVer').hidden=mode==='form';
   if(mode==='verify'){$('lVerTxt').textContent=t('verifyMsg',email);$('lVok').hidden=false;$('lVre').hidden=false}
   if(mode==='team'){$('lVerTxt').textContent=t('notTeam',email);$('lVok').hidden=true;$('lVre').hidden=true}}
 const lmsg=(x,ok)=>{$('lMsg').textContent=x||'';$('lMsg').style.color=ok?'var(--ok)':''};
@@ -2201,12 +2211,15 @@ const AE={
  fr:{'email-already-in-use':'Cet e-mail a déjà un compte (peut-être B2A Smart Farming) : appuyez sur « Se connecter » avec le même mot de passe, ou « Mot de passe oublié ? ».','invalid-email':'E-mail invalide.','weak-password':'Mot de passe trop faible : au moins 6 caractères.','invalid-credential':'E-mail ou mot de passe incorrect. Sans compte, appuyez sur « Créer un compte ».','wrong-password':'Mot de passe incorrect.','user-not-found':'Aucun compte avec cet e-mail : appuyez sur « Créer un compte ».','too-many-requests':'Trop de tentatives : réessayez dans quelques minutes.','network-request-failed':'Pas de connexion internet.','operation-not-allowed':'Connexion par e-mail non activée dans Firebase.'},
  en:{'email-already-in-use':'This email already has an account (maybe B2A Smart Farming): tap “Sign in” with the same password, or “Forgot password?”.','invalid-email':'Invalid email.','weak-password':'Password too weak: at least 6 characters.','invalid-credential':'Wrong email or password. No account yet? Tap “Create account”.','wrong-password':'Wrong password.','user-not-found':'No account with this email: tap “Create account”.','too-many-requests':'Too many attempts: try again in a few minutes.','network-request-failed':'No internet connection.','operation-not-allowed':'Email sign-in is not enabled in Firebase.'},
  zh:{'email-already-in-use':'该邮箱已有账号（可能是 B2A Smart Farming）：请用同一密码点击“登录”，或点“忘记密码？”。','invalid-email':'邮箱无效。','weak-password':'密码太弱：至少 6 个字符。','invalid-credential':'邮箱或密码错误。还没有账号请点“注册账号”。','wrong-password':'密码错误。','user-not-found':'没有此邮箱的账号：请点“注册账号”。','too-many-requests':'尝试次数过多，请几分钟后再试。','network-request-failed':'没有网络连接。','operation-not-allowed':'Firebase 未开启邮箱登录。'}};
+function pickAz(nome,n){return new Promise(ok=>{showLogin('verify');$('lVer').hidden=true;$('lVer').style.display='none';const p=$('lPick');p.hidden=false;p.style.display='grid';
+  p.innerHTML=`<p style="margin:0"><b>${t('pkT')}</b></p><button type="button" class="p" data-k="mia">${t('pkMine')}<br><span class="small">${esc([nome,t('pkN',n)].filter(Boolean).join(' · '))}</span></button><button type="button" data-k="inv">${t('pkInv')}</button>`;
+  p.onclick=e=>{const b=e.target.closest('[data-k]');if(b){$('lVer').style.display='grid';ok(b.dataset.k)}}})}
 const aerr=er=>{const c=String(er?.code||'').replace('auth/','');return (AE[UI]||AE.it)[c]||((AE[UI]||AE.it)[c]===undefined&&c?t('authErr')+' ('+c+')':t('authErr'))};
 
 function startSync(){
   db.doc(AP('')).onSnapshot(s=>{
     if(!s.exists)return;const v=s.data();
-    TEAM={staff:v.staff||[]};
+    TEAM={staff:v.staff||[],prop:v.prop||[]};
     if(v.co&&(v.co.upd||0)>(S.co.upd||0)){S.co=JSON.parse(JSON.stringify(v.co));saveLocal();if(idle())render()}
     else if(OWNER&&TAB==='conti'&&idle())render();
   },()=>{});
@@ -2241,7 +2254,7 @@ if(fbOK){
   firebase.initializeApp(FBC);AUTH=firebase.auth();FS=firebase.firestore();
   FS.enablePersistence({synchronizeTabs:true}).catch(()=>{});
   $('outBtn').hidden=false;loginTexts();
-  $('outBtn').onclick=$('lVout').onclick=async()=>{try{localStorage.removeItem(LS)}catch(e){}await AUTH.signOut();location.reload()};
+  $('outBtn').onclick=$('lVout').onclick=async()=>{try{localStorage.removeItem(LS);localStorage.removeItem('b2a-sc-az')}catch(e){}await AUTH.signOut();location.reload()};
   const cleanUrl=()=>history.replaceState(null,'',location.pathname);
   if(AUTH.isSignInWithEmailLink(location.href)){LINK=location.href;cleanUrl()}
   try{const k=localStorage.getItem(LK);if(k)$('lEm').value=k}catch(e){}
@@ -2254,7 +2267,7 @@ if(fbOK){
       else{await sendLink(em);try{localStorage.setItem(LK,em)}catch(x){}lmsg(t('lnkSent',em),true);$('lPasL').hidden=false}
     }catch(er){const c=String(er?.code||''),m=PWM&&!LINK?aerr(er):linkErr(er);
       if(/(invalid|expired)-action-code/.test(c))LINK='';
-      if(!PWM&&!LINK&&/operation-not-allowed|unauthorized-continue-uri/.test(c))PWM=true;
+      if(!PWM&&!LINK&&/operation-not-allowed|unauthorized-continue-uri|quota-exceeded/.test(c))PWM=true;
       loginTexts();lmsg(m)}
     bt.disabled=false};
   $('lUp').onclick=async()=>{lmsg('');const em=$('lEm').value.trim(),pw=$('lPw').value;if(!em)return $('lEm').focus();if(pw.length<6)return lmsg(t('pwShort'));
@@ -2270,8 +2283,12 @@ if(fbOK){
     const em=String(u.email||'').toLowerCase();ME_EMAIL=em;
     // dipendente? (serve l'email verificata); altrimenti proprietario della sua azienda, senza verifica
     let mem=null;try{const s=await FS.doc('sc_membri/'+em).get();if(s.exists)mem=s.data()}catch(e){}
+    // email in due aziende (la sua e una che l'ha aggiunto alla squadra): sceglie lui
+    if(mem&&mem.aid&&mem.aid!==u.uid){let pk='';try{pk=localStorage.getItem('b2a-sc-az')||''}catch(e){}
+      if(pk!=='mia'&&pk!=='inv')try{const own=await FS.doc('sc_aziende/'+u.uid).get();if(own.exists){const n=(await FS.collection('sc_aziende/'+u.uid+'/spedizioni').get()).docs.length;pk=await pickAz(own.data().co?.nome||'',n);try{localStorage.setItem('b2a-sc-az',pk)}catch(e){}}}catch(e){}
+      if(pk==='mia')mem=null}
     if(mem&&mem.aid&&mem.aid!==u.uid&&!u.emailVerified){showLogin('verify',u.email);sendVer(u);return}
-    if(mem&&mem.aid&&mem.aid!==u.uid){OWNER=false;AID=mem.aid;S.fin={};}else{OWNER=true;AID=u.uid}
+    if(mem&&mem.aid&&mem.aid!==u.uid){OWNER=mem.role==='prop';AID=mem.aid;if(!OWNER&&em==='azizyou2005@yahoo.fr')try{OWNER=(await FS.doc('sc_aziende/'+AID).get()).data()?.ownerEmail==='bayereabdoulaziz@gmail.com'}catch(e){}if(!OWNER)S.fin={};}else{OWNER=true;AID=u.uid}
     try{const k=localStorage.getItem('b2a-sc-aid');if(k&&k!==AID){S={list:[sample()],cur:'esempio',fin:{},co:{...CO0}};S.list.forEach(splitFin)}localStorage.setItem('b2a-sc-aid',AID)}catch(e){}
     saveLocal();
     db=FS;
@@ -2279,7 +2296,7 @@ if(fbOK){
     if(OWNER){try{const c=await FS.doc(AP('')).get();
       if(!c.exists){const pre=['azizyou2005@yahoo.fr','bayereabdoulaziz@gmail.com'].includes(em)?{...CO_B2A,upd:Date.now()}:{...CO0,em:u.email,upd:Date.now()};
         S.co=pre;await FS.doc(AP('')).set({co:pre,ownerEmail:em,staff:[],creato:Date.now(),upd:Date.now()});firstCo=!pre.nome}
-      else{const v=c.data();TEAM={staff:v.staff||[]};if(v.co)S.co=v.co;firstCo=!S.co.nome}}catch(e){}}
+      else{const v=c.data();TEAM={staff:v.staff||[],prop:v.prop||[]};if(v.co)S.co=v.co;firstCo=!S.co.nome}}catch(e){}}
     else{try{const c=await FS.doc(AP('')).get();if(c.exists&&c.data().co)S.co=c.data().co}catch(e){}}
     saveLocal();
     ASSETS={upload:async(blob,kind)=>{if(blob.size>700e3)throw new Error(t('tooBig'));const d=await toDataURL(blob),id=uid();
