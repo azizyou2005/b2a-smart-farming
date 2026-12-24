@@ -627,6 +627,33 @@ Object.assign(D.it,{fzL:'Forza: questi colli sono già caricati davvero',fzN:'Co
 Object.assign(D.fr,{fzL:'Forcer : ces colis sont déjà chargés physiquement',fzN:'Ils comptent comme chargés même si le calcul dit qu’ils ne rentrent pas.',fzB:'Forcer : je les ai vraiment chargés ({0})',fzT:'{0} colis forcés : chargés physiquement, hors calcul',fzX:'Le dessin 3D et l’ordre de chargement ne les montrent pas.',fzU:'Annuler le forçage',fzD:'{0} colis marqués comme chargés',fzFit:'✓ {0} colis dans le conteneur, dont {1} forcés',fzKg:'⚠ Poids au-delà de la charge du conteneur : {0} kg sur {1}. Vérifiez avec la compagnie avant le départ.',plSame:'Mettre à jour le fichier déjà importé, partout (sans doublon)',plSameN:'Ce fichier est déjà dans l’application : {0}. Les colis restent où ils sont ; les nouveaux vont dans « {1} ».',plOne:'Un seul fichier pour toute l’application : il sert au Magasin, aux QR, aux Colis et au Chargement.',plLess:'{0} lignes du fichier ont moins de colis que ceux déjà chargés : rien n’a été retiré des conteneurs.'});
 Object.assign(D.en,{fzL:'Force: these boxes are already physically loaded',fzN:'They count as loaded even if the calculation says they do not fit.',fzB:'Force: I really loaded them ({0})',fzT:'{0} forced boxes: physically loaded, outside the calculation',fzX:'The 3D view and the loading order do not show them.',fzU:'Undo forcing',fzD:'{0} boxes marked as loaded',fzFit:'✓ {0} boxes in the container, {1} of them forced',fzKg:'⚠ Weight over the container payload: {0} kg of {1}. Check with the carrier before departure.',plSame:'Update the file already imported, everywhere (no duplicates)',plSameN:'This file is already in the app: {0}. Boxes stay where they are; new ones go to “{1}”.',plOne:'One file for the whole app: it feeds Warehouse, QR, Boxes and Loading.',plLess:'{0} rows of the file have fewer boxes than already loaded: nothing was removed from the containers.'});
 Object.assign(D.zh,{fzL:'强制：这些包裹已实际装入',fzN:'即使计算显示装不下，也按已装入计算。',fzB:'强制：我已实际装入（{0}）',fzT:'{0} 件强制装入：已实际装入，不在计算内',fzX:'3D 图和装箱顺序不显示这些包裹。',fzU:'取消强制',fzD:'已将 {0} 件标记为已装入',fzFit:'✓ 集装箱内共 {0} 件，其中 {1} 件为强制装入',fzKg:'⚠ 重量超过集装箱载重：{0} kg / {1}。出发前请与船公司确认。',plSame:'更新已导入的文件（所有位置，不重复）',plSameN:'此文件已在应用中：{0}。包裹保持原位；新增的放入“{1}”。',plOne:'整个应用只用一个文件：仓库、二维码、包裹和装箱共用。',plLess:'文件中有 {0} 行的件数少于已装入的件数：未从集装箱中移除任何包裹。'});
+/* shipping mark del cliente, sconto sul trasporto, crediti non pagati */
+Object.assign(D.it,{cMk:'Shipping mark',cMkN:'La marca scritta sui colli e nel file Excel. All’importazione i colli con questa marca vanno a questo cliente. Più marche: separale con una virgola.',dsB:'Sconto',dsT:'Sconto sul trasporto: {0}',dsG:'Trasporto prima dello sconto',dsY:'Tipo di sconto',dsA:'Importo ({0})',dsP:'Percentuale (%)',dsV:'Valore',dsN:'Da pagare dopo lo sconto',dsX:'Togli lo sconto',dsOk:'Sconto salvato',dsM:'Lo sconto non può superare il prezzo del trasporto',crT:'Crediti non pagati dei clienti',crN:'Quanto deve ogni cliente: crediti precedenti e altri container, più il dovuto di questo container.',crO:'Crediti precedenti e altri container',crC:'Dovuto attuale ({0})',crS:'Totale da pagare',crA:'＋ Vecchio credito',crAt:'Aggiungi un vecchio credito',crAn:'Per un debito di prima, che non è in nessun container dell’app.',crL:'Vecchio credito',crE:'Nessun credito in sospeso',crD:'Eliminare questo vecchio credito?',crOk:'Vecchio credito aggiunto',crI:'Importo iniziale {0}, già pagati {1}',crMx:'L’importo supera quanto resta da pagare'});
+Object.assign(D.fr,{cMk:'Shipping mark',cMkN:'La marque écrite sur les colis et dans le fichier Excel. À l’importation, les colis portant cette marque vont à ce client. Plusieurs marques : séparez-les par une virgule.',dsB:'Remise',dsT:'Remise sur le transport : {0}',dsG:'Transport avant remise',dsY:'Type de remise',dsA:'Montant ({0})',dsP:'Pourcentage (%)',dsV:'Valeur',dsN:'À payer après remise',dsX:'Enlever la remise',dsOk:'Remise enregistrée',dsM:'La remise ne peut pas dépasser le prix du transport',crT:'Crédits non payés des clients',crN:'Ce que doit chaque client : anciens crédits et autres conteneurs, plus le dû de ce conteneur.',crO:'Anciens crédits et autres conteneurs',crC:'Dû actuel ({0})',crS:'Total à payer',crA:'＋ Ancien crédit',crAt:'Ajouter un ancien crédit',crAn:'Pour une dette d’avant, qui n’est dans aucun conteneur de l’application.',crL:'Ancien crédit',crE:'Aucun crédit en attente',crD:'Supprimer cet ancien crédit ?',crOk:'Ancien crédit ajouté',crI:'Montant de départ {0}, déjà payé {1}',crMx:'Le montant dépasse le reste à payer'});
+Object.assign(D.en,{cMk:'Shipping mark',cMkN:'The mark written on the boxes and in the Excel file. On import, boxes with this mark go to this client. Several marks: separate them with a comma.',dsB:'Discount',dsT:'Transport discount: {0}',dsG:'Transport before discount',dsY:'Discount type',dsA:'Amount ({0})',dsP:'Percentage (%)',dsV:'Value',dsN:'To pay after discount',dsX:'Remove the discount',dsOk:'Discount saved',dsM:'The discount cannot exceed the transport price',crT:'Clients’ unpaid credit',crN:'What each client owes: earlier credit and other containers, plus the amount due for this container.',crO:'Earlier credit and other containers',crC:'Current amount due ({0})',crS:'Total to pay',crA:'＋ Old credit',crAt:'Add an old credit',crAn:'For an earlier debt that is not in any container in the app.',crL:'Old credit',crE:'No outstanding credit',crD:'Delete this old credit?',crOk:'Old credit added',crI:'Starting amount {0}, already paid {1}',crMx:'The amount is more than the balance due'});
+Object.assign(D.zh,{cMk:'唛头',cMkN:'写在包裹和 Excel 表中的唛头。导入时，带此唛头的包裹归入该客户。多个唛头请用逗号分隔。',dsB:'折扣',dsT:'运费折扣：{0}',dsG:'折扣前运费',dsY:'折扣方式',dsA:'金额（{0}）',dsP:'百分比（%）',dsV:'数值',dsN:'折扣后应付',dsX:'取消折扣',dsOk:'折扣已保存',dsM:'折扣不能超过运费',crT:'客户未付欠款',crN:'每位客户的欠款：以前的欠款和其他集装箱，加上本集装箱的应付款。',crO:'以前欠款和其他集装箱',crC:'当前应付（{0}）',crS:'应付总额',crA:'＋ 旧欠款',crAt:'添加旧欠款',crAn:'用于不在应用任何集装箱中的以前欠款。',crL:'旧欠款',crE:'没有未付欠款',crD:'删除这笔旧欠款？',crOk:'旧欠款已添加',crI:'初始金额 {0}，已付 {1}',crMx:'金额超过待付余额'});
+for(const[k,v]of Object.entries({it:'Sconto',fr:'Remise',en:'Discount',zh:'折扣'}))D[k].hConti=[...D[k].hConti,v];
+/* fattura: nuovo modello */
+Object.assign(D.it,{ivA:'Fatturato a',ivC:'Codice',ivN:'Container',ivO:'N° ordine',ivQ:'N° cartoni',ivK:'Peso KG',ivV:'Volume CBM',ivP:'Prezzo/CBM',ivT:'Totale',ivS:'Subtotale',ivW:'Importo in lettere',ivF1:'Firma del cliente',ivF2:'Firma del servizio finanziario',ivG1:'Verificare l’importo al ricevimento.',ivG2:'La merce va ritirata entro {0} giorni.',ivG3:'Dopo questo termine saranno addebitate spese di magazzino.',ivDet:'Una riga per ogni articolo',ivKg:'{0}/kg',ivBx:'{0}/collo',ivMix:'vari',coN2:'Nome in un’altra lingua (es. cinese)',coT2:'Secondo telefono (es. Cina)',coL1:'Etichetta del 1° telefono',coL2:'Etichetta del 2° telefono',coLogo:'Logo sulla fattura',coLogoX:'Togli il logo',coPfx:'Sigla delle fatture',coDays:'Giorni per il ritiro (fattura)',coInv:'Dati per la fattura',coLogoE:'Immagine non leggibile'});
+Object.assign(D.fr,{ivA:'Facturé à',ivC:'Code',ivN:'Conteneur',ivO:'N° Commande',ivQ:'Nbre Cartons',ivK:'Poids KG',ivV:'Volume CBM',ivP:'Prix/CBM',ivT:'Total',ivS:'Sous-total',ivW:'Montant en lettres',ivF1:'Signature du client',ivF2:'Signature du service financier',ivG1:'Veuillez vérifier le montant dès réception.',ivG2:'Les marchandises doivent être retirées dans {0} jours.',ivG3:'Passé ce délai, des frais de stockage seront facturés.',ivDet:'Une ligne par article',ivKg:'{0}/kg',ivBx:'{0}/colis',ivMix:'divers',coN2:'Nom dans une autre langue (ex. chinois)',coT2:'Deuxième téléphone (ex. Chine)',coL1:'Libellé du 1er téléphone',coL2:'Libellé du 2e téléphone',coLogo:'Logo sur la facture',coLogoX:'Enlever le logo',coPfx:'Préfixe des factures',coDays:'Jours pour le retrait (facture)',coInv:'Informations pour la facture',coLogoE:'Image illisible'});
+Object.assign(D.en,{ivA:'Billed to',ivC:'Code',ivN:'Container',ivO:'Order No.',ivQ:'Cartons',ivK:'Weight KG',ivV:'Volume CBM',ivP:'Price/CBM',ivT:'Total',ivS:'Subtotal',ivW:'Amount in words',ivF1:'Customer’s signature',ivF2:'Financial signature',ivG1:'Please check the amount on receipt.',ivG2:'Goods must be collected within {0} days.',ivG3:'After this period, storage fees will be charged.',ivDet:'One line per article',ivKg:'{0}/kg',ivBx:'{0}/box',ivMix:'various',coN2:'Name in another language (e.g. Chinese)',coT2:'Second phone (e.g. China)',coL1:'Label of phone 1',coL2:'Label of phone 2',coLogo:'Logo on the invoice',coLogoX:'Remove the logo',coPfx:'Invoice prefix',coDays:'Days to collect (invoice)',coInv:'Invoice details',coLogoE:'Unreadable image'});
+Object.assign(D.zh,{ivA:'客户',ivC:'代码',ivN:'集装箱',ivO:'订单号',ivQ:'箱数',ivK:'重量 KG',ivV:'体积 CBM',ivP:'单价/CBM',ivT:'总额',ivS:'小计',ivW:'大写金额',ivF1:'客户签名',ivF2:'财务签名',ivG1:'收到后请核对金额。',ivG2:'货物须在 {0} 天内提取。',ivG3:'逾期将收取仓储费。',ivDet:'每种货品一行',ivKg:'{0}/kg',ivBx:'{0}/件',ivMix:'多种',coN2:'其他语言名称（如中文）',coT2:'第二个电话（如中国）',coL1:'电话 1 标签',coL2:'电话 2 标签',coLogo:'发票上的标志',coLogoX:'删除标志',coPfx:'发票前缀',coDays:'提货天数（发票）',coInv:'发票信息',coLogoE:'无法读取图片'});
+/* importo in lettere */
+const WORDS={
+fr(n){const U='zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf'.split(' '),T=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
+  const c=(x,end)=>{let r='';const h=Math.floor(x/100),q=x%100;if(h)r=(h>1?U[h]+' ':'')+'cent'+(h>1&&!q&&end?'s':'');if(q){let y;if(q<20)y=U[q];else{const d=Math.floor(q/10),u=q%10,v=d===7||d===9?10+u:u;y=T[d]+(v?((u===1&&d<8)?' et ':'-')+U[v]:d===8&&end?'s':'')}r+=(r?' ':'')+y}return r};
+  if(!n)return U[0];const o=[],b=Math.floor(n/1e9),m=Math.floor(n/1e6)%1e3,k=Math.floor(n/1e3)%1e3,r=n%1e3;if(b)o.push(c(b,1)+' milliard'+(b>1?'s':''));if(m)o.push(c(m,1)+' million'+(m>1?'s':''));if(k)o.push(k>1?c(k,0)+' mille':'mille');if(r)o.push(c(r,1));return o.join(' ')},
+it(n){const U='zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove'.split(' '),T=['','','venti','trenta','quaranta','cinquanta','sessanta','settanta','ottanta','novanta'];
+  const c=x=>{const h=Math.floor(x/100),q=x%100;let r=h?(h>1?U[h]:'')+'cento':'';if(q){if(q<20)r+=U[q];else{const u=q%10,d=T[Math.floor(q/10)];r+=(u===1||u===8?d.slice(0,-1):d)+(u?U[u]:'')}}return r},a=x=>x.replace(/(.)tre$/,'$1tré');
+  if(!n)return U[0];const o=[],b=Math.floor(n/1e9),m=Math.floor(n/1e6)%1e3,k=Math.floor(n/1e3)%1e3,r=n%1e3;if(b)o.push(b>1?a(c(b))+' miliardi':'un miliardo');if(m)o.push(m>1?a(c(m))+' milioni':'un milione');const z=(k?k>1?c(k)+'mila':'mille':'')+(r?c(r):'');if(z)o.push(a(z));return o.join(' ')},
+en(n){const U='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),T=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  const c=x=>{const h=Math.floor(x/100),q=x%100,y=q<20?q?U[q]:'':T[Math.floor(q/10)]+(q%10?'-'+U[q%10]:'');return[h&&U[h]+' hundred',y].filter(Boolean).join(' and ')};
+  if(!n)return U[0];return[[1e9,'billion'],[1e6,'million'],[1e3,'thousand'],[1,'']].map(([d,w])=>{const x=Math.floor(n/d)%1e3;return x?c(x)+(w&&' '+w):''}).filter(Boolean).join(' ')},
+zh(n){const d='零壹贰叁肆伍陆柒捌玖',u=['','拾','佰','仟'],g=['','万','亿','兆'];if(!n)return d[0];let o='',z=false;const p=[];for(let x=n;x>0;x=Math.floor(x/1e4))p.push(x%1e4);
+  for(let i=p.length-1;i>=0;i--){const v=p[i];if(!v){z=!!o;continue}if(o&&v<1000)z=true;for(let j=3;j>=0;j--){const y=Math.floor(v/10**j)%10;if(y){if(z&&o)o+=d[0];z=false;o+=d[y]+u[j]}else if(o)z=true}o+=g[i];if(v%10===0)z=false}return o}};
+const CURW={XOF:{fr:['franc CFA','francs CFA'],it:['franco CFA','franchi CFA'],en:['CFA franc','CFA francs'],zh:['西非法郎']},EUR:{fr:['euro','euros'],it:['euro','euro'],en:['euro','euros'],zh:['欧元']},USD:{fr:['dollar','dollars'],it:['dollaro','dollari'],en:['dollar','dollars'],zh:['美元']},CNY:{fr:['yuan','yuans'],it:['yuan','yuan'],en:['yuan','yuan'],zh:['元']}};
+function inWords(L,v,cur){cur=cur||'XOF';let c=Math.round(Math.max(0,num(v))*100);if(cur==='XOF')c=Math.round(c/100)*100;const n=Math.floor(c/100),r=c%100,w=CURW[cur][L],one=n===1||(L==='fr'&&n===0);
+  if(L==='zh')return WORDS.zh(n)+w[0]+(r?' '+r+'/100':'整');const x=(n===1&&L==='it'?'un':WORDS[L](n))+(L==='fr'&&n>=1e6&&n%1e6===0?/^[aeiou]/.test(w[0])?' d’':' de ':' ')+(one?w[0]:w[1]||w[0]);return(x[0].toUpperCase()+x.slice(1)+(r?` ${{fr:'et',it:'e',en:'and'}[L]} ${r}/100`:'')).replace('’ ','’')}
 let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
 if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
 let UI=LMODE==='auto'?devLang():LMODE;
@@ -725,9 +752,13 @@ const curOf=pp=>pp.mc||'CNY';
 const goodsTxt=(sh,b)=>{const n=pcsOf(b),pp=OWNER?PR(sh,b):{};return[n?`${num(b.pz)?fmt(num(b.pz))+' '+t('pz')+' × '+fmt(num(b.q))+' = ':''}<b>${fmt(n)} ${t('pz')}</b>`:'',num(pp.pu)?`${fmtML(UI,pp.pu,curOf(pp))}/${t('pz')}${n?' = <b>'+fmtML(UI,pp.pu*n,curOf(pp))+'</b>':''}`:'',b.shop?t('fShop')+': '+esc(b.shop):''].filter(Boolean).join('<br>')};
 const autoPr=(sh,b)=>Math.round(Math.max(num((b.od||b).l)*num((b.od||b).w)*num((b.od||b).h)/1e6*num(F(sh).tarM3),num(b.kg)*num(F(sh).tarKg)));
 const priceOf=(sh,b)=>num(PR(sh,b).pr)>0?num(PR(sh,b).pr):autoPr(sh,b);
-const cliTot=(sh,id)=>sh.boxes.filter(b=>b.cli===id).reduce((a,b)=>a+num(b.q)*priceOf(sh,b),0);
+/* prezzo del trasporto: pieno, sconto (percentuale o importo), netto */
+const cliGross=(sh,id)=>sh.boxes.filter(b=>b.cli===id).reduce((a,b)=>a+num(b.q)*priceOf(sh,b),0);
+const cliDisc=(sh,id)=>{const d=F(sh).sco?.[id];if(!d)return 0;const g=cliGross(sh,id),v=d.t==='p'?g*num(d.v)/100:num(d.v);return Math.min(g,Math.max(0,F(sh).cur==='XOF'||!F(sh).cur?Math.round(v):Math.round(v*100)/100))};
+const cliTot=(sh,id)=>cliGross(sh,id)-cliDisc(sh,id);
+const discL=(sh,id)=>{const d=F(sh).sco?.[id];return d?.t==='p'?' ('+fmt(num(d.v),num(d.v)%1?1:0)+'%)':''};
 const cliPaid=(sh,id)=>(F(sh).pay?.[id]||[]).reduce((a,p)=>a+num(p.imp),0);
-const payState=(sh,id)=>{const tt=cliTot(sh,id),p=cliPaid(sh,id);return tt>0&&p>=tt-0.5?'stPaid':p>0?'stPartPay':'stUnpaid'};
+const payState=(sh,id)=>{const tt=cliTot(sh,id),p=cliPaid(sh,id);return(tt>0||cliDisc(sh,id)>0)&&p>=tt-0.5?'stPaid':p>0?'stPartPay':'stUnpaid'};
 /* date e allerte */
 const pD=s=>{if(!s)return null;const [y,m,d]=String(s).split('-').map(Number);return y?new Date(y,m-1,d):null};
 /* date: arrivo previsto della nave (dal sito) e arrivo ufficiale = previsto + giorni (3 settimane) */
@@ -1025,6 +1056,12 @@ const qn=b=>Math.max(1,Math.round(num(b.q))),m3=b=>num(b.l)*num(b.w)*num(b.h)/1e
 const whReady=()=>{if(!db||WHOK||WH().upd)return true;toast(t('mgWait'),4500);return false};
 /* clienti del magazzino più quelli già usati nei container */
 function allCli(w){const o=[...w.clients],k=new Set(o.map(c=>lc(c.nome)));for(const s of ships())if(!s.sample)for(const c of s.clients)if(!k.has(lc(c.nome))&&!o.some(x=>x.id===c.id)){k.add(lc(c.nome));o.push(c)}return o.sort((a,b)=>String(a.nome).localeCompare(String(b.nome)))}
+/* shipping mark: una o più marche separate da virgola */
+const marks=c=>String(c?.mark||'').split(/[,;，；]/).map(x=>x.trim()).filter(Boolean);
+const markT=c=>{const m=marks(c);return m.length&&!(m.length===1&&lc(m[0])===lc(c.nome))?m.join(', '):''};
+const mkOf=(sh,b)=>{const c=cliOf(sh,b.cli);return b.mk||marks(c)[0]||c?.nome||''};
+/* da una marca al nome del cliente che la usa (l'ultimo container ha la precedenza) */
+const cliNms=()=>{const m=new Map();for(const s of S.list)if(!s.sample)for(const c of s.clients)for(const k of marks(c))if(lc(k)!==lc(c.nome))m.set(lc(k),c.nome);return n=>{n=String(n??'').trim();return m.get(lc(n))||n}};
 const cpCli=c=>{const x=JSON.parse(JSON.stringify(c));delete x.tok;return x};
 /* sposta n colli per riga; una riga divisa si riunisce se i pezzi tornano insieme */
 function moveUnits(from,to,list,fz){
@@ -1049,7 +1086,7 @@ function vMag(w){
   const b=EDITBOX?w.boxes.find(x=>x.id===EDITBOX):null,cl=w.clients.filter(c=>w.boxes.some(x=>x.cli===c.id)).sort((a,b)=>String(a.nome).localeCompare(String(b.nome)));
   const sum=bs=>bs.reduce((a,x)=>({q:a.q+qn(x),kg:a.kg+qn(x)*num(x.kg),v:a.v+qn(x)*m3(x)}),{q:0,kg:0,v:0}),T=sum(w.boxes);
   const row=(x,c)=>{const on=SEL.has(x.id),q=qn(x),nf=(x.photos||[]).length+(OWNER?(PR(w,x).fat||[]).length:0),old=stockAge(x)>=stockDays(w);
-    return`<div class="mr" data-s="${esc(lc(c.nome+' '+x.cod+' '+x.cont+' '+(x.mk||'')))}"><input type="checkbox" class="ck" id="k_${esc(x.id)}" data-msel="${esc(x.id)}"${on?' checked':''}>
+    return`<div class="mr" data-s="${esc(lc(c.nome+' '+(c.mark||'')+' '+x.cod+' '+x.cont+' '+(x.mk||'')))}"><input type="checkbox" class="ck" id="k_${esc(x.id)}" data-msel="${esc(x.id)}"${on?' checked':''}>
     <label for="k_${esc(x.id)}"><b>${esc(x.cod)}</b>${x.fr?` <span class="tag r">${t('fragile')}</span>`:''}${x.est?` <span class="tag w">${t('estT')}</span>`:''}${old?` <span class="tag w">⏳ ${t('nDays',stockAge(x))}</span>`:''}<br>${esc(x.cont)}<br><span class="small mut">${dimT(x)} cm · ${fmt(num(x.kg),1)} kg · ${fmt(q*m3(x),2)} m³</span></label>
     <div style="text-align:center">${on&&q>1?`<input class="qn" type="number" inputmode="numeric" min="1" max="${q}" step="1" data-qn="${esc(x.id)}" value="${SEL.get(x.id)}" aria-label="${t('mgQty')}"><div class="small mut">/ ${fmt(q)}</div>`:`<b style="font-size:20px">${fmt(q)}</b><div class="small mut">${t('mgHere')}</div>`}</div>
     <div class="row"><button data-media="${esc(x.id)}">${t('photos')}${nf?` (${nf})`:''}</button><button data-ebox="${esc(x.id)}">${t('edit')}</button><button data-dbox="${esc(x.id)}">${t('del')}</button></div></div>`};
@@ -1059,7 +1096,7 @@ function vMag(w){
   ${T.q?`<input id="mgQ" type="search" placeholder="${esc(t('mgFind'))}" aria-label="${esc(t('mgFind'))}" value="${esc(MQ)}" style="margin-bottom:10px">
   ${cl.map(c=>{const bs=w.boxes.filter(x=>x.cli===c.id),z=sum(bs),n=bs.filter(x=>SEL.has(x.id)).length,op=!MCL.has(c.id);
     return`<section class="mg" style="--c:${colOf(w,c.id)}"><div class="mh"><input type="checkbox" class="ck" data-mcli="${esc(c.id)}"${n===bs.length?' checked':''}${n&&n<bs.length?' data-part':''} aria-label="${esc(t('mgAll')+' – '+c.nome)}">
-    <button data-mtog="${esc(c.id)}" aria-expanded="${op}" aria-label="${esc(t('mgOpen',c.nome))}"><span><b style="font-size:17px">${esc(c.nome)}</b><br><span class="small mut">${t('mgHow',fmt(z.q),fmt(z.v,2),fmt(z.kg))}</span></span><span aria-hidden="true">${op?'▾':'▸'}</span></button></div>
+    <button data-mtog="${esc(c.id)}" aria-expanded="${op}" aria-label="${esc(t('mgOpen',c.nome))}"><span><b style="font-size:17px">${esc(c.nome)}</b>${markT(c)?` <span class="tag">${esc(markT(c))}</span>`:''}<br><span class="small mut">${t('mgHow',fmt(z.q),fmt(z.v,2),fmt(z.kg))}</span></span><span aria-hidden="true">${op?'▾':'▸'}</span></button></div>
     <div class="mb"${op?'':' hidden'}>${bs.map(x=>row(x,c)).join('')}<div class="row" style="padding:6px 0 10px;border-top:1px solid var(--line)"><button data-mecli="${esc(c.id)}" style="min-height:36px;padding:4px 12px;font-size:13px">${t('mgEdCli')}</button></div></div></section>`}).join('')}
   <p class="empty" id="mgNo" hidden>${t('mgNoHit')}</p><p class="note">${t('mgLblN')}</p>`:MADD?'':`<div class="empty"><h2>${t('mgEmpty')}</h2><p class="mut">${t('mgEmptyT')}</p></div>`}
   ${SEL.size?`<div class="mbar" id="mgBar">${barH(w)}</div>`:''}`}
@@ -1067,7 +1104,7 @@ function mgAfter(){document.querySelectorAll('[data-part]').forEach(x=>x.indeter
 function mgFilter(){const k=lc(MQ).split(/\s+/).filter(Boolean);let any=false;document.querySelectorAll('.mg').forEach(g=>{let n=0;g.querySelectorAll('.mr').forEach(r=>{const ok=k.every(x=>r.dataset.s.includes(x));r.hidden=!ok;if(ok)n++});g.hidden=!n;if(n)any=true;
     const b=g.querySelector('.mb');b.hidden=!k.length&&MCL.has(g.querySelector('[data-mtog]').dataset.mtog)});if($('mgNo'))$('mgNo').hidden=any}
 /* righe visibili con la ricerca attiva: «seleziona tutto» tocca solo quelle */
-const mgVis=cid=>{const k=lc(MQ).split(/\s+/).filter(Boolean),w=WH();return w.boxes.filter(x=>(!cid||x.cli===cid)&&k.every(z=>lc((cliOf(w,x.cli)?.nome||'')+' '+x.cod+' '+x.cont+' '+(x.mk||'')).includes(z)))};
+const mgVis=cid=>{const k=lc(MQ).split(/\s+/).filter(Boolean),w=WH();return w.boxes.filter(x=>(!cid||x.cli===cid)&&k.every(z=>lc((cliOf(w,x.cli)?.nome||'')+' '+(cliOf(w,x.cli)?.mark||'')+' '+x.cod+' '+x.cont+' '+(x.mk||'')).includes(z)))};
 function mgClick(el){const a=el.dataset.mg,w=WH();
   if(a==='add'){MADD=true;EDITBOX=null;render();$('boxForm').scrollIntoView({behavior:'smooth'})}
   if(a==='clear'){SEL.clear();render()}
@@ -1101,8 +1138,8 @@ function putDone(x,n){let W=null;
     $('mgS').onclick=closeDlg;$('mgV').onclick=()=>{closeDlg();TAB='carico';STEP=null;render();scrollTo(0,0)};
     try{W=packWorker();const me=W;me.run(dims(x),x.boxes.map(b=>({id:b.id,cli:b.cli,q:b.q,kg:b.kg,fz:b.fz,fr:b.fr,ns:b.ns,up:b.up,l:b.l,w:b.w,h:b.h}))).then(r=>{if(W!==me)return;const out=r.tot-r.n-r.z,K=dims(x).kg;$('mgR').textContent=(out?t('mgNoFit',fmt(out),fmt(r.tot)):r.z?t('fzFit',fmt(r.tot),fmt(r.z)):t('mgFit',fmt(r.tot)))+(r.kg>K?' '+t('fzKg',fmt(r.kg),fmt(K)):'');if(out){const f=document.createElement('button');f.textContent=t('fzB',fmt(out));f.id='mgFz';f.onclick=()=>{const y=byId(x.id);if(!y)return;setFz(y,new Set(plan(y).U.map(u=>u.it.b.id)),1);closeDlg();render();toast(t('fzD',fmt(out)))};$('mgV').after(f)}end()},()=>{if(W===me&&$('mgR'))$('mgR').textContent=''})}catch(e){$('mgR').textContent=''}})}
 function whCliDlg(id){const c=cliOf(WH(),id);if(!c)return;
-  openDlg(`<h3>${t('mgEdCli')}</h3><form class="form" id="mcF" style="background:none;padding:0;box-shadow:none"><label class="full">${t('cNome')}<input id="mcN" required value="${esc(c.nome)}"></label><label>${t('cTel')}<input id="mcT" type="tel" value="${esc(c.tel||'')}"></label><label>${t('cWa')}<input id="mcW" type="tel" value="${esc(c.wa||'')}"></label><div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="mcX">${t('cancel')}</button></div></form>`,()=>{
-    $('mcX').onclick=closeDlg;$('mcF').onsubmit=e=>{e.preventDefault();const w=WH(),k=cliOf(w,id);if(k){k.nome=$('mcN').value.trim();k.tel=$('mcT').value.trim();k.wa=$('mcW').value.trim()||k.tel;save(w,false)}closeDlg();render()}})}
+  openDlg(`<h3>${t('mgEdCli')}</h3><form class="form" id="mcF" style="background:none;padding:0;box-shadow:none"><label class="full">${t('cNome')}<input id="mcN" required value="${esc(c.nome)}"></label><label class="full">${t('cMk')}<input id="mcM" value="${esc(c.mark??(WH().boxes.some(b=>b.cli===c.id&&b.mk)?c.nome:''))}"><span class="small mut" style="font-weight:400">${t('cMkN')}</span></label><label>${t('cTel')}<input id="mcT" type="tel" value="${esc(c.tel||'')}"></label><label>${t('cWa')}<input id="mcW" type="tel" value="${esc(c.wa||'')}"></label><div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="mcX">${t('cancel')}</button></div></form>`,()=>{
+    $('mcX').onclick=closeDlg;$('mcF').onsubmit=e=>{e.preventDefault();const w=WH(),k=cliOf(w,id);if(k){k.nome=$('mcN').value.trim();k.mark=$('mcM').value.trim();k.tel=$('mcT').value.trim();k.wa=$('mcW').value.trim()||k.tel;save(w,false)}closeDlg();render()}})}
 /* dal container al magazzino */
 function toWh(sh,list){const n=moveUnits(sh,WH(),list);if(n){render();toast(t('mgBackOk',fmt(n)))}}
 function whOne(sh,id){const b=sh.boxes.find(x=>x.id===id);if(!b)return;const q=qn(b);
@@ -1132,6 +1169,7 @@ function vClienti(sh){
   <form class="form" id="cliForm">
     <h3 class="full">${c?t('editCli'):t('newCli')}</h3>
     <label class="full">${t('cNome')}<input id="cNome" required value="${esc(c?.nome??'')}"></label>
+    <label class="full">${t('cMk')}<input id="cMk" value="${esc(c?c.mark??(sh.boxes.some(b=>b.cli===c.id&&b.mk)?c.nome:''):'')}"><span class="small mut" style="font-weight:400">${t('cMkN')}</span></label>
     <label>${t('cTel')}<input id="cTel" type="tel" inputmode="tel" value="${esc(c?.tel??'')}" placeholder="+226 70 00 00 00"></label>
     <label>${t('cWa')}<input id="cWa" type="tel" inputmode="tel" value="${esc(c?.wa??'')}" placeholder="+226 70 00 00 00"></label>
     <label>${t('cEm')}<input id="cEm" type="email" value="${esc(c?.email??'')}"></label>
@@ -1146,7 +1184,7 @@ function vClienti(sh){
   <div>${OWNER?`<div class="tools" style="margin-top:0"><button data-act="vis">${t('visT')}</button></div>`:''}<div class="cards">
   ${sh.clients.map(x=>{const bs=sh.boxes.filter(b=>b.cli===x.id),q=bs.reduce((a,b)=>a+num(b.q),0),kg=bs.reduce((a,b)=>a+num(b.q)*num(b.kg),0);
     return `<div class="card" style="--c:${colOf(sh,x.id)}"><h3>${esc(x.nome)}</h3>
-    <div class="small">${x.tel?t('cTel')+' '+esc(x.tel)+'<br>':''}${x.wa?'WhatsApp '+esc(x.wa)+'<br>':''}${x.email?esc(x.email)+'<br>':''}${esc(x.citta)}</div>
+    <div class="small">${marks(x).length?`<b>${t('cMk')}: ${esc(marks(x).join(', '))}</b><br>`:''}${x.tel?t('cTel')+' '+esc(x.tel)+'<br>':''}${x.wa?'WhatsApp '+esc(x.wa)+'<br>':''}${x.email?esc(x.email)+'<br>':''}${esc(x.citta)}</div>
     ${x.imp||x.rccm||x.ifu||x.addr?`<div class="small" style="border-top:1px solid var(--line);padding-top:6px">${[x.imp&&'<b>'+esc(x.imp)+'</b>',x.rccm&&'RCCM '+esc(x.rccm),x.ifu&&'IFU '+esc(x.ifu),x.addr&&esc(x.addr)].filter(Boolean).join('<br>')}</div>`:''}
     <div class="small mut">${t('colliKg',fmt(q),fmt(kg))}</div>
     <div class="row">${db?`<button data-portal="${esc(x.id)}">${t('portalLink')}</button>`:''}<button data-ecli="${esc(x.id)}">${t('edit')}</button><button data-dcli="${esc(x.id)}">${t('del')}</button></div></div>`}).join('')||`<div class="empty">${t('noCli')}</div>`}</div>
@@ -1189,7 +1227,7 @@ function vConsegne(sh){
 }
 
 function vConti(sh){
-  const cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id)||(F(sh).pay?.[c.id]||[]).length);
+  const cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id)||(F(sh).pay?.[c.id]||[]).length),DB=debts(sh);
   const billed=cl.reduce((a,c)=>a+cliTot(sh,c.id),0),cashed=cl.reduce((a,c)=>a+cliPaid(sh,c.id),0);
   const costs=F(sh).costs||[],cPaid=costs.filter(x=>x.pag).reduce((a,x)=>a+num(x.imp),0),cDue=costs.filter(x=>!x.pag).reduce((a,x)=>a+num(x.imp),0);
   const mg=billed-cPaid-cDue,cs=cashed-cPaid,co=CO(),big='font-size:clamp(18px,3.8vw,24px)';
@@ -1208,11 +1246,12 @@ function vConti(sh){
     return `<div class="card" style="--c:${colOf(sh,c.id)}">
       <div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(c.nome)}</h3><span class="tag ${st==='stPaid'?'ok':st==='stPartPay'?'w':'r'}">${t(st)}</span></div>
       <div class="small">${t('colliKg',fmt(q),fmt(sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+num(b.q)*num(b.kg),0)))}${F(sh).inv?.[c.id]?` · ${t('invoice')} ${esc(F(sh).inv[c.id].num)}`:''}</div>
-      <table><tr><td>${t('totC')}</td><td style="text-align:right"><b>${money(tt,sh)}</b></td></tr><tr><td>${t('paidC')}</td><td style="text-align:right;color:var(--ok)">${money(p,sh)}</td></tr><tr><td>${t('resC')}</td><td style="text-align:right;color:var(--red)"><b>${money(Math.max(0,tt-p),sh)}</b></td></tr></table>
+      <table>${cliDisc(sh,c.id)?`<tr><td>${t('dsG')}</td><td style="text-align:right">${money(cliGross(sh,c.id),sh)}</td></tr><tr><td>${t('dsB')}${discL(sh,c.id)}</td><td style="text-align:right;color:var(--ok)">− ${money(cliDisc(sh,c.id),sh)}</td></tr>`:''}<tr><td>${t('totC')}</td><td style="text-align:right"><b>${money(tt,sh)}</b></td></tr><tr><td>${t('paidC')}</td><td style="text-align:right;color:var(--ok)">${money(p,sh)}</td></tr><tr><td>${t('resC')}</td><td style="text-align:right;color:var(--red)"><b>${money(Math.max(0,tt-p),sh)}</b></td></tr>${dbOld(DB,c)}</table>
       ${ps.length?`<div class="small">${ps.map(x=>`<div class="row" style="justify-content:space-between;align-items:center;gap:4px"><span>${esc(dDay(UI,x.data))} · ${esc(methName(x.met))}${x.note?' · '+esc(x.note):''}</span><span><b>${money(num(x.imp),sh)}</b> <button style="min-height:32px;padding:2px 8px" data-dpay="${esc(c.id)}|${esc(x.id)}" aria-label="${t('del')}">×</button></span></div>`).join('')}</div>`:`<div class="small mut">${t('noPay')}</div>`}
-      <div class="row"><button class="p" data-pay="${esc(c.id)}">${t('addPay')}</button><button data-inv="${esc(c.id)}">${t('invoice')}</button></div>
+      <div class="row"><button class="p" data-pay="${esc(c.id)}">${t('addPay')}</button><button data-disc="${esc(c.id)}">${t('dsB')}</button><button data-inv="${esc(c.id)}">${t('invoice')}</button></div>
     </div>`}).join('')||`<div class="empty">${t('noCliBoxes')}</div>`}
   </div>
+  ${credH(sh,DB)}
   <h2>${t('costsT')}</h2>
   <div class="grid2">
   <form class="form" id="costForm">
@@ -1238,60 +1277,108 @@ function vConti(sh){
     <form id="teamForm" class="row"><input id="tmEm" type="email" required placeholder="${esc(t('teamPh'))}" style="flex:1 1 200px;width:auto"><button class="p" type="submit">${t('teamAdd')}</button></form></div>`:''}
   <div class="tools"><button data-act="xlsx">${t('expPL')}</button></div>`;
 }
-function payDlg(sh,c){
-  const res=Math.max(0,cliTot(sh,c.id)-cliPaid(sh,c.id));
+/* crediti: tutti i container del cliente più i vecchi crediti scritti a mano (nei conti del magazzino, che non si cancella mai) */
+let FINOK=false;const finReady=()=>{if(!whReady())return false;if(!db||FINOK||F(WH()).upd)return true;toast(t('mgWait'),4500);return false};
+const oldL=()=>{const w=S.list.find(s=>s.wh);return w&&S.fin[w.id]?.old||[]};
+const oldPaid=o=>(o.pay||[]).reduce((a,x)=>a+num(x.imp),0);
+function debts(sh){const m=new Map(),NM=cliNms(),add=(n,r)=>{const nm=NM(n),k=lc(nm);if(!m.has(k))m.set(k,{nome:nm,rows:[]});m.get(k).rows.push(r)};
+  for(const s of ships())if(s===sh||!s.sample)for(const c of s.clients){const v=cliTot(s,c.id)-cliPaid(s,c.id);if(v>0.5)add(c.nome,{s,c,v,cur:F(s).cur||'XOF',now:s===sh})}
+  for(const o of oldL()){const v=num(o.imp)-oldPaid(o);if(v>0.005)add(o.cli,{o,v,cur:o.cur||'XOF'})}
+  return{m,NM}}
+const sumR=r=>{const o={};for(const x of r)o[x.cur]=(o[x.cur]||0)+x.v;return Object.entries(o).map(([c,v])=>fmtML(UI,v,c)).join(' + ')||'0'};
+const dbOld=(DB,c)=>{const d=DB.m.get(lc(DB.NM(c.nome))),o=d?.rows.filter(r=>!r.now)||[];return o.length?`<tr><td>${t('crO')}</td><td style="text-align:right;color:var(--red)">${sumR(o)}</td></tr><tr><td><b>${t('crS')}</b></td><td style="text-align:right;color:var(--red)"><b>${sumR(d.rows)}</b></td></tr>`:''};
+function credH(sh,DB){const l=[...DB.m.values()].sort((a,b)=>+b.rows.some(r=>!r.now)-+a.rows.some(r=>!r.now)||b.rows.reduce((x,r)=>x+r.v,0)-a.rows.reduce((x,r)=>x+r.v,0)),all=l.flatMap(d=>d.rows),bt='min-height:36px;padding:4px 10px;font-size:13px',td='text-align:right';
+  return`<h2 id="credT">${t('crT')}</h2><p class="note">${t('crN')}</p>
+  ${l.length?`<div class="stats"><div><strong style="font-size:clamp(17px,3.6vw,23px)">${sumR(all.filter(r=>!r.now))}</strong><span>${t('crO')}</span></div><div><strong style="font-size:clamp(17px,3.6vw,23px)">${sumR(all.filter(r=>r.now))}</strong><span>${t('crC',esc(sh.nome||t('noName')))}</span></div><div><strong style="font-size:clamp(17px,3.6vw,23px);color:var(--red)">${sumR(all)}</strong><span>${t('crS')}</span></div></div>`:''}
+  <div class="tools"><button data-act="oldAdd">${t('crA')}</button></div>
+  <div class="cards">${l.map(d=>`<div class="card" style="--c:var(--red)"><h3 style="overflow-wrap:anywhere">${esc(d.nome)}</h3>
+    <table><tr><td>${t('crO')}</td><td style="${td}">${sumR(d.rows.filter(r=>!r.now))}</td></tr><tr><td>${t('crC',esc(sh.nome||t('noName')))}</td><td style="${td}">${sumR(d.rows.filter(r=>r.now))}</td></tr><tr><td><b>${t('crS')}</b></td><td style="${td};color:var(--red)"><b>${sumR(d.rows)}</b></td></tr></table>
+    <div class="small">${d.rows.map(r=>`<div style="border-top:1px solid var(--line);padding:8px 0;display:grid;gap:6px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span style="overflow-wrap:anywhere">${r.o?`${t('crL')} · ${esc(dDay(UI,r.o.data))}${r.o.note?'<br>'+esc(r.o.note):''}${oldPaid(r.o)?`<br><span class="mut">${t('crI',fmtML(UI,num(r.o.imp),r.cur),fmtML(UI,oldPaid(r.o),r.cur))}</span>`:''}`:esc(r.s.nome||t('noName'))}</span><b style="white-space:nowrap">${fmtML(UI,r.v,r.cur)}</b></div>
+      <div class="row"><button style="${bt}" data-crp="${r.o?'o|'+esc(r.o.id):'s|'+esc(r.s.id)+'|'+esc(r.c.id)}">${t('addPay')}</button>${r.o?`<button style="${bt}" data-crd="${esc(r.o.id)}">${t('del')}</button>`:''}</div></div>`).join('')}</div></div>`).join('')||`<div class="empty">${t('crE')}</div>`}</div>`}
+function oldDlg(sh){const ns=[...new Set([...sh.clients,...allCli(WH())].map(c=>c.nome))].sort((a,b)=>a.localeCompare(b)),cu=F(sh).cur||'XOF';
+  openDlg(`<h3>${t('crAt')}</h3><p class="small mut">${t('crAn')}</p><form class="form" id="oldF" style="background:none;padding:0;box-shadow:none"><label class="full">${t('fCli')}<input id="olC" list="olL" required autocomplete="off"><datalist id="olL">${ns.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>
+  <label>${t('amount')} (${CURS[cu]})<input id="olI" type="number" min="0" step="any" inputmode="decimal" required></label><label>${t('date')}<input id="olD" type="date" value="${today()}"></label><label class="full">${t('notes')}<input id="olN"></label>
+  <div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="olX">${t('cancel')}</button></div></form>`,()=>{$('olX').onclick=closeDlg;
+    $('oldF').onsubmit=e=>{e.preventDefault();const v=num($('olI').value),n=$('olC').value.trim();if(!(v>0)||!n||!finReady())return;const f=F(WH());(f.old=f.old||[]).push({id:uid(),cli:n,imp:v,cur:cu,data:$('olD').value||today(),note:$('olN').value.trim(),pay:[]});save(WH(),false);closeDlg();render();toast(t('crOk'))}})}
+function discDlg(sh,c){const g=cliGross(sh,c.id),d=F(sh).sco?.[c.id]||{t:'p',v:''};
+  openDlg(`<h3>${t('dsT',esc(c.nome))}</h3><form class="form" id="dsF" style="background:none;padding:0;box-shadow:none"><p class="note full" style="margin:0">${t('dsG')}: <b>${money(g,sh)}</b></p>
+  <label>${t('dsY')}<select id="dsY"><option value="p"${d.t==='p'?' selected':''}>${t('dsP')}</option><option value="a"${d.t==='a'?' selected':''}>${t('dsA',CURS[F(sh).cur||'XOF'])}</option></select></label><label>${t('dsV')}<input id="dsV" type="number" min="0" step="any" inputmode="decimal" required value="${esc(d.v)}"></label>
+  <p class="full" style="margin:0">${t('dsN')}: <b id="dsR"></b></p><div class="acts"><button class="p" type="submit">${t('save')}</button>${F(sh).sco?.[c.id]?`<button type="button" id="dsX">${t('dsX')}</button>`:''}<button type="button" id="dsC">${t('cancel')}</button></div></form>`,()=>{
+    const cut=()=>$('dsY').value==='p'?g*num($('dsV').value)/100:num($('dsV').value),upd=()=>$('dsR').textContent=money(Math.max(0,g-cut()),sh);upd();$('dsY').onchange=$('dsV').oninput=upd;$('dsC').onclick=closeDlg;
+    const put=v=>{const s=byId(sh.id);if(!s)return closeDlg();const f=F(s);f.sco=f.sco||{};if(v)f.sco[c.id]=v;else delete f.sco[c.id];save(s,false);closeDlg();render();toast(t('dsOk'))};
+    if($('dsX'))$('dsX').onclick=()=>put(null);
+    $('dsF').onsubmit=e=>{e.preventDefault();const v=num($('dsV').value);if(cut()>g+.005||($('dsY').value==='p'&&v>100)){toast(t('dsM'));return}put(v>0?{t:$('dsY').value,v}:null)}})}
+function payDlg(sh,c,o){
+  const res=o?num(o.imp)-oldPaid(o):Math.max(0,cliTot(sh,c.id)-cliPaid(sh,c.id)),mo=v=>o?fmtML(UI,v,o.cur):money(v,sh);
   openDlg(`<h3>${t('payDlg',esc(c.nome))}</h3>
   <form class="form" id="payForm" style="background:none;padding:0;box-shadow:none">
-    <p class="note full" style="margin:0">${t('resC')}: <b>${money(res,sh)}</b></p>
-    <label>${t('amount')} (${CURS[F(sh).cur||'XOF']})<input id="pImp" type="number" min="0" step="any" inputmode="decimal" required value="${res?Math.round(res*100)/100:''}"></label>
+    <p class="note full" style="margin:0">${t('resC')}: <b>${mo(res)}</b></p>
+    <label>${t('amount')} (${CURS[o?o.cur:F(sh).cur||'XOF']})<input id="pImp" type="number" min="0" step="any" inputmode="decimal" required value="${res?Math.round(res*100)/100:''}"></label>
     <label>${t('date')}<input id="pData" type="date" value="${today()}"></label>
     <label class="full">${t('method')}<select id="pMet">${METH.map(([k])=>`<option value="${k}">${esc(methName(k))}</option>`).join('')}</select></label>
     <label class="full">${t('notes')}<input id="pNote"></label>
     <div class="acts"><button class="p" type="submit">${t('addPay')}</button><button type="button" id="pX">${t('cancel')}</button></div>
   </form>`,()=>{
     $('pX').onclick=closeDlg;
-    $('payForm').onsubmit=e=>{e.preventDefault();const v=num($('pImp').value);if(!(v>0))return;
-      F(sh).pay=F(sh).pay||{};(F(sh).pay[c.id]=F(sh).pay[c.id]||[]).push({id:uid(),imp:v,data:$('pData').value||today(),met:$('pMet').value,note:$('pNote').value.trim()});
-      save(sh,false);closeDlg();render();toast(t('payDone'))};
+    $('payForm').onsubmit=e=>{e.preventDefault();const v=num($('pImp').value);if(!(v>0))return;const rec={id:uid(),imp:v,data:$('pData').value||today(),met:$('pMet').value,note:$('pNote').value.trim()};
+      if(o){if(v>res+.005){toast(t('crMx'));return}const y=oldL().find(x=>x.id===o.id);if(!y||!finReady())return;(y.pay=y.pay||[]).push(rec);save(WH(),false)}
+      else{F(sh).pay=F(sh).pay||{};(F(sh).pay[c.id]=F(sh).pay[c.id]||[]).push(rec);save(sh,false)}
+      closeDlg();render();toast(t('payDone'))};
   });
 }
-function coDlg(){
-  const co=CO(),f=[['nome','coNome'],['ger','coGer'],['addr','coAddr'],['tel','coTel'],['em','coEm'],['web','coWeb'],['rccm','RCCM'],['ifu','IFU'],['duns','D-U-N-S']];
+/* logo: massimo 420 px, leggero abbastanza per il documento dell'azienda */
+async function logoData(f){const bm=await createImageBitmap(f),mk=(z,ty,q)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bm.width*z));c.height=Math.max(1,Math.round(bm.height*z));const g=c.getContext('2d');if(ty==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}g.drawImage(bm,0,0,c.width,c.height);return c.toDataURL(ty,q)},z=Math.min(1,420/Math.max(bm.width,bm.height));
+  let u=mk(z,'image/png');if(u.length>160e3)u=mk(z,'image/jpeg',.88);return u}
+function coDlg(back){
+  const co=CO(),f=[['nome','coNome'],['ger','coGer'],['addr','coAddr'],['tel','coTel'],['em','coEm'],['web','coWeb'],['rccm','RCCM'],['ifu','IFU'],['duns','D-U-N-S'],['nome2','coN2'],['tl1','coL1'],['tl2','coL2'],['tel2','coT2'],['wx','WeChat'],['pfx','coPfx'],['gg','coDays']],ph={tl1:'Tél BF',tl2:'Tél CN',pfx:'FG',gg:'14'},end=()=>{closeDlg();if(typeof back==='function')back();else render()};let logo=co.logo||'';
+  const fld=([k,l])=>`<label class="${['nome','addr','nome2'].includes(k)?'full':''}">${D.it[l]?t(l):l}<input id="co_${k}"${k==='gg'?' type="number" min="1" step="1" inputmode="numeric"':''} placeholder="${ph[k]||''}" value="${esc(co[k]||'')}"></label>`;
   openDlg(`<h3>${t('coT')}</h3><form class="form" id="coForm" style="background:none;padding:0;box-shadow:none">
-    ${f.map(([k,l])=>`<label class="${['nome','addr'].includes(k)?'full':''}">${D.it[l]?t(l):l}<input id="co_${k}" value="${esc(co[k]||'')}"></label>`).join('')}
+    ${f.slice(0,9).map(fld).join('')}<h3 class="full" style="font-size:16px;margin:8px 0 0">${t('coInv')}</h3>${f.slice(9).map(fld).join('')}
+    <div class="full"><label class="small mut">${t('coLogo')}<input type="file" id="coLg" accept="image/*"></label><div id="coLp"></div></div>
     <div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="coX">${t('cancel')}</button></div></form>`,()=>{
-    $('coX').onclick=closeDlg;
-    $('coForm').onsubmit=e=>{e.preventDefault();f.forEach(([k])=>co[k]=$('co_'+k).value.trim());co.upd=Date.now();saveCo();closeDlg();render();toast(t('coSaved'))};
+    const show=()=>{$('coLp').innerHTML=logo?`<img src="${esc(logo)}" alt="" style="max-width:160px;max-height:110px;background:#fff;border-radius:8px;padding:6px;margin:8px 8px 0 0"><button type="button" id="coLx">${t('coLogoX')}</button>`:'';if(logo)$('coLx').onclick=()=>{logo='';$('coLg').value='';show()}};show();
+    $('coLg').onchange=async e=>{const x=e.target.files[0];if(!x)return;try{logo=await logoData(x);show()}catch(er){toast(t('coLogoE'))}};
+    $('coX').onclick=end;
+    $('coForm').onsubmit=e=>{e.preventDefault();const o=CO();f.forEach(([k])=>o[k]=$('co_'+k).value.trim());o.logo=logo;o.upd=Date.now();saveCo();end();toast(t('coSaved'))};
   });
 }
-function invHtml(sh,c){
-  const L=ML(sh),l=(k,...a)=>tr(L,k,...a),iv=invOf(sh,c),co=CO(),NU=nums(sh),M=v=>fmtML(L,v,F(sh).cur);
-  const bs=sh.boxes.filter(b=>b.cli===c.id),tt=cliTot(sh,c.id),p=cliPaid(sh,c.id),ps=F(sh).pay?.[c.id]||[];
-  const td='padding:6px 8px;border-bottom:1px solid #ccd;text-align:left',tr_='text-align:right';
-  return `<div style="font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;color:#111;background:#fff;padding:18px;border-radius:8px">
-  <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:4px solid #0a4fa6;padding-bottom:10px">
-    <div><div style="font-weight:800;font-size:18px;color:#0a4fa6">${esc(co.nome)}</div>
-    <div style="font-size:12px;line-height:1.45">${[co.addr,co.tel,co.em,co.web,co.rccm&&'RCCM '+co.rccm,co.ifu&&'IFU '+co.ifu,co.duns&&'D-U-N-S '+co.duns].filter(Boolean).map(esc).join('<br>')}</div></div>
-    <div style="text-align:right"><div style="font-size:22px;font-weight:800;color:#0a4fa6">${esc(l('invT',iv.num))}</div><div style="font-size:13px">${esc(l('invDate'))}: ${esc(dDay(L,iv.data))}</div>
-    <div style="font-size:13px;margin-top:8px"><b>${esc(l('invTo'))}:</b><br>${esc(c.nome)}<br>${[c.imp&&c.imp!==c.nome?c.imp:'',c.addr,c.citta,c.tel||c.wa,c.email,c.rccm&&'RCCM '+c.rccm,c.ifu&&'IFU '+c.ifu].filter(Boolean).map(esc).join('<br>')}</div></div>
-  </div>
-  <p style="font-size:13px;margin:12px 0">${esc(l('invObj',sh.nome,sh.dest||''))}</p>
-  <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#e9f1fb"><th style="${td}">N°</th><th style="${td}">${esc(l('invDesc'))}</th><th style="${td};${tr_}">${esc(l('invQ'))}</th><th style="${td};${tr_}">${esc(l('invUnit'))}</th><th style="${td};${tr_}">${esc(l('invAmt'))}</th></tr></thead><tbody>
-  ${bs.map(b=>{const q=Math.max(1,Math.round(num(b.q))),pr=priceOf(sh,b);return`<tr><td style="${td}">${rng(NU.st[b.id],NU.st[b.id]+q-1)}</td><td style="${td}">${esc(b.cod)} – ${esc(b.cont)}<br><span style="color:#667;font-size:11px">${esc(b.l)}×${esc(b.w)}×${esc(b.h)} cm · ${num(b.kg)} kg</span></td><td style="${td};${tr_}">${q}</td><td style="${td};${tr_}">${M(pr)}</td><td style="${td};${tr_}">${M(q*pr)}</td></tr>`}).join('')}
-  </tbody></table>
-  <table style="margin-left:auto;margin-top:10px;font-size:14px;border-collapse:collapse">
-    <tr><td style="padding:4px 12px">${esc(l('invTotal'))}</td><td style="padding:4px 0;${tr_}"><b>${M(tt)}</b></td></tr>
-    ${ps.map(x=>`<tr><td style="padding:2px 12px;font-size:12px;color:#556">${esc(dDay(L,x.data))} · ${esc(methName(x.met,L))}</td><td style="font-size:12px;${tr_};color:#556">− ${M(num(x.imp))}</td></tr>`).join('')}
-    <tr><td style="padding:4px 12px">${esc(l('invPaid'))}</td><td style="${tr_}">${M(p)}</td></tr>
-    <tr><td style="padding:6px 12px;background:#0a4fa6;color:#fff;font-weight:700">${esc(l('invDue'))}</td><td style="padding:6px 10px;background:#0a4fa6;color:#fff;font-weight:800;${tr_}">${M(Math.max(0,tt-p))}</td></tr>
-  </table>
-  <p style="font-size:11px;color:#667;margin-top:16px">${esc(co.nome)}${co.ger?' · '+esc(co.ger):''}</p></div>`;
+/* righe della fattura: raggruppate per tariffa (come nel modello) oppure una per articolo */
+function invRows(sh,c,det){const f=F(sh),tm=num(f.tarM3),tk=num(f.tarKg),m=new Map();
+  for(const b of sh.boxes.filter(b=>b.cli===c.id)){const q=qn(b),d=b.od||b,v=num(d.l)*num(d.w)*num(d.h)/1e6,pr=priceOf(sh,b),man=num(PR(sh,b).pr)>0,ty=man?'b'+pr:v*tm>=num(b.kg)*tk?'m':'k',k=det?b.id:ty;
+    const r=m.get(k)||{ty:ty[0],pr,cod:[],q:0,kg:0,v:0,tt:0,b};m.set(k,r);if(!r.cod.includes(b.cod))r.cod.push(b.cod);r.q+=q;r.kg+=q*num(b.kg);r.v+=q*v;r.tt+=q*pr}
+  return[...m.values()]}
+function invHtml(sh,c,det){
+  const L=ML(sh),l=(k,...a)=>tr(L,k,...a),iv=invOf(sh,c),co=CO(),cu=F(sh).cur||'XOF',M=v=>fmtML(L,v,cu),N=(v,d=0)=>Number(v).toLocaleString(LOC[L],{maximumFractionDigits:d,minimumFractionDigits:0}),P=v=>N(v,cu==='XOF'?0:2);
+  const g=cliGross(sh,c.id),ds=cliDisc(sh,c.id),tt=cliTot(sh,c.id),p=cliPaid(sh,c.id),ps=F(sh).pay?.[c.id]||[],rows=invRows(sh,c,det),lb=(x,d)=>esc(x||d),G='#2b5a33',Y='#e2a63a',c0=CURS[cu],code=marks(c).join(', ');
+  const th=(x,al)=>`<th style="padding:12px 8px;text-align:${al};font-weight:700;font-size:13px;color:#fff;background:${G}">${x}</th>`,td=(x,al,st='')=>`<td style="padding:8px;text-align:${al};border-bottom:1px solid #e3e7e2;${st}">${x}</td>`,line=(k,v,st='')=>`<tr><td style="padding:9px 16px;color:#777;${st}">${k}</td><td style="padding:9px 16px;text-align:right;white-space:nowrap;${st}">${v}</td></tr>`,sg=(k,e)=>`<div style="flex:1;border:1px dashed #b5b5b5;border-radius:8px;background:#f7f7f7;padding:78px 22px 16px;text-align:center"><div style="border-top:1px dashed #b5b5b5;padding-top:12px;font-weight:700;font-size:14px;color:#555">${esc(l(k))}</div>${L!=='en'?`<div style="font-style:italic;font-size:12px;color:#999">${esc(e)}</div>`:''}</div>`;
+  const price=r=>r.ty==='m'?P(num(F(sh).tarM3)):r.ty==='k'?esc(l('ivKg',P(num(F(sh).tarKg)))):esc(l('ivBx',P(r.pr)));
+  return `<div class="inv" style="box-sizing:border-box;width:100%;font-family:Arial,Helvetica,'PingFang SC','Microsoft YaHei',sans-serif;color:#222;background:#fff;font-size:14px;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+  <div style="display:flex;justify-content:space-between;gap:20px;align-items:flex-start"><div>${/^data:image\/(png|jpeg|webp);base64,[\w+\/=]+$/.test(co.logo||'')?`<img src="${co.logo}" alt="" style="display:block;max-width:230px;max-height:150px;margin-bottom:14px">`:''}
+    ${co.nome2?`<div style="font-size:27px;font-weight:700;color:${G};line-height:1.25">${esc(co.nome2)}</div>`:''}<div style="font-size:${co.nome2?18:24}px;font-weight:700;color:${G};margin:4px 0 8px;overflow-wrap:anywhere">${esc(co.nome)}</div>
+    <div style="font-size:13px;color:#666;line-height:1.4;max-width:460px">${[co.addr,co.tel&&(co.tl1||l('coTel'))+' : '+co.tel,co.tel2&&(co.tl2||l('coTel'))+' : '+co.tel2,co.wx&&'WeChat : '+co.wx,co.em&&'Email : '+co.em,co.web,[co.rccm&&'RCCM '+co.rccm,co.ifu&&'IFU '+co.ifu,co.duns&&'D-U-N-S '+co.duns].filter(Boolean).join(' · ')].filter(Boolean).map(esc).join('<br>')}</div></div>
+    <div style="text-align:right;flex:none"><div style="font-size:46px;font-weight:900;letter-spacing:3px;color:${G};line-height:1">INVOICE</div><div style="display:inline-block;margin-top:20px;background:${Y};color:${G};font-weight:700;font-size:16px;padding:7px 18px;border-radius:6px">${esc(iv.num)}</div></div></div>
+  <div style="display:flex;gap:26px;margin:24px 0 22px;align-items:flex-start">
+    <div style="flex:1.16;background:#f3f5f2;border:1px solid #dfe3de;border-radius:8px;padding:14px 16px;color:#666;font-size:13px;line-height:1.4"><div style="font-weight:700;letter-spacing:1.2px;color:#888;text-transform:uppercase">${esc(l('ivA'))}</div><div style="font-size:17px;font-weight:700;color:${G};margin:4px 0;overflow-wrap:anywhere">${esc(c.nome)}</div>${[code&&l('ivC')+' : '+code,(c.tel||c.wa)&&l('coTel')+' : '+(c.tel||c.wa),c.imp&&c.imp!==c.nome&&c.imp,[c.addr,c.citta].filter(Boolean).join(', '),c.email,[c.rccm&&'RCCM '+c.rccm,c.ifu&&'IFU '+c.ifu].filter(Boolean).join(' · ')].filter(Boolean).map(esc).join('<br>')}</div>
+    <div style="flex:1;background:#f3f5f2;border:1px solid #dfe3de;border-radius:8px;padding:14px 16px;font-size:14px;color:#777">${[[l('invDate'),dDay(L,iv.data)],[l('ivN'),sh.nome],[l('dest')[0].toUpperCase()+l('dest').slice(1),sh.dest]].filter(x=>x[1]).map(([k,v])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0"><span>${esc(k)} :</span><b style="color:#111;text-align:right;overflow-wrap:anywhere">${esc(v)}</b></div>`).join('')}</div></div>
+  <table style="width:100%;border-collapse:collapse;font-size:13.5px"><thead><tr>${th(esc(l('ivO')),'left')}${th(esc(l('invDate')),'left')}${th(esc(l('ivQ')),'center')}${th(esc(l('ivK')),'center')}${th(esc(l('ivV')),'center')}${th(esc(l('ivP'))+' '+c0,'right')}${th(esc(l('ivT'))+' '+c0,'right')}</tr></thead><tbody>
+  ${rows.map(r=>`<tr style="break-inside:avoid">${td(esc(r.cod.length>3?r.cod[0]+' … '+r.cod[r.cod.length-1]:r.cod.join(', '))+(det?`<div style="font-size:11.5px;color:#777">${esc(r.b.cont)}</div>`:''),'left','overflow-wrap:anywhere;max-width:210px')}${td(esc(dDay(L,iv.data)),'left','white-space:nowrap')}${td(N(r.q),'center')}${td(N(r.kg,1),'center')}${td(N(r.v,3),'center')}${td(price(r),'right','white-space:nowrap')}${td('<b>'+P(r.tt)+'</b>','right','white-space:nowrap')}</tr>`).join('')}
+  </tbody>${rows.length>1?`<tfoot style="display:table-row-group"><tr style="font-weight:700;background:#f3f5f2">${td(esc(l('ivT')),'left')}${td('','left')}${td(N(rows.reduce((a,r)=>a+r.q,0)),'center')}${td(N(rows.reduce((a,r)=>a+r.kg,0),1),'center')}${td(N(rows.reduce((a,r)=>a+r.v,0),3),'center')}${td('','right')}${td(P(g),'right','white-space:nowrap')}</tr></tfoot>`:''}</table>
+  <div style="display:flex;gap:26px;margin:20px 0 32px;align-items:flex-start;break-inside:avoid"><div style="flex:1.3;background:#f3f5f2;border-left:4px solid ${G};border-radius:0 8px 8px 0;padding:14px 18px;margin-top:10px;font-style:italic;color:${G};font-size:14px;line-height:1.45"><b>${esc(l('ivW'))} :</b><br>${esc(inWords(L,tt,cu))}</div>
+    <div style="flex:1;border:1px solid #dfe3de;border-radius:10px;overflow:hidden"><table style="width:100%;border-collapse:collapse;font-size:14.5px">${line(esc(l('ivS')),M(g))}${ds?line(esc(l('dsB')+discL(sh,c.id)),'− '+M(ds)):''}<tr style="background:${G};color:#fff;font-weight:700;font-size:17px"><td style="padding:14px 16px">${esc(l('ivT').toUpperCase())}</td><td style="padding:14px 16px;text-align:right;white-space:nowrap">${M(tt)}</td></tr>
+    ${p?ps.map(x=>line(esc(dDay(L,x.data)+' · '+methName(x.met,L)),'− '+M(num(x.imp)),'font-size:12px;padding-top:6px;padding-bottom:4px')).join('')+line(esc(l('invPaid')),M(p))+line('<b style="color:#111">'+esc(l('invDue'))+'</b>','<b style="color:#b3261e">'+M(Math.max(0,tt-p))+'</b>'):''}</table></div></div>
+  <div style="display:flex;gap:32px;break-inside:avoid">${sg('ivF1','Customer’s signature')}${sg('ivF2','Financial signature')}</div>
+  <div style="border-top:3px solid ${Y};margin-top:32px;padding-top:18px;text-align:center;font-size:12.5px;color:#999;break-inside:avoid">${[l('ivG1'),l('ivG2',Math.round(num(co.gg))||14),l('ivG3')].map(esc).join('<br>')}</div></div>`;
 }
+let INVDET=false;
 function invDlg(sh,c){
-  const body=invHtml(sh,c),iv=invOf(sh,c);
-  openDlg(`${body}<div class="row" style="margin-top:12px"><button class="p" id="iDl">${t('invDl')}</button>${c.wa?`<a href="${esc(waLink(c.wa,msgFattura(sh,c)))}" target="_blank" rel="noopener"><button tabindex="-1">${t('invWa')}</button></a>`:''}<button id="iX">${t('close')}</button></div>`,()=>{
+  const iv=invOf(sh,c);
+  openDlg(`<div id="iBox" style="background:#fff;border-radius:8px;overflow:hidden"><div id="iIn" style="box-sizing:border-box;width:794px;padding:44px"></div></div><label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" class="ck" id="iDet"${INVDET?' checked':''}><span>${t('ivDet')}</span></label><div class="row"><button class="p" id="iDl">${t('invDl')}</button>${c.wa?`<a href="${esc(waLink(c.wa,msgFattura(sh,c)))}" target="_blank" rel="noopener"><button tabindex="-1">${t('invWa')}</button></a>`:''}<button id="iCo">${t('coInv')}</button><button id="iX">${t('close')}</button></div>`,()=>{
+    /* il foglio A4 si rimpicciolisce per stare nello schermo */
+    const draw=()=>{$('iIn').innerHTML=invHtml(sh,c,INVDET);$('iIn').style.zoom=Math.min(1,$('iBox').clientWidth/794)};draw();
+    $('iDet').onchange=e=>{INVDET=e.target.checked;draw()};
+    $('iCo').onclick=()=>coDlg(()=>invDlg(sh,c));
     $('iX').onclick=()=>{closeDlg();render()};
-    $('iDl').onclick=()=>download('Fattura-'+iv.num+'-'+safe(c.nome)+'.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(iv.num)}</title><style>body{margin:12mm}</style></head><body>${body}<script>print()<\/script></body></html>`,'text/html').then(ok=>ok&&toast(t('invDone')));
+    $('iDl').onclick=()=>download('Fattura-'+safe(iv.num)+'-'+safe(c.nome)+'.html',`<!DOCTYPE html><html lang="${ML(sh)}"><head><meta charset="utf-8"><meta name="viewport" content="width=794"><title>${esc(iv.num)}</title><style>@page{size:A4;margin:11mm}body{margin:0 auto;max-width:720px}@media screen{body{padding:36px}}</style></head><body>${invHtml(sh,c,INVDET)}<script>print()<\/script></body></html>`,'text/html').then(ok=>ok&&toast(t('invDone')));
   });
 }
 
@@ -1570,7 +1657,7 @@ function rdDlg(id){const sh=byId(id);if(!sh)return;const pl=plan(sh),out={},n0=p
       $('rdA').onclick=()=>{const s=byId(id),r=cur().r;if(!s)return closeDlg();for(const b of s.boxes)if(ids.has(b.id)){const d=rdDim(b,r);b.od=b.od||{l:num(b.l),w:num(b.w),h:num(b.h)};Object.assign(b,d)}
         save(s);STEP=null;closeDlg();render();toast(t('rdDone'))}})};
 }
-function rdCopy(sh){const x=(tr('zh','rdNew')+' / '+t('rdNew'))+' – '+sh.nome+'\n'+sh.boxes.filter(b=>b.od).map(b=>`• ${b.mk||cliOf(sh,b.cli)?.nome||''} · ${b.cod} · ${b.cont}: ${num(b.q)} × ${dimT(b.od)} → ${dimT(b)} cm`).join('\n');
+function rdCopy(sh){const x=(tr('zh','rdNew')+' / '+t('rdNew'))+' – '+sh.nome+'\n'+sh.boxes.filter(b=>b.od).map(b=>`• ${mkOf(sh,b)} · ${b.cod} · ${b.cont}: ${num(b.q)} × ${dimT(b.od)} → ${dimT(b)} cm`).join('\n');
   const f=()=>openDlg(`<h3>${t('rdNew')}</h3><textarea rows="12">${esc(x)}</textarea><p><button id="mX">${t('close')}</button></p>`,()=>$('mX').onclick=closeDlg);navigator.clipboard?navigator.clipboard.writeText(x).then(()=>toast(t('rdCopied')),f):f()}
 function rdUndo(sh){for(const b of sh.boxes)if(b.od){Object.assign(b,b.od);delete b.od}save(sh);STEP=null;render();toast(t('rdUndone'))}
 
@@ -1664,7 +1751,7 @@ function msgArrivo(sh,c){const L=ML(sh),NU=nums(sh),bs=sh.boxes.filter(b=>b.cli=
 function msgRicevuta(sh,c,r){const L=ML(sh);return tr(L,'mRec',c.nome,dtL(L,r.ok),r.nome,(r.colli||[]).join(', '),sign())}
 function msgFattura(sh,c){const L=ML(sh),iv=invOf(sh,c),tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);
   return tr(L,'mInv',c.nome,iv.num,dDay(L,iv.data),sh.nome,fmtML(L,tt,F(sh).cur),fmtML(L,p,F(sh).cur),fmtML(L,Math.max(0,tt-p),F(sh).cur),sign())}
-function invOf(sh,c){F(sh).inv=F(sh).inv||{};if(!F(sh).inv[c.id]){const co=CO();co.n=(co.n||0)+1;co.upd=Date.now();saveCo();F(sh).inv[c.id]={num:new Date().getFullYear()+'-'+String(co.n).padStart(4,'0'),data:today()};save(sh,false)}return F(sh).inv[c.id]}
+function invOf(sh,c){F(sh).inv=F(sh).inv||{};if(!F(sh).inv[c.id]){const co=CO();co.n=(co.n||0)+1;co.upd=Date.now();saveCo();F(sh).inv[c.id]={num:(co.pfx||'FG')+'-'+today().slice(0,7)+'-'+String(co.n).padStart(3,'0'),data:today()};save(sh,false)}return F(sh).inv[c.id]}
 
 /* ================= DIALOGHI ================= */
 const dlg=$('dlg');
@@ -1767,7 +1854,7 @@ async function exportXlsx(sh){
   X.utils.book_append_sheet(wb,plSheet(sh),'Packing list');
   X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hPlan'),...pl.P.map(p=>[p.n,p.it.nr+'/'+p.it.tt,cliOf(sh,p.it.cli)?.nome||'',p.it.b.cod,p.it.b.cont,p.dx,p.dy,p.dz,p.it.kg,Math.round(p.x),Math.round(p.y),Math.round(p.z),y(p.rot),y(p.it.fr),y(p.it.ns)]),...(pl.Z.length?[[],[t('fzT',pl.Z.length)],...pl.Z.map(({it})=>['',it.nr+'/'+it.tt,cliOf(sh,it.cli)?.nome||'',it.b.cod,it.b.cont,it.l,it.w,it.h,it.kg,'','','','',y(it.fr),y(it.ns)])]:[])]),t('shPlan').slice(0,31));
   X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([OWNER?t('hBoxes'):t('hBoxes').slice(0,11),...sh.boxes.map(b=>[cliOf(sh,b.cli)?.nome||'',b.cod,num(b.l),num(b.w),num(b.h),num(b.kg),num(b.q),b.cont,b.fr?t('yes'):t('no'),b.ns?t('no'):t('yes'),b.up?t('yes'):t('no'),...(OWNER?[priceOf(sh,b),num(PR(sh,b).val)||'']:[])])]),t('shBoxes'));
-  if(OWNER)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hConti'),...sh.clients.map(c=>{const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);return[c.nome,sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0),tt,p,Math.max(0,tt-p),t(payState(sh,c.id)),F(sh).inv?.[c.id]?.num||'']})]),t('shConti'));
+  if(OWNER)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hConti'),...sh.clients.map(c=>{const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);return[c.nome,sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0),tt,p,Math.max(0,tt-p),t(payState(sh,c.id)),F(sh).inv?.[c.id]?.num||'',cliDisc(sh,c.id)||'']})]),t('shConti'));
   if(OWNER)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hPay'),...sh.clients.flatMap(c=>(F(sh).pay?.[c.id]||[]).map(x=>[c.nome,x.data,num(x.imp),methName(x.met),x.note||'']))]),t('shPay'));
   if(OWNER)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hCosti'),...(F(sh).costs||[]).map(x=>[x.voce,num(x.imp),x.data,x.pag?t('yes'):t('no')])]),t('shCosti'));
   X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([[...t('hCli'),...t('hCliCo'),...t('hCliX')],...sh.clients.map(c=>{const r=sh.ric?.[c.id]||{},bs=sh.boxes.filter(b=>b.cli===c.id);
@@ -1835,12 +1922,12 @@ function readPics(buf,pl){
 async function picSmall(b){const bm=await createImageBitmap(b),z=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bm.width*z));c.height=Math.max(1,Math.round(bm.height*z));
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bm,0,0,c.width,c.height);bm.close&&bm.close();return new Promise((ok,ko)=>c.toBlob(x=>x?ok(x):ko(),'image/jpeg',.75))}
 /* codice di ogni riga del file, come all'importazione */
-function plCods(pl,key){const cnt={};return pl.rows.map(x=>{const nm=String(key(x)).trim();let cod=x.item;
-  if(!cod){if(/[-_ ]\d+$/.test(x.mark)&&x.grp!==x.mark)cod=x.mark;else{const k=lc(nm),p=nm.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').slice(0,3).toUpperCase()||'PK';cnt[k]=(cnt[k]||0)+1;cod=p+'-'+String(cnt[k]).padStart(2,'0')}}
-  return{x,nm,cod}})}
+function plCods(pl,key){const cnt={},NM=cliNms();return pl.rows.map(x=>{const n0=String(key(x)).trim(),nm=NM(n0);let cod=x.item;
+  if(!cod){if(/[-_ ]\d+$/.test(x.mark)&&x.grp!==x.mark)cod=x.mark;else{const k=lc(n0),p=n0.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').slice(0,3).toUpperCase()||'PK';cnt[k]=(cnt[k]||0)+1;cod=p+'-'+String(cnt[k]).padStart(2,'0')}}
+  return{x,nm,n0,cod}})}
 /* cerca il file già importato in magazzino e in tutti i container. Una riga può essere divisa in più posti (stessa radice) */
-function plFind(pl,key){const fam=new Map(),gone=s=>!s.wh&&!inStock(s),ct=v=>lc(v).replace(/\s+/g,' ');
-  for(const s of S.list){if(s.sample)continue;for(const b of s.boxes){const k=lc(cliOf(s,b.cli)?.nome)+'|'+lc(b.xc||b.cod),r=b.org||b.id;let l=fam.get(k);if(!l)fam.set(k,l=new Map());l.has(r)?l.get(r).push({s,b}):l.set(r,[{s,b}])}}
+function plFind(pl,key){const NM=cliNms(),fam=new Map(),gone=s=>!s.wh&&!inStock(s),ct=v=>lc(v).replace(/\s+/g,' ');
+  for(const s of S.list){if(s.sample)continue;for(const b of s.boxes){const k=lc(NM(cliOf(s,b.cli)?.nome))+'|'+lc(b.xc||b.cod),r=b.org||b.id;let l=fam.get(k);if(!l)fam.set(k,l=new Map());l.has(r)?l.get(r).push({s,b}):l.set(r,[{s,b}])}}
   let hit=0;const at=new Map(),R=plCods(pl,key).map(o=>{const l=fam.get(lc(o.nm)+'|'+lc(o.cod));let F_=null,best=-1;
     if(l)for(const[r,f]of l){const b=f[0].b,x=o.x,eq=ct(b.cont)===ct(x.cont),st=eq&&num(b.kg)===x.kg&&num((b.od||b).l)===x.l&&num((b.od||b).h)===x.h,sc=(b.xr===x.r?1:0)+(eq?2:0)+(st?4:0);
       if(f.every(y=>gone(y.s))&&!st)continue;if(sc>best){best=sc;F_=[r,f]}}
@@ -1875,7 +1962,7 @@ function plDlg(pl,buf,fname,wb){
     <div class="acts"><button class="p" type="submit" id="plGo">${t('plGo')}</button><button type="button" id="plX">${t('cancel')}</button></div></form>`,()=>{
     const key=x=>($('plG')?.checked?x.grp:x.mark)||t('noCliName'),dm=()=>$('plW').value==='new'?CONT[$('plCt').value]:dims(sh0);
     const upd=()=>{$('plWi').textContent=$('plW').value==='same'?t('plSameN',FD.at.map(s=>s.nome).join(', '),FD.dest.nome):t('plOne');$('plN').hidden=$('plW').value!=='new';$('plN').style.display=$('plN').hidden?'none':'';$('plNm').required=!$('plN').hidden;
-      const o={};for(const x of pl.rows)o[key(x)]=(o[key(x)]||0)+x.q;$('plC').innerHTML=Object.entries(o).map(([k,q])=>`<span class="tag" style="margin:3px 4px 0 0">${esc(k)} · ${fmt(q)}</span>`).join('');
+      const o={},NM=cliNms();for(const x of pl.rows){const k=NM(key(x));o[k]=(o[k]||0)+x.q}$('plC').innerHTML=Object.entries(o).map(([k,q])=>`<span class="tag" style="margin:3px 4px 0 0">${esc(k)} · ${fmt(q)}</span>`).join('');
       const C=dm(),V=C.L*C.W*C.H/1e6,w=[...pl.warn],nw=/new|cur/.test($('plW').value);if(nw&&pl.tot.kg>C.kg)w.unshift(t('wOverK',fmt(pl.tot.kg,1),fmt(C.kg)));if(nw&&pl.tot.v>V)w.unshift(t('wOverV',fmt(pl.tot.v,2),fmt(V,2)));
       $('plWn').hidden=!w.length;$('plWn').innerHTML=`<b>${t('plWarn')}</b><ul class="small" style="margin:6px 0 0;padding-left:18px">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
     upd();$('plW').onchange=$('plCt').onchange=upd;if($('plG'))$('plG').onchange=upd;$('plX').onclick=closeDlg;
@@ -1884,10 +1971,10 @@ function plDlg(pl,buf,fname,wb){
       const sh=isNew?{id:uid(),nome:$('plNm').value.trim(),dest:$('plDs').value.trim(),cont:$('plCt').value,custom:{L:1203,W:235,H:269,kg:26500},lang:sh0.lang||'fr',clients:[],boxes:[],ric:{},etd:'',eta:'',arr:'',pickDays:5,stockDays:30}:sm?fd.dest||WH():$('plW').value==='wh'?WH():byId(sh0.id);
       if(isNew){S.list.push(sh);S.cur=sh.id;F(sh).cur=F(sh0).cur||'XOF'}
       // cliente già usato in un'altra spedizione: riprende i suoi contatti
-      const getCli=nm=>{nm=String(nm||t('noCliName')).trim();const eq=c=>c.nome.toLowerCase()===nm.toLowerCase();let c=sh.clients.find(eq);if(!c){const o=S.list.filter(x=>!x.sample).flatMap(x=>x.clients).find(eq)||{};c={id:uid(),nome:nm};for(const k of['tel','wa','email','citta','imp','rccm','ifu','addr'])c[k]=o[k]||'';sh.clients.push(c)}return c};
+      const getCli=nm=>{nm=String(nm||t('noCliName')).trim();const NM=cliNms(),eq=c=>lc(c.nome)===lc(nm)||lc(NM(c.nome))===lc(nm);let c=sh.clients.find(eq);if(!c){const o=S.list.filter(x=>!x.sample).flatMap(x=>x.clients).find(eq)||{};c={id:uid(),nome:nm};for(const k of['tel','wa','email','citta','imp','rccm','ifu','addr'])c[k]=o[k]||'';if(o.mark)c.mark=o.mark;sh.clients.push(c)}return c};
       readCli(wb,getCli);
       const fid=uid(),free=new Set(sm?[]:sh.boxes),ids={},prv=new Set(pl.rows.map(x=>lc(key(x)))),sy=sm?plSync(fd,fid,mc,ids):null;
-      for(const o of sy?sy.add:plCods(pl,key)){const x=o.x,c=getCli(o.nm),cod=o.cod;
+      for(const o of sy?sy.add:plCods(pl,key)){const x=o.x,c=getCli(o.nm),cod=o.cod;if(!c.mark&&o.n0&&o.x.mark)c.mark=o.n0;
         let b=[...free].find(y=>y.cli===c.id&&y.cod===cod);if(b)free.delete(b);else{b={id:uid(),ind:today(),photos:[],fr:false,ns:false,up:false};if(o.q)b.org=o.f[0].b.org||o.f[0].b.id;sh.boxes.push(b)}
         Object.assign(b,{xf:fid,xr:x.r,xc:cod,cli:c.id,cod,mk:x.mark,q:o.q||x.q,kg:x.kg,cont:x.cont,pz:x.pz,qt:o.q?0:x.qt,shop:x.shop});
         const same=b.od&&b.od.l===x.l&&b.od.w===x.w&&b.od.h===x.h;if(!same&&!(x.est&&b.l&&!b.est)){Object.assign(b,{l:x.l,w:x.w,h:x.h,est:x.est});delete b.od}
@@ -1939,10 +2026,10 @@ async function xlPatch(sh,buf,fid,tpl){
   if(tpl)left.delete(sh.boxes[0]);
   const pu=b=>OWNER?r4(PR(sh,b).pu):0,D0=b=>b.od||b;
   const diff=(x,b)=>{const o={};if(!b)return o;const d=D0(b);if(tpl)return vals(b);
-    if(qn(b)!==x.q)o.ctn=qn(b);if((b.cont||'')!==x.cont)o.desc=b.cont||'';if((b.mk||'')!==x.mark)o.mark=b.mk||cliOf(sh,b.cli)?.nome||'';if(b.cod!==(b.xc??b.cod))o.item=b.cod;
+    if(qn(b)!==x.q)o.ctn=qn(b);if((b.cont||'')!==x.cont)o.desc=b.cont||'';if((b.mk||'')!==x.mark)o.mark=mkOf(sh,b);if(b.cod!==(b.xc??b.cod))o.item=b.cod;
     if(num(b.kg)!==x.kg)o.kg=num(b.kg);if(num(b.pz)!==x.pz)o.pcs=num(b.pz)||'';if(OWNER&&pu(b)!==r4(x.pu))o.price=pu(b)||'';if((b.shop||'')!==x.shop)o.shop=b.shop||'';if(num(b.qt)!==num(x.qt))o.qt=1;
     if(!b.est)for(const q of'lwh')if(num(d[q])!==x[q]||x.est)o[q]=num(d[q]);return o};
-  const vals=b=>{const d=D0(b),nm=b.mk||cliOf(sh,b.cli)?.nome||'';return{item:b.cod===nm?'':b.cod,mark:nm,desc:b.cont||'',ctn:qn(b),pcs:num(b.pz)||'',price:pu(b)||'',l:num(d.l),w:num(d.w),h:num(d.h),kg:num(b.kg),shop:b.shop||'',qt:1}};
+  const vals=b=>{const d=D0(b),nm=mkOf(sh,b);return{item:b.cod===nm?'':b.cod,mark:nm,desc:b.cont||'',ctn:qn(b),pcs:num(b.pz)||'',price:pu(b)||'',l:num(d.l),w:num(d.w),h:num(d.h),kg:num(b.kg),shop:b.shop||'',qt:1}};
   const ch=pl.rows.map(x=>[x,by[x.r],diff(x,by[x.r])]),gone=ch.filter(c=>!c[1]),extra=[...left];
   if(!gone.length&&!extra.length&&ch.every(c=>!Object.keys(c[2]).length))return{u:buf,same:true};
   const z=XLSX.CFB.read(new Uint8Array(buf),{type:'array'}),xml=p=>new DOMParser().parseFromString(zTxt(z,p),'text/xml'),NR='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -2003,7 +2090,7 @@ async function exportPL(sh){
 function plSheet(sh){
   const X=XLSX,A=[[oneLn(sh?sh.nome:'')],[],['Item No','Shipping Mark','Picture','Description','CTNs','pcs/ctn','T.Qty','Price','Amount','Volume','T.Volume','BOX SIZE','','','Weight','T.weight','Shop No'],['货号','唛头','图片','品名描述','总件数','装箱数','总共数量','单价','总金额','体积','总体积','L','W','H','毛重','总毛重','店面号']];
   const bx=sh?sh.boxes:[{cod:'AB-01',mk:'CLIENT A',cont:'…',q:10,pz:50,l:60,w:40,h:40,kg:20,shop:''}],f=x=>({t:'n',f:x});
-  bx.forEach((b,i)=>{const r=i+5,pp=sh&&OWNER?PR(sh,b):{},nm=b.mk||cliOf(sh,b.cli)?.nome||'';
+  bx.forEach((b,i)=>{const r=i+5,pp=sh&&OWNER?PR(sh,b):{},nm=mkOf(sh,b);
     A.push([b.cod===nm?'':b.cod,nm,'',b.cont,num(b.q),num(b.pz)||'',num(b.qt)||(num(b.pz)?f(`E${r}*F${r}`):''),num(pp.pu)||'',num(pp.pu)?f(`G${r}*H${r}`):'',f(`L${r}*M${r}*N${r}/1000000`),f(`J${r}*E${r}`),num(b.l),num(b.w),num(b.h),num(b.kg),f(`O${r}*E${r}`),b.shop||''])});
   const e=bx.length+4;A.push(['合计 / Total','','','',f(`SUM(E5:E${e})`),'','','',f(`SUM(I5:I${e})`),'',f(`SUM(K5:K${e})`),'','','','',f(`SUM(P5:P${e})`),'']);
   const ws=X.utils.aoa_to_sheet(A);ws['!merges']=[{s:{r:2,c:11},e:{r:2,c:13}}];ws['!cols']=[14,16,10,30,8,9,9,9,11,9,10,7,7,7,9,10,24].map(wch=>({wch}));return ws}
@@ -2011,7 +2098,7 @@ function readCli(wb,getCli){
   const n=wb.SheetNames.find(n=>/^(client|客户)/.test(xNorm(n)));if(!n)return 0;let nc=0;
   const pick=(o,...ks)=>{for(const k of ks)for(const ok in o)if(ok.startsWith(k))return o[ok];return''};
   for(const r0 of XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''})){const r={};for(const k in r0)r[xNorm(k)]=r0[k];const nm=pick(r,'cliente','client','nome','nom','name','客户','名称','姓名');if(!nm)continue;const c=getCli(nm);
-      c.tel=String(pick(r,'telefono','telephone','tel','phone','电话','手机')||c.tel);c.wa=String(pick(r,'whatsapp','wa')||c.wa||c.tel);c.email=String(pick(r,'email','mail','邮箱')||c.email);c.citta=String(pick(r,'citta','ville','city','城市')||c.citta);c.imp=String(pick(r,'impresa','entreprise','societe','company','公司')||c.imp||'');c.rccm=String(pick(r,'rccm')||c.rccm||'');c.ifu=String(pick(r,'ifu','nif','taxid','税号')||c.ifu||'');c.addr=String(pick(r,'indirizzo','adresse','address','地址')||c.addr||'');nc++}
+      {const mk=pick(r,'shippingmark','mark','marque','marca','唛头');if(mk)c.mark=String(mk)}c.tel=String(pick(r,'telefono','telephone','tel','phone','电话','手机')||c.tel);c.wa=String(pick(r,'whatsapp','wa')||c.wa||c.tel);c.email=String(pick(r,'email','mail','邮箱')||c.email);c.citta=String(pick(r,'citta','ville','city','城市')||c.citta);c.imp=String(pick(r,'impresa','entreprise','societe','company','公司')||c.imp||'');c.rccm=String(pick(r,'rccm')||c.rccm||'');c.ifu=String(pick(r,'ifu','nif','taxid','税号')||c.ifu||'');c.addr=String(pick(r,'indirizzo','adresse','address','地址')||c.addr||'');nc++}
   return nc}
 /* modello vuoto: il foglio importato, identico (intestazione, logo, colori, larghezze, formule), senza merce, clienti, prezzi né foto */
 function xlBlank(buf){
@@ -2088,7 +2175,8 @@ async function importFile(file){
 }
 /* testo dei QR: uno per cliente, uno per articolo */
 const mkQr=(x,code)=>{try{if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(x.length>700?x.slice(0,660)+'\n'+code:x);q.make();return q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){return''}};
-const qrHead=(sh,c,l)=>`${CO().nome}\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}`;
+const qrMk=(c,l)=>markT(c)?l('cMk')+': '+markT(c)+'\n':'';
+const qrHead=(sh,c,l)=>`${CO().nome}\n${l('fCli')}: ${c.nome||''}\n${qrMk(c,l)}${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}`;
 const qrCliT=(sh,c,tt)=>{const l=k=>tr(ML(sh),k);return mkQr(`${qrHead(sh,c,l)}\n${l('qrTot')}: ${tt}\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\nSCC:${c.id}`,'SCC:'+c.id)};
 const qrArtT=(sh,b)=>{const l=k=>tr(ML(sh),k),c=cliOf(sh,b.cli)||{};return mkQr(`${qrHead(sh,c,l)}\n${b.cod} · ${b.cont}\n${tr(ML(sh),'qrSumA',qn(b))}${num(b.pz)?' × '+num(b.pz)+' '+l('pz'):''}\n${num(b.kg)} kg · ${b.l}x${b.w}x${b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\nSCA:${b.id}`,'SCA:'+b.id)};
 /* colli identici: stesso cliente, contenuto, pezzi, peso, misure e avvertenze. Il codice resta uguale in magazzino e in ogni container */
@@ -2098,7 +2186,7 @@ const carH=(sh,b)=>{const ct=lc(b.cont).replace(/\s+/g,' '),f=d=>h53([lc(cliOf(s
 const cars=(sh,bs)=>{const m=new Map();for(const b of bs){const h=carH(sh,b)[0];m.has(h)?m.get(h).push(b):m.set(h,[b])}return[...m].map(([h,l])=>({h,l,b:l[0],n:l.reduce((a,b)=>a+qn(b),0)}))};
 const qrG=x=>{const m=/SCG:([a-z0-9]+)((?:\.[A-Za-z0-9_-]+)*)/.exec(x);return m?{h:m[1],ids:m[2].split('.').filter(Boolean)}:null};
 const qrCarT=(sh,g)=>{const l=k=>tr(ML(sh),k),b=g.b,c=cliOf(sh,b.cli)||{},code='SCG:'+[g.h,...g.l.slice(0,6).map(y=>y.id)].join('.');return mkQr(`${qrHead(sh,c,l)}\n${b.cont}\n${tr(ML(sh),'qrSumG',g.n)}${num(b.pz)?' × '+num(b.pz)+' '+l('pz'):''}\n${num(b.kg)} kg · ${b.l}x${b.w}x${b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\n${code}`,code)};
-const qrBoxT=(sh,b,i,NU)=>{const L=ML(sh),l=k=>tr(L,k),c=cliOf(sh,b.cli)||{},code='SC:'+b.id+'#'+i;return mkQr(`${CO().nome}\n${l('lBox')} ${tr(L,'nOf',NU.st[b.id]+i-1,NU.tot[b.cli])} (${b.cod})\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('lCont')}: ${b.cont}\n${l('lW')}: ${num(b.kg)} kg\n${l('lSize')}: ${b.l}x${b.w}x${b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\n${code}`,code)};
+const qrBoxT=(sh,b,i,NU)=>{const L=ML(sh),l=k=>tr(L,k),c=cliOf(sh,b.cli)||{},code='SC:'+b.id+'#'+i;return mkQr(`${CO().nome}\n${l('lBox')} ${tr(L,'nOf',NU.st[b.id]+i-1,NU.tot[b.cli])} (${b.cod})\n${l('fCli')}: ${c.nome||''}\n${qrMk(c,l)}${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('lCont')}: ${b.cont}\n${l('lW')}: ${num(b.kg)} kg\n${l('lSize')}: ${b.l}x${b.w}x${b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\n${code}`,code)};
 /* tipo di QR: uno solo, lo stesso nella scheda QR, nelle etichette, nel container aperto e in magazzino */
 const QTY=[['cli','qrCli','qrCliN'],['car','qrCar','qrCarN'],['art','qrArt','qrArtN'],['box','qrBox','qrBoxN']];
 const QM=sh=>sh.qrm||S.list.find(s=>s.wh)?.qrm||'cli';
@@ -2132,11 +2220,11 @@ async function labels(sh,cid){
   const one=mode!=='box',cliQr=(id,c,tt)=>qrCliT(sh,c,tt);
   const lab=it=>{const c=cliOf(sh,it.b.cli)||{},nn=tr(L,'nOf',it.nr,it.tt);
     const svg=qrBoxT(sh,it.b,it.i,NU);
-    return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}${num(it.b.pz)?' · '+num(it.b.pz)+' '+l('pz'):''}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm${it.b.od?' ('+esc(tr(L,'rdTag',dimT(it.b.od)))+')':''}</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
+    return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}${markT(c)?' ['+esc(markT(c))+']':''}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}${num(it.b.pz)?' · '+num(it.b.pz)+' '+l('pz'):''}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm${it.b.od?' ('+esc(tr(L,'rdTag',dimT(it.b.od)))+')':''}</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
   /* stesso QR per cliente: una sola etichetta a cliente, senza numero né dati del singolo collo */
-  const labC=(id,tt)=>{const c=cliOf(sh,id)||{};return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(c.nome||'')}</div><p>${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')}</p><p><b>${esc(tr(L,'qrSum',tt))}</b></p><p>${esc(sh.nome)}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${cliQr(id,c,tt)}</div>`};
+  const labC=(id,tt)=>{const c=cliOf(sh,id)||{};return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(c.nome||'')}</div>${markT(c)?`<p><b>${esc(markT(c))}</b></p>`:''}<p>${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')}</p><p><b>${esc(tr(L,'qrSum',tt))}</b></p><p>${esc(sh.nome)}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${cliQr(id,c,tt)}</div>`};
   /* stesso QR per articolo: una etichetta per articolo */
-  const labA=(b,g)=>{const c=cliOf(sh,b.cli)||{},cs=g?[...new Set(g.l.map(y=>y.cod))]:[b.cod];return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(cs[0])}${cs.length>1?' +'+(cs.length-1):''}</div>${cs.length>1?`<p>${esc(cs.join(', '))}</p>`:''}<p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')}</p><p>${esc(b.cont)}${num(b.pz)?' · '+num(b.pz)+' '+l('pz'):''}</p><p><b>${esc(g?tr(L,'qrSumG',g.n):tr(L,'qrSumA',qn(b)))}</b></p><p>${num(b.kg)} kg · ${esc(b.l)}×${esc(b.w)}×${esc(b.h)} cm${b.od?' ('+esc(tr(L,'rdTag',dimT(b.od)))+')':''}</p>${b.fr?`<p><b style="color:#e4002b">${esc(l('fragile').toUpperCase())}</b></p>`:''}<p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${g?qrCarT(sh,g):qrArtT(sh,b)}</div>`};
+  const labA=(b,g)=>{const c=cliOf(sh,b.cli)||{},cs=g?[...new Set(g.l.map(y=>y.cod))]:[b.cod];return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(cs[0])}${cs.length>1?' +'+(cs.length-1):''}</div>${cs.length>1?`<p>${esc(cs.join(', '))}</p>`:''}<p><b>${esc(c.nome||'')}${markT(c)?' ['+esc(markT(c))+']':''}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')}</p><p>${esc(b.cont)}${num(b.pz)?' · '+num(b.pz)+' '+l('pz'):''}</p><p><b>${esc(g?tr(L,'qrSumG',g.n):tr(L,'qrSumA',qn(b)))}</b></p><p>${num(b.kg)} kg · ${esc(b.l)}×${esc(b.w)}×${esc(b.h)} cm${b.od?' ('+esc(tr(L,'rdTag',dimT(b.od)))+')':''}</p>${b.fr?`<p><b style="color:#e4002b">${esc(l('fragile').toUpperCase())}</b></p>`:''}<p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${g?qrCarT(sh,g):qrArtT(sh,b)}</div>`};
   const perC=mode==='cli'?[...new Map(items.map(i=>[i.b.cli,i.tt]))].map(([id,tt])=>({h:labC(id,tt),n:items.filter(i=>i.b.cli===id).length})):mode==='art'?sh.boxes.filter(b=>!cid||b.cli===cid).map(b=>({h:labA(b),n:qn(b)})):mode==='car'?[...new Set(sh.boxes.map(b=>b.cli))].filter(x=>!cid||x===cid).flatMap(x=>cars(sh,sh.boxes.filter(b=>b.cli===x))).map(g=>({h:labA(g.b,g),n:g.n})):[];
   const body=one?perC.map(x=>x.h).join(''):items.map(lab).join('');
   openDlg(`<h3>${t('lblT',one?perC.length:items.length)}</h3><p class="small mut" style="margin-top:0">${t('lblTxt')}</p>
@@ -2185,6 +2273,9 @@ m.addEventListener('click',e=>{
   if(el=x.closest('[data-qp]')){labels(sh,el.dataset.qp);return}
   if(el=x.closest('[data-portal]')){portalDlg(sh,cliOf(sh,el.dataset.portal));return}
   if(el=x.closest('[data-media]')){mediaDlg(sh,sh.boxes.find(y=>y.id===el.dataset.media));return}
+  if(el=x.closest('[data-disc]')){discDlg(sh,cliOf(sh,el.dataset.disc));return}
+  if(el=x.closest('[data-crp]')){const[k,a,b]=el.dataset.crp.split('|');if(k==='o'){const o=oldL().find(y=>y.id===a);if(o)payDlg(null,{nome:o.cli},o)}else{const s=byId(a);if(s)payDlg(s,cliOf(s,b))}return}
+  if(el=x.closest('[data-crd]')){const id=el.dataset.crd;ask(t('crD'),'',t('del'),()=>{if(!finReady())return;const f=F(WH());f.old=(f.old||[]).filter(y=>y.id!==id);save(WH(),false);render()});return}
   if(el=x.closest('[data-pay]')){payDlg(sh,cliOf(sh,el.dataset.pay));return}
   if(el=x.closest('[data-inv]')){invDlg(sh,cliOf(sh,el.dataset.inv));return}
   if(el=x.closest('[data-dpay]')){const [c,p]=el.dataset.dpay.split('|');ask(t('delPayQ'),'',t('del'),()=>{F(sh).pay[c]=(F(sh).pay[c]||[]).filter(y=>y.id!==p);save(sh,false);render()});return}
@@ -2200,6 +2291,7 @@ m.addEventListener('click',e=>{
     if(a==='whU')ask(t('mgBackU',plan(sh).U.length),t('mgBackQ'),t('mgBack1'),()=>{const s=byId(sh.id),o={};plan(s).U.forEach(u=>o[u.it.b.id]=(o[u.it.b.id]||0)+1);toWh(s,Object.entries(o))});
     if(a==='whAll')ask(t('mgBackA')+'?',t('mgBackAQ',fmt(sh.boxes.reduce((n,b)=>n+qn(b),0)),sh.nome),t('mgBack1'),()=>{const s=byId(sh.id);toWh(s,s.boxes.map(b=>[b.id,qn(b)]));});
     if(a==='rdOpen')rdDlg(sh.id);
+    if(a==='oldAdd')oldDlg(sh);
     if(a==='fzOn'){const u=plan(sh).U,n=u.length;setFz(sh,new Set(u.map(x=>x.it.b.id)),1);render();toast(t('fzD',fmt(n)))}
     if(a==='fzOff'){setFz(sh,new Set(sh.boxes.map(b=>b.id)),0);render()}
     if(a==='rdCopy')rdCopy(sh);
@@ -2270,8 +2362,8 @@ m.addEventListener('submit',e=>{
     save(sh,false);render();
   }
   if(e.target.id==='cliForm'){
-    const v={nome:$('cNome').value.trim(),tel:$('cTel').value.trim(),wa:$('cWa').value.trim()||$('cTel').value.trim(),email:$('cEm').value.trim(),citta:$('cCit').value.trim(),imp:$('cImp').value.trim(),rccm:$('cRccm').value.trim(),ifu:$('cIfu').value.trim(),addr:$('cAddr').value.trim()};
-    if(EDITCLI)Object.assign(cliOf(sh,EDITCLI),v);else sh.clients.push({id:uid(),...v});
+    const v={nome:$('cNome').value.trim(),mark:$('cMk').value.trim(),tel:$('cTel').value.trim(),wa:$('cWa').value.trim()||$('cTel').value.trim(),email:$('cEm').value.trim(),citta:$('cCit').value.trim(),imp:$('cImp').value.trim(),rccm:$('cRccm').value.trim(),ifu:$('cIfu').value.trim(),addr:$('cAddr').value.trim()};
+    if(EDITCLI){const c=cliOf(sh,EDITCLI),o=lc(c.nome);if(OWNER&&o!==lc(v.nome)){const l=oldL().filter(y=>lc(y.cli)===o);if(l.length&&finReady()){l.forEach(y=>y.cli=v.nome);save(WH(),false)}}Object.assign(c,v)}else sh.clients.push({id:uid(),...v});
     EDITCLI=null;save(sh);render();toast(t('cliSaved'));
   }
 });
@@ -2350,7 +2442,7 @@ function startSync(){
     if(!snap.metadata?.fromCache)migrateInd();
     syncScans();
   },()=>{});
-  if(OWNER)db.collection(AP('conti')).onSnapshot(snap=>{
+  if(OWNER)db.collection(AP('conti')).onSnapshot(snap=>{if(!snap.metadata?.fromCache)FINOK=true;
     if(snap.metadata?.fromCache&&!snap.docs.length)return;
     let ch=false;const ids=new Set();
     for(const d of snap.docs){const v=d.data();if(!v?.id)continue;ids.add(v.id);
