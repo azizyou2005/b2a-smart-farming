@@ -617,6 +617,11 @@ Object.assign(D.it,{coOwn:'Proprietario',coMk:'Rendi proprietario',coUn:'Togli p
 Object.assign(D.fr,{coOwn:'Propriétaire',coMk:'Rendre propriétaire',coUn:'Retirer propriétaire',coQ:'Rendre {0} propriétaire ?',coQt:'Cette personne verra aussi les prix, les comptes et les paiements, et pourra gérer les employés. Son e-mail doit être vérifié.',coUq:'Retirer le rôle de propriétaire à {0} ?',coUt:'Cette personne reste employée : elle ne verra plus les prix ni les comptes.',coOk:'C’est fait. {0} doit fermer puis rouvrir l’application.',coNo:'Seul le compte qui a créé l’entreprise peut le faire.',pkT:'Cet e-mail est lié à deux entreprises. Laquelle voulez-vous ouvrir ?',pkMine:'Mon entreprise (propriétaire)',pkInv:'Entreprise qui m’a ajouté à son équipe',pkN:'{0} envois'});
 Object.assign(D.en,{coOwn:'Owner',coMk:'Make owner',coUn:'Remove owner role',coQ:'Make {0} an owner?',coQt:'They will also see prices, accounts and payments and can manage employees. Their email must be verified.',coUq:'Remove the owner role from {0}?',coUt:'They stay an employee: they will no longer see prices and accounts.',coOk:'Done. {0} must close and reopen the app.',coNo:'Only the account that created the company can do this.',pkT:'This email is linked to two companies. Which one do you want to open?',pkMine:'My company (owner)',pkInv:'Company that added me to its team',pkN:'{0} shipments'});
 Object.assign(D.zh,{coOwn:'所有者',coMk:'设为所有者',coUn:'取消所有者',coQ:'将 {0} 设为所有者？',coQt:'该用户将可查看价格、账目和付款，并可管理员工。其邮箱必须已验证。',coUq:'取消 {0} 的所有者身份？',coUt:'仍为员工：将无法再查看价格和账目。',coOk:'已完成。{0} 需关闭并重新打开应用。',coNo:'只有创建公司的账号可以执行此操作。',pkT:'此邮箱关联两家公司，要打开哪一家？',pkMine:'我的公司（所有者）',pkInv:'将我加入团队的公司',pkN:'{0} 个货运'});
+/* un solo tipo di QR, uguale in tutte le schermate; QR per colli identici dello stesso cliente */
+Object.assign(D.it,{qrCar:'Lo stesso QR per i colli identici di un cliente',qrCarN:'Stesso cliente, contenuto, pezzi, peso e misure = un solo QR, anche se i codici articolo sono diversi. Alla scansione indichi quanti ne hai davanti.',qrCars:'QR per colli identici ({0})',qrBoxs:'QR di ogni collo ({0})',qrSumG:'{0} colli identici',qrHowA:'Quanti di questi colli hai davanti?',qrLnk:'La scelta vale anche per le etichette da stampare.'});
+Object.assign(D.fr,{qrCar:'Le même QR pour les colis identiques d’un client',qrCarN:'Même client, contenu, pièces, poids et dimensions = un seul QR, même si les codes article sont différents. Au scan, vous indiquez combien vous en avez devant vous.',qrCars:'QR par colis identiques ({0})',qrBoxs:'QR de chaque colis ({0})',qrSumG:'{0} colis identiques',qrHowA:'Combien de ces colis avez-vous devant vous ?',qrLnk:'Ce choix vaut aussi pour les étiquettes à imprimer.'});
+Object.assign(D.en,{qrCar:'The same QR for a client’s identical boxes',qrCarN:'Same client, contents, pieces, weight and size = one QR, even if the article codes differ. When scanning you enter how many are in front of you.',qrCars:'QR by identical boxes ({0})',qrBoxs:'QR of each box ({0})',qrSumG:'{0} identical boxes',qrHowA:'How many of these boxes are in front of you?',qrLnk:'This choice also applies to the labels you print.'});
+Object.assign(D.zh,{qrCar:'同一客户的相同包裹使用同一个二维码',qrCarN:'客户、内容、件数、重量和尺寸都相同 = 同一个二维码，即使货号不同。扫描后填写面前有多少件。',qrCars:'按相同包裹的二维码（{0}）',qrBoxs:'每件包裹的二维码（{0}）',qrSumG:'相同包裹共 {0} 件',qrHowA:'您面前有多少件这种包裹？',qrLnk:'此选择同样用于打印的标签。'});
 let LMODE='auto';try{LMODE=localStorage.getItem('b2a-sc-lang')||'auto'}catch(e){}
 if(LMODE!=='auto'&&!D[LMODE])LMODE='auto';
 let UI=LMODE==='auto'?devLang():LMODE;
@@ -1472,6 +1477,9 @@ function ckMatch(sh,txt){
   const g=/SCC:([A-Za-z0-9_-]+)/.exec(txt);
   const ga=/SCA:([A-Za-z0-9_-]+)/.exec(txt),isA=(b,id)=>b.id===id||b.org===id||(b.pid||[]).includes(id);
   if(ga){const b=sh.boxes.find(b=>isA(b,ga[1]));if(b)return{grp:b.cli,art:sh.boxes.filter(y=>isA(y,ga[1])).map(y=>y.id),cod:b.cod};return{no:1,o:S.list.find(s=>s.id!==sh.id&&s.boxes.some(y=>isA(y,ga[1])))}}
+  const gg=qrG(txt);
+  if(gg){const hit=(z,b)=>carH(z,b).includes(gg.h)||gg.ids.some(id=>isA(b,id)),f=sh.boxes.find(b=>hit(sh,b));
+    if(f)return{grp:f.cli,art:sh.boxes.filter(b=>b.cli===f.cli&&hit(sh,b)).map(b=>b.id),cod:f.cont||f.cod};return{no:1,o:S.list.find(z=>z.id!==sh.id&&z.boxes.some(b=>hit(z,b)))}}
   if(g&&!sh.boxes.some(b=>b.cli===g[1])){const o=S.list.flatMap(s=>s.clients).find(c=>c.id===g[1]),c=o&&sh.clients.find(c=>lc(c.nome)===lc(o.nome)&&sh.boxes.some(b=>b.cli===c.id));if(c)g[1]=c.id}
   if(g){if(sh.boxes.some(b=>b.cli===g[1]))return{grp:g[1]};return{no:1,o:S.list.find(s=>s.id!==sh.id&&s.boxes.some(b=>b.cli===g[1]))}}
   const m=/SC:([A-Za-z0-9_-]+#\d+)/.exec(txt);
@@ -1505,7 +1513,7 @@ async function ckScan(id){
   const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
   const read=async()=>{if(det)return(await det.detect(v))[0]?.rawValue||'';const w=v.videoWidth,h=v.videoHeight;if(!w)return'';const z=Math.min(1,720/Math.max(w,h));cv.width=w*z;cv.height=h*z;cx.drawImage(v,0,0,cv.width,cv.height);return jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'})?.data||''};
   // QR unico del cliente: si chiede quanti colli
-  const askN=r=>{busyR=true;R.className='res on g';R.innerHTML=`<form class="qp"><strong style="margin:0">${esc(r.nm)}</strong><span style="margin:0">${esc(t('qrLeft',r.tot-r.left,r.tot))}</span><label>${esc(t('qrHow'))}<br><input type="number" inputmode="numeric" min="1" max="${r.left}" step="1" value="1" required style="margin-top:8px"></label><button class="w" type="submit">${esc(t('qrOk'))}</button>${r.left>1?`<button type="button" data-all>${esc(t('qrAll',r.left))}</button>`:''}<button type="button" data-no>${esc(t('qrSkip'))}</button></form>`;
+  const askN=r=>{busyR=true;R.className='res on g';R.innerHTML=`<form class="qp"><strong style="margin:0">${esc(r.nm)}</strong><span style="margin:0">${esc(t('qrLeft',r.tot-r.left,r.tot))}</span><label>${esc(t(r.art?'qrHowA':'qrHow'))}<br><input type="number" inputmode="numeric" min="1" max="${r.left}" step="1" value="1" required style="margin-top:8px"></label><button class="w" type="submit">${esc(t('qrOk'))}</button>${r.left>1?`<button type="button" data-all>${esc(t('qrAll',r.left))}</button>`:''}<button type="button" data-no>${esc(t('qrSkip'))}</button></form>`;
     const end=()=>{lastT=Date.now();R.className='res';busyR=false},go=n=>{const s=byId(id);if(!s)return end();s.chk=s.chk||{};const u=unitsOf(s,r.grp).filter(y=>(!r.art||r.art.includes(y.b.id))&&!ckOf(s,y.k)).slice(0,n);
       for(const y of u)s.chk[y.k]={e:'ok',n:'',by:ME_EMAIL||'',t:Date.now()};save(s,false);prog();
       if(u.length){lk=u[u.length-1].k;q('#csB').textContent=q('#csB').dataset.b=r.nm+' · '+t('qrDone',u.length);q('#csD').hidden=false}
@@ -1605,7 +1613,7 @@ function ensureTok(sh){let ch=false;for(const c of sh.clients)if(!c.tok){const a
 const sameCli=c=>[...new Set(S.list.flatMap(s=>s.clients).filter(x=>lc(x.nome)===lc(c.nome)).map(x=>x.id))];
 function portalDoc(sh,c){
   const vis=VIS(),NU=nums(sh),r=vis.colli?sh.ric?.[c.id]||{}:{},co=CO(),items=[];
-  if(vis.colli)sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({k:b.id+'#'+(i+1),nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont+(num(b.pz)?' · '+num(b.pz)+' '+tr(ML(sh),'pz'):''),kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`,ck:ckOf(sh,b.id+'#'+(i+1))?.e||'',...(b.org||b.pid?{a:[b.org,...(b.pid||[])].filter(Boolean)}:{})})});
+  if(vis.colli)sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({k:b.id+'#'+(i+1),nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont+(num(b.pz)?' · '+num(b.pz)+' '+tr(ML(sh),'pz'):''),kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`,ck:ckOf(sh,b.id+'#'+(i+1))?.e||'',g:carH(sh,b),...(b.org||b.pid?{a:[b.org,...(b.pid||[])].filter(Boolean)}:{})})});
   const d={upd:Date.now(),lang:ML(sh),v:{colli:!!vis.colli,pay:!!vis.pay},tt:vis.colli?NU.tot[c.id]||0:0,co:{nome:co.nome||'',tel:co.tel||'',em:co.em||'',addr:co.addr||''},cli:{nome:c.nome},qc:c.id,qa:sameCli(c),
     ship:{nome:sh.nome,dest:sh.dest||'',etd:sh.etd||'',eta:offDate(sh),etaP:sh.eta||'',arr:sh.arr||''},trk:{ev:trkEvA(sh).map(e=>({s:e.s,d:e.d,l:e.l||'',n:e.n||''})),nc:sh.trk?.nc||'',nave:sh.trk?.nave||'',car:carUrl(sh.trk||{}),mappa:sh.trk?.nave?shipUrl(sh.trk.nave):'',link:sh.trk?.link||''},colli:items,ks:items.map(x=>x.k),ric:{avv:r.avv||0,ok:r.ok||0,nome:r.nome||'',colli:r.colli||[],part:!!r.part}};
   if(OWNER&&vis.pay){const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);d.fin={cur:F(sh).cur||'XOF',tot:tt,paid:p,due:Math.max(0,tt-p),inv:F(sh).inv?.[c.id]?.num||''}}
@@ -1851,7 +1859,7 @@ function plDlg(pl,buf,fname,wb){
         Object.assign(b,{xf:fid,xr:x.r,xc:cod,cli:c.id,cod,mk:x.mark,q:x.q,kg:x.kg,cont:x.cont,pz:x.pz,qt:x.qt,shop:x.shop});
         const same=b.od&&b.od.l===x.l&&b.od.w===x.w&&b.od.h===x.h;if(!same&&!(x.est&&b.l&&!b.est)){Object.assign(b,{l:x.l,w:x.w,h:x.h,est:x.est});delete b.od}
         if(OWNER){const pp=PR(sh,b);pp.pu=Math.round(x.pu*1e4)/1e4;pp.mc=mc}ids[x.r]=b.id}
-      if(!sh.wh&&!sh.qrm)sh.qrm='cli';
+      if(!sh.qrm)sh.qrm=QM(sh);
       save(sh);STEP=null;let bad=0;
       if($('plP')?.checked){const todo=pics.filter(p=>p.rs.some(r=>!(sh.boxes.find(b=>b.id===ids[r])?.photos||[]).length)),done={};let k=0;
         for(const p of todo){$('plS').textContent=t('plPh',++k,todo.length);
@@ -1970,12 +1978,55 @@ function readCli(wb,getCli){
   for(const r0 of XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''})){const r={};for(const k in r0)r[xNorm(k)]=r0[k];const nm=pick(r,'cliente','client','nome','nom','name','客户','名称','姓名');if(!nm)continue;const c=getCli(nm);
       c.tel=String(pick(r,'telefono','telephone','tel','phone','电话','手机')||c.tel);c.wa=String(pick(r,'whatsapp','wa')||c.wa||c.tel);c.email=String(pick(r,'email','mail','邮箱')||c.email);c.citta=String(pick(r,'citta','ville','city','城市')||c.citta);c.imp=String(pick(r,'impresa','entreprise','societe','company','公司')||c.imp||'');c.rccm=String(pick(r,'rccm')||c.rccm||'');c.ifu=String(pick(r,'ifu','nif','taxid','税号')||c.ifu||'');c.addr=String(pick(r,'indirizzo','adresse','address','地址')||c.addr||'');nc++}
   return nc}
+/* modello vuoto: il foglio importato, identico (intestazione, logo, colori, larghezze, formule), senza merce, clienti, prezzi né foto */
+function xlBlank(buf){
+  const wb=XLSX.read(buf),pl=readPL(wb);if(!pl)return null;
+  const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',NR='http://schemas.openxmlformats.org/officeDocument/2006/relationships',z=XLSX.CFB.read(new Uint8Array(buf),{type:'array'}),k=pl.col,
+    xml=p=>new DOMParser().parseFromString(zTxt(z,p),'text/xml'),sx=d=>'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+new XMLSerializer().serializeToString(d.documentElement),
+    rp=p=>p.replace(/([^/]+)$/,'_rels/$1.rels'),names=()=>z.FullPaths.map(x=>x.replace(/^Root Entry\//,'').replace(/^\//,'')),del=p=>{const i=names().indexOf(p);if(i>=0)XLSX.CFB.utils.cfb_del(z,z.FullPaths[i])},
+    rel=p=>{const dir=p.slice(0,p.lastIndexOf('/')),o={};if(zGet(z,rp(p)))for(const e of xml(rp(p)).getElementsByTagName('Relationship')){if(e.getAttribute('TargetMode')==='External')continue;let g=e.getAttribute('Target');g=g.startsWith('/')?g.slice(1):dir+'/'+g;while(/[^/]+\/\.\.\//.test(g))g=g.replace(/[^/]+\/\.\.\//,'');o[e.getAttribute('Id')]={p:g,ty:e.getAttribute('Type')}}return o},
+    kid=(c,n)=>[...c.children].find(x=>x.localName===n),clr=c=>{c.removeAttribute('t');[...c.children].forEach(x=>x.remove())};
+  const wr=rel('xl/workbook.xml'),shs=[...xml('xl/workbook.xml').getElementsByTagNameNS('*','sheet')].map(e=>({n:e.getAttribute('name'),p:wr[e.getAttributeNS(NR,'id')]?.p})),used=new Set(),r0=pl.rows[0].r,rL=pl.rows[pl.rows.length-1].r,
+    end=pl.sr>=0?pl.sr:rL+1,F=new Set(['tqty','amt','vol','tvol','tkg'].filter(q=>q in k).map(q=>k[q])),pic=ctPic(wb,pl);
+  shs.forEach((x,i)=>{if(!x.p||!zGet(z,x.p)||!/worksheets\//.test(x.p))return;const doc=xml(x.p),main=i===pl.si,cli=/^(client|客户)/.test(xNorm(x.n));
+    for(const row of[...doc.getElementsByTagNameNS(NS,'row')]){const r=+row.getAttribute('r')-1;
+      if(!main){if(!cli||r>0)row.remove();continue}
+      const data=r>=r0&&r<end;if(data)row.removeAttribute('hidden');if(r<r0)continue;
+      for(const c of[...row.children]){if(c.localName!=='c')continue;const f=kid(c,'f'),ci=XLSX.utils.decode_cell(c.getAttribute('r')).c;
+        if(data?!(f&&F.has(ci)):!f&&(c.getAttribute('t')||'n')==='n')clr(c);else if(f){[...c.children].forEach(y=>y!==f&&y.remove());c.removeAttribute('t')}}}
+    if(main){for(const m of[...doc.getElementsByTagNameNS(NS,'mergeCell')]){const g=XLSX.utils.decode_range(m.getAttribute('ref'));if(g.s.r>=r0&&g.e.r<end&&g.e.r>g.s.r)m.remove()}
+      const mc=doc.getElementsByTagNameNS(NS,'mergeCells')[0];if(mc){const n=mc.children.length;n?mc.setAttribute('count',n):mc.remove()}
+      for(const n of['hyperlinks','legacyDrawing','autoFilter'])[...doc.getElementsByTagNameNS(NS,n)].forEach(e=>e.remove());
+      doc.getElementsByTagNameNS(NS,'sheetView')[0]?.setAttribute('showZeros','0')}
+    else for(const n of['mergeCells','drawing','legacyDrawing','hyperlinks'])[...doc.getElementsByTagNameNS(NS,n)].forEach(e=>e.remove());
+    /* le foto della merce spariscono, il logo in alto resta */
+    if(zGet(z,rp(x.p))){const R=xml(rp(x.p)),o=rel(x.p);
+      for(const e of[...R.getElementsByTagName('Relationship')]){const q=o[e.getAttribute('Id')],dr=q&&/\/drawing$/.test(q.ty);if(main&&dr&&zGet(z,q.p)){const d=xml(q.p),keep=new Set();
+          for(const a of[...d.documentElement.children]){const fr=[...a.children].find(y=>y.localName==='from'),n=fr?+kid(fr,'row').textContent:0;if(fr&&n>=r0)a.remove();else for(const y of a.getElementsByTagName('*'))for(const at of y.attributes)if(at.namespaceURI===NR)keep.add(at.value)}
+          zPut(z,q.p,sx(d));if(zGet(z,rp(q.p))){const D_=xml(rp(q.p));[...D_.getElementsByTagName('Relationship')].forEach(y=>keep.has(y.getAttribute('Id'))||y.remove());zPut(z,rp(q.p),sx(D_))}}
+        else if(!/\/printerSettings$/.test(e.getAttribute('Type')||''))e.remove()}
+      zPut(z,rp(x.p),sx(R))}
+    for(const c of doc.getElementsByTagNameNS(NS,'c'))if(c.getAttribute('t')==='s')used.add(+(kid(c,'v')?.textContent??-1));
+    zPut(z,x.p,sx(doc))});
+  /* i nomi dei clienti non devono restare nascosti nel file */
+  if(zGet(z,'xl/sharedStrings.xml')){const d=xml('xl/sharedStrings.xml');[...d.documentElement.children].filter(e=>e.localName==='si').forEach((e,i)=>{if(!used.has(i)){[...e.childNodes].forEach(y=>y.remove());e.appendChild(d.createElementNS(NS,'t'))}});zPut(z,'xl/sharedStrings.xml',sx(d))}
+  /* parti rimaste senza collegamento */
+  const live=new Set(),go=p=>{if(live.has(p))return;live.add(p);Object.values(rel(p)).forEach(q=>go(q.p))};go('xl/workbook.xml');live.delete('xl/calcChain.xml');
+  const dead=names().filter(n=>/^xl\/.+\.[a-z]+$/i.test(n)&&!/\.rels$/.test(n)&&!live.has(n));
+  for(const n of dead){del(n);del(rp(n))}
+  if(dead.length){const c=xml('[Content_Types].xml');[...c.getElementsByTagName('Override')].forEach(e=>dead.includes(e.getAttribute('PartName').slice(1))&&e.remove());zPut(z,'[Content_Types].xml',sx(c));
+    const w=xml('xl/_rels/workbook.xml.rels');[...w.getElementsByTagName('Relationship')].forEach(e=>/calcChain/.test(e.getAttribute('Target'))&&e.remove());zPut(z,'xl/_rels/workbook.xml.rels',sx(w))}
+  const W=zTxt(z,'xl/workbook.xml');zPut(z,'xl/workbook.xml',W.replace(/<calcPr(?![^>]*fullCalcOnLoad)/,'<calcPr fullCalcOnLoad="1"'));
+  return zOut(z)}
 async function template(){
   try{await lib(XLSXURL,()=>window.XLSX)}catch(e){toast(e.message);return}
-  const X=XLSX,wb=X.utils.book_new();
-  X.utils.book_append_sheet(wb,plSheet(null),'Packing list');
-  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([t('hCli'),['CLIENT A','+226 70 00 00 00','+226 70 00 00 00','','Ouagadougou']]),t('shCli'));
-  await download('Modello-B2A-'+UI+'.xlsx',X.write(wb,{bookType:'xlsx',type:'array'}),XT);
+  /* prima il foglio di questa spedizione, poi l'ultimo importato, poi il modello dell'app (stesso formato) */
+  const sh=cur(),n={};for(const b of sh.boxes)if(b.xf)n[b.xf]=(n[b.xf]||0)+1;const ids=Object.keys(n).sort((a,b)=>n[b]-n[a]);
+  try{const ks=await idbDo('readonly',o=>o.getAllKeys()),v=[];for(const x of ks)if(!ids.includes(x))v.push([x,(await idbDo('readonly',o=>o.get(x)))?.t||0]);ids.push(...v.sort((a,b)=>b[1]-a[1]).map(x=>x[0]))}catch(e){}
+  for(const s of S.list)for(const b of s.boxes)if(b.xf&&!ids.includes(b.xf))ids.push(b.xf);
+  let u=null;for(const id of ids){try{const f=await xlGet(id);u=f&&xlBlank(f.buf)}catch(e){console.warn(e);u=null}if(u)break}
+  if(!u)try{const r=await fetch('modello-vuoto.xlsx');if(!r.ok)throw 0;u=new Uint8Array(await r.arrayBuffer())}catch(e){toast(t('xlBad'),4500);return}
+  await download('Packing-list-B2A.xlsx',u,XT);
 }
 async function importFile(file){
   const sh=cur();if(sh.wh&&!whReady())return;
@@ -2005,38 +2056,60 @@ const mkQr=(x,code)=>{try{if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFunc
 const qrHead=(sh,c,l)=>`${CO().nome}\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}`;
 const qrCliT=(sh,c,tt)=>{const l=k=>tr(ML(sh),k);return mkQr(`${qrHead(sh,c,l)}\n${l('qrTot')}: ${tt}\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\nSCC:${c.id}`,'SCC:'+c.id)};
 const qrArtT=(sh,b)=>{const l=k=>tr(ML(sh),k),c=cliOf(sh,b.cli)||{};return mkQr(`${qrHead(sh,c,l)}\n${b.cod} · ${b.cont}\n${tr(ML(sh),'qrSumA',qn(b))}${num(b.pz)?' × '+num(b.pz)+' '+l('pz'):''}\n${num(b.kg)} kg · ${b.l}x${b.w}x${b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\nSCA:${b.id}`,'SCA:'+b.id)};
+/* colli identici: stesso cliente, contenuto, pezzi, peso, misure e avvertenze. Il codice resta uguale in magazzino e in ogni container */
+const h53=x=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<x.length;i++){const c=x.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+/* con le misure ridotte valgono anche quelle originali: le etichette già incollate si leggono ancora */
+const carH=(sh,b)=>{const ct=lc(b.cont).replace(/\s+/g,' '),f=d=>h53([lc(cliOf(sh,b.cli)?.nome)||b.cli,ct||b.id,num(b.pz),num(b.kg),num(d.l),num(d.w),num(d.h),+!!b.fr,+!!b.ns,+!!b.up].join('|'));return b.od?[f(b),f(b.od)]:[f(b)]};
+const cars=(sh,bs)=>{const m=new Map();for(const b of bs){const h=carH(sh,b)[0];m.has(h)?m.get(h).push(b):m.set(h,[b])}return[...m].map(([h,l])=>({h,l,b:l[0],n:l.reduce((a,b)=>a+qn(b),0)}))};
+const qrG=x=>{const m=/SCG:([a-z0-9]+)((?:\.[A-Za-z0-9_-]+)*)/.exec(x);return m?{h:m[1],ids:m[2].split('.').filter(Boolean)}:null};
+const qrCarT=(sh,g)=>{const l=k=>tr(ML(sh),k),b=g.b,c=cliOf(sh,b.cli)||{},code='SCG:'+[g.h,...g.l.slice(0,6).map(y=>y.id)].join('.');return mkQr(`${qrHead(sh,c,l)}\n${b.cont}\n${tr(ML(sh),'qrSumG',g.n)}${num(b.pz)?' × '+num(b.pz)+' '+l('pz'):''}\n${num(b.kg)} kg · ${b.l}x${b.w}x${b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\n${code}`,code)};
+const qrBoxT=(sh,b,i,NU)=>{const L=ML(sh),l=k=>tr(L,k),c=cliOf(sh,b.cli)||{},code='SC:'+b.id+'#'+i;return mkQr(`${CO().nome}\n${l('lBox')} ${tr(L,'nOf',NU.st[b.id]+i-1,NU.tot[b.cli])} (${b.cod})\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('lCont')}: ${b.cont}\n${l('lW')}: ${num(b.kg)} kg\n${l('lSize')}: ${b.l}x${b.w}x${b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\n${code}`,code)};
+/* tipo di QR: uno solo, lo stesso nella scheda QR, nelle etichette, nel container aperto e in magazzino */
+const QTY=[['cli','qrCli','qrCliN'],['car','qrCar','qrCarN'],['art','qrArt','qrArtN'],['box','qrBox','qrBoxN']];
+const QM=sh=>sh.qrm||S.list.find(s=>s.wh)?.qrm||'cli';
+const setQM=(sh,v)=>{for(const x of new Set([byId(sh.id),ship(),S.list.find(s=>s.wh)]))if(x&&x.qrm!==v&&(x.id===sh.id||!x.sample)){x.qrm=v;save(x,false)}};
 /* scheda QR: si riempie da sola dopo l'importazione */
-function vQr(sh){const w=S.list.find(s=>s.wh),NU=nums(sh),cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id));
+function vQr(sh){const w=S.list.find(s=>s.wh),NU=nums(sh),M=QM(sh),cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id));
+  const it=(q,ti,cont,n,b)=>`<div><div class="qq" data-q="${esc(q)}">…</div><b class="small">${esc(ti)}</b><span class="small mut">${esc(cont)}<br>${n?fmt(n)+' × ':''}${num(b.pz)?fmt(num(b.pz))+' '+t('pz'):fmt(num(b.kg),1)+' kg'}</span></div>`;
+  const lst=bs=>M==='car'?cars(sh,bs).map(g=>it('g|'+g.b.id,[...new Set(g.l.map(b=>b.cod))].join(', '),g.b.cont,g.n,g.b)):M==='art'?bs.map(b=>it('a|'+b.id,b.cod,b.cont,qn(b),b)):bs.flatMap(b=>Array.from({length:qn(b)},(_,i)=>it('b|'+b.id+'#'+(i+1),t('nOf',NU.st[b.id]+i,NU.tot[b.cli])+' · '+b.cod,b.cont,0,b)));
+  const lt={car:'qrCars',art:'qrArts',box:'qrBoxs'}[M];
   return`${w&&w.boxes.length||QWH?`<div class="tools">${[[false,ship().nome||t('noName')],[true,t('qrWh')]].map(([v,n])=>`<button${v===QWH?' class="p" aria-pressed="true"':' data-act="qrSc"'}>${esc(n)}</button>`).join('')}</div>`:''}
-  ${cl.length?`<div class="tools"><button class="p" data-act="qrPrint">${t('qrPrint')}</button><button data-act="import">${t('imp')}</button></div><div class="cards">
-  ${cl.map(c=>{const bs=sh.boxes.filter(b=>b.cli===c.id);return`<div class="card" style="--c:${colOf(sh,c.id)}"><div class="qrc"><div class="qq" data-q="c|${esc(c.id)}">…</div><div><h3 style="overflow-wrap:anywhere">${esc(c.nome)}</h3><p class="small" style="margin:4px 0 10px">${t('colliKg',fmt(NU.tot[c.id]),fmt(bs.reduce((a,b)=>a+qn(b)*num(b.kg),0)))}</p><div class="row"><button data-qp="${esc(c.id)}">${t('qrPrint1')}</button>${db&&!sh.wh&&!sh.sample?`<button data-portal="${esc(c.id)}">${t('portalLink')}</button>`:''}</div></div></div>
-  <details data-qd="${esc(c.id)}"><summary style="cursor:pointer;padding:8px 0"><b>${t('qrArts',bs.length)}</b></summary><div class="qra">${bs.map(b=>`<div><div class="qq" data-q="a|${esc(b.id)}">…</div><b class="small">${esc(b.cod)}</b><span class="small mut">${esc(b.cont)}<br>${fmt(qn(b))} × ${num(b.pz)?fmt(num(b.pz))+' '+t('pz'):fmt(num(b.kg),1)+' kg'}</span></div>`).join('')}</div></details></div>`}).join('')}</div>`:`<div class="empty"><h2>${t('tQr')}</h2><p class="mut">${t('qrEmpty')}</p><button class="p" data-act="import">${t('imp')}</button></div>`}`}
-async function qrFill(sh){const el=[...document.querySelectorAll('[data-q]')];if(!el.length)return;
+  ${cl.length?`<div class="tools"><button class="p" data-act="qrPrint">${t('qrPrint')}</button><button data-act="import">${t('imp')}</button></div>
+  <div class="card" style="margin-bottom:12px"><label><b>${t('qrT')}</b><select id="qrTy" style="margin-top:6px">${QTY.map(([v,a])=>`<option value="${v}"${v===M?' selected':''}>${t(a)}</option>`).join('')}</select></label><p class="small mut" style="margin:8px 0 0">${t(QTY.find(x=>x[0]===M)[2])} ${t('qrLnk')}</p></div><div class="cards">
+  ${cl.map(c=>{const bs=sh.boxes.filter(b=>b.cli===c.id),li=lt?lst(bs):[],info=`<h3 style="overflow-wrap:anywhere">${esc(c.nome)}</h3><p class="small" style="margin:4px 0 10px">${t('colliKg',fmt(NU.tot[c.id]),fmt(bs.reduce((a,b)=>a+qn(b)*num(b.kg),0)))}</p><div class="row"><button data-qp="${esc(c.id)}">${t('qrPrint1')}</button>${db&&!sh.wh&&!sh.sample?`<button data-portal="${esc(c.id)}">${t('portalLink')}</button>`:''}</div>`;return`<div class="card" style="--c:${colOf(sh,c.id)}">${lt?info:`<div class="qrc"><div class="qq" data-q="c|${esc(c.id)}">…</div><div>${info}</div></div>`}
+  ${lt?`<details${M==='box'?'':' open'}><summary style="cursor:pointer;padding:8px 0"><b>${t(lt,fmt(li.length))}</b></summary><div class="qra">${li.join('')}</div></details>`:''}</div>`}).join('')}</div>`:`<div class="empty"><h2>${t('tQr')}</h2><p class="mut">${t('qrEmpty')}</p><button class="p" data-act="import">${t('imp')}</button></div>`}`}
+let QIO=null;
+async function qrFill(sh){const ty=$('qrTy');if(ty)ty.onchange=()=>{setQM(sh,ty.value);render()};
+  const el=[...document.querySelectorAll('[data-q]')];if(!el.length)return;
   try{await lib(QRURL,()=>window.qrcode)}catch(e){el.forEach(x=>x.innerHTML=`<span class="small">${t('qrLoad')}</span>`);return}
-  const NU=nums(sh),f=x=>{if(x.querySelector('svg'))return;const[k,id]=x.dataset.q.split('|'),c=k==='c'&&cliOf(sh,id),b=k==='a'&&sh.boxes.find(y=>y.id===id);x.innerHTML=c?qrCliT(sh,c,NU.tot[c.id]||0):b?qrArtT(sh,b):''};
-  el.filter(x=>x.dataset.q[0]==='c').forEach(f);document.querySelectorAll('[data-qd]').forEach(d=>d.ontoggle=()=>d.open&&d.querySelectorAll('[data-q]').forEach(f))}
+  const NU=nums(sh),by=id=>sh.boxes.find(y=>y.id===id),f=x=>{const i=x.dataset.q.indexOf('|'),k=x.dataset.q[0],id=x.dataset.q.slice(i+1);let r='';
+    if(k==='c'){const c=cliOf(sh,id);r=c?qrCliT(sh,c,NU.tot[id]||0):''}
+    else if(k==='b'){const[a,n]=id.split('#'),b=by(a);r=b?qrBoxT(sh,b,+n,NU):''}
+    else{const b=by(id);r=!b?'':k==='a'?qrArtT(sh,b):qrCarT(sh,cars(sh,sh.boxes.filter(y=>y.cli===b.cli)).find(g=>g.l.includes(b)))}
+    x.innerHTML=r};
+  /* si disegnano solo i QR visibili: con centinaia di colli il telefono non si blocca */
+  QIO?.disconnect();QIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){QIO.unobserve(e.target);f(e.target)}}),{rootMargin:'400px'});el.forEach(x=>x.isConnected&&QIO.observe(x))}
 async function labels(sh,cid){
   try{await lib(QRURL,()=>window.qrcode)}catch(e){toast(e.message);return}
   if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
-  const L=ML(sh),l=k=>tr(L,k),mode=sh.qrm||'box',seqOf={},NU=nums(sh),co=CO();if(mode==='box'&&!sh.wh)plan(sh).P.forEach(p=>seqOf[p.it.key]=p.n);
-  const items=[];sh.boxes.filter(b=>!cid||b.cli===cid).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=1;i<=q;i++)items.push({b,key:b.id+'#'+i,nr:NU.st[b.id]+i-1,tt:NU.tot[b.cli]})});
+  const L=ML(sh),l=k=>tr(L,k),mode=QM(sh),seqOf={},NU=nums(sh),co=CO();if(mode==='box'&&!sh.wh)plan(sh).P.forEach(p=>seqOf[p.it.key]=p.n);
+  const items=[];sh.boxes.filter(b=>!cid||b.cli===cid).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=1;i<=q;i++)items.push({b,i,key:b.id+'#'+i,nr:NU.st[b.id]+i-1,tt:NU.tot[b.cli]})});
   const one=mode!=='box',cliQr=(id,c,tt)=>qrCliT(sh,c,tt);
   const lab=it=>{const c=cliOf(sh,it.b.cli)||{},nn=tr(L,'nOf',it.nr,it.tt);
-    const txt=`${co.nome}\n${l('lBox')} ${nn} (${it.b.cod})\n${l('fCli')}: ${c.nome||''}\n${l('lTel')}: ${c.tel||c.wa||''}\n${l('lDest')}: ${sh.dest||''}\n${l('lCont')}: ${it.b.cont}\n${l('lW')}: ${num(it.b.kg)} kg\n${l('lSize')}: ${it.b.l}x${it.b.w}x${it.b.h} cm\n${l('lShip')}: ${sh.nome}\n${l('sender')}: ${sign()}\nSC:${it.key}`;
-    const svg=mkQr(txt,'SC:'+it.key);
+    const svg=qrBoxT(sh,it.b,it.i,NU);
     return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}${num(it.b.pz)?' · '+num(it.b.pz)+' '+l('pz'):''}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm${it.b.od?' ('+esc(tr(L,'rdTag',dimT(it.b.od)))+')':''}</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
   /* stesso QR per cliente: una sola etichetta a cliente, senza numero né dati del singolo collo */
   const labC=(id,tt)=>{const c=cliOf(sh,id)||{};return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(c.nome||'')}</div><p>${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')}</p><p><b>${esc(tr(L,'qrSum',tt))}</b></p><p>${esc(sh.nome)}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${cliQr(id,c,tt)}</div>`};
   /* stesso QR per articolo: una etichetta per articolo */
-  const labA=b=>{const c=cliOf(sh,b.cli)||{};return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(b.cod)}</div><p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')}</p><p>${esc(b.cont)}${num(b.pz)?' · '+num(b.pz)+' '+l('pz'):''}</p><p><b>${esc(tr(L,'qrSumA',qn(b)))}</b></p><p>${num(b.kg)} kg · ${esc(b.l)}×${esc(b.w)}×${esc(b.h)} cm${b.od?' ('+esc(tr(L,'rdTag',dimT(b.od)))+')':''}</p>${b.fr?`<p><b style="color:#e4002b">${esc(l('fragile').toUpperCase())}</b></p>`:''}<p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${qrArtT(sh,b)}</div>`};
-  const perC=mode==='cli'?[...new Map(items.map(i=>[i.b.cli,i.tt]))].map(([id,tt])=>({h:labC(id,tt),n:items.filter(i=>i.b.cli===id).length})):mode==='art'?sh.boxes.filter(b=>!cid||b.cli===cid).map(b=>({h:labA(b),n:qn(b)})):[];
+  const labA=(b,g)=>{const c=cliOf(sh,b.cli)||{},cs=g?[...new Set(g.l.map(y=>y.cod))]:[b.cod];return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(cs[0])}${cs.length>1?' +'+(cs.length-1):''}</div>${cs.length>1?`<p>${esc(cs.join(', '))}</p>`:''}<p><b>${esc(c.nome||'')}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')}</p><p>${esc(b.cont)}${num(b.pz)?' · '+num(b.pz)+' '+l('pz'):''}</p><p><b>${esc(g?tr(L,'qrSumG',g.n):tr(L,'qrSumA',qn(b)))}</b></p><p>${num(b.kg)} kg · ${esc(b.l)}×${esc(b.w)}×${esc(b.h)} cm${b.od?' ('+esc(tr(L,'rdTag',dimT(b.od)))+')':''}</p>${b.fr?`<p><b style="color:#e4002b">${esc(l('fragile').toUpperCase())}</b></p>`:''}<p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${g?qrCarT(sh,g):qrArtT(sh,b)}</div>`};
+  const perC=mode==='cli'?[...new Map(items.map(i=>[i.b.cli,i.tt]))].map(([id,tt])=>({h:labC(id,tt),n:items.filter(i=>i.b.cli===id).length})):mode==='art'?sh.boxes.filter(b=>!cid||b.cli===cid).map(b=>({h:labA(b),n:qn(b)})):mode==='car'?[...new Set(sh.boxes.map(b=>b.cli))].filter(x=>!cid||x===cid).flatMap(x=>cars(sh,sh.boxes.filter(b=>b.cli===x))).map(g=>({h:labA(g.b,g),n:g.n})):[];
   const body=one?perC.map(x=>x.h).join(''):items.map(lab).join('');
   openDlg(`<h3>${t('lblT',one?perC.length:items.length)}</h3><p class="small mut" style="margin-top:0">${t('lblTxt')}</p>
   <fieldset style="border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px;display:grid;gap:8px"><legend><b>${t('qrT')}</b></legend>
-  ${[['cli','qrCli','qrCliN'],['art','qrArt','qrArtN'],['box','qrBox','qrBoxN']].map(([v,a,n])=>`<label style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center"><input type="radio" class="ck" name="qrm" value="${v}"${mode===v?' checked':''}><b>${t(a)}</b><span></span><span class="small mut">${t(n)}</span></label>`).join('')}</fieldset>
+  ${QTY.map(([v,a,n])=>`<label style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center"><input type="radio" class="ck" name="qrm" value="${v}"${mode===v?' checked':''}><b>${t(a)}</b><span></span><span class="small mut">${t(n)}</span></label>`).join('')}</fieldset>
   ${one?`${mode==='cli'?`<p class="small" style="margin:0 0 10px">${t('qrOne')}</p>`:''}<label style="display:flex;gap:10px;align-items:center;margin:0 0 12px"><input type="checkbox" class="ck" id="lCop"><span class="small">${t('qrCop',fmt(items.length))}</span></label>`:''}<div class="row" style="margin-bottom:10px"><button class="p" id="lDl">${t('lblDl')}</button><button id="lX">${t('close')}</button></div><div class="lbls">${body}</div>`,()=>{
     $('lX').onclick=closeDlg;
-    document.querySelectorAll('[name=qrm]').forEach(r=>r.onchange=()=>{const x=byId(sh.id);if(!x)return;x.qrm=r.value;save(x,false);labels(x,cid)});
+    document.querySelectorAll('[name=qrm]').forEach(r=>r.onchange=()=>{const x=byId(sh.id);if(!x)return;setQM(x,r.value);if(TAB==='qr')render();labels(x,cid)});
     $('lDl').onclick=()=>download('Etichette-'+safe(sh.nome)+'.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>B2A ${esc(sh.nome)}</title><style>body{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:10mm}.lbls{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm}.lbl{border:2px solid #111;padding:4mm;display:grid;grid-template-columns:1fr 34mm;gap:3mm;break-inside:avoid}.lbl svg{width:34mm;height:34mm}.cod{font-size:22pt;font-weight:900}p{margin:0;font-size:10pt}</style></head><body><div class="lbls">${$('lCop')?.checked?perC.map(x=>x.h.repeat(x.n)).join(''):body}</div><script>print()<\/script></body></html>`,'text/html').then(ok=>ok&&toast(t('lblDone')));
   });
 }

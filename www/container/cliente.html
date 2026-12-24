@@ -169,9 +169,9 @@ function lib(src,ok){return ok()?Promise.resolve():new Promise((res,rej)=>{const
 let AC=null;
 function beep(good){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=good?'sine':'square';o.frequency.value=good?1200:220;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(good?.15:.5))}catch(e){}
   try{navigator.vibrate&&navigator.vibrate(good?80:[200,100,200,100,300])}catch(e){}}
-const artOf=(c,id)=>String(c.k).split('#')[0]===id||(c.a||[]).includes(id);
+const artOf=(c,id)=>id.h?(c.g||[]).includes(id.h)||id.ids.some(i=>artOf(c,i)):String(c.k).split('#')[0]===id||(c.a||[]).includes(id);
 function match(d,txt){
-  const colli=d.colli||[];const g=/SCC:([A-Za-z0-9_-]+)/.exec(txt);if(g)return g[1]===d.qc||(d.qa||[]).includes(g[1])?'grp':'no';const ga=/SCA:([A-Za-z0-9_-]+)/.exec(txt);if(ga)return colli.some(c=>artOf(c,ga[1]))?{art:ga[1]}:'no';const m=/SC:([A-Za-z0-9_-]+#\d+)/.exec(txt);
+  const colli=d.colli||[];const g=/SCC:([A-Za-z0-9_-]+)/.exec(txt);if(g)return g[1]===d.qc||(d.qa||[]).includes(g[1])?'grp':'no';const ga=/SCA:([A-Za-z0-9_-]+)/.exec(txt);if(ga)return colli.some(c=>artOf(c,ga[1]))?{art:ga[1]}:'no';const gg=/SCG:([a-z0-9]+)((?:\.[A-Za-z0-9_-]+)*)/.exec(txt);if(gg){const x={h:gg[1],ids:gg[2].split('.').filter(Boolean)};return colli.some(c=>artOf(c,x))?{art:x}:'no'}const m=/SC:([A-Za-z0-9_-]+#\d+)/.exec(txt);
   if(m)return colli.find(c=>c.k===m[1])||'no';
   // etichette stampate prima dei codici SC: nome cliente + numero collo + codice
   const nm=String(d.cli?.nome||'').trim().toLowerCase(),lines=txt.split('\n');
