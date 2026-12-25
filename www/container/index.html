@@ -50,7 +50,7 @@ header a.hlp{display:grid;place-items:center;min-width:44px;min-height:44px;bord
 header button{background:transparent;color:#fff!important;border-color:rgb(255 255 255/.55)!important}
 .bell{position:relative}.bell b{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;font-size:12px;min-width:21px;height:21px;border-radius:11px;display:grid;place-items:center;padding:0 5px}.bell b:empty{display:none}
 .alband{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-left:5px solid var(--red);border-radius:10px;padding:8px 12px;margin-bottom:12px;cursor:pointer}
-.camb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}.camb.sec{background:var(--card);color:light-dark(var(--blue),#8fb8ff);border:1.5px solid light-dark(var(--blue),#3d6bb3)}.camb:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.camb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}.form label.camb{color:#fff;font-size:15px;display:inline-flex}.form label.camb.sec{color:light-dark(var(--blue),#8fb8ff)}.camb.sec{background:var(--card);color:light-dark(var(--blue),#8fb8ff);border:1.5px solid light-dark(var(--blue),#3d6bb3)}.camb:focus-within{outline:2px solid var(--blue);outline-offset:2px}
 .al{border-left:5px solid var(--c);background:var(--soft);border-radius:10px;padding:10px 12px;display:grid;gap:6px}
 </style>
 <header><div class="wrap">
@@ -646,6 +646,11 @@ Object.assign(D.it,{cfT:'Container',cfA:'Tutti i container',cfN:'Per aggiungere 
 Object.assign(D.fr,{cfT:'Conteneur',cfA:'Tous les conteneurs',cfN:'Pour ajouter un coût ou exporter, choisissez un seul conteneur.',cfO:'Dette totale',portalTxt:'Avec ce lien, le client suit le voyage du conteneur et voit uniquement son propre solde : payé, impayé et dettes précédentes.',visTxt:'Avec leur lien, les clients voient toujours le voyage du conteneur : étapes, dates et vos contacts. Choisissez ce qu’ils voient en plus ; chacun ne voit que ses propres données.',visP:'Leur solde : payé, impayé et dettes précédentes'});
 Object.assign(D.en,{cfT:'Container',cfA:'All containers',cfN:'To add a cost or export, choose a single container.',cfO:'Total debt',portalTxt:'With this link the client follows the container journey and sees only their own balance: paid, unpaid and earlier debts.',visTxt:'With their link clients always see the container journey: stages, dates and your contacts. Choose what else to show; each client sees only their own data.',visP:'Their balance: paid, unpaid and earlier debts'});
 Object.assign(D.zh,{cfT:'集装箱',cfA:'全部集装箱',cfN:'如需添加费用或导出，请选择单个集装箱。',cfO:'欠款总额',portalTxt:'客户通过此链接跟踪集装箱行程，并且只能看到自己的账目：已付、未付和以前的欠款。',visTxt:'客户通过链接始终可以看到集装箱行程：节点、日期和您的联系方式。请选择还要显示的内容；每位客户只能看到自己的数据。',visP:'他们的账目：已付、未付和以前的欠款'});
+/* messaggio a tutti i clienti, date di pagamento 1, 2…, foto dei pagamenti */
+Object.assign(D.it,{"rtB": "Date di pagamento", "rtT": "Date di pagamento · {0}", "rtN": "Pagamento 1, 2, 3…: scegli la data di ognuno. Se lasci vuoto l’importo, il totale si divide in parti uguali.", "rtA": "＋ Aggiungi una data", "rtO": "Pagamento {0}", "rtI": "Importo (facoltativo)", "rtS": "Somma {0} su {1} da pagare", "rtOk": "Date di pagamento salvate", "rtW": "In attesa", "rtL": "Scaduto", "phT": "Foto del pagamento (ricevuta, schermata…)", "phE": "Foto non salvata: riprova", "edPay": "Modifica il pagamento", "pyL": "Pagamenti ricevuti", "phTxt": "Foto troppo grande o non leggibile", "bcB": "Messaggio a tutti i clienti", "bcT": "Messaggio a tutti i clienti", "bcW": "A chi", "bcC": "Clienti di «{0}» ({1})", "bcA": "Clienti di tutti i container ({0})", "bcM": "Modello", "bcX": "Messaggio", "bcL": "Pubblica subito nei loro link ({0})", "bcLn": "Tutti insieme e all’istante: il messaggio appare in cima alla pagina di tracking di ogni cliente per 7 giorni.", "bcL0": "Nessuno di questi clienti ha ancora un link di tracking.", "bcD": "Messaggio pubblicato in {0} link", "bcR": "Togli il messaggio dai link", "bcRd": "Messaggio tolto", "bcP": "Uno per uno su WhatsApp, con il nome del cliente", "bcE": "Scrivi prima il messaggio", "bcF": "Non riuscito: controlla la connessione", "bcS": "Un messaggio da {0}", "b0": "Buone feste", "b1": "Buon anno", "b2": "Buon Natale", "b3": "Buon Ramadan", "b4": "Aïd (fine Ramadan)", "b5": "Tabaski", "b6": "Messaggio libero", "m0": "Buone feste!\nTutta la squadra augura a lei e alla sua famiglia gioia, salute e successo.\nGrazie per la fiducia.", "m1": "Buon anno!\nTutta la squadra le augura un anno di salute, pace e prosperità.\nGrazie per la fiducia.", "m2": "Buon Natale!\nTutta la squadra augura a lei e alla sua famiglia un Natale di pace e di gioia.\nGrazie per la fiducia.", "m3": "Ramadan Mubarak!\nTutta la squadra le augura un mese di pace e di benedizioni.", "m4": "Aïd Mubarak!\nTutta la squadra augura una felice festa di fine Ramadan a lei e alla sua famiglia.", "m5": "Buona festa di Tabaski!\nTutta la squadra augura salute, pace e prosperità a lei e alla sua famiglia.", "m6": ""});
+Object.assign(D.fr,{"rtB": "Dates de paiement", "rtT": "Dates de paiement · {0}", "rtN": "Paiement 1, 2, 3… : choisissez la date de chacun. Si vous laissez le montant vide, le total est partagé en parts égales.", "rtA": "＋ Ajouter une date", "rtO": "Paiement {0}", "rtI": "Montant (facultatif)", "rtS": "Somme {0} sur {1} à payer", "rtOk": "Dates de paiement enregistrées", "rtW": "À venir", "rtL": "En retard", "phT": "Photo du paiement (reçu, capture d’écran…)", "phE": "Photo non enregistrée : réessayez", "edPay": "Modifier le paiement", "pyL": "Paiements reçus", "phTxt": "Photo trop lourde ou illisible", "bcB": "Message à tous les clients", "bcT": "Message à tous les clients", "bcW": "À qui", "bcC": "Clients de « {0} » ({1})", "bcA": "Clients de tous les conteneurs ({0})", "bcM": "Modèle", "bcX": "Message", "bcL": "Publier tout de suite dans leurs liens ({0})", "bcLn": "Tous en même temps, instantanément : le message s’affiche en haut de la page de suivi de chaque client pendant 7 jours.", "bcL0": "Aucun de ces clients n’a encore de lien de suivi.", "bcD": "Message publié dans {0} liens", "bcR": "Retirer le message des liens", "bcRd": "Message retiré", "bcP": "Un par un sur WhatsApp, avec le nom du client", "bcE": "Écrivez d’abord le message", "bcF": "Échec : vérifiez la connexion", "bcS": "Un message de {0}", "b0": "Bonnes fêtes", "b1": "Bonne année", "b2": "Joyeux Noël", "b3": "Bon Ramadan", "b4": "Aïd (fin du Ramadan)", "b5": "Tabaski", "b6": "Message libre", "m0": "Bonnes fêtes !\nToute l’équipe vous souhaite, à vous et à votre famille, joie, santé et réussite.\nMerci pour votre confiance.", "m1": "Bonne année !\nToute l’équipe vous souhaite une année de santé, de paix et de prospérité.\nMerci pour votre confiance.", "m2": "Joyeux Noël !\nToute l’équipe vous souhaite, à vous et à votre famille, un Noël de paix et de joie.\nMerci pour votre confiance.", "m3": "Ramadan Moubarak !\nToute l’équipe vous souhaite un mois de paix et de bénédictions.", "m4": "Aïd Moubarak !\nToute l’équipe vous souhaite une joyeuse fête de fin de Ramadan, à vous et à votre famille.", "m5": "Bonne fête de Tabaski !\nToute l’équipe vous souhaite santé, paix et prospérité, à vous et à votre famille.", "m6": ""});
+Object.assign(D.en,{"rtB": "Payment dates", "rtT": "Payment dates · {0}", "rtN": "Payment 1, 2, 3…: choose the date of each one. If you leave the amount empty, the total is split equally.", "rtA": "＋ Add a date", "rtO": "Payment {0}", "rtI": "Amount (optional)", "rtS": "Sum {0} of {1} to pay", "rtOk": "Payment dates saved", "rtW": "Upcoming", "rtL": "Overdue", "phT": "Photo of the payment (receipt, screenshot…)", "phE": "Photo not saved: try again", "edPay": "Edit payment", "pyL": "Payments received", "phTxt": "Photo too large or unreadable", "bcB": "Message to all clients", "bcT": "Message to all clients", "bcW": "To", "bcC": "Clients of “{0}” ({1})", "bcA": "Clients of all containers ({0})", "bcM": "Template", "bcX": "Message", "bcL": "Publish now in their links ({0})", "bcLn": "Everyone at once, instantly: the message shows at the top of each client’s tracking page for 7 days.", "bcL0": "None of these clients has a tracking link yet.", "bcD": "Message published in {0} links", "bcR": "Remove the message from the links", "bcRd": "Message removed", "bcP": "One by one on WhatsApp, with the client’s name", "bcE": "Write the message first", "bcF": "Failed: check the connection", "bcS": "A message from {0}", "b0": "Season’s greetings", "b1": "Happy New Year", "b2": "Merry Christmas", "b3": "Ramadan", "b4": "Eid (end of Ramadan)", "b5": "Tabaski (Eid al-Adha)", "b6": "Free message", "m0": "Season’s greetings!\nThe whole team wishes you and your family joy, health and success.\nThank you for your trust.", "m1": "Happy New Year!\nThe whole team wishes you a year of health, peace and prosperity.\nThank you for your trust.", "m2": "Merry Christmas!\nThe whole team wishes you and your family a peaceful and joyful Christmas.\nThank you for your trust.", "m3": "Ramadan Mubarak!\nThe whole team wishes you a month of peace and blessings.", "m4": "Eid Mubarak!\nThe whole team wishes you and your family a joyful end of Ramadan.", "m5": "Happy Tabaski!\nThe whole team wishes you and your family health, peace and prosperity.", "m6": ""});
+Object.assign(D.zh,{"rtB": "付款日期", "rtT": "付款日期 · {0}", "rtN": "第 1、2、3… 次付款：请选择每次的日期。金额留空则平均分配总额。", "rtA": "＋ 添加日期", "rtO": "第 {0} 次付款", "rtI": "金额（可选）", "rtS": "合计 {0} / 应付 {1}", "rtOk": "付款日期已保存", "rtW": "未到期", "rtL": "已逾期", "phT": "付款照片（收据、截图…）", "phE": "照片未保存，请重试", "edPay": "修改付款", "pyL": "已收付款", "phTxt": "照片过大或无法读取", "bcB": "给所有客户发消息", "bcT": "给所有客户发消息", "bcW": "发送给", "bcC": "“{0}”的客户（{1}）", "bcA": "所有集装箱的客户（{0}）", "bcM": "模板", "bcX": "消息", "bcL": "立即发布到客户链接（{0}）", "bcLn": "一次性即时发布：消息将在每位客户的跟踪页面顶部显示 7 天。", "bcL0": "这些客户还没有跟踪链接。", "bcD": "消息已发布到 {0} 个链接", "bcR": "从链接中移除消息", "bcRd": "消息已移除", "bcP": "通过 WhatsApp 逐个发送（带客户姓名）", "bcE": "请先填写消息", "bcF": "失败：请检查网络", "bcS": "来自 {0} 的消息", "b0": "节日快乐", "b1": "新年快乐", "b2": "圣诞快乐", "b3": "斋月", "b4": "开斋节", "b5": "宰牲节", "b6": "自定义消息", "m0": "节日快乐！\n我们全体员工祝您和家人幸福、健康、成功。\n感谢您的信任。", "m1": "新年快乐！\n我们全体员工祝您新的一年健康、平安、兴旺。\n感谢您的信任。", "m2": "圣诞快乐！\n我们全体员工祝您和家人圣诞平安喜乐。\n感谢您的信任。", "m3": "斋月吉庆！\n我们全体员工祝您度过平安、蒙福的一个月。", "m4": "开斋节快乐！\n我们全体员工祝您和家人节日愉快。", "m5": "宰牲节快乐！\n我们全体员工祝您和家人健康、平安、兴旺。", "m6": ""});
 /* importo in lettere */
 const WORDS={
 fr(n){const U='zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf'.split(' '),T=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
@@ -766,6 +771,10 @@ const cliDisc=(sh,id)=>{const d=F(sh).sco?.[id];if(!d)return 0;const g=cliGross(
 const cliTot=(sh,id)=>cliGross(sh,id)-cliDisc(sh,id);
 const discL=(sh,id)=>{const d=F(sh).sco?.[id];return d?.t==='p'?' ('+fmt(num(d.v),num(d.v)%1?1:0)+'%)':''};
 const cliPaid=(sh,id)=>(F(sh).pay?.[id]||[]).reduce((a,p)=>a+num(p.imp),0);
+/* date di pagamento 1, 2, 3…: i pagamenti ricevuti coprono le rate nell'ordine delle date; importo vuoto = parti uguali */
+function rateOf(sh,id){const l=[...(F(sh).rate?.[id]||[])].sort((a,b)=>String(a.data).localeCompare(String(b.data)));if(!l.length)return l;
+  const tt=cliTot(sh,id),p=cliPaid(sh,id),fx=l.reduce((a,x)=>a+Math.max(0,num(x.imp)),0),e=l.filter(x=>!(num(x.imp)>0)),k=(F(sh).cur||'XOF')==='XOF'?1:100,left=Math.round(Math.max(0,tt-fx)*k),q=e.length?Math.floor(left/e.length):0;let c=0,i=0;
+  return l.map((x,j)=>{const v=num(x.imp)>0?num(x.imp):(++i===e.length?left-q*(e.length-1):q)/k;c+=v;const ok=tt>0&&(p>=c-.5||p>=tt-.5);return{id:x.id,n:j+1,data:x.data,v,ok,miss:ok?0:Math.min(v,c-p),late:!ok&&days(pD(x.data),Date.now())>0}})}
 const payState=(sh,id)=>{const tt=cliTot(sh,id),p=cliPaid(sh,id);return(tt>0||cliDisc(sh,id)>0)&&p>=tt-0.5?'stPaid':p>0?'stPartPay':'stUnpaid'};
 /* date e allerte */
 const pD=s=>{if(!s)return null;const [y,m,d]=String(s).split('-').map(Number);return y?new Date(y,m-1,d):null};
@@ -804,8 +813,11 @@ function alertsOf(sh){
     if(q.miss)A.push({lv:2,k:'chk',sh,title:t('aMiss',q.miss),sub:t('ckStaff')+': '+t('ckN',q.n,q.tot)});
     if(q.dm)A.push({lv:2,k:'chk',sh,title:t('aDmg',q.dm),sub:unitsOf(sh).filter(x=>ckOf(sh,x.k)?.e==='dmg').slice(0,4).map(x=>(cliOf(sh,x.cli)?.nome||'')+' N° '+x.nr).join(', ')})}
   for(const c of cl){const r=sh.ric?.[c.id];if(r?.qr&&now-r.qr<48*36e5)A.push({lv:1,k:'qr',sh,c,title:r.part?t('aQrPart'):t('aQr'),sub:c.nome+' · '+t('qrN',(r.colli||[]).length,sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0))})}
-  if(OWNER){const due=F(sh).payDue||sh.arr;
-    if(due)for(const c of cl){const res=cliTot(sh,c.id)-cliPaid(sh,c.id);if(res<=0.5)continue;const late=days(pD(due),now);if(late<0)continue;
+  if(OWNER){const due=F(sh).payDue||sh.arr,rt=new Set();
+    /* chi ha le date di pagamento segue le sue, non la scadenza generale */
+    for(const c of cl){const o=rateOf(sh,c.id).filter(x=>!x.ok);if(!o.length)continue;rt.add(c.id);const d=o.filter(x=>days(pD(x.data),now)>=0);if(!d.length)continue;const late=days(pD(d[0].data),now),v=Math.min(cliTot(sh,c.id)-cliPaid(sh,c.id),d.reduce((a,x)=>a+x.miss,0));if(v<=.5)continue;
+      A.push({lv:late>0?3:2,k:'pay',sh,c,title:t('aPay',money(v,sh)),sub:c.nome+' · '+t('rtO',d.map(x=>x.n).join(', '))+' · '+(late>0?t('aPaySub',late):t('aPayToday')),rem:(F(sh).remPay||{})[c.id]})}
+    if(due)for(const c of cl){const res=cliTot(sh,c.id)-cliPaid(sh,c.id);if(res<=0.5||rt.has(c.id))continue;const late=days(pD(due),now);if(late<0)continue;
       A.push({lv:late>0?3:2,k:'pay',sh,c,title:t('aPay',money(res,sh)),sub:c.nome+' · '+(late>0?t('aPaySub',late):t('aPayToday')),rem:(F(sh).remPay||{})[c.id]})}}
   return A;
 }
@@ -1189,7 +1201,7 @@ function vClienti(sh){
     <label class="full">${t('cAddr')}<input id="cAddr" value="${esc(c?.addr??'')}"></label>
     <div class="acts"><button class="p" type="submit">${c?t('saveEdit'):t('addCli')}</button>${c?`<button type="button" data-act="cancelCli">${t('cancel')}</button>`:''}</div>
   </form>
-  <div>${OWNER?`<div class="tools" style="margin-top:0"><button data-act="vis">${t('visT')}</button></div>`:''}<div class="cards">
+  <div><div class="tools" style="margin-top:0"><button class="p" data-act="bc">${t('bcB')}</button>${OWNER?`<button data-act="vis">${t('visT')}</button>`:''}</div><div class="cards">
   ${sh.clients.map(x=>{const bs=sh.boxes.filter(b=>b.cli===x.id),q=bs.reduce((a,b)=>a+num(b.q),0),kg=bs.reduce((a,b)=>a+num(b.q)*num(b.kg),0);
     return `<div class="card" style="--c:${colOf(sh,x.id)}"><h3>${esc(x.nome)}</h3>
     <div class="small">${marks(x).length?`<b>${t('cMk')}: ${esc(marks(x).join(', '))}</b><br>`:''}${x.tel?t('cTel')+' '+esc(x.tel)+'<br>':''}${x.wa?'WhatsApp '+esc(x.wa)+'<br>':''}${x.email?esc(x.email)+'<br>':''}${esc(x.citta)}</div>
@@ -1240,13 +1252,28 @@ const contiShips=sh=>{if(!ALLC)return[sh];const r=ships().filter(s=>!s.sample);r
 const payCli=sh=>sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id)||(F(sh).pay?.[c.id]||[]).length);
 /* somme divise per valuta: container diversi possono avere valute diverse */
 const sumB=(l,f)=>{const o={};for(const s of l){const c=F(s).cur||'XOF';o[c]=(o[c]||0)+f(s)}const e=Object.entries(o),z=e.filter(x=>Math.abs(x[1])>.005);return(z.length?z:e.slice(0,1)).map(([c,v])=>fmtML(UI,v,c)).join(' + ').replace(/ \+ -/g,' − ')};
+const byD=l=>[...l].sort((a,b)=>String(a.data||'').localeCompare(String(b.data||'')));
+const phH=l=>(l||[]).map(p=>`<a href="#" data-fopen="f|${esc(p.id)}"><img data-fid="f|${esc(p.id)}" alt="${esc(t('phT'))}" style="width:64px;height:64px;object-fit:cover;border-radius:8px;display:block;background:var(--soft)"></a>`).join('');
+/* key: c|cliente oppure o|vecchio credito */
+const payRows=(ps,mo,key)=>byD(ps).map((x,i)=>`<div style="border-top:1px solid var(--line);padding:6px 0"><div class="row" style="justify-content:space-between;align-items:center;gap:4px"><span><b>${t('rtO',i+1)}</b><br>${esc(dDay(UI,x.data))} · ${esc(methName(x.met))}${x.note?' · '+esc(x.note):''}</span><span style="white-space:nowrap"><b>${mo(num(x.imp))}</b> <button style="min-height:36px;padding:2px 9px" data-epay="${esc(key)}|${esc(x.id)}" aria-label="${t('edPay')}" title="${t('edPay')}">✎</button> <button style="min-height:36px;padding:2px 9px" data-dpay="${esc(key)}|${esc(x.id)}" aria-label="${t('del')}">×</button></span></div>${(x.ph||[]).length?`<div class="row" style="margin-top:6px">${phH(x.ph)}</div>`:''}</div>`).join('');
+const rateRows=(sh,c)=>{const l=rateOf(sh,c.id);return l.length?`<div class="small"><b>${t('rtB')}</b>${l.map(x=>`<div class="row" style="justify-content:space-between;align-items:center;gap:4px;border-top:1px solid var(--line);padding:6px 0"><span>${x.n} · ${esc(dDay(UI,x.data))}</span><span><b>${money(x.v,sh)}</b> <span class="tag ${x.ok?'ok':x.late?'r':''}">${t(x.ok?'stPaid':x.late?'rtL':'rtW')}</span></span></div>`).join('')}</div>`:''};
+function rateDlg(sh,c){if(!c)return;const cu=F(sh).cur||'XOF';let l=byD(F(sh).rate?.[c.id]||[]).map(x=>({...x}));if(!l.length)l=[{id:uid(),data:'',imp:''}];
+  openDlg(`<h3>${t('rtT',esc(c.nome))}</h3><p class="small mut">${t('rtN')}</p><form id="rtF"><div id="rtL" style="display:grid;gap:12px"></div><p style="margin:12px 0"><button type="button" id="rtA">${t('rtA')}</button></p><p class="note" id="rtS"></p><div class="row"><button class="p" type="submit">${t('save')}</button><button type="button" id="rtX">${t('cancel')}</button></div></form>`,()=>{
+    const sum=()=>{const v=l.reduce((a,x)=>a+Math.max(0,num(x.imp)),0),full=l.some(x=>!(num(x.imp)>0)),tt=cliTot(sh,c.id);$('rtS').textContent=t('rtS',money(full?Math.max(v,tt):v,sh),money(tt,sh));$('rtS').style.color=!full&&Math.abs(v-tt)>.5?'var(--red)':''};
+    const draw=()=>{$('rtL').innerHTML=l.map((x,i)=>`<div style="background:var(--soft);border-radius:12px;padding:10px 12px"><div class="row" style="justify-content:space-between;align-items:center"><b>${t('rtO',i+1)}</b><button type="button" data-rx="${i}" aria-label="${t('del')}" style="min-height:36px;padding:2px 10px">×</button></div><label class="small">${t('date')}<input type="date" required data-ri="${i}" data-f="data" value="${esc(x.data)}"></label><label class="small" style="display:block;margin-top:6px">${t('rtI')} · ${CURS[cu]}<input type="number" min="0" step="any" inputmode="decimal" data-ri="${i}" data-f="imp" value="${esc(x.imp||'')}"></label></div>`).join('');sum()};draw();
+    $('rtL').oninput=e=>{const d=e.target.dataset;if(d.ri){l[+d.ri][d.f]=e.target.value;sum()}};
+    $('rtL').onclick=e=>{const b=e.target.closest('[data-rx]');if(b){l.splice(+b.dataset.rx,1);draw()}};
+    $('rtA').onclick=()=>{l.push({id:uid(),data:'',imp:''});draw();const q=$('rtL').querySelectorAll('[type=date]');q[q.length-1].focus()};
+    $('rtX').onclick=closeDlg;
+    $('rtF').onsubmit=e=>{e.preventDefault();const s=byId(sh.id);if(!s)return closeDlg();const f=F(s);f.rate=f.rate||{};const o=byD(l.filter(x=>x.data)).map(x=>({id:x.id,data:x.data,imp:Math.max(0,num(x.imp))}));if(o.length)f.rate[c.id]=o;else delete f.rate[c.id];save(s,false);closeDlg();render();toast(t('rtOk'))}})}
 function payCard(sh,c,DB){const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id),st=payState(sh,c.id),ps=F(sh).pay?.[c.id]||[],q=sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);
     return `<div class="card" style="--c:${colOf(sh,c.id)}">
       <div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(c.nome)}</h3><span class="tag ${st==='stPaid'?'ok':st==='stPartPay'?'w':'r'}">${t(st)}</span></div>
       <div class="small">${t('colliKg',fmt(q),fmt(sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+num(b.q)*num(b.kg),0)))}${F(sh).inv?.[c.id]?` · ${t('invoice')} ${esc(F(sh).inv[c.id].num)}`:''}</div>
       <table>${cliDisc(sh,c.id)?`<tr><td>${t('dsG')}</td><td style="text-align:right">${money(cliGross(sh,c.id),sh)}</td></tr><tr><td>${t('dsB')}${discL(sh,c.id)}</td><td style="text-align:right;color:var(--ok)">− ${money(cliDisc(sh,c.id),sh)}</td></tr>`:''}<tr><td>${t('totC')}</td><td style="text-align:right"><b>${money(tt,sh)}</b></td></tr><tr><td>${t('paidC')}</td><td style="text-align:right;color:var(--ok)">${money(p,sh)}</td></tr><tr><td>${t('resC')}</td><td style="text-align:right;color:var(--red)"><b>${money(Math.max(0,tt-p),sh)}</b></td></tr>${DB?dbOld(DB,c):''}</table>
-      ${ps.length?`<div class="small">${ps.map(x=>`<div class="row" style="justify-content:space-between;align-items:center;gap:4px"><span>${esc(dDay(UI,x.data))} · ${esc(methName(x.met))}${x.note?' · '+esc(x.note):''}</span><span><b>${money(num(x.imp),sh)}</b> <button style="min-height:32px;padding:2px 8px" data-dpay="${esc(c.id)}|${esc(x.id)}" aria-label="${t('del')}">×</button></span></div>`).join('')}</div>`:`<div class="small mut">${t('noPay')}</div>`}
-      <div class="row"><button class="p" data-pay="${esc(c.id)}">${t('addPay')}</button><button data-disc="${esc(c.id)}">${t('dsB')}</button><button data-inv="${esc(c.id)}">${t('invoice')}</button></div>
+      ${rateRows(sh,c)}
+      ${ps.length?`<div class="small"><b>${t('pyL')}</b>${payRows(ps,v=>money(v,sh),'c|'+c.id)}</div>`:`<div class="small mut">${t('noPay')}</div>`}
+      <div class="row"><button class="p" data-pay="${esc(c.id)}">${t('addPay')}</button><button data-rate="${esc(c.id)}">${t('rtB')}</button><button data-disc="${esc(c.id)}">${t('dsB')}</button><button data-inv="${esc(c.id)}">${t('invoice')}</button></div>
     </div>`}
 const costTb=(costs,sh)=>`<table class="stack"><thead><tr><th>${t('costVoce')}</th><th>${t('date')}</th><th>${t('amount')}</th><th>${t('paidC')}</th><th></th></tr></thead><tbody>
   ${costs.map(x=>`<tr><td>${esc(x.voce)}</td><td>${esc(dDay(UI,x.data))}</td><td><b>${money(num(x.imp),sh)}</b></td><td>${x.pag?`<span class="tag ok">${t('stPaid')}</span>`:`<span class="tag r">${t('costDue')}</span>`}</td><td><div class="row"><button data-cpag="${esc(x.id)}">${x.pag?t('markUnpaid'):t('markPaid')}</button><button data-dcost="${esc(x.id)}">${t('del')}</button></div></td></tr>`).join('')}
@@ -1311,7 +1338,7 @@ function credH(sh,DB){const l=[...DB.m.values()].sort((a,b)=>+b.rows.some(r=>!r.
   <div class="cards">${l.map(d=>`<div class="card" style="--c:var(--red)"><h3 style="overflow-wrap:anywhere">${esc(d.nome)}</h3>
     <table>${!sh?'':`<tr><td>${t('crO')}</td><td style="${td}">${sumR(d.rows.filter(r=>!r.now))}</td></tr><tr><td>${t('crC',esc(sh.nome||t('noName')))}</td><td style="${td}">${sumR(d.rows.filter(r=>r.now))}</td></tr>`}<tr><td><b>${t('crS')}</b></td><td style="${td};color:var(--red)"><b>${sumR(d.rows)}</b></td></tr></table>
     <div class="small">${d.rows.map(r=>`<div style="border-top:1px solid var(--line);padding:8px 0;display:grid;gap:6px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span style="overflow-wrap:anywhere">${r.o?`${t('crL')} · ${esc(dDay(UI,r.o.data))}${r.o.note?'<br>'+esc(r.o.note):''}${oldPaid(r.o)?`<br><span class="mut">${t('crI',fmtML(UI,num(r.o.imp),r.cur),fmtML(UI,oldPaid(r.o),r.cur))}</span>`:''}`:esc(r.s.nome||t('noName'))}</span><b style="white-space:nowrap">${fmtML(UI,r.v,r.cur)}</b></div>
-      <div class="row"><button style="${bt}" data-crp="${r.o?'o|'+esc(r.o.id):'s|'+esc(r.s.id)+'|'+esc(r.c.id)}">${t('addPay')}</button>${r.o?`<button style="${bt}" data-crd="${esc(r.o.id)}">${t('del')}</button>`:''}</div></div>`).join('')}</div></div>`).join('')||`<div class="empty">${t('crE')}</div>`}</div>`}
+      ${r.o?.pay?.length?payRows(r.o.pay,v=>fmtML(UI,v,r.cur),'o|'+r.o.id):''}<div class="row"><button style="${bt}" data-crp="${r.o?'o|'+esc(r.o.id):'s|'+esc(r.s.id)+'|'+esc(r.c.id)}">${t('addPay')}</button>${r.o?`<button style="${bt}" data-crd="${esc(r.o.id)}">${t('del')}</button>`:''}</div></div>`).join('')}</div></div>`).join('')||`<div class="empty">${t('crE')}</div>`}</div>`}
 function oldDlg(sh){const ns=[...new Set([...sh.clients,...allCli(WH())].map(c=>c.nome))].sort((a,b)=>a.localeCompare(b)),cu=F(sh).cur||'XOF';
   openDlg(`<h3>${t('crAt')}</h3><p class="small mut">${t('crAn')}</p><form class="form" id="oldF" style="background:none;padding:0;box-shadow:none"><label class="full">${t('fCli')}<input id="olC" list="olL" required autocomplete="off"><datalist id="olL">${ns.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>
   <label>${t('amount')} (${CURS[cu]})<input id="olI" type="number" min="0" step="any" inputmode="decimal" required></label><label>${t('date')}<input id="olD" type="date" value="${today()}"></label><label class="full">${t('notes')}<input id="olN"></label>
@@ -1325,22 +1352,42 @@ function discDlg(sh,c){const g=cliGross(sh,c.id),d=F(sh).sco?.[c.id]||{t:'p',v:'
     const put=v=>{const s=byId(sh.id);if(!s)return closeDlg();const f=F(s);f.sco=f.sco||{};if(v)f.sco[c.id]=v;else delete f.sco[c.id];save(s,false);closeDlg();render();toast(t('dsOk'))};
     if($('dsX'))$('dsX').onclick=()=>put(null);
     $('dsF').onsubmit=e=>{e.preventDefault();const v=num($('dsV').value);if(cut()>g+.005||($('dsY').value==='p'&&v>100)){toast(t('dsM'));return}put(v>0?{t:$('dsY').value,v}:null)}})}
-function payDlg(sh,c,o){
-  const res=o?num(o.imp)-oldPaid(o):Math.max(0,cliTot(sh,c.id)-cliPaid(sh,c.id)),mo=v=>o?fmtML(UI,v,o.cur):money(v,sh);
-  openDlg(`<h3>${t('payDlg',esc(c.nome))}</h3>
+/* foto nei conti (solo proprietario): si salva anche senza rete, parte appena torna la connessione */
+async function putPh(f0){const f=await shrink(f0);if(!/^image\//.test(f.type||f0.type)||f.size>700e3)throw 0;const d=await toDataURL(f),id=uid();FILES['f|'+id]=d;
+  db.collection(AP('files_f')).doc(id).set({d,n:f0.name||'',ty:f.type||'',upd:Date.now()}).catch(()=>toast(t('phE'),5000));return{id,n:f0.name||''}}
+const delPh=l=>(l||[]).forEach(p=>{try{ASSETS?.delete(p.id,'f').catch(()=>{})}catch(e){}});
+/* dove sta la lista: pagamenti di un cliente in un container, oppure di un vecchio credito */
+const payBox=(sh,o)=>o?oldL().find(y=>y.id===o.id):sh&&byId(sh.id);
+function payDlg(sh,c,o,ed){
+  const res=(o?num(o.imp)-oldPaid(o):Math.max(0,cliTot(sh,c.id)-cliPaid(sh,c.id)))+(ed?num(ed.imp):0),mo=v=>o?fmtML(UI,v,o.cur):money(v,sh);
+  let ph=[...(ed?.ph||[])],add=[];const gone=[];
+  openDlg(`<h3>${ed?t('edPay')+' · '+esc(c.nome):t('payDlg',esc(c.nome))}</h3>
   <form class="form" id="payForm" style="background:none;padding:0;box-shadow:none">
-    <p class="note full" style="margin:0">${t('resC')}: <b>${mo(res)}</b></p>
-    <label>${t('amount')} (${CURS[o?o.cur:F(sh).cur||'XOF']})<input id="pImp" type="number" min="0" step="any" inputmode="decimal" required value="${res?Math.round(res*100)/100:''}"></label>
-    <label>${t('date')}<input id="pData" type="date" value="${today()}"></label>
-    <label class="full">${t('method')}<select id="pMet">${METH.map(([k])=>`<option value="${k}">${esc(methName(k))}</option>`).join('')}</select></label>
-    <label class="full">${t('notes')}<input id="pNote"></label>
-    <div class="acts"><button class="p" type="submit">${t('addPay')}</button><button type="button" id="pX">${t('cancel')}</button></div>
+    ${ed?'':`<p class="note full" style="margin:0">${t('resC')}: <b>${mo(res)}</b></p>`}
+    <label>${t('amount')} (${CURS[o?o.cur:F(sh).cur||'XOF']})<input id="pImp" type="number" min="0" step="any" inputmode="decimal" required value="${ed?esc(ed.imp):res?Math.round(res*100)/100:''}"></label>
+    <label>${t('date')}<input id="pData" type="date" required value="${esc(ed?.data||today())}"></label>
+    <label class="full">${t('method')}<select id="pMet">${METH.map(([k])=>`<option value="${k}"${ed?.met===k?' selected':''}>${esc(methName(k))}</option>`).join('')}</select></label>
+    <label class="full">${t('notes')}<input id="pNote" value="${esc(ed?.note||'')}"></label>
+    <div class="full"><b class="small">${t('phT')}</b><div class="row" id="pPh" style="margin:8px 0"></div>
+    ${db?`<div class="row"><label class="camb"><input type="file" id="pCam" accept="image/*" capture="environment" hidden><span>${t('takePhoto')}</span></label><label class="camb sec"><input type="file" id="pGal" accept="image/*" multiple hidden><span>${t('fromGallery')}</span></label></div>`:`<p class="small mut">${t('noUpload')}</p>`}</div>
+    <div class="acts"><button class="p" type="submit" id="pOk">${ed?t('save'):t('addPay')}</button><button type="button" id="pX">${t('cancel')}</button></div>
   </form>`,()=>{
-    $('pX').onclick=closeDlg;
-    $('payForm').onsubmit=e=>{e.preventDefault();const v=num($('pImp').value);if(!(v>0))return;const rec={id:uid(),imp:v,data:$('pData').value||today(),met:$('pMet').value,note:$('pNote').value.trim()};
-      if(o){if(v>res+.005){toast(t('crMx'));return}const y=oldL().find(x=>x.id===o.id);if(!y||!finReady())return;(y.pay=y.pay||[]).push(rec);save(WH(),false)}
-      else{F(sh).pay=F(sh).pay||{};(F(sh).pay[c.id]=F(sh).pay[c.id]||[]).push(rec);save(sh,false)}
-      closeDlg();render();toast(t('payDone'))};
+    const xb=k=>`<button type="button" data-px="${k}" aria-label="${t('del')}" style="position:absolute;top:2px;right:2px;min-height:30px;padding:1px 8px;background:var(--card)">×</button>`,im='width:92px;height:92px;object-fit:cover;border-radius:10px;display:block;background:var(--soft)';
+    const draw=()=>{$('pPh').innerHTML=ph.map((p,i)=>`<div style="position:relative"><img data-fid="f|${esc(p.id)}" alt="" style="${im}">${xb('o'+i)}</div>`).join('')+add.map((p,i)=>`<div style="position:relative"><img src="${p.u}" alt="" style="${im}">${xb('n'+i)}</div>`).join('');hydrate()};draw();
+    const end=()=>{add.forEach(p=>URL.revokeObjectURL(p.u));closeDlg()};
+    for(const k of['pCam','pGal'])if($(k))$(k).onchange=e=>{for(const f of e.target.files)if(ph.length+add.length<6)add.push({f,u:URL.createObjectURL(f)});e.target.value='';draw()};
+    $('pPh').onclick=e=>{const b=e.target.closest('[data-px]');if(!b)return;const i=+b.dataset.px.slice(1);if(b.dataset.px[0]==='o')gone.push(...ph.splice(i,1));else URL.revokeObjectURL(add.splice(i,1)[0].u);draw()};
+    $('pX').onclick=end;
+    $('payForm').onsubmit=async e=>{e.preventDefault();const v=num($('pImp').value);if(!(v>0)||$('pOk').disabled)return;
+      if(o&&v>res+.005){toast(t('crMx'));return}if(o&&!finReady())return;
+      const rec={id:ed?.id||uid(),imp:v,data:$('pData').value||today(),met:$('pMet').value,note:$('pNote').value.trim()};$('pOk').disabled=true;let bad=0;
+      for(const p of add)try{ph.push(await putPh(p.f))}catch(er){bad++}
+      if(ph.length)rec.ph=ph;
+      /* le liste si rileggono adesso: durante la foto può essere arrivato un aggiornamento */
+      const y=payBox(sh,o);if(!y){end();return}
+      let l;if(o)l=y.pay=y.pay||[];else{const f=F(y);f.pay=f.pay||{};l=f.pay[c.id]=f.pay[c.id]||[]}
+      const i=l.findIndex(x=>x.id===rec.id);if(i>=0)l[i]=rec;else l.push(rec);
+      save(o?WH():y,false);delPh(gone);end();render();toast(bad?t('phTxt'):t('payDone'),bad?5000:0)};
   });
 }
 /* logo: massimo 420 px, leggero abbastanza per il documento dell'azienda */
@@ -1731,7 +1778,8 @@ function finDoc(sh,c,DB){
   const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id),cu=F(sh).cur||'XOF',nm=lc(c.nome),anon=!nm||nm==='?'||Object.values(D).some(x=>lc(x.noCliName)===nm);
   const old=anon?[]:(DB.m.get(lc(DB.NM(c.nome)))?.rows||[]).filter(r=>!r.now),due=Math.max(0,tt-p),all={[cu]:due};for(const r of old)all[r.cur]=(all[r.cur]||0)+r.v;
   return JSON.parse(JSON.stringify({cur:cu,tot:tt,paid:p,due,inv:F(sh).inv?.[c.id]?.num||'',nt:!cliGross(sh,c.id)&&!p,
-    pay:(F(sh).pay?.[c.id]||[]).map(x=>({d:x.data||'',v:num(x.imp),m:x.met||''})),
+    rate:rateOf(sh,c.id).map(x=>({n:x.n,d:x.data,v:x.v,ok:x.ok})),
+    pay:byD(F(sh).pay?.[c.id]||[]).map(x=>({d:x.data||'',v:num(x.imp),m:x.met||''})),
     old:old.map(r=>({n:r.o?'':r.s.nome||'',d:r.o?r.o.data||'':'',v:r.v,c:r.cur})),all:Object.entries(all).filter(([k,v])=>v>.005||k===cu).map(([k,v])=>({c:k,v}))}));
 }
 /* un pagamento cambia il debito anche negli altri link dello stesso cliente: si riscrivono solo i saldi cambiati */
@@ -1783,6 +1831,39 @@ function msgRicevuta(sh,c,r){const L=ML(sh);return tr(L,'mRec',c.nome,dtL(L,r.ok
 function msgFattura(sh,c){const L=ML(sh),iv=invOf(sh,c),tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);
   return tr(L,'mInv',c.nome,iv.num,dDay(L,iv.data),sh.nome,fmtML(L,tt,F(sh).cur),fmtML(L,p,F(sh).cur),fmtML(L,Math.max(0,tt-p),F(sh).cur),sign())}
 function invOf(sh,c){F(sh).inv=F(sh).inv||{};if(!F(sh).inv[c.id]){const co=CO();co.n=(co.n||0)+1;co.upd=Date.now();saveCo();F(sh).inv[c.id]={num:(co.pfx||'FG')+'-'+today().slice(0,7)+'-'+String(co.n).padStart(3,'0'),data:today()};save(sh,false)}return F(sh).inv[c.id]}
+
+/* un solo invio per tutti: WhatsApp a più chat, SMS, email */
+const bulkN=cl=>({ph:[...new Set(cl.map(c=>String(c.wa||c.tel||'').replace(/[^\d+]/g,'')).filter(x=>x.replace('+','').length>5))],em:[...new Set(cl.map(c=>String(c.email||'').trim()).filter(x=>x.includes('@')))]});
+function bulkH(cl){const{ph,em}=bulkN(cl);return`<button class="p" id="allWa" type="button">${t('allWa')}</button><p class="small mut" style="margin:0">${t('allWaNote')}</p>
+        ${ph.length?`<button id="allSms" type="button">${t('allSms',ph.length)}</button><button id="allCopy" type="button">${t('allCopy')}</button>`:`<div class="small mut">${t('noNums')}</div>`}
+        ${em.length?`<button id="allMail" type="button">${t('allMail',em.length)}</button>`:''}`}
+function bulkW(cl,am,subj){const{ph,em}=bulkN(cl),go=u=>{const w=window.open(u,'_blank');if(!w)location.href=u},ok=()=>am().trim()?true:(toast(t('bcE')),false);
+  $('allWa').onclick=()=>ok()&&go('https://wa.me/?text='+encodeURIComponent(am()));
+  if($('allSms'))$('allSms').onclick=()=>{if(!ok())return;const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);location.href=ios?'sms:/open?addresses='+ph.join(',')+'&body='+encodeURIComponent(am()):'sms:'+ph.join(',')+'?body='+encodeURIComponent(am())};
+  if($('allCopy'))$('allCopy').onclick=()=>{const txt=ph.join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(t('allCopied')),()=>{const x=$('allMsg');if(x){x.value=txt;x.select()}})};
+  if($('allMail'))$('allMail').onclick=()=>{if(ok())location.href='mailto:?bcc='+em.map(encodeURIComponent).join(',')+'&subject='+encodeURIComponent(typeof subj==='function'?subj():subj)+'&body='+encodeURIComponent(am())}}
+/* messaggio a tutti i clienti (auguri, informazioni): nei loro link, WhatsApp, SMS, email */
+function bcCli(l){const m=new Map();for(const s of l)for(const c of s.clients){const k=lc(c.nome);if(!k)continue;const o=m.get(k)||{nome:c.nome,wa:'',tel:'',email:'',tk:[]};for(const f of['wa','tel','email'])if(!o[f]&&c[f])o[f]=c[f];if(c.tok&&!s.sample)o.tk.push(c.tok);m.set(k,o)}return[...m.values()].sort((a,b)=>a.nome.localeCompare(b.nome))}
+function bcDlg(sh){const L=ML(sh),one=bcCli([sh]),rl=S.list.filter(s=>!s.sample),all=rl.length?bcCli(rl):one,K=[0,1,2,3,4,5,6];
+  const msg=i=>[tr(L,'m'+i),sign()].filter(Boolean).join('\n');
+  openDlg(`<h3>${t('bcT')}</h3><form class="form" id="bcF" style="background:none;padding:0;box-shadow:none">
+    <label class="full">${t('bcW')}<select id="bcWh"><option value="a">${t('bcA',all.length)}</option><option value="c">${t('bcC',esc(sh.nome||t('noName')),one.length)}</option></select></label>
+    <label class="full">${t('bcM')}<select id="bcK">${K.map(i=>`<option value="${i}">${t('b'+i)}</option>`).join('')}</select></label>
+    <label class="full">${t('bcX')}<textarea id="allMsg" rows="6" maxlength="1000" style="width:100%;box-sizing:border-box">${esc(msg(0))}</textarea></label></form>
+    <div id="bcO" style="display:grid;gap:8px;margin-top:12px"></div><p><button id="bcQ">${t('done')}</button></p>`,()=>{
+    const am=()=>$('allMsg').value.trim(),who=()=>$('bcWh').value==='a'?all:one;let last=msg(0);
+    $('bcF').onsubmit=e=>e.preventDefault();
+    $('bcK').onchange=()=>{const x=$('allMsg').value,n=msg($('bcK').value);if(x===last||!x.trim()){$('allMsg').value=n}else if($('bcK').value!=='6')$('allMsg').value=n;last=n;if($('bcK').value==='6')$('allMsg').focus()};
+    /* scrive o toglie il messaggio in ogni link; con la rete assente parte appena torna */
+    const put=async v=>{const tk=[...new Set(who().flatMap(c=>c.tk))];const r=await Promise.allSettled(tk.map(k=>db.doc('sc_portale/'+k).update({msg:v||firebase.firestore.FieldValue.delete()})));return r.filter(x=>x.status==='fulfilled').length};
+    const draw=()=>{const cl=who(),n=new Set(cl.flatMap(c=>c.tk)).size;
+      $('bcO').innerHTML=`${db?`<div class="card" style="display:grid;gap:8px">${n?`<button class="p" id="bcP">${t('bcL',n)}</button><p class="small mut" style="margin:0">${t('bcLn')}</p><button id="bcR">${t('bcR')}</button>`:`<p class="small mut" style="margin:0">${t('bcL0')}</p>`}</div>`:''}
+        <div class="card" style="display:grid;gap:8px">${bulkH(cl)}</div><b>${t('bcP')}</b>${cl.map((c,i)=>c.wa?`<button data-bw="${i}" style="width:100%">${esc(c.nome)} · ${esc(c.wa)}</button>`:`<div class="small">${esc(c.nome)}: ${t('noWa')}${c.tel?' · '+esc(c.tel):''}</div>`).join('')}`;
+      bulkW(cl,am,()=>am().split('\n')[0].slice(0,80));
+      const run=(id,v,m)=>{const b=$(id);if(b)b.onclick=async()=>{const x=v();if(x===0){toast(t('bcE'));return}if(!navigator.onLine){toast(t('bcF'),4500);return}b.disabled=true;const k=await put(x);b.disabled=false;toast(k?m(k):t('bcF'),4000)}};
+      run('bcP',()=>am()?{t:am(),d:Date.now(),x:Date.now()+7*864e5}:0,k=>t('bcD',k));run('bcR',()=>null,()=>t('bcRd'))};draw();
+    $('bcWh').onchange=draw;$('bcQ').onclick=closeDlg;
+    $('bcO').onclick=e=>{const b=e.target.closest('[data-bw]');if(!b)return;if(!am()){toast(t('bcE'));return}const c=who()[+b.dataset.bw],u=waLink(c.wa,c.nome+',\n'+am());if(!window.open(u,'_blank'))location.href=u;if(!b.textContent.endsWith('✓'))b.textContent+=' ✓'}})}
 
 /* ================= DIALOGHI ================= */
 const dlg=$('dlg');
@@ -2310,7 +2391,10 @@ m.addEventListener('click',e=>{
   if(el=x.closest('[data-crd]')){const id=el.dataset.crd;ask(t('crD'),'',t('del'),()=>{if(!finReady())return;const f=F(WH());f.old=(f.old||[]).filter(y=>y.id!==id);save(WH(),false);render()});return}
   if(el=x.closest('[data-pay]')){payDlg(sh,cliOf(sh,el.dataset.pay));return}
   if(el=x.closest('[data-inv]')){invDlg(sh,cliOf(sh,el.dataset.inv));return}
-  if(el=x.closest('[data-dpay]')){const [c,p]=el.dataset.dpay.split('|');ask(t('delPayQ'),'',t('del'),()=>{F(sh).pay[c]=(F(sh).pay[c]||[]).filter(y=>y.id!==p);save(sh,false);render()});return}
+  if(el=x.closest('[data-rate]')){rateDlg(sh,cliOf(sh,el.dataset.rate));return}
+  if(el=x.closest('[data-epay],[data-dpay]')){const del=!el.dataset.epay,[k,a,p]=(el.dataset.epay||el.dataset.dpay).split('|'),o=k==='o'?oldL().find(y=>y.id===a):null,l=()=>k==='o'?oldL().find(y=>y.id===a)?.pay||[]:F(sh).pay?.[a]||[],r=l().find(y=>y.id===p);if(!r)return;
+    if(!del){payDlg(o?null:sh,o?{nome:o.cli}:cliOf(sh,a)||{id:a,nome:''},o,r);return}
+    ask(t('delPayQ'),'',t('del'),()=>{if(o&&!finReady())return;const n=l().filter(y=>y.id!==p);if(o)oldL().find(y=>y.id===a).pay=n;else F(sh).pay[a]=n;save(o?WH():sh,false);delPh(r.ph);render()});return}
   if(el=x.closest('[data-cpag]')){const k=(F(sh).costs||[]).find(y=>y.id===el.dataset.cpag);if(k){k.pag=!k.pag;save(sh,false);render()}return}
   if(el=x.closest('[data-dcost]')){const id=el.dataset.dcost,k=(F(sh).costs||[]).find(y=>y.id===id);ask(t('del')+'?',k?k.voce:'',t('del'),()=>{F(sh).costs=F(sh).costs.filter(y=>y.id!==id);save(sh,false);render()});return}
   if(el=x.closest('[data-unric]')){const id=el.dataset.unric;ask(t('undoQ'),t('undoT'),t('undoPick'),()=>{sh.ric[id]={avv:sh.ric[id].avv};save(sh,false);render();const tk=cliOf(sh,id)?.tok;if(db&&tk){QRSKIP[tk]=Date.now()+15000;db.collection('sc_portale/'+tk+'/scan').get().then(sn=>sn.forEach(d=>d.ref.delete().catch(()=>{}))).catch(()=>{})}});return}
@@ -2330,6 +2414,7 @@ m.addEventListener('click',e=>{
     if(a==='rdUndo')rdUndo(sh);
     if(a==='dtOpen')dtDlg(sh.id);
     if(a==='vis')visDlg();
+    if(a==='bc')bcDlg(sh);
     if(a==='qrPrint')labels(sh);
     if(a==='qrSc'){QWH=!QWH;render()}
     if(a==='trkAdd')trkDlg(sh.id);
@@ -2348,21 +2433,15 @@ m.addEventListener('click',e=>{
     if(a==='coEdit')coDlg();
     if(a==='alerts')alertsDlg();
     if(a==='avvisaTutti'){if(!sh.arr){sh.arr=today();save(sh,false)}const cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id)&&!sh.ric?.[c.id]?.ok);
-      const L=ML(sh),ph=[...new Set(cl.map(c=>String(c.wa||c.tel||'').replace(/[^\d+]/g,'')).filter(x=>x.replace('+','').length>5))],ems=[...new Set(cl.map(c=>String(c.email||'').trim()).filter(x=>x.includes('@')))];
+      const L=ML(sh);
       openDlg(`<h3>${t('notifyT')}</h3>${cl.length?`<div class="card" style="display:grid;gap:8px;margin-bottom:14px"><b>${t('allT')}</b><p class="small mut" style="margin:0">${t('allTxt',cl.length)}</p><textarea id="allMsg" rows="6" style="width:100%;box-sizing:border-box">${esc(tr(L,'mArrAll',sh.nome||'',sh.dest||tr(L,'dest'),sign()))}</textarea>
-        <button class="p" id="allWa">${t('allWa')}</button><p class="small mut" style="margin:0">${t('allWaNote')}</p>
-        ${ph.length?`<button id="allSms">${t('allSms',ph.length)}</button><button id="allCopy">${t('allCopy')}</button>`:`<div class="small mut">${t('noNums')}</div>`}
-        ${ems.length?`<button id="allMail">${t('allMail',ems.length)}</button>`:''}
+        ${bulkH(cl)}
         <button id="allMark">${t('allMark')}</button></div><b>${t('oneByOne')}</b>`:''}<p class="small mut">${t('notifyTxt')}</p><div style="display:grid;gap:8px">${cl.map(c=>c.wa?`<a href="${esc(waLink(c.wa,msgArrivo(sh,c)))}" target="_blank" rel="noopener" data-avvd="${esc(c.id)}"><button style="width:100%" tabindex="-1">${esc(c.nome)} · ${esc(c.wa)}${sh.ric?.[c.id]?.avv?' ✓':''}</button></a>`:`<div class="small">${esc(c.nome)}: ${t('noWa')}${c.tel?' · '+t('cTel')+' '+esc(c.tel):''}</div>`).join('')}</div><p><button class="p" id="avvX">${t('done')}</button></p>`,()=>{
         $('dlgBody').onclick=ev=>{const a=ev.target.closest('[data-avvd]');if(a){markAvv(sh,a.dataset.avvd);const b=a.querySelector('button');if(!b.textContent.endsWith('✓'))b.textContent+=' ✓'}};
         $('avvX').onclick=()=>{closeDlg();render()};
         if(!cl.length)return;
-        const am=()=>$('allMsg').value,go=u=>{const w=window.open(u,'_blank');if(!w)location.href=u};
         const markAll=()=>{sh.ric=sh.ric||{};const now=Date.now();cl.forEach(c=>{sh.ric[c.id]={...(sh.ric[c.id]||{}),avv:sh.ric[c.id]?.avv||now}});save(sh,false);toast(t('allMarked',cl.length))};
-        $('allWa').onclick=()=>go('https://wa.me/?text='+encodeURIComponent(am()));
-        if($('allSms'))$('allSms').onclick=()=>{const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);location.href=ios?'sms:/open?addresses='+ph.join(',')+'&body='+encodeURIComponent(am()):'sms:'+ph.join(',')+'?body='+encodeURIComponent(am())};
-        if($('allCopy'))$('allCopy').onclick=()=>{const txt=ph.join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(t('allCopied')),()=>{$('allMsg').value=txt;$('allMsg').select()})};
-        if($('allMail'))$('allMail').onclick=()=>{location.href='mailto:?bcc='+ems.map(encodeURIComponent).join(',')+'&subject='+encodeURIComponent(tr(L,'subjAll',sh.nome||''))+'&body='+encodeURIComponent(am())};
+        bulkW(cl,()=>$('allMsg').value,tr(L,'subjAll',sh.nome||''));
         $('allMark').onclick=()=>{markAll();document.querySelectorAll('#dlgBody [data-avvd] button').forEach(b=>{if(!b.textContent.endsWith('✓'))b.textContent+=' ✓'})}})}
   }
 });
@@ -2414,7 +2493,10 @@ const FILES={};
 const toDataURL=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(b)});
 async function fileUrl(key){if(key in FILES)return FILES[key];if(!db)return'';const [k,id]=key.split('|');
   try{const s=await db.collection(AP(k==='f'?'files_f':'files_p')).doc(id).get();FILES[key]=s.exists?s.data().d||'':''}catch(e){FILES[key]=''}return FILES[key]}
-function hydrate(){document.querySelectorAll('img[data-fid]:not([src])').forEach(async im=>{const u=await fileUrl(im.dataset.fid);if(u)im.src=u})}
+/* le foto si scaricano solo quando stanno per comparire sullo schermo */
+const loadIm=async im=>{const u=await fileUrl(im.dataset.fid);if(u)im.src=u};
+const IOB='IntersectionObserver'in window?new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){IOB.unobserve(x.target);loadIm(x.target)}}),{rootMargin:'300px'}):null;
+function hydrate(){document.querySelectorAll('img[data-fid]:not([src])').forEach(im=>IOB?IOB.observe(im):loadIm(im))}
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-fopen]');if(!a)return;e.preventDefault();
   const w=window.open('','_blank');const u=await fileUrl(a.dataset.fopen);if(!u){w&&w.close();return}
   try{const b=await (await fetch(u)).blob();const o=URL.createObjectURL(b);if(w)w.location=o;else location.href=o}catch(er){w&&w.close()}});

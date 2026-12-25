@@ -94,6 +94,10 @@ Object.assign(T.fr,{blT:'Votre solde',blAll:'Total à payer',blC:'Ce conteneur',
 Object.assign(T.it,{blT:'Il suo saldo',blAll:'Totale da pagare',blC:'Questo container',blUn:'Non pagato',blOld:'Crediti precedenti e altri container',blCr:'Vecchio credito',blPay:'I suoi pagamenti',blNt:'L’importo del trasporto non è ancora stabilito.',stP:'Pagato',stH:'Pagato in parte',stN:'Non pagato',cash:'Contanti',bank:'Bonifico',other:'Altro'});
 Object.assign(T.en,{blT:'Your balance',blAll:'Total to pay',blC:'This container',blUn:'Unpaid',blOld:'Earlier credit and other containers',blCr:'Old credit',blPay:'Your payments',blNt:'The shipping amount has not been set yet.',stP:'Paid',stH:'Partly paid',stN:'Unpaid',cash:'Cash',bank:'Bank transfer',other:'Other'});
 Object.assign(T.zh,{blT:'您的账目',blAll:'应付总额',blC:'本集装箱',blUn:'未付',blOld:'以前欠款和其他集装箱',blCr:'旧欠款',blPay:'您的付款记录',blNt:'运费金额尚未确定。',stP:'已付清',stH:'部分付款',stN:'未付款',cash:'现金',bank:'银行转账',other:'其他'});
+Object.assign(T.fr,{"blRt": "Dates de paiement", "rtN": "Paiement {0}", "rtW": "À venir", "rtL": "En retard", "msgT": "Un message de {0}"});
+Object.assign(T.it,{"blRt": "Date di pagamento", "rtN": "Pagamento {0}", "rtW": "In attesa", "rtL": "Scaduto", "msgT": "Un messaggio da {0}"});
+Object.assign(T.en,{"blRt": "Payment dates", "rtN": "Payment {0}", "rtW": "Upcoming", "rtL": "Overdue", "msgT": "A message from {0}"});
+Object.assign(T.zh,{"blRt": "付款日期", "rtN": "第 {0} 次付款", "rtW": "未到期", "rtL": "已逾期", "msgT": "来自 {0} 的消息"});
 const LOC={it:'it-IT',fr:'fr-FR',en:'en-GB',zh:'zh-CN'};
 const dev=()=>{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr'])){const k=String(l).slice(0,2).toLowerCase();if(T[k])return k}return null};
 let L=dev()||'fr';
@@ -133,14 +137,15 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-nc]');if(a
 const MET={om:'Orange Money',moov:'Moov Money',wave:'Wave'};
 /* saldo del cliente: solo i suoi importi */
 function balance(f){const old=f.old||[],all=f.all||[{c:f.cur,v:f.due}],owe=all.some(x=>x.v>.5),st=f.due<=.5?'stP':f.paid>0?'stH':'stN';
-  const ln=(a,b,c='')=>`<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0"><span style="overflow-wrap:anywhere">${a}</span><b style="white-space:nowrap;${c}">${b}</b></div>`;
+  const ln=(a,b,c='')=>`<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0"><span style="overflow-wrap:anywhere">${a}</span><b style="flex:none;white-space:nowrap;${c}">${b}</b></div>`;
   return`<div class="card" id="bal"><h3>${esc(t('blT'))}</h3>
     ${f.nt&&!owe?'':`<p class="small mut" style="margin:10px 0 2px">${esc(t('blAll'))}</p><div class="big" style="color:${owe?'var(--red)':'var(--ok)'}">${all.filter(x=>x.v>.5||!owe).map(x=>esc(money(x.v,x.c))).join(' + ')}</div>`}
     ${!owe&&f.tot>0?`<p style="margin:8px 0 0;color:var(--ok);font-weight:600">${esc(t('paidAll'))}</p>`:''}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 6px"><b>${esc(t('blC'))}</b>${f.nt?'':`<span class="tag ${st==='stP'?'ok':st==='stH'?'w':'r'}">${esc(t(st))}</span>`}</div>
     ${f.nt?`<p class="small mut" style="margin:0">${esc(t('blNt'))}</p>`:ln(esc(t('tot'))+(f.inv?`<br><span class="small mut">${esc(t('inv',f.inv))}</span>`:''),esc(money(f.tot,f.cur)))+ln(esc(t('paid')),esc(money(f.paid,f.cur)),'color:var(--ok)')+ln(esc(t('blUn')),esc(money(f.due,f.cur)),f.due>.5?'color:var(--red)':'')}
+    ${(f.rate||[]).length?`<p style="margin:16px 0 6px"><b>${esc(t('blRt'))}</b></p>${f.rate.map(x=>{const lt=!x.ok&&pD(x.d)<new Date(new Date().setHours(0,0,0,0));return ln(esc(t('rtN',x.n))+'<br><span class="small mut">'+esc(dd(x.d))+'</span>',esc(money(x.v,f.cur))+` <span class="tag ${x.ok?'ok':lt?'r':''}">${esc(t(x.ok?'stP':lt?'rtL':'rtW'))}</span>`)}).join('')}`:''}
     ${old.length?`<p style="margin:16px 0 6px"><b>${esc(t('blOld'))}</b></p>${old.map(o=>ln(esc(o.n||t('blCr'))+(o.d?`<br><span class="small mut">${esc(dd(o.d))}</span>`:''),esc(money(o.v,o.c)),'color:var(--red)')).join('')}`:''}
-    ${(f.pay||[]).length?`<p style="margin:16px 0 6px"><b>${esc(t('blPay'))}</b></p>${f.pay.map(x=>ln([dd(x.d),MET[x.m]||(['cash','bank','other'].includes(x.m)?t(x.m):'')].filter(Boolean).map(esc).join(' · '),esc(money(x.v,f.cur)))).join('')}`:''}</div>`}
+    ${(f.pay||[]).length?`<p style="margin:16px 0 6px"><b>${esc(t('blPay'))}</b></p>${f.pay.map((x,i)=>ln([t('rtN',i+1),dd(x.d),MET[x.m]||(['cash','bank','other'].includes(x.m)?t(x.m):'')].filter(Boolean).map(esc).join(' · '),esc(money(x.v,f.cur)))).join('')}`:''}</div>`}
 function show(d){
   if(!dev()&&T[d.lang])L=d.lang;
   document.documentElement.lang=L==='zh'?'zh-CN':L;
@@ -152,7 +157,9 @@ function show(d){
   const tel=String(co.tel||'').replace(/[^\d+]/g,''),wa=tel.replace(/^\+/,'').replace(/^00/,'');
   const steps=[t('prep'),t('tr'),t('arr'),...(vis.colli?[t('ok')]:[])];
   const nOk=colli.filter(c=>got.has('N° '+c.nr)||SC.has(c.k)).length;
+  const mg=d.msg&&d.msg.t&&(d.msg.x||0)>Date.now()?d.msg:null;
   m.innerHTML=`
+  ${mg?`<div class="card" id="msg" style="border:2px solid var(--blue)"><p class="small mut" style="margin:0 0 6px">${esc(t('msgT',co.nome||'B2A'))} · ${esc(dd(mg.d))}</p><div style="white-space:pre-line;overflow-wrap:anywhere;font-size:18px">${esc(mg.t)}</div></div>`:''}
   <div class="card">
     <h2 class="hello">${esc(t('hi',d.cli?.nome||''))}</h2>
     <p class="mut" style="margin:4px 0 0">${esc(t('sub',sh.nome||'',sh.dest||''))}</p>
