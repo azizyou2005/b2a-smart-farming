@@ -160,6 +160,9 @@ h3{font-size:18px;margin:0 0 6px}
 .mr .qn{width:92px;text-align:center;font-weight:700}.mg [hidden],.mg[hidden]{display:none}
 .qrc{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:12px;align-items:center}.qq{background:#fff;border-radius:10px;padding:8px;aspect-ratio:1;display:grid;place-items:center;color:#445}.qq svg{width:100%;height:100%;display:block}.qra{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:10px}.qra>div{display:grid;gap:4px;align-content:start;overflow-wrap:anywhere}
 .bnav button[aria-selected=true]{color:#fff!important;background:var(--blue2);box-shadow:inset 0 3px 0 #fff}
+.cfil{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--blue);border-radius:14px;padding:8px 12px;margin-bottom:12px;box-shadow:0 2px 10px rgb(4 20 45/.15)}.cfil label{font-weight:700}.cfil select{flex:1;min-width:0;font-weight:600}
+@media(min-width:761px){.cfil{position:static;max-width:520px}}
+.cfh{font-size:18px;margin:18px 0 10px;overflow-wrap:anywhere}.cfh .small{display:block;font:500 13px/1.4 Inter,system-ui,sans-serif;margin-top:4px}
 </style>
 <nav class="bnav" role="tablist">
   <button role="tab" data-t="qr"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg><span>QR</span></button>
@@ -638,6 +641,11 @@ Object.assign(D.it,{ivA:'Fatturato a',ivC:'Codice',ivN:'Container',ivO:'N° ordi
 Object.assign(D.fr,{ivA:'Facturé à',ivC:'Code',ivN:'Conteneur',ivO:'N° Commande',ivQ:'Nbre Cartons',ivK:'Poids KG',ivV:'Volume CBM',ivP:'Prix/CBM',ivT:'Total',ivS:'Sous-total',ivW:'Montant en lettres',ivF1:'Signature du client',ivF2:'Signature du service financier',ivG1:'Veuillez vérifier le montant dès réception.',ivG2:'Les marchandises doivent être retirées dans {0} jours.',ivG3:'Passé ce délai, des frais de stockage seront facturés.',ivDet:'Une ligne par article',ivKg:'{0}/kg',ivBx:'{0}/colis',ivMix:'divers',coN2:'Nom dans une autre langue (ex. chinois)',coT2:'Deuxième téléphone (ex. Chine)',coL1:'Libellé du 1er téléphone',coL2:'Libellé du 2e téléphone',coLogo:'Logo sur la facture',coLogoX:'Enlever le logo',coPfx:'Préfixe des factures',coDays:'Jours pour le retrait (facture)',coInv:'Informations pour la facture',coLogoE:'Image illisible'});
 Object.assign(D.en,{ivA:'Billed to',ivC:'Code',ivN:'Container',ivO:'Order No.',ivQ:'Cartons',ivK:'Weight KG',ivV:'Volume CBM',ivP:'Price/CBM',ivT:'Total',ivS:'Subtotal',ivW:'Amount in words',ivF1:'Customer’s signature',ivF2:'Financial signature',ivG1:'Please check the amount on receipt.',ivG2:'Goods must be collected within {0} days.',ivG3:'After this period, storage fees will be charged.',ivDet:'One line per article',ivKg:'{0}/kg',ivBx:'{0}/box',ivMix:'various',coN2:'Name in another language (e.g. Chinese)',coT2:'Second phone (e.g. China)',coL1:'Label of phone 1',coL2:'Label of phone 2',coLogo:'Logo on the invoice',coLogoX:'Remove the logo',coPfx:'Invoice prefix',coDays:'Days to collect (invoice)',coInv:'Invoice details',coLogoE:'Unreadable image'});
 Object.assign(D.zh,{ivA:'客户',ivC:'代码',ivN:'集装箱',ivO:'订单号',ivQ:'箱数',ivK:'重量 KG',ivV:'体积 CBM',ivP:'单价/CBM',ivT:'总额',ivS:'小计',ivW:'大写金额',ivF1:'客户签名',ivF2:'财务签名',ivG1:'收到后请核对金额。',ivG2:'货物须在 {0} 天内提取。',ivG3:'逾期将收取仓储费。',ivDet:'每种货品一行',ivKg:'{0}/kg',ivBx:'{0}/件',ivMix:'多种',coN2:'其他语言名称（如中文）',coT2:'第二个电话（如中国）',coL1:'电话 1 标签',coL2:'电话 2 标签',coLogo:'发票上的标志',coLogoX:'删除标志',coPfx:'发票前缀',coDays:'提货天数（发票）',coInv:'发票信息',coLogoE:'无法读取图片'});
+/* conti filtrati per container, saldo nel link del cliente */
+Object.assign(D.it,{cfT:'Container',cfA:'Tutti i container',cfN:'Per aggiungere un costo o esportare, scegli un solo container.',cfO:'Debito totale',portalTxt:'Con questo link il cliente segue il viaggio del container e vede solo il suo saldo: pagato, non pagato e debiti precedenti.',visTxt:'Con il loro link i clienti vedono sempre il viaggio del container: tappe, date e i tuoi contatti. Scegli che cos’altro mostrare; ognuno vede solo i propri dati.',visP:'Il loro saldo: pagato, non pagato e debiti precedenti'});
+Object.assign(D.fr,{cfT:'Conteneur',cfA:'Tous les conteneurs',cfN:'Pour ajouter un coût ou exporter, choisissez un seul conteneur.',cfO:'Dette totale',portalTxt:'Avec ce lien, le client suit le voyage du conteneur et voit uniquement son propre solde : payé, impayé et dettes précédentes.',visTxt:'Avec leur lien, les clients voient toujours le voyage du conteneur : étapes, dates et vos contacts. Choisissez ce qu’ils voient en plus ; chacun ne voit que ses propres données.',visP:'Leur solde : payé, impayé et dettes précédentes'});
+Object.assign(D.en,{cfT:'Container',cfA:'All containers',cfN:'To add a cost or export, choose a single container.',cfO:'Total debt',portalTxt:'With this link the client follows the container journey and sees only their own balance: paid, unpaid and earlier debts.',visTxt:'With their link clients always see the container journey: stages, dates and your contacts. Choose what else to show; each client sees only their own data.',visP:'Their balance: paid, unpaid and earlier debts'});
+Object.assign(D.zh,{cfT:'集装箱',cfA:'全部集装箱',cfN:'如需添加费用或导出，请选择单个集装箱。',cfO:'欠款总额',portalTxt:'客户通过此链接跟踪集装箱行程，并且只能看到自己的账目：已付、未付和以前的欠款。',visTxt:'客户通过链接始终可以看到集装箱行程：节点、日期和您的联系方式。请选择还要显示的内容；每位客户只能看到自己的数据。',visP:'他们的账目：已付、未付和以前的欠款'});
 /* importo in lettere */
 const WORDS={
 fr(n){const U='zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf'.split(' '),T=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
@@ -674,7 +682,7 @@ const dtL=(L,x)=>x?new Date(x).toLocaleString(LOC[L],{day:'2-digit',month:'2-dig
 const dt=x=>dtL(UI,x);
 const CURS={XOF:'FCFA',EUR:'€',USD:'$',CNY:'¥'};
 const fmtML=(L,v,c='XOF')=>{v=Math.round((+v||0)*100)/100;if(c==='XOF')return Math.round(v).toLocaleString(LOC[L])+' FCFA';try{return new Intl.NumberFormat(LOC[L],{style:'currency',currency:c}).format(v)}catch(e){return v+' '+c}};
-const money=(v,sh)=>fmtML(UI,v,sh?.cur||'XOF');
+const money=(v,sh)=>fmtML(UI,v,(sh&&F(sh).cur)||'XOF');
 const METH=[['cash','mCash'],['om','Orange Money'],['moov','Moov Money'],['wave','Wave'],['bank','mBank'],['other','mOther']];
 const methName=(k,L=UI)=>{const m=METH.find(x=>x[0]===k);return m?(D.it[m[1]]?tr(L,m[1]):m[1]):k||''};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -838,7 +846,7 @@ function save(sh,replan=true){
   saveLocal();
   if(db){clearTimeout(pend[sh.id]);pend[sh.id]=setTimeout(()=>writeRemote(sh),700);
     if(OWNER&&S.fin[sh.id]){clearTimeout(pendF[sh.id]);pendF[sh.id]=setTimeout(()=>writeFin(sh.id),700)}
-    if(sh.clients.some(c=>c.tok))writePortals(sh)}
+    if(sh.clients.some(c=>c.tok))writePortals(sh);syncBal()}
 }
 async function writeFin(id){
   if(busyF[id]){pendF[id]=setTimeout(()=>writeFin(id),500);return}
@@ -1226,34 +1234,45 @@ function vConsegne(sh){
   <p class="note">${t('delNote')}</p>`;
 }
 
-function vConti(sh){
-  const cl=sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id)||(F(sh).pay?.[c.id]||[]).length),DB=debts(sh);
-  const billed=cl.reduce((a,c)=>a+cliTot(sh,c.id),0),cashed=cl.reduce((a,c)=>a+cliPaid(sh,c.id),0);
-  const costs=F(sh).costs||[],cPaid=costs.filter(x=>x.pag).reduce((a,x)=>a+num(x.imp),0),cDue=costs.filter(x=>!x.pag).reduce((a,x)=>a+num(x.imp),0);
-  const mg=billed-cPaid-cDue,cs=cashed-cPaid,co=CO(),big='font-size:clamp(18px,3.8vw,24px)';
-  return `
-  <div class="stats">
-    <div><strong style="${big}">${money(billed,sh)}</strong><span>${t('billed')}</span></div>
-    <div><strong style="${big};color:var(--ok)">${money(cashed,sh)}</strong><span>${t('cashed')}</span><div class="bar"><i style="width:${billed?Math.min(100,cashed/billed*100):0}%;background:var(--ok)"></i></div></div>
-    <div><strong style="${big};color:var(--red)">${money(Math.max(0,billed-cashed),sh)}</strong><span>${t('due')}</span></div>
-    <div><strong style="${big}">${money(cPaid+cDue,sh)}</strong><span>${t('costsTot')} · ${t('costsSub',money(cPaid,sh),money(cDue,sh))}</span></div>
-    <div><strong style="${big};color:${mg>=0?'var(--ok)':'var(--red)'}">${money(mg,sh)}</strong><span>${t('margin')} · ${t('marginSub')}</span></div>
-    <div><strong style="${big};color:${cs>=0?'var(--ok)':'var(--red)'}">${money(cs,sh)}</strong><span>${t('cash')} · ${t('cashSub')}</span></div>
-  </div>
-  <h2>${t('payT')}</h2>
-  <div class="cards">
-  ${cl.map(c=>{const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id),st=payState(sh,c.id),ps=F(sh).pay?.[c.id]||[],q=sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);
+/* filtro dei conti: un container oppure tutti (ALLC) */
+let ALLC=false;
+const contiShips=sh=>{if(!ALLC)return[sh];const r=ships().filter(s=>!s.sample);return r.length?r:ships()};
+const payCli=sh=>sh.clients.filter(c=>sh.boxes.some(b=>b.cli===c.id)||(F(sh).pay?.[c.id]||[]).length);
+/* somme divise per valuta: container diversi possono avere valute diverse */
+const sumB=(l,f)=>{const o={};for(const s of l){const c=F(s).cur||'XOF';o[c]=(o[c]||0)+f(s)}const e=Object.entries(o),z=e.filter(x=>Math.abs(x[1])>.005);return(z.length?z:e.slice(0,1)).map(([c,v])=>fmtML(UI,v,c)).join(' + ').replace(/ \+ -/g,' − ')};
+function payCard(sh,c,DB){const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id),st=payState(sh,c.id),ps=F(sh).pay?.[c.id]||[],q=sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+Math.max(1,Math.round(num(b.q))),0);
     return `<div class="card" style="--c:${colOf(sh,c.id)}">
       <div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(c.nome)}</h3><span class="tag ${st==='stPaid'?'ok':st==='stPartPay'?'w':'r'}">${t(st)}</span></div>
       <div class="small">${t('colliKg',fmt(q),fmt(sh.boxes.filter(b=>b.cli===c.id).reduce((a,b)=>a+num(b.q)*num(b.kg),0)))}${F(sh).inv?.[c.id]?` · ${t('invoice')} ${esc(F(sh).inv[c.id].num)}`:''}</div>
-      <table>${cliDisc(sh,c.id)?`<tr><td>${t('dsG')}</td><td style="text-align:right">${money(cliGross(sh,c.id),sh)}</td></tr><tr><td>${t('dsB')}${discL(sh,c.id)}</td><td style="text-align:right;color:var(--ok)">− ${money(cliDisc(sh,c.id),sh)}</td></tr>`:''}<tr><td>${t('totC')}</td><td style="text-align:right"><b>${money(tt,sh)}</b></td></tr><tr><td>${t('paidC')}</td><td style="text-align:right;color:var(--ok)">${money(p,sh)}</td></tr><tr><td>${t('resC')}</td><td style="text-align:right;color:var(--red)"><b>${money(Math.max(0,tt-p),sh)}</b></td></tr>${dbOld(DB,c)}</table>
+      <table>${cliDisc(sh,c.id)?`<tr><td>${t('dsG')}</td><td style="text-align:right">${money(cliGross(sh,c.id),sh)}</td></tr><tr><td>${t('dsB')}${discL(sh,c.id)}</td><td style="text-align:right;color:var(--ok)">− ${money(cliDisc(sh,c.id),sh)}</td></tr>`:''}<tr><td>${t('totC')}</td><td style="text-align:right"><b>${money(tt,sh)}</b></td></tr><tr><td>${t('paidC')}</td><td style="text-align:right;color:var(--ok)">${money(p,sh)}</td></tr><tr><td>${t('resC')}</td><td style="text-align:right;color:var(--red)"><b>${money(Math.max(0,tt-p),sh)}</b></td></tr>${DB?dbOld(DB,c):''}</table>
       ${ps.length?`<div class="small">${ps.map(x=>`<div class="row" style="justify-content:space-between;align-items:center;gap:4px"><span>${esc(dDay(UI,x.data))} · ${esc(methName(x.met))}${x.note?' · '+esc(x.note):''}</span><span><b>${money(num(x.imp),sh)}</b> <button style="min-height:32px;padding:2px 8px" data-dpay="${esc(c.id)}|${esc(x.id)}" aria-label="${t('del')}">×</button></span></div>`).join('')}</div>`:`<div class="small mut">${t('noPay')}</div>`}
       <div class="row"><button class="p" data-pay="${esc(c.id)}">${t('addPay')}</button><button data-disc="${esc(c.id)}">${t('dsB')}</button><button data-inv="${esc(c.id)}">${t('invoice')}</button></div>
-    </div>`}).join('')||`<div class="empty">${t('noCliBoxes')}</div>`}
+    </div>`}
+const costTb=(costs,sh)=>`<table class="stack"><thead><tr><th>${t('costVoce')}</th><th>${t('date')}</th><th>${t('amount')}</th><th>${t('paidC')}</th><th></th></tr></thead><tbody>
+  ${costs.map(x=>`<tr><td>${esc(x.voce)}</td><td>${esc(dDay(UI,x.data))}</td><td><b>${money(num(x.imp),sh)}</b></td><td>${x.pag?`<span class="tag ok">${t('stPaid')}</span>`:`<span class="tag r">${t('costDue')}</span>`}</td><td><div class="row"><button data-cpag="${esc(x.id)}">${x.pag?t('markUnpaid'):t('markPaid')}</button><button data-dcost="${esc(x.id)}">${t('del')}</button></div></td></tr>`).join('')}
+  </tbody></table>`;
+function vConti(sh){
+  const l=contiShips(sh),all=ALLC,DB=debts(all?null:sh);
+  const bi=s=>payCli(s).reduce((a,c)=>a+cliTot(s,c.id),0),ca=s=>payCli(s).reduce((a,c)=>a+cliPaid(s,c.id),0),du=s=>Math.max(0,bi(s)-ca(s));
+  const cP=s=>(F(s).costs||[]).filter(x=>x.pag).reduce((a,x)=>a+num(x.imp),0),cD=s=>(F(s).costs||[]).filter(x=>!x.pag).reduce((a,x)=>a+num(x.imp),0);
+  const mgF=s=>bi(s)-cP(s)-cD(s),csF=s=>ca(s)-cP(s),neg=f=>l.reduce((a,s)=>a+f(s),0)<0,B=l.reduce((a,s)=>a+bi(s),0),A=l.reduce((a,s)=>a+ca(s),0);
+  const costs=F(sh).costs||[],co=CO(),big='font-size:clamp(18px,3.8vw,24px)',nm=s=>esc(s.nome||t('noName')),rec=[...l].reverse();
+  return `
+  <div class="cfil"><label for="cfSel">${t('cfT')}</label><select id="cfSel"><option value="*"${all?' selected':''}>${t('cfA')} (${ships().length})</option>${ships().map(s=>`<option value="${esc(s.id)}"${!all&&s.id===sh.id?' selected':''}>${nm(s)}</option>`).join('')}</select></div>
+  <div class="stats">
+    <div><strong style="${big}">${sumB(l,bi)}</strong><span>${t('billed')}</span></div>
+    <div><strong style="${big};color:var(--ok)">${sumB(l,ca)}</strong><span>${t('cashed')}</span><div class="bar"><i style="width:${B?Math.min(100,A/B*100):0}%;background:var(--ok)"></i></div></div>
+    <div><strong style="${big};color:var(--red)">${sumB(l,du)}</strong><span>${t('due')}</span></div>
+    <div><strong style="${big}">${sumB(l,s=>cP(s)+cD(s))}</strong><span>${t('costsTot')} · ${t('costsSub',sumB(l,cP),sumB(l,cD))}</span></div>
+    <div><strong style="${big};color:${neg(mgF)?'var(--red)':'var(--ok)'}">${sumB(l,mgF)}</strong><span>${t('margin')} · ${t('marginSub')}</span></div>
+    <div><strong style="${big};color:${neg(csF)?'var(--red)':'var(--ok)'}">${sumB(l,csF)}</strong><span>${t('cash')} · ${t('cashSub')}</span></div>
   </div>
-  ${credH(sh,DB)}
+  <h2>${t('payT')}${all?'':' · '+nm(sh)}</h2>
+  ${all?rec.map(s=>`<section data-sid="${esc(s.id)}"><h3 class="cfh">${nm(s)} <span class="small mut">${t('paidC')} ${sumB([s],ca)} · ${t('resC')} ${sumB([s],du)}</span></h3><div class="cards">${payCli(s).map(c=>payCard(s,c)).join('')||`<p class="small mut" style="margin:0">${t('noCliBoxes')}</p>`}</div></section>`).join('')
+    :`<div class="cards">${payCli(sh).map(c=>payCard(sh,c,DB)).join('')||`<div class="empty">${t('noCliBoxes')}</div>`}</div>`}
+  ${credH(all?null:sh,DB)}
   <h2>${t('costsT')}</h2>
-  <div class="grid2">
+  ${all?`<p class="note">${t('cfN')}</p>${rec.filter(s=>(F(s).costs||[]).length).map(s=>`<section data-sid="${esc(s.id)}"><h3 class="cfh">${nm(s)}</h3><div class="panel">${costTb(F(s).costs,s)}</div></section>`).join('')||`<p class="mut">${t('noCost')}</p>`}`:`<div class="grid2">
   <form class="form" id="costForm">
     <label class="full">${t('costVoce')}<input id="kVoce" required placeholder="${esc(t('costPh'))}"></label>
     <label>${t('amount')} (${CURS[F(sh).cur||'XOF']})<input id="kImp" type="number" min="0" step="any" inputmode="decimal" required></label>
@@ -1262,10 +1281,8 @@ function vConti(sh){
     <div class="acts"><button class="p" type="submit">${t('addCost')}</button></div>
   </form>
   <div class="panel">
-  ${costs.length?`<table class="stack"><thead><tr><th>${t('costVoce')}</th><th>${t('date')}</th><th>${t('amount')}</th><th>${t('paidC')}</th><th></th></tr></thead><tbody>
-  ${costs.map(x=>`<tr><td>${esc(x.voce)}</td><td>${esc(dDay(UI,x.data))}</td><td><b>${money(num(x.imp),sh)}</b></td><td>${x.pag?`<span class="tag ok">${t('stPaid')}</span>`:`<span class="tag r">${t('costDue')}</span>`}</td><td><div class="row"><button data-cpag="${esc(x.id)}">${x.pag?t('markUnpaid'):t('markPaid')}</button><button data-dcost="${esc(x.id)}">${t('del')}</button></div></td></tr>`).join('')}
-  </tbody></table>`:`<p class="mut" style="margin:10px">${t('noCost')}</p>`}
-  </div></div>
+  ${costs.length?costTb(costs,sh):`<p class="mut" style="margin:10px">${t('noCost')}</p>`}
+  </div></div>`}
   <h2>${t('coT')}</h2>
   <div class="card" style="--c:var(--blue);max-width:620px">
     <h3>${esc(co.nome)}</h3>
@@ -1275,7 +1292,7 @@ function vConti(sh){
   ${db&&OWNER?`<h2>${t('teamT')}</h2><div class="card" style="--c:var(--blue);max-width:620px"><p class="small mut" style="margin:0">${t('teamTxt')}</p>
     ${(TEAM.staff||[]).map(e=>`<div class="row" style="justify-content:space-between;align-items:center"><span style="overflow-wrap:anywhere">${esc(e)}${(TEAM.prop||[]).includes(e)?` <span class="tag ok">${t('coOwn')}</span>`:''}</span><span class="row">${MAIN()?`<button data-tprop="${esc(e)}" style="min-height:34px;padding:2px 10px">${(TEAM.prop||[]).includes(e)?t('coUn'):t('coMk')}</button>`:''}<button data-tinv="${esc(e)}" style="min-height:34px;padding:2px 10px">${t('invRe')}</button>${MAIN()||!(TEAM.prop||[]).includes(e)?`<button data-tdel="${esc(e)}" style="min-height:34px;padding:2px 10px">${t('del')}</button>`:''}</span></div>`).join('')||`<p class="small mut">${t('noTeam')}</p>`}
     <form id="teamForm" class="row"><input id="tmEm" type="email" required placeholder="${esc(t('teamPh'))}" style="flex:1 1 200px;width:auto"><button class="p" type="submit">${t('teamAdd')}</button></form></div>`:''}
-  <div class="tools"><button data-act="xlsx">${t('expPL')}</button></div>`;
+  ${all?'':`<div class="tools"><button data-act="xlsx">${t('expPL')}</button></div>`}`;
 }
 /* crediti: tutti i container del cliente più i vecchi crediti scritti a mano (nei conti del magazzino, che non si cancella mai) */
 let FINOK=false;const finReady=()=>{if(!whReady())return false;if(!db||FINOK||F(WH()).upd)return true;toast(t('mgWait'),4500);return false};
@@ -1289,10 +1306,10 @@ const sumR=r=>{const o={};for(const x of r)o[x.cur]=(o[x.cur]||0)+x.v;return Obj
 const dbOld=(DB,c)=>{const d=DB.m.get(lc(DB.NM(c.nome))),o=d?.rows.filter(r=>!r.now)||[];return o.length?`<tr><td>${t('crO')}</td><td style="text-align:right;color:var(--red)">${sumR(o)}</td></tr><tr><td><b>${t('crS')}</b></td><td style="text-align:right;color:var(--red)"><b>${sumR(d.rows)}</b></td></tr>`:''};
 function credH(sh,DB){const l=[...DB.m.values()].sort((a,b)=>+b.rows.some(r=>!r.now)-+a.rows.some(r=>!r.now)||b.rows.reduce((x,r)=>x+r.v,0)-a.rows.reduce((x,r)=>x+r.v,0)),all=l.flatMap(d=>d.rows),bt='min-height:36px;padding:4px 10px;font-size:13px',td='text-align:right';
   return`<h2 id="credT">${t('crT')}</h2><p class="note">${t('crN')}</p>
-  ${l.length?`<div class="stats"><div><strong style="font-size:clamp(17px,3.6vw,23px)">${sumR(all.filter(r=>!r.now))}</strong><span>${t('crO')}</span></div><div><strong style="font-size:clamp(17px,3.6vw,23px)">${sumR(all.filter(r=>r.now))}</strong><span>${t('crC',esc(sh.nome||t('noName')))}</span></div><div><strong style="font-size:clamp(17px,3.6vw,23px);color:var(--red)">${sumR(all)}</strong><span>${t('crS')}</span></div></div>`:''}
+  ${l.length?`<div class="stats">${!sh?'':`<div><strong style="font-size:clamp(17px,3.6vw,23px)">${sumR(all.filter(r=>!r.now))}</strong><span>${t('crO')}</span></div><div><strong style="font-size:clamp(17px,3.6vw,23px)">${sumR(all.filter(r=>r.now))}</strong><span>${t('crC',esc(sh.nome||t('noName')))}</span></div>`}<div><strong style="font-size:clamp(17px,3.6vw,23px);color:var(--red)">${sumR(all)}</strong><span>${t('crS')}</span></div></div>`:''}
   <div class="tools"><button data-act="oldAdd">${t('crA')}</button></div>
   <div class="cards">${l.map(d=>`<div class="card" style="--c:var(--red)"><h3 style="overflow-wrap:anywhere">${esc(d.nome)}</h3>
-    <table><tr><td>${t('crO')}</td><td style="${td}">${sumR(d.rows.filter(r=>!r.now))}</td></tr><tr><td>${t('crC',esc(sh.nome||t('noName')))}</td><td style="${td}">${sumR(d.rows.filter(r=>r.now))}</td></tr><tr><td><b>${t('crS')}</b></td><td style="${td};color:var(--red)"><b>${sumR(d.rows)}</b></td></tr></table>
+    <table>${!sh?'':`<tr><td>${t('crO')}</td><td style="${td}">${sumR(d.rows.filter(r=>!r.now))}</td></tr><tr><td>${t('crC',esc(sh.nome||t('noName')))}</td><td style="${td}">${sumR(d.rows.filter(r=>r.now))}</td></tr>`}<tr><td><b>${t('crS')}</b></td><td style="${td};color:var(--red)"><b>${sumR(d.rows)}</b></td></tr></table>
     <div class="small">${d.rows.map(r=>`<div style="border-top:1px solid var(--line);padding:8px 0;display:grid;gap:6px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span style="overflow-wrap:anywhere">${r.o?`${t('crL')} · ${esc(dDay(UI,r.o.data))}${r.o.note?'<br>'+esc(r.o.note):''}${oldPaid(r.o)?`<br><span class="mut">${t('crI',fmtML(UI,num(r.o.imp),r.cur),fmtML(UI,oldPaid(r.o),r.cur))}</span>`:''}`:esc(r.s.nome||t('noName'))}</span><b style="white-space:nowrap">${fmtML(UI,r.v,r.cur)}</b></div>
       <div class="row"><button style="${bt}" data-crp="${r.o?'o|'+esc(r.o.id):'s|'+esc(r.s.id)+'|'+esc(r.c.id)}">${t('addPay')}</button>${r.o?`<button style="${bt}" data-crd="${esc(r.o.id)}">${t('del')}</button>`:''}</div></div>`).join('')}</div></div>`).join('')||`<div class="empty">${t('crE')}</div>`}</div>`}
 function oldDlg(sh){const ns=[...new Set([...sh.clients,...allCli(WH())].map(c=>c.nome))].sort((a,b)=>a.localeCompare(b)),cu=F(sh).cur||'XOF';
@@ -1690,9 +1707,9 @@ function dtDlg(id){const sh=byId(id),k=sh?.trk||{};if(!sh)return;if(!k.nc){toast
     $('dtX').oninput=read;if($('dtV'))$('dtV').onclick=()=>navigator.clipboard.readText().then(x=>{$('dtX').value=x;read()},()=>$('dtX').focus());
     $('dtF').onsubmit=e=>{e.preventDefault();const s=byId(id);if(!s)return closeDlg();s.etd=$('dtE0').value;etaS('dtE1',s);if(used)s.etaS={t:Date.now(),n:c.n};save(s,false);closeDlg();render();toast(t('dtOk'))}})}
 /* cosa vedono i clienti con il loro link */
-const VIS=()=>CO().vis||{};
-function visDlg(){const v=VIS();openDlg(`<h3>${t('visT')}</h3><p class="small mut">${t('visTxt')}</p><div class="checks" style="display:grid;gap:10px"><label><input type="checkbox" class="ck" checked disabled> ${t('trT')}</label><label><input type="checkbox" class="ck" id="vC"${v.colli?' checked':''}> ${t('visC')}</label><label><input type="checkbox" class="ck" id="vP"${v.pay?' checked':''}> ${t('visP')}</label></div><div class="row" style="margin-top:14px"><button class="p" id="vS">${t('save')}</button><button id="vX">${t('cancel')}</button></div>`,()=>{
-  $('vX').onclick=closeDlg;$('vS').onclick=()=>{const co=CO();co.vis={colli:$('vC').checked,pay:$('vP').checked};co.upd=Date.now();saveCo();ships().forEach(writePortals);closeDlg();render();toast(t('visOk'))}})}
+const VIS=()=>CO().vis||{},payOn=()=>VIS().sal!==false;   // saldo: visibile se il proprietario non lo toglie
+function visDlg(){const v=VIS();openDlg(`<h3>${t('visT')}</h3><p class="small mut">${t('visTxt')}</p><div class="checks" style="display:grid;gap:10px"><label><input type="checkbox" class="ck" checked disabled> ${t('trT')}</label><label><input type="checkbox" class="ck" id="vC"${v.colli?' checked':''}> ${t('visC')}</label><label><input type="checkbox" class="ck" id="vP"${payOn()?' checked':''}> ${t('visP')}</label></div><div class="row" style="margin-top:14px"><button class="p" id="vS">${t('save')}</button><button id="vX">${t('cancel')}</button></div>`,()=>{
+  $('vX').onclick=closeDlg;$('vS').onclick=()=>{const co=CO();co.vis={colli:$('vC').checked,pay:$('vP').checked,sal:$('vP').checked};co.upd=Date.now();saveCo();ships().forEach(writePortals);closeDlg();render();toast(t('visOk'))}})}
 const PORTAL=()=>new URL('cliente.html',location.href).href.split('?')[0].split('#')[0];
 function portalDlg(sh,c){
   if(!c)return;ensureTok(sh);const link=PORTAL()+'?k='+c.tok,L=ML(sh);
@@ -1708,12 +1725,26 @@ function portalDlg(sh,c){
 function ensureTok(sh){let ch=false;for(const c of sh.clients)if(!c.tok){const a=new Uint8Array(12);crypto.getRandomValues(a);c.tok=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');ch=true}if(ch)save(sh,false);}
 /* lo stesso cliente può avere un codice diverso in magazzino e nei container */
 const sameCli=c=>[...new Set(S.list.flatMap(s=>s.clients).filter(x=>lc(x.nome)===lc(c.nome)).map(x=>x.id))];
+/* saldo di un solo cliente: questo container, pagamenti, debiti precedenti. Niente note interne né dati di altri clienti */
+let CTOK=false,SHOK=false,balT=null;const BAL={},balOK=()=>CTOK&&SHOK;
+function finDoc(sh,c,DB){
+  const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id),cu=F(sh).cur||'XOF',nm=lc(c.nome),anon=!nm||nm==='?'||Object.values(D).some(x=>lc(x.noCliName)===nm);
+  const old=anon?[]:(DB.m.get(lc(DB.NM(c.nome)))?.rows||[]).filter(r=>!r.now),due=Math.max(0,tt-p),all={[cu]:due};for(const r of old)all[r.cur]=(all[r.cur]||0)+r.v;
+  return JSON.parse(JSON.stringify({cur:cu,tot:tt,paid:p,due,inv:F(sh).inv?.[c.id]?.num||'',nt:!cliGross(sh,c.id)&&!p,
+    pay:(F(sh).pay?.[c.id]||[]).map(x=>({d:x.data||'',v:num(x.imp),m:x.met||''})),
+    old:old.map(r=>({n:r.o?'':r.s.nome||'',d:r.o?r.o.data||'':'',v:r.v,c:r.cur})),all:Object.entries(all).filter(([k,v])=>v>.005||k===cu).map(([k,v])=>({c:k,v}))}));
+}
+/* un pagamento cambia il debito anche negli altri link dello stesso cliente: si riscrivono solo i saldi cambiati */
+function syncBal(){if(!db||!OWNER)return;clearTimeout(balT);balT=setTimeout(()=>{if(!balOK())return;const on=payOn();
+  for(const sh of S.list){if(sh.sample||!sh.clients.some(c=>c.tok))continue;const DB=debts(sh);
+    for(const c of sh.clients){if(!c.tok)continue;const f=on?finDoc(sh,c,DB):null,j=JSON.stringify(f);if(BAL[c.tok]===j)continue;BAL[c.tok]=j;
+      db.doc('sc_portale/'+c.tok).update({fin:f||firebase.firestore.FieldValue.delete(),'v.pay':on,upd:Date.now()}).catch(()=>{delete BAL[c.tok]})}}},2500)}
 function portalDoc(sh,c){
   const vis=VIS(),NU=nums(sh),r=vis.colli?sh.ric?.[c.id]||{}:{},co=CO(),items=[];
   if(vis.colli)sh.boxes.filter(b=>b.cli===c.id).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=0;i<q&&items.length<800;i++)items.push({k:b.id+'#'+(i+1),nr:NU.st[b.id]+i,cod:b.cod,cont:b.cont+(num(b.pz)?' · '+num(b.pz)+' '+tr(ML(sh),'pz'):''),kg:num(b.kg),dim:`${b.l}×${b.w}×${b.h}`,ck:ckOf(sh,b.id+'#'+(i+1))?.e||'',g:carH(sh,b),...(b.org||b.pid?{a:[b.org,...(b.pid||[])].filter(Boolean)}:{})})});
-  const d={upd:Date.now(),lang:ML(sh),v:{colli:!!vis.colli,pay:!!vis.pay},tt:vis.colli?NU.tot[c.id]||0:0,co:{nome:co.nome||'',tel:co.tel||'',em:co.em||'',addr:co.addr||''},cli:{nome:c.nome},qc:c.id,qa:sameCli(c),
+  const d={upd:Date.now(),lang:ML(sh),v:{colli:!!vis.colli,pay:payOn()},tt:vis.colli?NU.tot[c.id]||0:0,co:{nome:co.nome||'',tel:co.tel||'',em:co.em||'',addr:co.addr||''},cli:{nome:c.nome},qc:c.id,qa:sameCli(c),
     ship:{nome:sh.nome,dest:sh.dest||'',etd:sh.etd||'',eta:offDate(sh),etaP:sh.eta||'',arr:sh.arr||''},trk:{ev:trkEvA(sh).map(e=>({s:e.s,d:e.d,l:e.l||'',n:e.n||''})),nc:sh.trk?.nc||'',nave:sh.trk?.nave||'',car:carUrl(sh.trk||{}),mappa:sh.trk?.nave?shipUrl(sh.trk.nave):'',link:sh.trk?.link||''},colli:items,ks:items.map(x=>x.k),ric:{avv:r.avv||0,ok:r.ok||0,nome:r.nome||'',colli:r.colli||[],part:!!r.part}};
-  if(OWNER&&vis.pay){const tt=cliTot(sh,c.id),p=cliPaid(sh,c.id);d.fin={cur:F(sh).cur||'XOF',tot:tt,paid:p,due:Math.max(0,tt-p),inv:F(sh).inv?.[c.id]?.num||''}}
+  if(OWNER&&payOn()&&balOK())d.fin=finDoc(sh,c,debts(sh));   // mai prima che i conti siano arrivati: il cliente vedrebbe zero
   return JSON.parse(JSON.stringify(d));
 }
 const pendP={},SCL={},QRSKIP={};
@@ -1740,7 +1771,7 @@ function applyScans(sid,cid,tok,arr){
 }
 function writePortals(sh){
   if(!db||sh.sample)return;clearTimeout(pendP[sh.id]);
-  pendP[sh.id]=setTimeout(()=>{for(const c of sh.clients)if(c.tok){const d=portalDoc(sh,c);if(OWNER&&!d.fin)d.fin=firebase.firestore.FieldValue.delete();db.doc('sc_portale/'+c.tok).set({...d,aid:AID},{merge:true}).catch(()=>{})}syncScans()},1500);
+  pendP[sh.id]=setTimeout(()=>{for(const c of sh.clients)if(c.tok){const d=portalDoc(sh,c);if(d.fin)BAL[c.tok]=JSON.stringify(d.fin);else if(OWNER&&!payOn())d.fin=firebase.firestore.FieldValue.delete();db.doc('sc_portale/'+c.tok).set({...d,aid:AID},{merge:true}).catch(()=>{})}syncScans()},1500);
 }
 
 /* ================= MESSAGGI ================= */
@@ -2239,7 +2270,7 @@ async function labels(sh,cid){
 
 /* ================= EVENTI ================= */
 document.querySelector('.bnav').addEventListener('click',e=>{const x=e.target.closest('[data-t]');if(!x)return;TAB=x.dataset.t;if(TAB==='qr'&&!QWH&&(ship().sample||!ship().boxes.length)&&S.list.some(s=>s.wh&&s.boxes.length))QWH=true;EDITBOX=EDITCLI=null;MADD=false;render();scrollTo(0,0)});
-$('shipSel').onchange=e=>{S.cur=e.target.value;if(TAB==='mag')TAB='carico';QWH=false;STEP=null;saveLocal();render()};
+$('shipSel').onchange=e=>{S.cur=e.target.value;ALLC=false;if(TAB==='mag')TAB='carico';QWH=false;STEP=null;saveLocal();render()};
 $('shipEdit').onclick=()=>shipDlg(ship(),false);
 $('shipNew').onclick=()=>shipDlg(null,true);
 $('alBtn').onclick=()=>alertsDlg();
@@ -2248,8 +2279,9 @@ $('fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)import
 const markAvv=(sh,id)=>{sh.ric=sh.ric||{};sh.ric[id]={...(sh.ric[id]||{}),avv:Date.now()};save(sh,false)};
 
 const m=$('main');
+m.addEventListener('change',e=>{if(e.target.id!=='cfSel')return;ALLC=e.target.value==='*';if(!ALLC){S.cur=e.target.value;QWH=false;STEP=null;saveLocal()}render();$('cfSel').focus({preventScroll:true})});
 m.addEventListener('click',e=>{
-  const sh=cur(),x=e.target;let el;
+  const x=e.target,sid=x.closest('[data-sid]')?.dataset.sid,sh=sid&&byId(sid)||cur();let el;
   if(el=x.closest('[data-mg]')){mgClick(el);return}
   if(el=x.closest('[data-mtog]')){const k=el.dataset.mtog;MCL.has(k)?MCL.delete(k):MCL.add(k);render();return}
   if(el=x.closest('[data-mecli]')){whCliDlg(el.dataset.mecli);return}
@@ -2440,7 +2472,7 @@ function startSync(){
     if(ch){saveLocal();if(idle())render()}
     for(const id of resave){const s=S.list.find(x=>x.id===id);if(s)save(s,false)}
     if(!snap.metadata?.fromCache)migrateInd();
-    syncScans();
+    SHOK=true;syncScans();syncBal();
   },()=>{});
   if(OWNER)db.collection(AP('conti')).onSnapshot(snap=>{if(!snap.metadata?.fromCache)FINOK=true;
     if(snap.metadata?.fromCache&&!snap.docs.length)return;
@@ -2448,6 +2480,7 @@ function startSync(){
     for(const d of snap.docs){const v=d.data();if(!v?.id)continue;ids.add(v.id);
       if((v.upd||0)>(S.fin[v.id]?.upd||0)){const cp=JSON.parse(JSON.stringify(v));delete cp.id;S.fin[v.id]=cp;ch=true}}
     if(!snap.metadata?.fromCache)for(const id in S.fin)if(!ids.has(id)&&S.fin[id].upd&&!S.fin[id].sample)writeFin(id);
+    CTOK=true;syncBal();
     if(ch){saveLocal();if(idle())render()}
   },()=>{});
 }

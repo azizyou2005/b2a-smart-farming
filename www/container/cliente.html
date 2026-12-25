@@ -90,6 +90,10 @@ zh:{off:'正式到达：{0}',etaP:'船舶预计到港：{0}',qrMine:'这些包�
 ready:'您的包裹已到达，可以前来提货。',picked:'{0} 由 {1} 提货。',partial:'部分提货：{0} / {1} 件。',
 pay:'运费付款',tot:'合计',paid:'已付',due:'待付',inv:'发票第 {0} 号',paidAll:'已全部付清，谢谢！',
 boxes:'您的包裹（{0}）',got:'已提',call:'打电话',wa:'WhatsApp',upd:'更新于 {0}',nf:'找不到此链接。请检查收到的链接或联系我们。',err:'无法加载信息，请检查网络后重试。',cfg:'服务尚未配置。'}};
+Object.assign(T.fr,{blT:'Votre solde',blAll:'Total à payer',blC:'Ce conteneur',blUn:'Impayé',blOld:'Anciens crédits et autres conteneurs',blCr:'Ancien crédit',blPay:'Vos paiements',blNt:'Le montant du transport n’est pas encore fixé.',stP:'Payé',stH:'Payé en partie',stN:'Non payé',cash:'Espèces',bank:'Virement',other:'Autre'});
+Object.assign(T.it,{blT:'Il suo saldo',blAll:'Totale da pagare',blC:'Questo container',blUn:'Non pagato',blOld:'Crediti precedenti e altri container',blCr:'Vecchio credito',blPay:'I suoi pagamenti',blNt:'L’importo del trasporto non è ancora stabilito.',stP:'Pagato',stH:'Pagato in parte',stN:'Non pagato',cash:'Contanti',bank:'Bonifico',other:'Altro'});
+Object.assign(T.en,{blT:'Your balance',blAll:'Total to pay',blC:'This container',blUn:'Unpaid',blOld:'Earlier credit and other containers',blCr:'Old credit',blPay:'Your payments',blNt:'The shipping amount has not been set yet.',stP:'Paid',stH:'Partly paid',stN:'Unpaid',cash:'Cash',bank:'Bank transfer',other:'Other'});
+Object.assign(T.zh,{blT:'您的账目',blAll:'应付总额',blC:'本集装箱',blUn:'未付',blOld:'以前欠款和其他集装箱',blCr:'旧欠款',blPay:'您的付款记录',blNt:'运费金额尚未确定。',stP:'已付清',stH:'部分付款',stN:'未付款',cash:'现金',bank:'银行转账',other:'其他'});
 const LOC={it:'it-IT',fr:'fr-FR',en:'en-GB',zh:'zh-CN'};
 const dev=()=>{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr'])){const k=String(l).slice(0,2).toLowerCase();if(T[k])return k}return null};
 let L=dev()||'fr';
@@ -126,6 +130,17 @@ function journey(k){const ev=(k.ev||[]).filter(e=>STG.includes(e.s));if(!ev.leng
     <div class="row">${k.nc&&cu?`<a class="btn" href="${esc(cu)}" target="_blank" rel="noopener" data-nc="${esc(k.nc)}">${esc(t('trOpen',k.car.n))}</a>`:''}${safeU(k.mappa)?`<a class="btn sec" href="${esc(k.mappa)}" target="_blank" rel="noopener">${esc(t('trShip'))}</a>`:''}${safeU(k.link)?`<a class="btn sec" href="${esc(k.link)}" target="_blank" rel="noopener">Tracking ↗</a>`:''}</div>
     ${k.nc&&cu?`<p class="small mut" style="margin:8px 0 0">${esc(t('trCopy'))}</p>`:''}</div>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nc]');if(a)navigator.clipboard?.writeText(a.dataset.nc).catch(()=>{})});
+const MET={om:'Orange Money',moov:'Moov Money',wave:'Wave'};
+/* saldo del cliente: solo i suoi importi */
+function balance(f){const old=f.old||[],all=f.all||[{c:f.cur,v:f.due}],owe=all.some(x=>x.v>.5),st=f.due<=.5?'stP':f.paid>0?'stH':'stN';
+  const ln=(a,b,c='')=>`<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0"><span style="overflow-wrap:anywhere">${a}</span><b style="white-space:nowrap;${c}">${b}</b></div>`;
+  return`<div class="card" id="bal"><h3>${esc(t('blT'))}</h3>
+    ${f.nt&&!owe?'':`<p class="small mut" style="margin:10px 0 2px">${esc(t('blAll'))}</p><div class="big" style="color:${owe?'var(--red)':'var(--ok)'}">${all.filter(x=>x.v>.5||!owe).map(x=>esc(money(x.v,x.c))).join(' + ')}</div>`}
+    ${!owe&&f.tot>0?`<p style="margin:8px 0 0;color:var(--ok);font-weight:600">${esc(t('paidAll'))}</p>`:''}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 6px"><b>${esc(t('blC'))}</b>${f.nt?'':`<span class="tag ${st==='stP'?'ok':st==='stH'?'w':'r'}">${esc(t(st))}</span>`}</div>
+    ${f.nt?`<p class="small mut" style="margin:0">${esc(t('blNt'))}</p>`:ln(esc(t('tot'))+(f.inv?`<br><span class="small mut">${esc(t('inv',f.inv))}</span>`:''),esc(money(f.tot,f.cur)))+ln(esc(t('paid')),esc(money(f.paid,f.cur)),'color:var(--ok)')+ln(esc(t('blUn')),esc(money(f.due,f.cur)),f.due>.5?'color:var(--red)':'')}
+    ${old.length?`<p style="margin:16px 0 6px"><b>${esc(t('blOld'))}</b></p>${old.map(o=>ln(esc(o.n||t('blCr'))+(o.d?`<br><span class="small mut">${esc(dd(o.d))}</span>`:''),esc(money(o.v,o.c)),'color:var(--red)')).join('')}`:''}
+    ${(f.pay||[]).length?`<p style="margin:16px 0 6px"><b>${esc(t('blPay'))}</b></p>${f.pay.map(x=>ln([dd(x.d),MET[x.m]||(['cash','bank','other'].includes(x.m)?t(x.m):'')].filter(Boolean).map(esc).join(' · '),esc(money(x.v,f.cur)))).join('')}`:''}</div>`}
 function show(d){
   if(!dev()&&T[d.lang])L=d.lang;
   document.documentElement.lang=L==='zh'?'zh-CN':L;
@@ -147,12 +162,8 @@ function show(d){
   ${late>0?`<div class="alert">${esc(t('late',late))}</div>`:''}
   ${sh.arr&&!r.ok?`<div class="alert" style="border-color:var(--ok)"><b>${esc(t('ready'))}</b></div>`:''}
   ${r.ok?`<div class="card"><span class="tag ok">${esc(t('ok'))}</span> ${esc(t('picked',dd(r.ok),r.nome||''))}${r.part?`<br><span class="small">${esc(t('partial',(r.colli||[]).length,colli.length))}</span>`:''}</div>`:''}
+  ${f?balance(f):''}
   ${journey(d.trk||{})}
-  ${f?`<div class="card"><h3>${esc(t('pay'))}</h3>${f.inv?`<p class="small mut" style="margin:2px 0 8px">${esc(t('inv',f.inv))}</p>`:''}
-    <div class="grid3"><div><span class="small mut">${esc(t('tot'))}</span><div class="big" style="font-size:22px">${esc(money(f.tot,f.cur))}</div></div>
-    <div><span class="small mut">${esc(t('paid'))}</span><div class="big" style="font-size:22px;color:var(--ok)">${esc(money(f.paid,f.cur))}</div></div>
-    <div><span class="small mut">${esc(t('due'))}</span><div class="big" style="font-size:22px;color:${f.due>0.5?'var(--red)':'var(--ok)'}">${esc(money(f.due,f.cur))}</div></div></div>
-    ${f.due<=0.5&&f.tot>0?`<p style="margin:10px 0 0;color:var(--ok);font-weight:600">${esc(t('paidAll'))}</p>`:''}</div>`:''}
   ${vis.colli?`<div class="card"><h3>${esc(t('boxes',colli.length))}</h3>
     ${colli.some(c=>c.k)?`<p class="small mut" style="margin:4px 0 10px">${esc(t('scanTxt'))}</p><button class="btn" id="scanGo">${esc(t('scanBtn'))}</button>
     <div class="prog"><i style="width:${colli.length?nOk/colli.length*100:0}%"></i></div><p class="small" style="margin:0 0 6px"><b>${esc(t('progress',nOk,colli.length))}</b></p>
