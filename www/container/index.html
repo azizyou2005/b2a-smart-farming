@@ -165,6 +165,8 @@ h3{font-size:18px;margin:0 0 6px}
 .cfil{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--blue);border-radius:14px;padding:8px 12px;margin-bottom:12px;box-shadow:0 2px 10px rgb(4 20 45/.15)}.cfil label{font-weight:700}.cfil select{flex:1;min-width:0;font-weight:600}
 @media(min-width:761px){.cfil{position:static;max-width:520px}}
 .cfh{font-size:18px;margin:18px 0 10px;overflow-wrap:anywhere}.cfh .small{display:block;font:500 13px/1.4 Inter,system-ui,sans-serif;margin-top:4px}
+.ctab{display:flex;gap:8px;margin-bottom:12px}.ctab button{flex:1 1 auto}.ctab [aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.rck{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;border-top:1px solid var(--line)}.rck span{overflow-wrap:anywhere}.rub[hidden],.mbar[hidden]{display:none}
 </style>
 <nav class="bnav" role="tablist">
   <button role="tab" data-t="qr"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg><span>QR</span></button>
@@ -663,6 +665,11 @@ Object.assign(D.it,{"gvPh": "Auto: {0} (colonna I)", "gvIn": "{0} per collo", "g
 Object.assign(D.fr,{"gvPh": "Auto : {0} (colonne I)", "gvIn": "{0} par colis", "gvT": "Valeur de la marchandise", "arF": "Date future : enregistrée comme arrivée officielle prévue. Le conteneur n’est pas encore marqué comme arrivé."});
 Object.assign(D.en,{"gvPh": "Auto: {0} (column I)", "gvIn": "{0} per box", "gvT": "Value of the goods", "arF": "Future date: saved as the planned official arrival. The container is not marked as arrived yet."});
 Object.assign(D.zh,{"gvPh": "自动：{0}（I 列）", "gvIn": "每件 {0}", "gvT": "货物价值", "arF": "未来日期：已保存为预计正式到达日期，集装箱尚未标记为已到达。"});
+/* rubrica contatti */
+Object.assign(D.it,{"ruT": "Contatti", "ruC": "Clienti", "ruF": "Cerca nome, numero o e-mail", "ruA": "Nuovo contatto", "ruE": "Modifica il contatto", "ruTel": "Dal telefono", "ruG": "Gruppo", "ruAll": "Tutti", "ruG_c": "Clienti", "ruG_f": "Fornitori", "ruG_d": "Dipendenti", "ruG_a": "Altri", "ruN": "Tutti i numeri", "ruM": "Tutte le e-mail", "ruSel": "Numeri: {0} · E-mail: {1}", "ruW": "Scrivi un messaggio", "ruH": "Tocca i numeri o le e-mail a cui vuoi scrivere.", "ru0": "Nessun contatto. Aggiungine uno, oppure aggiungi il telefono e l’e-mail ai tuoi clienti.", "ruNo": "Nessun contatto trovato", "ruReq": "Scrivi almeno un numero o una e-mail", "ruTo": "A: {0}", "ruOne": "Uno per uno, con il nome", "ruBulk": "Tutti insieme", "ruDel": "Eliminare questo contatto?", "ruOk": "Contatto salvato", "ruImp": "Contatti aggiunti: {0}", "ruClr": "Annulla la selezione"});
+Object.assign(D.fr,{"ruT": "Contacts", "ruC": "Clients", "ruF": "Chercher un nom, un numéro ou un e-mail", "ruA": "Nouveau contact", "ruE": "Modifier le contact", "ruTel": "Depuis le téléphone", "ruG": "Groupe", "ruAll": "Tous", "ruG_c": "Clients", "ruG_f": "Fournisseurs", "ruG_d": "Employés", "ruG_a": "Autres", "ruN": "Tous les numéros", "ruM": "Tous les e-mails", "ruSel": "Numéros : {0} · E-mails : {1}", "ruW": "Écrire un message", "ruH": "Touchez les numéros ou les e-mails à qui vous voulez écrire.", "ru0": "Aucun contact. Ajoutez-en un, ou ajoutez le téléphone et l’e-mail à vos clients.", "ruNo": "Aucun contact trouvé", "ruReq": "Écrivez au moins un numéro ou un e-mail", "ruTo": "À : {0}", "ruOne": "Un par un, avec le nom", "ruBulk": "Tous ensemble", "ruDel": "Supprimer ce contact ?", "ruOk": "Contact enregistré", "ruImp": "Contacts ajoutés : {0}", "ruClr": "Annuler la sélection"});
+Object.assign(D.en,{"ruT": "Contacts", "ruC": "Clients", "ruF": "Search name, number or email", "ruA": "New contact", "ruE": "Edit contact", "ruTel": "From the phone", "ruG": "Group", "ruAll": "All", "ruG_c": "Clients", "ruG_f": "Suppliers", "ruG_d": "Staff", "ruG_a": "Others", "ruN": "All numbers", "ruM": "All emails", "ruSel": "Numbers: {0} · Emails: {1}", "ruW": "Write a message", "ruH": "Tap the numbers or emails you want to write to.", "ru0": "No contacts yet. Add one, or add a phone and email to your clients.", "ruNo": "No contact found", "ruReq": "Enter at least a number or an email", "ruTo": "To: {0}", "ruOne": "One by one, with the name", "ruBulk": "All together", "ruDel": "Delete this contact?", "ruOk": "Contact saved", "ruImp": "Contacts added: {0}", "ruClr": "Clear selection"});
+Object.assign(D.zh,{"ruT": "联系人", "ruC": "客户", "ruF": "搜索姓名、号码或邮箱", "ruA": "新建联系人", "ruE": "编辑联系人", "ruTel": "从手机导入", "ruG": "分组", "ruAll": "全部", "ruG_c": "客户", "ruG_f": "供应商", "ruG_d": "员工", "ruG_a": "其他", "ruN": "所有号码", "ruM": "所有邮箱", "ruSel": "{0} 个号码，{1} 个邮箱", "ruW": "写消息", "ruH": "点选要发送的号码或邮箱。", "ru0": "暂无联系人。请添加，或为客户填写电话和邮箱。", "ruNo": "未找到联系人", "ruReq": "请至少填写号码或邮箱", "ruTo": "发送给：{0}", "ruOne": "逐个发送（带姓名）", "ruBulk": "一起发送", "ruDel": "删除此联系人？", "ruOk": "联系人已保存", "ruImp": "已添加 {0} 个联系人", "ruClr": "取消选择"});
 /* importo in lettere */
 const WORDS={
 fr(n){const U='zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf'.split(' '),T=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
@@ -1040,6 +1047,7 @@ function render(){
   $('main').innerHTML=(nA?`<div class="alband" data-act="alerts" role="button" tabindex="0"><span><b style="color:var(--red)">${t('alN',nA)}</b> · ${esc(al.find(a=>a.lv>1).title)}</span><span aria-hidden="true">›</span></div>`:'')+({qr:vQr,mag:vMag,carico:vCarico,pacchi:vPacchi,clienti:vClienti,consegne:vConsegne,conti:vConti})[TAB](sh);
   if(TAB==='carico')requestAnimationFrame(draw);
   if(TAB==='mag')mgAfter();
+  if(TAB==='clienti'&&CV==='r')rubFilter();
   if(TAB==='qr')qrFill(sh);
   hydrate();
 }
@@ -1233,9 +1241,58 @@ function vPacchi(sh){
   <p class="note">${esc(t('plNote'))}</p>`;
 }
 
+/* ================= CONTATTI =================
+   Clienti di tutti i container + dipendenti + rubrica propria: WH().rub = mappa id -> {nome,tel,email,g,t}; x = eliminato */
+let CV='c',RQ='',RG='',RSEL=new Map();   // RSEL: 'p|numero' o 'e|email' -> {nome,wa} o {nome,email}
+const telN=x=>String(x||'').replace(/[^\d+]/g,''),okTel=x=>telN(x).replace('+','').length>5,okMail=x=>/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(String(x||'').trim());
+function rubL(){const rl=S.list.filter(s=>!s.sample),o=bcCli(rl.some(s=>s.clients.length)?rl:S.list).map(c=>({nome:c.nome,g:'c',tels:[...new Set([c.wa,c.tel].filter(okTel).map(telN))],mails:okMail(c.email)?[c.email.trim()]:[]}));
+  for(const e of OWNER?TEAM.staff||[]:[])if(okMail(e))o.push({nome:e.split('@')[0],g:'d',tels:[],mails:[e]});
+  for(const[id,c]of Object.entries(WH().rub||{}))if(c&&!c.x)o.push({id,nome:c.nome,g:c.g||'a',tels:okTel(c.tel)?[telN(c.tel)]:[],mails:okMail(c.email)?[c.email]:[]});
+  return o.sort((a,b)=>String(a.nome).localeCompare(String(b.nome)))}
+const segC=()=>`<div class="ctab" role="tablist"><button role="tab" data-cv="c" aria-selected="${CV==='c'}">${t('ruC')}</button><button role="tab" data-cv="r" aria-selected="${CV==='r'}">${t('ruT')}</button></div>`;
+const rubB=()=>{let n=0,m=0;for(const k of RSEL.keys())k[0]==='p'?n++:m++;return`<span><b>${t('ruSel',n,m)}</b></span><button data-ru="clr" aria-label="${t('ruClr')}" title="${t('ruClr')}">✕</button><button class="p" data-ru="msg" style="flex:1 1 100%">${t('ruW')}</button>`};
+function vRub(){const l=rubL(),ks=new Set(l.flatMap(c=>[...c.tels.map(x=>'p|'+x),...c.mails.map(x=>'e|'+x)]));for(const k of RSEL.keys())if(!ks.has(k))RSEL.delete(k);
+  const gs=['c','f','d','a'].filter(g=>l.some(c=>c.g===g));if(RG&&!gs.includes(RG))RG='';
+  const ck=(k,v,ic)=>`<label class="rck"><input type="checkbox" class="ck" data-rk="${esc(k)}"${RSEL.has(k)?' checked':''}><span>${ic} ${esc(v)}</span></label>`;
+  return`${segC()}<div class="tools" style="margin-top:0"><button class="p" data-ru="add">${t('ruA')}</button>${navigator.contacts?.select?`<button data-ru="tel">${t('ruTel')}</button>`:''}</div>
+  ${l.length?`<input id="ruQ" type="search" placeholder="${esc(t('ruF'))}" aria-label="${esc(t('ruF'))}" value="${esc(RQ)}" style="margin-bottom:10px">
+  ${gs.length>1?`<div class="ctab" style="flex-wrap:wrap">${['',...gs].map(g=>`<button data-rg="${g}" aria-selected="${RG===g}">${t(g?'ruG_'+g:'ruAll')}</button>`).join('')}</div>`:''}
+  <div class="tools" style="margin-top:0"><button data-ru="allp">${t('ruN')}</button><button data-ru="alle">${t('ruM')}</button></div><p class="small mut" style="margin:0 0 10px">${t('ruH')}</p>
+  <div class="cards">${l.map(c=>`<div class="card rub" data-g="${c.g}" data-n="${esc(c.nome)}" data-s="${esc(lc([c.nome,...c.tels,...c.mails].join(' ')))}"><div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(c.nome)}</h3><span class="tag">${t('ruG_'+c.g)}</span></div>
+    ${c.tels.map(x=>ck('p|'+x,x,'📱')).join('')}${c.mails.map(x=>ck('e|'+x,x,'✉️')).join('')}${c.tels.length+c.mails.length?'':`<div class="small mut">${t('noTel')}</div>`}
+    ${c.id?`<div class="row"><button data-red="${esc(c.id)}">${t('edit')}</button><button data-rdl="${esc(c.id)}">${t('del')}</button></div>`:''}</div>`).join('')}</div><p class="empty" id="ruNo" hidden>${t('ruNo')}</p>`:`<div class="empty">${t('ru0')}</div>`}
+  <div class="mbar" id="ruBar"${RSEL.size?'':' hidden'}>${rubB()}</div>`}
+function rubFilter(){const k=lc(RQ).split(/\s+/).filter(Boolean);let n=0;document.querySelectorAll('.rub').forEach(x=>{const ok=(!RG||x.dataset.g===RG)&&k.every(y=>x.dataset.s.includes(y));x.hidden=!ok;if(ok)n++});if($('ruNo'))$('ruNo').hidden=!!n}
+const rubSet=(k,on,nome)=>{if(on)RSEL.set(k,k[0]==='p'?{nome,wa:k.slice(2)}:{nome,email:k.slice(2)});else RSEL.delete(k)};
+function rubBar(){if($('ruBar')){$('ruBar').innerHTML=rubB();$('ruBar').hidden=!RSEL.size}}
+function rubSave(l){const w=WH();w.rub=w.rub||{};for(const[id,c]of l)w.rub[id]={...c,t:Date.now()};save(w,false)}
+function rubDlg(id){const c=WH().rub?.[id]||{};
+  openDlg(`<h3>${t(id?'ruE':'ruA')}</h3><form class="form" id="ruFm" style="background:none;padding:0;box-shadow:none"><label class="full">${t('cNome')}<input id="ruNm" required value="${esc(c.nome||'')}"></label><label>${t('cTel')} / WhatsApp<input id="ruP" type="tel" inputmode="tel" value="${esc(c.tel||'')}" placeholder="+226 70 00 00 00"></label><label>${t('cEm')}<input id="ruE" type="email" value="${esc(c.email||'')}"></label>
+  <label class="full">${t('ruG')}<select id="ruGr">${['f','c','d','a'].map(g=>`<option value="${g}"${(c.g||'f')===g?' selected':''}>${t('ruG_'+g)}</option>`).join('')}</select></label><div class="acts"><button class="p" type="submit">${t('save')}</button><button type="button" id="ruX">${t('cancel')}</button></div></form>`,()=>{
+    $('ruX').onclick=closeDlg;$('ruFm').onsubmit=e=>{e.preventDefault();if(!whReady())return;const tel=$('ruP').value.trim(),email=$('ruE').value.trim();if(!okTel(tel)&&!okMail(email)){toast(t('ruReq'));return}
+      rubSave([[id||uid(),{nome:$('ruNm').value.trim(),tel,email,g:$('ruGr').value}]]);closeDlg();render();toast(t('ruOk'))}})}
+async function rubTel(){if(!whReady())return;let l;try{l=await navigator.contacts.select(['name','tel','email'],{multiple:true})}catch(e){return}
+  const has=new Set(rubL().flatMap(c=>[...c.tels,...c.mails])),add=[];
+  for(const c of l||[]){const nome=(c.name||[]).find(Boolean)||(c.tel||[])[0]||(c.email||[])[0],ts=[...new Set((c.tel||[]).filter(okTel).map(telN))],em=(c.email||[]).filter(okMail);
+    for(let i=0;i<Math.max(ts.length,em.length);i++){const tel=ts[i]&&!has.has(ts[i])?ts[i]:'',email=em[i]&&!has.has(em[i])?em[i]:'';if(!tel&&!email)continue;has.add(tel);has.add(email);add.push([uid(),{nome:String(nome).trim(),tel,email,g:'a'}])}}
+  if(add.length){rubSave(add);render()}toast(t('ruImp',add.length))}
+/* un messaggio ai numeri e alle email scelti */
+function rubMsg(){const L=ML(ship()),l=[...RSEL.values()],msg=i=>[tr(L,'m'+i),sign()].filter(Boolean).join('\n');
+  openDlg(`<h3>${t('ruW')}</h3><p class="small mut" style="margin:0 0 10px;overflow-wrap:anywhere">${t('ruTo',esc([...new Set(l.map(c=>c.nome))].slice(0,12).join(', '))+(new Set(l.map(c=>c.nome)).size>12?' …':''))}</p><form class="form" id="rmF" style="background:none;padding:0;box-shadow:none">
+    <label class="full">${t('bcM')}<select id="rmK">${[6,0,1,2,3,4,5].map(i=>`<option value="${i}">${t('b'+i)}</option>`).join('')}</select></label>
+    <label class="full">${t('bcX')}<textarea id="allMsg" rows="6" maxlength="1000" style="width:100%;box-sizing:border-box"></textarea></label></form>
+    <div style="display:grid;gap:8px;margin-top:12px"><b>${t('ruOne')}</b><div id="rmL" style="display:grid;gap:8px">${l.map((c,i)=>`<button data-rs="${i}" style="width:100%;overflow-wrap:anywhere">${c.wa?'WhatsApp':'✉️'} · ${esc(c.nome)} · ${esc(c.wa||c.email)}</button>`).join('')}</div>
+    ${l.length>1?`<b style="margin-top:8px">${t('ruBulk')}</b>${l.some(c=>c.wa)?bulkH(l):`<button id="allWa" hidden></button><button id="allMail" type="button">${t('allMail',bulkN(l).em.length)}</button>`}`:''}</div><p><button id="rmX">${t('done')}</button></p>`,()=>{
+    const am=()=>$('allMsg').value.trim(),subj=()=>am().split('\n')[0].slice(0,80);let last='';
+    $('rmF').onsubmit=e=>e.preventDefault();$('rmX').onclick=closeDlg;$('allMsg').focus();
+    $('rmK').onchange=()=>{const k=$('rmK').value,n=k==='6'?'':msg(k),x=$('allMsg').value;if(k!=='6'||x===last)$('allMsg').value=n;last=n;if(k==='6')$('allMsg').focus()};
+    if(l.length>1)bulkW(l,am,subj);
+    $('rmL').onclick=e=>{const b=e.target.closest('[data-rs]');if(!b)return;if(!am()){toast(t('bcE'));$('allMsg').focus();return}const c=l[+b.dataset.rs],x=c.nome+',\n'+am();
+      if(c.wa){const u=waLink(c.wa,x);if(!window.open(u,'_blank'))location.href=u}else location.href='mailto:'+encodeURIComponent(c.email)+'?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(x);if(!b.textContent.endsWith('✓'))b.textContent+=' ✓'}})}
 function vClienti(sh){
+  if(CV==='r')return vRub();
   const c=EDITCLI?sh.clients.find(x=>x.id===EDITCLI):null;
-  return `
+  return `${segC()}
   <div class="grid2">
   <form class="form" id="cliForm">
     <h3 class="full">${c?t('editCli'):t('newCli')}</h3>
@@ -2450,6 +2507,8 @@ $('fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)import
 const markAvv=(sh,id)=>{sh.ric=sh.ric||{};sh.ric[id]={...(sh.ric[id]||{}),avv:Date.now()};save(sh,false)};
 
 const m=$('main');
+m.addEventListener('change',e=>{const k=e.target.dataset.rk;if(!k)return;rubSet(k,e.target.checked,e.target.closest('.rub').dataset.n);rubBar()});
+m.addEventListener('input',e=>{if(e.target.id==='ruQ'){RQ=e.target.value;rubFilter()}});
 m.addEventListener('change',e=>{if(e.target.id!=='cfSel')return;ALLC=e.target.value==='*';if(!ALLC){S.cur=e.target.value;QWH=false;STEP=null;saveLocal()}render();$('cfSel').focus({preventScroll:true})});
 m.addEventListener('click',e=>{
   const x=e.target,sid=x.closest('[data-sid]')?.dataset.sid,sh=sid&&byId(sid)||cur();let el;
@@ -2482,6 +2541,12 @@ m.addEventListener('click',e=>{
   if(el=x.closest('[data-crd]')){const id=el.dataset.crd;ask(t('crD'),'',t('del'),()=>{if(!finReady())return;const f=F(WH());f.old=(f.old||[]).filter(y=>y.id!==id);save(WH(),false);render()});return}
   if(el=x.closest('[data-pay]')){payDlg(sh,cliOf(sh,el.dataset.pay));return}
   if(el=x.closest('[data-inv]')){invDlg(sh,cliOf(sh,el.dataset.inv));return}
+  if(el=x.closest('[data-cv]')){CV=el.dataset.cv;EDITCLI=null;render();return}
+  if(el=x.closest('[data-rg]')){RG=el.dataset.rg;render();return}
+  if(el=x.closest('[data-red]')){rubDlg(el.dataset.red);return}
+  if(el=x.closest('[data-rdl]')){const i=el.dataset.rdl;ask(t('ruDel'),esc(WH().rub?.[i]?.nome||''),t('del'),()=>{const w=WH();if(w.rub?.[i])w.rub[i]={x:1,t:Date.now()};save(w,false);render()});return}
+  if(el=x.closest('[data-ru]')){const a=el.dataset.ru;if(a==='add')rubDlg('');if(a==='tel')rubTel();if(a==='clr'){RSEL.clear();render()}if(a==='msg'&&RSEL.size)rubMsg();
+    if(a==='allp'||a==='alle'){const b=[...document.querySelectorAll('.rub:not([hidden]) [data-rk]')].filter(y=>y.dataset.rk[0]===(a==='allp'?'p':'e')),on=!b.every(y=>y.checked);b.forEach(y=>{y.checked=on;rubSet(y.dataset.rk,on,y.closest('.rub').dataset.n)});rubBar()}return}
   if(el=x.closest('[data-rate]')){rateDlg(sh,cliOf(sh,el.dataset.rate));return}
   if(el=x.closest('[data-epay],[data-dpay]')){const del=!el.dataset.epay,[k,a,p]=(el.dataset.epay||el.dataset.dpay).split('|'),o=k==='o'?oldL().find(y=>y.id===a):null,l=()=>k==='o'?oldL().find(y=>y.id===a)?.pay||[]:F(sh).pay?.[a]||[],r=l().find(y=>y.id===p);if(!r)return;
     if(!del){payDlg(o?null:sh,o?{nome:o.cli}:cliOf(sh,a)||{id:a,nome:''},o,r);return}
@@ -2637,10 +2702,10 @@ function startSync(){
     let ch=false;const ids=new Set(),resave=[];if(!snap.metadata?.fromCache||snap.docs.some(d=>d.data().wh))WHOK=true;
     for(const d of snap.docs){const v=d.data();if(!v?.id)continue;ids.add(v.id);
       const i=S.list.findIndex(s=>s.id===v.id),cp=JSON.parse(JSON.stringify(v));
-      const lo=i<0?null:S.list[i],mc=lo&&!lo.sample?mergeT(lo.chk,v.chk):null,me=mc?mergeT(lo.trk?.ev,v.trk?.ev):null;
-      const put=o=>{if(!mc)return;if(Object.keys(mc.o).length)o.chk=mc.o;if(Object.keys(me.o).length)o.trk={...(o.trk||{}),ev:me.o}};
-      if(i<0||(v.upd||0)>(lo.upd||0)){splitFin(cp);put(cp);if(i<0)S.list.push(cp);else S.list[i]=cp;delete PLANS[v.id];ch=true;if(mc&&(mc.need||me.need))resave.push(v.id)}
-      else if(mc&&(mc.ch||me.ch)){put(lo);ch=true;resave.push(v.id)}}
+      const lo=i<0?null:S.list[i],mc=lo&&!lo.sample?mergeT(lo.chk,v.chk):null,me=mc?mergeT(lo.trk?.ev,v.trk?.ev):null,mr=mc?mergeT(lo.rub,v.rub):{};
+      const put=o=>{if(!mc)return;if(Object.keys(mc.o).length)o.chk=mc.o;if(Object.keys(me.o).length)o.trk={...(o.trk||{}),ev:me.o};if(Object.keys(mr.o).length)o.rub=mr.o};
+      if(i<0||(v.upd||0)>(lo.upd||0)){splitFin(cp);put(cp);if(i<0)S.list.push(cp);else S.list[i]=cp;delete PLANS[v.id];ch=true;if(mc&&(mc.need||me.need||mr.need))resave.push(v.id)}
+      else if(mc&&(mc.ch||me.ch||mr.ch)){put(lo);ch=true;resave.push(v.id)}}
     if(!snap.metadata?.fromCache){
       for(const s of S.list)if(!ids.has(s.id)&&s.upd&&!s.sample)writeRemote(s);
       if(snap.docs.some(d=>!d.data().wh)&&S.list.some(s=>s.sample)){S.list.filter(s=>s.sample).forEach(s=>delete S.fin[s.id]);S.list=S.list.filter(s=>!s.sample);fixCur();ch=true}}
