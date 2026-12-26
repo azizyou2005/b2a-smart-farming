@@ -131,13 +131,24 @@ else{
 }
 const STG=['wh','load','port','sea','trans','disc','cust','road','arr'];
 const safeU=u=>/^https:\/\//.test(u||'')?u:'';
+/* link di tracking già compilati col numero del container (stessa tabella in index.html e cliente.html); d = il sito apre da solo il risultato */
+const DIR={maersk:['Maersk',n=>'https://www.maersk.com/tracking/'+n,1],msc:['MSC',n=>'https://www.msc.com/en/track-a-shipment?params='+encodeURIComponent(btoa('trackingNumber='+n+'&trackingMode=0')),1],cma:['CMA CGM',n=>'https://www.cma-cgm.com/ebusiness/tracking/search?SearchBy=Container&Reference='+n],cosco:['COSCO',n=>'https://elines.coscoshipping.com/ebusiness/cargoTracking?trackingType=CONTAINER&number='+n,1],hapag:['Hapag-Lloyd',n=>'https://www.hapag-lloyd.com/en/online-business/track/track-by-container-solution-legacy.html?container='+n,1],one:['ONE',n=>'https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam='+n,1],pil:['PIL',n=>'https://www.pilship.com/digital-solutions/?tab=customer&id=track-trace&label=containerTandT&module=TrackContStatus&refNo='+n,1],ever:['Evergreen',()=>'https://www.evergreen-marine.com/'],zim:['ZIM',n=>'https://www.zim.com/tools/track-a-shipment?consnumber='+n],x:['track-trace.com',()=>'https://www.track-trace.com/container']};
+/* compagnia dalle prime 4 lettere, quando non è stata scelta */
+const PFX={one:'ONEU MOEU MOTU NYKU KKFU KKTU KKLU',maersk:'MAEU MSKU MRKU MRSU PONU SUDU',msc:'MSCU MEDU MSDU MSMU',cma:'CMAU CGMU APZU ECMU',cosco:'COSU CBHU CSNU CCLU',hapag:'HLXU HLBU HLCU UACU',pil:'PCIU PILU',ever:'EGHU EISU EGSU EMCU',zim:'ZIMU ZCSU'};
+function dirUrl(car,nc){const n=String(nc||'').toUpperCase().replace(/[^A-Z0-9]/g,'');let c=DIR[car]?car:'x';if(c==='x')c=Object.keys(PFX).find(k=>n&&PFX[k].includes(n.slice(0,4))&&n.length>3)||'x';const[a,f,d]=DIR[c];return{n:a,u:f(n),d:d&&n?1:0}}
+/* nave: col numero IMO si apre direttamente sulla mappa */
+const imoUrl=x=>{const m=/(?:^|\D)(\d{7})(?!\d)/.exec(x||'');return m?'https://www.vesselfinder.com/?imo='+m[1]:'https://www.vesselfinder.com/vessels?name='+encodeURIComponent(String(x||'').replace(/\(.*?\)/g,'').trim())};
+/* link aggiunto a mano: inutile se porta allo stesso sito, dove bisognerebbe riscrivere il numero */
+const site2=u=>{try{return new URL(u).hostname.split('.').slice(-2).join('.')}catch(e){return''}};
+/* data d'arrivo futura = prevista (un giorno di margine per i fusi orari) */
+const fut=x=>!!x&&pD(x)-Date.now()>864e5;
 function journey(k){const ev=(k.ev||[]).filter(e=>STG.includes(e.s));if(!ev.length&&!k.nc&&!k.nave&&!safeU(k.link))return'';
-  const ci=ev.length?STG.indexOf(ev[ev.length-1].s):-1,cu=safeU(k.car?.u);
+  const pa=ev.filter(e=>!fut(e.d)),ci=pa.length?STG.indexOf(pa[pa.length-1].s):-1,dk=Object.keys(DIR).find(i=>DIR[i][0]===k.car?.n)||'x',cr=dirUrl(dk,k.nc),cu=safeU(cr.u);
   const row=s=>{const i=STG.indexOf(s),es=ev.filter(e=>e.s===s);return`<li class="${i<ci||(i===ci&&s==='arr')?'d':i===ci?'c':'n'}"><b>${esc(t('g_'+s))}</b>${es.map(e=>`<div class="small">${[dd(e.d),e.l].filter(Boolean).map(esc).join(' · ')}${e.n?'<br>'+esc(e.n):''}</div>`).join('')}</li>`};
   return`<div class="card"><h3>${esc(t('trT'))}</h3>${ev.length?`<ul class="tl">${STG.filter(s=>s!=='trans'||ev.some(e=>e.s==='trans')).map(row).join('')}</ul>`:''}
     ${k.nc||k.nave?`<p class="small" style="margin:8px 0">${[k.nc?esc(t('trNc'))+' <b>'+esc(k.nc)+'</b>':'',k.nave?esc(t('trNave'))+' <b>'+esc(k.nave)+'</b>':''].filter(Boolean).join(' · ')}</p>`:''}
-    <div class="row">${k.nc&&cu?`<a class="btn" href="${esc(cu)}" target="_blank" rel="noopener" data-nc="${esc(k.nc)}">${esc(t('trOpen',k.car.n))}</a>`:''}${safeU(k.mappa)?`<a class="btn sec" href="${esc(k.mappa)}" target="_blank" rel="noopener">${esc(t('trShip'))}</a>`:''}${safeU(k.link)?`<a class="btn sec" href="${esc(k.link)}" target="_blank" rel="noopener">Tracking ↗</a>`:''}</div>
-    ${k.nc&&cu?`<p class="small mut" style="margin:8px 0 0">${esc(t('trCopy'))}</p>`:''}</div>`}
+    <div class="row">${k.nc&&cu?`<a class="btn" href="${esc(cu)}" target="_blank" rel="noopener" ${cr.d?'':`data-nc="${esc(k.nc)}"`}>${esc(t('trOpen',cr.n))}</a>`:''}${k.nave?`<a class="btn sec" href="${esc(imoUrl(k.nave))}" target="_blank" rel="noopener">${esc(t('trShip'))}</a>`:''}${safeU(k.link)&&!(k.nc&&site2(k.link)===site2(cu))?`<a class="btn sec" href="${esc(k.link)}" target="_blank" rel="noopener">Tracking ↗</a>`:''}</div>
+    ${k.nc&&!cr.d?`<p class="small mut" style="margin:8px 0 0">${esc(t('trCopy'))}</p>`:''}</div>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nc]');if(a)navigator.clipboard?.writeText(a.dataset.nc).catch(()=>{})});
 const MET={om:'Orange Money',moov:'Moov Money',wave:'Wave'};
 /* saldo del cliente: solo i suoi importi */
@@ -154,8 +165,10 @@ function balance(f){const old=f.old||[],all=f.all||[{c:f.cur,v:f.due}],owe=all.s
 function show(d){
   if(!dev()&&T[d.lang])L=d.lang;
   document.documentElement.lang=L==='zh'?'zh-CN':L;
-  const vis=d.v||{},sh=d.ship||{},r=vis.colli?d.ric||{}:{},co=d.co||{},f=vis.pay?d.fin:null,colli=vis.colli?d.colli||[]:[];
-  const st=r.ok?3:sh.arr?2:(sh.etd&&pD(sh.etd)<=new Date())||(d.trk?.ev||[]).some(e=>STG.indexOf(e.s)>=3)?1:0;
+  const vis=d.v||{},sh={...d.ship},r=vis.colli?d.ric||{}:{},co=d.co||{},f=vis.pay?d.fin:null,colli=vis.colli?d.colli||[]:[];
+  if(fut(sh.arr)){sh.eta=sh.arr;sh.arr=''}
+  const trk={...d.trk,ev:(d.trk?.ev||[]).filter(e=>!(e.s==='arr'&&fut(e.d)))};
+  const st=r.ok?3:sh.arr?2:(sh.etd&&pD(sh.etd)<=new Date())||trk.ev.some(e=>STG.indexOf(e.s)>=3&&!fut(e.d))?1:0;
   const nCk=colli.filter(c=>c.ck).length;
   const late=!sh.arr&&sh.eta?Math.floor((new Date().setHours(0,0,0,0)-pD(sh.eta))/864e5):0;
   const got=new Set((r.colli||[]).map(String));
@@ -175,7 +188,7 @@ function show(d){
   ${sh.arr&&!r.ok?`<div class="alert" style="border-color:var(--ok)"><b>${esc(t('ready'))}</b></div>`:''}
   ${r.ok?`<div class="card"><span class="tag ok">${esc(t('ok'))}</span> ${esc(t('picked',dd(r.ok),r.nome||''))}${r.part?`<br><span class="small">${esc(t('partial',(r.colli||[]).length,colli.length))}</span>`:''}</div>`:''}
   ${f?balance(f):''}
-  ${journey(d.trk||{})}
+  ${journey(trk)}
   ${vis.colli?`<div class="card"><h3>${esc(t('boxes',colli.length))}</h3>
     ${colli.some(c=>c.k)?`<p class="small mut" style="margin:4px 0 10px">${esc(t('scanTxt'))}</p><button class="btn" id="scanGo">${esc(t('scanBtn'))}</button>
     <div class="prog"><i style="width:${colli.length?nOk/colli.length*100:0}%"></i></div><p class="small" style="margin:0 0 6px"><b>${esc(t('progress',nOk,colli.length))}</b></p>

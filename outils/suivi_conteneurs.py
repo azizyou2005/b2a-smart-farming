@@ -72,7 +72,8 @@ def plausible(sh, dep, arr, auj):
 
 def a_suivre(sh):
     n = str((sh.get("trk") or {}).get("nc") or "").replace(" ", "").upper()
-    if sh.get("sample") or sh.get("id") == "esempio" or sh.get("arr") or n == EXEMPLE or not nc_ok(n):
+    arr = jour(sh.get("arr"))   # une date future n'est qu'une prévision : on continue à suivre
+    if sh.get("sample") or sh.get("id") == "esempio" or (arr and arr <= date.today()) or n == EXEMPLE or not nc_ok(n):
         return None
     return None if (sh.get("etaS") or {}).get("fin") == n else n
 
