@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>B2A Smart Container</title>
+<meta name="theme-color" content="#0a4fa6">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{color-scheme:light dark;--blue:#0a4fa6;--blue2:#073a7c;--bg:light-dark(#e9f1fb,#0a1424);--card:light-dark(#fff,#12203a);--ink:light-dark(#0d1b2e,#e8eef8);--mut:light-dark(#5a6b82,#93a3bb);--line:light-dark(#d3deee,#22324d);--soft:light-dark(#f2f7fd,#0f1b31);--red:#e4002b;--ok:light-dark(#0a7d32,#3ccf6e);--warn:light-dark(#b06200,#f0a830);--hd:Poppins,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--hd);margin:0;line-height:1.15}
+header{background:var(--blue);color:#fff;box-shadow:0 2px 10px rgb(0 0 0/.18)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:10px;padding-block:12px}
+.logo{background:#fff;color:var(--blue);font-family:var(--hd);font-weight:800;font-size:19px;padding:4px 9px;border-radius:8px}
+header h1{font-size:22px}
+main{padding-block:16px 40px;display:grid;gap:14px}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
+.mut{color:var(--mut)}.small{font-size:13px}
+.hello{font-size:clamp(22px,5vw,30px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.st{text-align:center;font-size:12px;color:var(--mut)}
+.st i{display:block;height:8px;border-radius:4px;background:var(--line);margin-bottom:6px}
+.st.on{color:var(--ink);font-weight:600}.st.on i{background:var(--blue)}
+.st.done i{background:var(--ok)}
+.big{font-family:var(--hd);font-size:clamp(26px,6vw,36px);font-weight:700;line-height:1.05}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.grid3>div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.colli{display:grid;gap:8px}
+.co{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.nr{background:var(--blue);color:#fff;font-weight:700;border-radius:10px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--soft)}
+.tag.ok{background:var(--ok);color:#fff}.tag.r{background:var(--red);color:#fff}.tag.w{background:var(--warn);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--blue);color:#fff}
+a.btn.sec{background:var(--card);color:light-dark(var(--blue),#8fb8ff);border:1.5px solid light-dark(var(--blue),#3d6bb3)}
+.alert{border-left:5px solid var(--red);background:var(--card);border-radius:12px;padding:10px 14px}
+button.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 18px;border-radius:12px;font:600 17px/1.2 Inter,system-ui,sans-serif;border:0;background:var(--blue);color:#fff;cursor:pointer;width:100%}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--ok)}
+.co.okrow{background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:10px;padding-inline:6px}
+.scan{position:fixed;inset:0;z-index:50;background:#000;display:grid;grid-template-rows:auto 1fr auto;color:#fff}
+.scan video{width:100%;height:100%;object-fit:cover;min-height:0}
+.scan .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--blue)}
+.scan .top button{min-height:44px;padding:6px 16px;border-radius:10px;border:1.5px solid rgb(255 255 255/.6);background:transparent;color:#fff;font-weight:600;font-size:16px}
+.scan .mid{position:relative;min-height:0;overflow:hidden}
+.scan .frame{position:absolute;left:50%;top:50%;width:min(70vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid rgb(255 255 255/.85);border-radius:18px;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}
+.scan .bot{padding:14px 16px calc(16px + env(safe-area-inset-bottom));background:var(--blue);font-weight:600;text-align:center}
+.scan .res .qp{display:grid;gap:10px;justify-items:center;max-width:320px}.scan .res .qp input{width:130px;min-height:60px;font-size:30px;text-align:center;background:#fff;color:#0d1b2e;border:0;border-radius:12px}.scan .res .qp button{width:100%;min-height:50px;border:1.5px solid rgb(255 255 255/.7);border-radius:12px;background:transparent;color:#fff;font:600 17px/1.2 Inter,system-ui,sans-serif}.scan .res .qp button.w{background:#fff!important;color:#0a5a26!important}
+.res{position:absolute;inset:0;z-index:2;display:none;place-items:center;text-align:center;padding:24px;font-family:var(--hd)}
+.res.on{display:grid}.res.g{background:rgb(10 125 50/.94)}.res.r{background:rgb(228 0 43/.94)}.res.y{background:rgb(176 98 0/.94)}
+.res b{display:block;font-size:90px;line-height:1}.res strong{display:block;font-size:clamp(24px,7vw,34px);margin-top:10px}.res span{display:block;font:500 17px/1.4 Inter,system-ui,sans-serif;margin-top:8px}
+.tl{list-style:none;margin:12px 0 0;padding:0}
+.tl li{position:relative;padding:0 0 16px 30px}
+.tl li::before{content:"";position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--card);border:2.5px solid var(--line);z-index:1}
+.tl li::after{content:"";position:absolute;left:11px;top:10px;bottom:-6px;width:2.5px;background:var(--line)}
+.tl li:last-child::after{display:none}.tl li:last-child{padding-bottom:4px}
+.tl li.d::before,.tl li.d::after{background:var(--ok);border-color:var(--ok)}.tl li.c::before{background:var(--blue);border-color:var(--blue)}
+.tl li.n{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo">B2A</span><h1>Smart Container</h1></div></header>
+<main class="wrap" id="m"><div class="card mut" id="load">…</div></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+{
+const T={
+fr:{off:'Arrivée officielle : {0}',etaP:'Arrivée prévue du navire : {0}',qrMine:'Ces colis sont à vous',qrHow:'Combien en avez-vous reçu maintenant ?',qrOk:'Confirmer',qrAll:'J’ai reçu les {0} restants',qrSkip:'Annuler',qrDone:'{0} colis confirmés',g_wh:'À l’entrepôt',g_load:'Chargé dans le conteneur',g_port:'Au port de départ',g_sea:'En mer',g_trans:'Transbordement dans un autre port',g_disc:'Déchargé au port d’arrivée',g_cust:'En douane',g_road:'En camion vers la destination',g_arr:'Arrivé à destination',trT:'Voyage du conteneur',trNc:'N° de conteneur',trNave:'Navire',trOpen:'Suivre sur {0}',trShip:'Voir le navire sur la carte',trCopy:'Le numéro est copié automatiquement : collez-le si le site le demande.',ckOk:'arrivé, contrôlé',ckDmg:'endommagé',ckSum:'Contrôlés par notre personnel à l’arrivée : {0} sur {1}',scanBtn:'📷 Scanner mes colis',scanTxt:'À l’arrivée, scannez le QR sur chaque colis : vert = c’est le vôtre (la réception est confirmée automatiquement), rouge = ce n’est pas le vôtre.',scanHint:'Cadrez le QR de l’étiquette',close:'Fermer',yes:'C’est votre colis',yesSub:'N° {0} · réception confirmée',again:'Déjà confirmé',againSub:'N° {0} a déjà été scanné',no:'Ce colis N’EST PAS à vous',noSub:'Ne le prenez pas. Signalez-le au personnel.',noQr:'QR non reconnu',noQrSub:'Ce n’est pas une étiquette B2A. Réessayez.',progress:'{0} colis sur {1} confirmés',allDone:'Tous vos colis sont reçus. Merci !',sendWa:'Envoyer la confirmation sur WhatsApp',camErr:'Impossible d’ouvrir la caméra. Autorisez l’accès à la caméra dans le navigateur et réessayez.',netErr:'Pas de connexion : le scan sera envoyé dès le retour du réseau.',waMsg:'Bonjour, je confirme avoir reçu {0} colis sur {1} de l’envoi « {2} ».\n{3}',hi:'Bonjour {0}',sub:'Envoi « {0} » vers {1}',prep:'En préparation',tr:'En route',arr:'Arrivé',ok:'Retiré',etd:'Départ le {0}',eta:'Arrivée prévue le {0}',arrOn:'Arrivé le {0}',late:'Le conteneur a {0} jours de retard.',
+ready:'Vos colis sont arrivés : vous pouvez venir les récupérer.',picked:'Retiré le {0} par {1}.',partial:'Retrait partiel : {0} colis sur {1}.',
+pay:'Paiement du transport',tot:'Total',paid:'Payé',due:'Reste à payer',inv:'Facture N° {0}',paidAll:'Tout est payé, merci !',
+boxes:'Vos colis ({0})',got:'retiré',call:'Appeler',wa:'WhatsApp',upd:'Mis à jour le {0}',nf:'Lien introuvable. Vérifiez le lien reçu ou contactez-nous.',err:'Impossible de charger les informations. Vérifiez votre connexion et réessayez.',cfg:'Le service n’est pas encore configuré.'},
+it:{off:'Arrivo ufficiale: {0}',etaP:'Arrivo previsto della nave: {0}',qrMine:'Questi colli sono tuoi',qrHow:'Quanti ne hai ricevuti adesso?',qrOk:'Conferma',qrAll:'Ho ricevuto tutti i {0} rimasti',qrSkip:'Annulla',qrDone:'{0} colli confermati',g_wh:'In magazzino',g_load:'Caricato nel container',g_port:'Al porto di partenza',g_sea:'In mare',g_trans:'Trasbordo in un altro porto',g_disc:'Sbarcato al porto di arrivo',g_cust:'In dogana',g_road:'In camion verso la destinazione',g_arr:'Arrivato a destinazione',trT:'Viaggio del container',trNc:'N° container',trNave:'Nave',trOpen:'Segui su {0}',trShip:'Vedi la nave sulla mappa',trCopy:'Il numero viene copiato in automatico: incollalo se il sito lo chiede.',ckOk:'arrivato, controllato',ckDmg:'danneggiato',ckSum:'Controllati dal nostro personale all’arrivo: {0} su {1}',scanBtn:'📷 Scansiona i miei colli',scanTxt:'All’arrivo, scansiona il QR su ogni collo: verde = è tuo (la ricevuta viene confermata in automatico), rosso = non è tuo.',scanHint:'Inquadra il QR dell’etichetta',close:'Chiudi',yes:'È un tuo collo',yesSub:'N° {0} · ricevuta confermata',again:'Già confermato',againSub:'N° {0} è già stato scansionato',no:'Questo collo NON è tuo',noSub:'Non prenderlo. Segnalalo al personale.',noQr:'QR non riconosciuto',noQrSub:'Non è un’etichetta B2A. Riprova.',progress:'{0} colli su {1} confermati',allDone:'Tutti i tuoi colli sono ricevuti. Grazie!',sendWa:'Invia la conferma su WhatsApp',camErr:'Impossibile aprire la fotocamera. Consenti l’accesso alla fotocamera nel browser e riprova.',netErr:'Nessuna connessione: la scansione sarà inviata appena torna la rete.',waMsg:'Buongiorno, confermo di aver ricevuto {0} colli su {1} della spedizione "{2}".\n{3}',hi:'Buongiorno {0}',sub:'Spedizione "{0}" verso {1}',prep:'In preparazione',tr:'In viaggio',arr:'Arrivato',ok:'Ritirato',etd:'Partito il {0}',eta:'Arrivo previsto il {0}',arrOn:'Arrivato il {0}',late:'Il container è in ritardo di {0} giorni.',
+ready:'I suoi colli sono arrivati: può venire a ritirarli.',picked:'Ritirato il {0} da {1}.',partial:'Ritiro parziale: {0} colli su {1}.',
+pay:'Pagamento del trasporto',tot:'Totale',paid:'Pagato',due:'Resta da pagare',inv:'Fattura N° {0}',paidAll:'Tutto pagato, grazie!',
+boxes:'I suoi colli ({0})',got:'ritirato',call:'Chiama',wa:'WhatsApp',upd:'Aggiornato il {0}',nf:'Link non trovato. Controlli il link ricevuto o ci contatti.',err:'Impossibile caricare le informazioni. Controlli la connessione e riprovi.',cfg:'Il servizio non è ancora configurato.'},
+en:{off:'Official arrival: {0}',etaP:'Vessel expected arrival: {0}',qrMine:'These boxes are yours',qrHow:'How many have you received now?',qrOk:'Confirm',qrAll:'I received all {0} remaining',qrSkip:'Cancel',qrDone:'{0} boxes confirmed',g_wh:'In the warehouse',g_load:'Loaded in the container',g_port:'At the departure port',g_sea:'At sea',g_trans:'Transshipment at another port',g_disc:'Unloaded at the arrival port',g_cust:'In customs',g_road:'On the truck to destination',g_arr:'Arrived at destination',trT:'Container journey',trNc:'Container No.',trNave:'Vessel',trOpen:'Track on {0}',trShip:'See the vessel on the map',trCopy:'The number is copied automatically: paste it if the site asks.',ckOk:'arrived, checked',ckDmg:'damaged',ckSum:'Checked by our staff on arrival: {0} of {1}',scanBtn:'📷 Scan my boxes',scanTxt:'On arrival, scan the QR on each box: green = it is yours (receipt is confirmed automatically), red = it is not yours.',scanHint:'Point at the label QR',close:'Close',yes:'This is your box',yesSub:'No. {0} · receipt confirmed',again:'Already confirmed',againSub:'No. {0} was already scanned',no:'This box is NOT yours',noSub:'Do not take it. Tell the staff.',noQr:'QR not recognised',noQrSub:'This is not a B2A label. Try again.',progress:'{0} of {1} boxes confirmed',allDone:'All your boxes are received. Thank you!',sendWa:'Send the confirmation on WhatsApp',camErr:'Could not open the camera. Allow camera access in the browser and try again.',netErr:'No connection: the scan will be sent when the network is back.',waMsg:'Hello, I confirm I received {0} of {1} boxes from shipment "{2}".\n{3}',hi:'Hello {0}',sub:'Shipment "{0}" to {1}',prep:'Preparing',tr:'In transit',arr:'Arrived',ok:'Collected',etd:'Left on {0}',eta:'Expected on {0}',arrOn:'Arrived on {0}',late:'The container is {0} days late.',
+ready:'Your boxes have arrived: you can come and collect them.',picked:'Collected on {0} by {1}.',partial:'Partly collected: {0} of {1} boxes.',
+pay:'Shipping payment',tot:'Total',paid:'Paid',due:'Balance due',inv:'Invoice No. {0}',paidAll:'Fully paid, thank you!',
+boxes:'Your boxes ({0})',got:'collected',call:'Call',wa:'WhatsApp',upd:'Updated {0}',nf:'Link not found. Check the link you received or contact us.',err:'Could not load the information. Check your connection and try again.',cfg:'The service is not configured yet.'},
+zh:{off:'正式到达：{0}',etaP:'船舶预计到港：{0}',qrMine:'这些包裹是您的',qrHow:'您现在收到了多少件？',qrOk:'确认',qrAll:'剩余 {0} 件已全部收到',qrSkip:'取消',qrDone:'已确认 {0} 件',g_wh:'在仓库',g_load:'已装入集装箱',g_port:'在起运港',g_sea:'海运中',g_trans:'在其他港口中转',g_disc:'已在目的港卸船',g_cust:'清关中',g_road:'卡车运往目的地',g_arr:'已到达目的地',trT:'集装箱行程',trNc:'集装箱号',trNave:'船名',trOpen:'在 {0} 上跟踪',trShip:'在地图上查看船舶',trCopy:'箱号会自动复制：如网站要求请粘贴。',ckOk:'已到，已核对',ckDmg:'损坏',ckSum:'员工到货核对：{0} / {1}',scanBtn:'📷 扫描我的包裹',scanTxt:'到货时扫描每件包裹上的二维码：绿色 = 是您的（自动确认收货），红色 = 不是您的。',scanHint:'对准标签上的二维码',close:'关闭',yes:'这是您的包裹',yesSub:'第 {0} 件 · 已确认收货',again:'已确认',againSub:'第 {0} 件已扫描过',no:'这件包裹不是您的',noSub:'请勿拿走，请告知工作人员。',noQr:'无法识别二维码',noQrSub:'这不是 B2A 标签，请重试。',progress:'已确认 {0}/{1} 件',allDone:'您的包裹已全部收到，谢谢！',sendWa:'通过 WhatsApp 发送确认',camErr:'无法打开相机。请在浏览器中允许使用相机后重试。',netErr:'没有网络：恢复连接后会自动发送扫描结果。',waMsg:'您好，我确认已收到货运“{2}”的 {0}/{1} 件包裹。\n{3}',hi:'{0} 您好',sub:'货运“{0}” 发往 {1}',prep:'准备中',tr:'运输中',arr:'已到达',ok:'已提货',etd:'{0} 出发',eta:'预计 {0} 到达',arrOn:'{0} 已到达',late:'集装箱已延误 {0} 天。',
+ready:'您的包裹已到达，可以前来提货。',picked:'{0} 由 {1} 提货。',partial:'部分提货：{0} / {1} 件。',
+pay:'运费付款',tot:'合计',paid:'已付',due:'待付',inv:'发票第 {0} 号',paidAll:'已全部付清，谢谢！',
+boxes:'您的包裹（{0}）',got:'已提',call:'打电话',wa:'WhatsApp',upd:'更新于 {0}',nf:'找不到此链接。请检查收到的链接或联系我们。',err:'无法加载信息，请检查网络后重试。',cfg:'服务尚未配置。'}};
+Object.assign(T.fr,{blT:'Votre solde',blAll:'Total à payer',blC:'Ce conteneur',blUn:'Impayé',blOld:'Anciens crédits et autres conteneurs',blCr:'Ancien crédit',blPay:'Vos paiements',blNt:'Le montant du transport n’est pas encore fixé.',stP:'Payé',stH:'Payé en partie',stN:'Non payé',cash:'Espèces',bank:'Virement',other:'Autre'});
+Object.assign(T.it,{blT:'Il suo saldo',blAll:'Totale da pagare',blC:'Questo container',blUn:'Non pagato',blOld:'Crediti precedenti e altri container',blCr:'Vecchio credito',blPay:'I suoi pagamenti',blNt:'L’importo del trasporto non è ancora stabilito.',stP:'Pagato',stH:'Pagato in parte',stN:'Non pagato',cash:'Contanti',bank:'Bonifico',other:'Altro'});
+Object.assign(T.en,{blT:'Your balance',blAll:'Total to pay',blC:'This container',blUn:'Unpaid',blOld:'Earlier credit and other containers',blCr:'Old credit',blPay:'Your payments',blNt:'The shipping amount has not been set yet.',stP:'Paid',stH:'Partly paid',stN:'Unpaid',cash:'Cash',bank:'Bank transfer',other:'Other'});
+Object.assign(T.zh,{blT:'您的账目',blAll:'应付总额',blC:'本集装箱',blUn:'未付',blOld:'以前欠款和其他集装箱',blCr:'旧欠款',blPay:'您的付款记录',blNt:'运费金额尚未确定。',stP:'已付清',stH:'部分付款',stN:'未付款',cash:'现金',bank:'银行转账',other:'其他'});
+Object.assign(T.fr,{"blRt": "Dates de paiement", "rtN": "Paiement {0}", "rtW": "À venir", "rtL": "En retard", "msgT": "Un message de {0}"});
+Object.assign(T.it,{"blRt": "Date di pagamento", "rtN": "Pagamento {0}", "rtW": "In attesa", "rtL": "Scaduto", "msgT": "Un messaggio da {0}"});
+Object.assign(T.en,{"blRt": "Payment dates", "rtN": "Payment {0}", "rtW": "Upcoming", "rtL": "Overdue", "msgT": "A message from {0}"});
+Object.assign(T.zh,{"blRt": "付款日期", "rtN": "第 {0} 次付款", "rtW": "未到期", "rtL": "已逾期", "msgT": "来自 {0} 的消息"});
+Object.assign(T.fr,{"rcD": "Reçu le {0}", "dlD": "Livré le {0}"});
+Object.assign(T.it,{"rcD": "Ricevuto il {0}", "dlD": "Consegnato il {0}"});
+Object.assign(T.en,{"rcD": "Received on {0}", "dlD": "Delivered on {0}"});
+Object.assign(T.zh,{"rcD": "收货：{0}", "dlD": "已交付：{0}"});
+const LOC={it:'it-IT',fr:'fr-FR',en:'en-GB',zh:'zh-CN'};
+const dev=()=>{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr'])){const k=String(l).slice(0,2).toLowerCase();if(T[k])return k}return null};
+let L=dev()||'fr';
+const t=(k,...a)=>(T[L][k]||T.fr[k]).replace(/\{(\d)\}/g,(m,i)=>a[i]??'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pD=s=>{if(!s)return null;const [y,m,d]=String(s).split('-').map(Number);return y?new Date(y,m-1,d):null};
+const dd=s=>{const d=typeof s==='number'?new Date(s):pD(s);return d?d.toLocaleDateString(LOC[L]):''};
+const money=(v,c)=>{v=Math.round((+v||0)*100)/100;if(!c||c==='XOF')return Math.round(v).toLocaleString(LOC[L])+' FCFA';try{return new Intl.NumberFormat(LOC[L],{style:'currency',currency:c}).format(v)}catch(e){return v+' '+c}};
+const m=document.getElementById('m');
+const say=x=>{m.innerHTML=`<div class="card">${esc(x)}</div>`};
+const k=new URLSearchParams(location.search).get('k')||'';
+const C=window.B2A_FIREBASE;let REF=null,D=null;const SC=new Set();
+if(!C||!C.apiKey||/INSERISCI/i.test(C.apiKey)||!window.firebase)say(t('cfg'));
+else if(!/^[a-f0-9]{16,64}$/.test(k))say(t('nf'));
+else{
+  firebase.initializeApp(C);
+  const FS=firebase.firestore();REF=FS.doc('sc_portale/'+k);
+  let first=true;
+  // in tempo reale: la pagina si aggiorna da sola quando cambia una tappa o un controllo
+  REF.onSnapshot(s=>{
+    if(!s.exists){if(!s.metadata.fromCache)say(t('nf'));else if(!D)say(t('err'));return}
+    D=s.data();if(!document.querySelector('.scan'))show(D);
+    if(!first)return;first=false;
+    REF.collection('scan').onSnapshot(sn=>{let ch=false;for(const x of sn.docs){const v=x.data();if(v.k&&!SC.has(v.k)){SC.add(v.k);ch=true}}if(ch&&!document.querySelector('.scan'))show(D)},()=>{});
+  },()=>{if(!D)say(t('err'))});
+}
+const STG=['wh','load','port','sea','trans','disc','cust','road','arr'];
+const safeU=u=>/^https:\/\//.test(u||'')?u:'';
+function journey(k){const ev=(k.ev||[]).filter(e=>STG.includes(e.s));if(!ev.length&&!k.nc&&!k.nave&&!safeU(k.link))return'';
+  const ci=ev.length?STG.indexOf(ev[ev.length-1].s):-1,cu=safeU(k.car?.u);
+  const row=s=>{const i=STG.indexOf(s),es=ev.filter(e=>e.s===s);return`<li class="${i<ci||(i===ci&&s==='arr')?'d':i===ci?'c':'n'}"><b>${esc(t('g_'+s))}</b>${es.map(e=>`<div class="small">${[dd(e.d),e.l].filter(Boolean).map(esc).join(' · ')}${e.n?'<br>'+esc(e.n):''}</div>`).join('')}</li>`};
+  return`<div class="card"><h3>${esc(t('trT'))}</h3>${ev.length?`<ul class="tl">${STG.filter(s=>s!=='trans'||ev.some(e=>e.s==='trans')).map(row).join('')}</ul>`:''}
+    ${k.nc||k.nave?`<p class="small" style="margin:8px 0">${[k.nc?esc(t('trNc'))+' <b>'+esc(k.nc)+'</b>':'',k.nave?esc(t('trNave'))+' <b>'+esc(k.nave)+'</b>':''].filter(Boolean).join(' · ')}</p>`:''}
+    <div class="row">${k.nc&&cu?`<a class="btn" href="${esc(cu)}" target="_blank" rel="noopener" data-nc="${esc(k.nc)}">${esc(t('trOpen',k.car.n))}</a>`:''}${safeU(k.mappa)?`<a class="btn sec" href="${esc(k.mappa)}" target="_blank" rel="noopener">${esc(t('trShip'))}</a>`:''}${safeU(k.link)?`<a class="btn sec" href="${esc(k.link)}" target="_blank" rel="noopener">Tracking ↗</a>`:''}</div>
+    ${k.nc&&cu?`<p class="small mut" style="margin:8px 0 0">${esc(t('trCopy'))}</p>`:''}</div>`}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-nc]');if(a)navigator.clipboard?.writeText(a.dataset.nc).catch(()=>{})});
+const MET={om:'Orange Money',moov:'Moov Money',wave:'Wave'};
+/* saldo del cliente: solo i suoi importi */
+function balance(f){const old=f.old||[],all=f.all||[{c:f.cur,v:f.due}],owe=all.some(x=>x.v>.5),st=f.due<=.5?'stP':f.paid>0?'stH':'stN';
+  const ln=(a,b,c='')=>`<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0"><span style="overflow-wrap:anywhere">${a}</span><b style="flex:none;white-space:nowrap;${c}">${b}</b></div>`;
+  return`<div class="card" id="bal"><h3>${esc(t('blT'))}</h3>
+    ${f.nt&&!owe?'':`<p class="small mut" style="margin:10px 0 2px">${esc(t('blAll'))}</p><div class="big" style="color:${owe?'var(--red)':'var(--ok)'}">${all.filter(x=>x.v>.5||!owe).map(x=>esc(money(x.v,x.c))).join(' + ')}</div>`}
+    ${!owe&&f.tot>0?`<p style="margin:8px 0 0;color:var(--ok);font-weight:600">${esc(t('paidAll'))}</p>`:''}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 6px"><b>${esc(t('blC'))}</b>${f.nt?'':`<span class="tag ${st==='stP'?'ok':st==='stH'?'w':'r'}">${esc(t(st))}</span>`}</div>
+    ${f.nt?`<p class="small mut" style="margin:0">${esc(t('blNt'))}</p>`:ln(esc(t('tot'))+(f.inv?`<br><span class="small mut">${esc(t('inv',f.inv))}</span>`:''),esc(money(f.tot,f.cur)))+ln(esc(t('paid')),esc(money(f.paid,f.cur)),'color:var(--ok)')+ln(esc(t('blUn')),esc(money(f.due,f.cur)),f.due>.5?'color:var(--red)':'')}
+    ${(f.rate||[]).length?`<p style="margin:16px 0 6px"><b>${esc(t('blRt'))}</b></p>${f.rate.map(x=>{const lt=!x.ok&&pD(x.d)<new Date(new Date().setHours(0,0,0,0));return ln(esc(t('rtN',x.n))+'<br><span class="small mut">'+esc(dd(x.d))+'</span>',esc(money(x.v,f.cur))+` <span class="tag ${x.ok?'ok':lt?'r':''}">${esc(t(x.ok?'stP':lt?'rtL':'rtW'))}</span>`)}).join('')}`:''}
+    ${old.length?`<p style="margin:16px 0 6px"><b>${esc(t('blOld'))}</b></p>${old.map(o=>ln(esc(o.n||t('blCr'))+(o.d?`<br><span class="small mut">${esc(dd(o.d))}</span>`:''),esc(money(o.v,o.c)),'color:var(--red)')).join('')}`:''}
+    ${(f.pay||[]).length?`<p style="margin:16px 0 6px"><b>${esc(t('blPay'))}</b></p>${f.pay.map((x,i)=>ln([t('rtN',i+1),dd(x.d),MET[x.m]||(['cash','bank','other'].includes(x.m)?t(x.m):'')].filter(Boolean).map(esc).join(' · '),esc(money(x.v,f.cur)))).join('')}`:''}</div>`}
+function show(d){
+  if(!dev()&&T[d.lang])L=d.lang;
+  document.documentElement.lang=L==='zh'?'zh-CN':L;
+  const vis=d.v||{},sh=d.ship||{},r=vis.colli?d.ric||{}:{},co=d.co||{},f=vis.pay?d.fin:null,colli=vis.colli?d.colli||[]:[];
+  const st=r.ok?3:sh.arr?2:(sh.etd&&pD(sh.etd)<=new Date())||(d.trk?.ev||[]).some(e=>STG.indexOf(e.s)>=3)?1:0;
+  const nCk=colli.filter(c=>c.ck).length;
+  const late=!sh.arr&&sh.eta?Math.floor((new Date().setHours(0,0,0,0)-pD(sh.eta))/864e5):0;
+  const got=new Set((r.colli||[]).map(String));
+  const tel=String(co.tel||'').replace(/[^\d+]/g,''),wa=tel.replace(/^\+/,'').replace(/^00/,'');
+  const steps=[t('prep'),t('tr'),t('arr'),...(vis.colli?[t('ok')]:[])];
+  const nOk=colli.filter(c=>got.has('N° '+c.nr)||SC.has(c.k)).length;
+  const mg=d.msg&&d.msg.t&&(d.msg.x||0)>Date.now()?d.msg:null;
+  m.innerHTML=`
+  ${mg?`<div class="card" id="msg" style="border:2px solid var(--blue)"><p class="small mut" style="margin:0 0 6px">${esc(t('msgT',co.nome||'B2A'))} · ${esc(dd(mg.d))}</p><div style="white-space:pre-line;overflow-wrap:anywhere;font-size:18px">${esc(mg.t)}</div></div>`:''}
+  <div class="card">
+    <h2 class="hello">${esc(t('hi',d.cli?.nome||''))}</h2>
+    <p class="mut" style="margin:4px 0 0">${esc(t('sub',sh.nome||'',sh.dest||''))}</p>
+    <div class="steps">${steps.map((x,i)=>`<div class="st ${i<st?'done':''} ${i===st?'on':''}"><i></i>${esc(x)}</div>`).join('')}</div>
+    <p class="small" style="margin:12px 0 0">${[sh.etd?esc(t('etd',dd(sh.etd))):'',sh.arr?esc(t('arrOn',dd(sh.arr))):sh.eta?'<b>'+esc(t('off',dd(sh.eta)))+'</b>':'',!sh.arr&&sh.etaP&&sh.etaP!==sh.eta?esc(t('etaP',dd(sh.etaP))):''].filter(Boolean).join('<br>')}</p>
+  </div>
+  ${late>0?`<div class="alert">${esc(t('late',late))}</div>`:''}
+  ${sh.arr&&!r.ok?`<div class="alert" style="border-color:var(--ok)"><b>${esc(t('ready'))}</b></div>`:''}
+  ${r.ok?`<div class="card"><span class="tag ok">${esc(t('ok'))}</span> ${esc(t('picked',dd(r.ok),r.nome||''))}${r.part?`<br><span class="small">${esc(t('partial',(r.colli||[]).length,colli.length))}</span>`:''}</div>`:''}
+  ${f?balance(f):''}
+  ${journey(d.trk||{})}
+  ${vis.colli?`<div class="card"><h3>${esc(t('boxes',colli.length))}</h3>
+    ${colli.some(c=>c.k)?`<p class="small mut" style="margin:4px 0 10px">${esc(t('scanTxt'))}</p><button class="btn" id="scanGo">${esc(t('scanBtn'))}</button>
+    <div class="prog"><i style="width:${colli.length?nOk/colli.length*100:0}%"></i></div><p class="small" style="margin:0 0 6px"><b>${esc(t('progress',nOk,colli.length))}</b></p>
+    ${nOk===colli.length&&colli.length?`<div class="alert" style="border-color:var(--ok);margin-bottom:8px"><b>${esc(t('allDone'))}</b>${wa?`<p style="margin:8px 0 0"><a class="btn" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(t('waMsg',nOk,colli.length,sh.nome||'',d.cli?.nome||''))}" target="_blank" rel="noopener">${esc(t('sendWa'))}</a></p>`:''}</div>`:''}`:''}
+    ${nCk?`<p class="small" style="margin:8px 0 0">${esc(t('ckSum',nCk,colli.length))}</p>`:''}
+    <div class="colli">${colli.map(c=>{const ok=got.has('N° '+c.nr)||SC.has(c.k);return`<div class="co${ok?' okrow':''}"><span class="nr">N° ${esc(c.nr)}/${esc(d.tt||colli.length)}</span><div><b>${esc(c.cod)}</b> · ${esc(c.cont)}<br><span class="small mut">${esc(c.kg)} kg · ${esc(c.dim)} cm</span><br><span class="small mut">${[c.rd&&t('rcD',dd(c.rd)),got.has('N° '+c.nr)?(x=>x&&t('dlD',dd(x)))((r.dl||{})['N° '+c.nr]||r.ok):''].filter(Boolean).map(esc).join(' · ')}</span>${c.ck?`<br><span class="tag${c.ck==='dmg'?' w':''}">${c.ck==='dmg'?'⚠ '+esc(t('ckDmg')):'✓ '+esc(t('ckOk'))}</span>`:''}</div>${ok?`<span class="tag ok">✓ ${esc(t('got'))}</span>`:''}</div>`}).join('')}</div></div>`:''}
+  <div class="card"><h3>${esc(co.nome||'')}</h3><p class="small mut" style="margin:4px 0 10px">${[co.addr,co.tel,co.em].filter(Boolean).map(esc).join('<br>')}</p>
+    <div class="row">${tel?`<a class="btn" href="tel:${esc(tel)}">${esc(t('call'))}</a><a class="btn sec" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(t('wa'))}</a>`:''}</div></div>
+  <p class="small mut" style="text-align:center">${esc(t('upd',d.upd?new Date(d.upd).toLocaleString(LOC[L]):''))}</p>`;
+  const g=document.getElementById('scanGo');if(g)g.onclick=()=>scanner(d);
+}
+/* scanner QR: verde se il collo è del cliente, rosso se no */
+function lib(src,ok){return ok()?Promise.resolve():new Promise((res,rej)=>{const x=document.createElement('script');x.src=src;x.onload=res;x.onerror=()=>rej(new Error('lib'));document.head.appendChild(x)})}
+let AC=null;
+function beep(good){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=good?'sine':'square';o.frequency.value=good?1200:220;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(good?.15:.5))}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(good?80:[200,100,200,100,300])}catch(e){}}
+const artOf=(c,id)=>id.h?(c.g||[]).includes(id.h)||id.ids.some(i=>artOf(c,i)):String(c.k).split('#')[0]===id||(c.a||[]).includes(id);
+function match(d,txt){
+  const colli=d.colli||[];const g=/SCC:([A-Za-z0-9_-]+)/.exec(txt);if(g)return g[1]===d.qc||(d.qa||[]).includes(g[1])?'grp':'no';const ga=/SCA:([A-Za-z0-9_-]+)/.exec(txt);if(ga)return colli.some(c=>artOf(c,ga[1]))?{art:ga[1]}:'no';const gg=/SCG:([a-z0-9]+)((?:\.[A-Za-z0-9_-]+)*)/.exec(txt);if(gg){const x={h:gg[1],ids:gg[2].split('.').filter(Boolean)};return colli.some(c=>artOf(c,x))?{art:x}:'no'}const m=/SC:([A-Za-z0-9_-]+#\d+)/.exec(txt);
+  if(m)return colli.find(c=>c.k===m[1])||'no';
+  // etichette stampate prima dei codici SC: nome cliente + numero collo + codice
+  const nm=String(d.cli?.nome||'').trim().toLowerCase(),lines=txt.split('\n');
+  const n=/(\d+)\s*\/\s*\d+/.exec(lines[1]||''),cod=/\(([^)]+)\)\s*$/.exec(lines[1]||'');
+  if(!n||!cod)return null;
+  const mine=nm&&lines.slice(2,4).some(l=>l.trim().toLowerCase().endsWith(': '+nm)||l.trim().toLowerCase().endsWith(':'+nm));
+  if(!mine)return 'no';
+  return colli.find(c=>String(c.nr)===n[1]&&c.cod===cod[1])||'no';
+}
+async function scanner(d){
+  const ov=document.createElement('div');ov.className='scan';
+  ov.innerHTML=`<div class="top"><b id="scP"></b><button id="scX">${esc(t('close'))}</button></div><div class="mid"><video playsinline muted autoplay></video><div class="frame"></div><div class="res" id="scR"></div></div><div class="bot" id="scB">${esc(t('scanHint'))}</div>`;
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const v=ov.querySelector('video'),R=ov.querySelector('#scR'),P=ov.querySelector('#scP');
+  const tot=(d.colli||[]).length,prog=()=>{P.textContent=t('progress',(d.colli||[]).filter(c=>SC.has(c.k)||(d.ric?.colli||[]).includes('N° '+c.nr)).length,tot)};prog();
+  let stream=null,stop=false,busy=false,last='',lastT=0;
+  const close=()=>{stop=true;try{stream&&stream.getTracks().forEach(x=>x.stop())}catch(e){}ov.remove();document.body.style.overflow='';show(D)};
+  ov.querySelector('#scX').onclick=close;
+  const flash=(cls,ic,a,b)=>{R.className='res on '+cls;R.innerHTML=`<div><b>${ic}</b><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`;busy=true;setTimeout(()=>{R.className='res';busy=false},cls==='r'?2600:1600)};
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;await v.play()}
+  catch(e){ov.querySelector('#scB').textContent=t('camErr');return}
+  let det=null;
+  try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
+  if(!det){try{await lib('jsQR.js',()=>window.jsQR)}catch(e){ov.querySelector('#scB').textContent=t('err');return}}
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const read=async()=>{
+    if(det){const r=await det.detect(v);return r[0]?.rawValue||''}
+    const w=v.videoWidth,h=v.videoHeight;if(!w)return'';const sc=Math.min(1,720/Math.max(w,h));cv.width=w*sc;cv.height=h*sc;cx.drawImage(v,0,0,cv.width,cv.height);
+    const r=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});return r?.data||''};
+  const isOk=c=>SC.has(c.k)||(D.ric?.colli||[]).includes('N° '+c.nr);
+  const mark=c=>{SC.add(c.k);REF.collection('scan').doc(c.k.replace(/[^A-Za-z0-9_-]/g,'_')).set({k:c.k,nr:Number(c.nr)||0,t:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})};
+  // QR unico del cliente: conferma quanti colli ha ricevuto
+  const askN=art=>{const left=(D.colli||[]).filter(c=>c.k&&!isOk(c)&&(!art||artOf(c,art)));beep(true);if(!left.length){flash('g','✓',t('allDone'),'');return}
+    busy=true;R.className='res on g';R.innerHTML=`<form class="qp"><strong style="margin:0">${esc(t('qrMine'))}</strong><label>${esc(t('qrHow'))}<br><input type="number" inputmode="numeric" min="1" max="${left.length}" step="1" value="1" required style="margin-top:8px"></label><button class="w" type="submit">${esc(t('qrOk'))}</button>${left.length>1?`<button type="button" data-all>${esc(t('qrAll',left.length))}</button>`:''}<button type="button" data-no>${esc(t('qrSkip'))}</button></form>`;
+    const go=n=>{const u=left.filter(c=>!isOk(c)).slice(0,n);u.forEach(mark);prog();lastT=Date.now();flash('g','✓',t('qrDone',u.length),'');if(!navigator.onLine)ov.querySelector('#scB').textContent=t('netErr')};
+    const f=R.querySelector('form');f.onsubmit=e=>{e.preventDefault();go(Math.min(left.length,Math.max(1,Math.round(+f.querySelector('input').value||1))))};
+    f.querySelector('[data-no]').onclick=()=>{lastT=Date.now();R.className='res';busy=false};const a=f.querySelector('[data-all]');if(a)a.onclick=()=>go(left.length)};
+  const onCode=txt=>{
+    const now=Date.now();if(txt===last&&now-lastT<3500)return;last=txt;lastT=now;
+    const c=match(d,txt);
+    if(c==='grp'||c?.art){askN(c.art);return}
+    if(c===null){beep(false);flash('y','?',t('noQr'),t('noQrSub'));return}
+    if(c==='no'){beep(false);flash('r','✗',t('no'),t('noSub'));return}
+    const nr=c.nr+'/'+(d.tt||tot);
+    if(SC.has(c.k)||(d.ric?.colli||[]).includes('N° '+c.nr)){beep(true);flash('g','✓',t('again'),t('againSub',nr));return}
+    SC.add(c.k);beep(true);flash('g','✓',t('yes'),t('yesSub',nr));prog();
+    REF.collection('scan').doc(c.k.replace(/[^A-Za-z0-9_-]/g,'_')).set({k:c.k,nr:Number(c.nr)||0,t:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});
+    if(!navigator.onLine)ov.querySelector('#scB').textContent=t('netErr');
+  };
+  const loop=async()=>{if(stop)return;if(!busy&&v.readyState>=2){try{const x=await read();if(x)onCode(x)}catch(e){}}setTimeout(loop,180)};loop();
+}
+}
+</script>
+</body>
+</html>
