@@ -114,7 +114,7 @@ h3{font-size:18px;margin:0 0 6px}
 .lbls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .lbl{border:2px solid #111;padding:10px;display:grid;grid-template-columns:1fr 110px;gap:8px;background:#fff;color:#111;border-radius:4px}
 .lbl svg{width:110px;height:110px}
-.lbl .cod{font-size:24px;font-weight:800;line-height:1}
+.lbl .cod{font-size:24px;font-weight:800;line-height:1.1;overflow-wrap:anywhere;margin:4px 0}
 .lbl p{margin:0;font-size:13px}
 .empty{padding:30px;text-align:center;background:var(--card);border-radius:14px}
 .note{font-size:13px;color:var(--mut);margin:6px 0 0}
@@ -152,7 +152,7 @@ h3{font-size:18px;margin:0 0 6px}
 .bnav button{flex:1 1 0;max-width:180px;border:0;border-radius:0;background:none;color:rgb(255 255 255/.72)!important;display:grid;justify-items:center;gap:2px;padding:7px 4px 9px;font-size:12px;min-height:58px}
 .bnav button[hidden]{display:none}
 .bnav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bnav button span{white-space:nowrap}@media(max-width:520px){.bnav button{font-size:10px;padding-inline:1px}}
+.bnav button span{white-space:nowrap}@media(max-width:520px){.bnav button{flex:1 1 auto;font-size:10px;letter-spacing:-.2px;padding-inline:1px}}@media(max-width:380px){.bnav button{font-size:9px}}
 .mbar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:5;background:var(--card);border:2px solid var(--blue);border-radius:14px;padding:10px 12px;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;box-shadow:0 4px 18px rgb(4 20 45/.3)}
 .mg{background:var(--card);border-radius:14px;border-left:6px solid var(--c);margin-bottom:10px;padding:4px 12px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
 .mh{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
@@ -174,6 +174,7 @@ h3{font-size:18px;margin:0 0 6px}
   <button role="tab" data-t="carico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Carico</span></button>
   <button role="tab" data-t="pacchi"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M3 11h18M9 7V4h6v3"/></svg><span>Pacchi</span></button>
   <button role="tab" data-t="clienti"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></svg><span>Clienti</span></button>
+  <button role="tab" data-t="rub"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><circle cx="12.5" cy="10" r="2.5"/><path d="M8.5 17c.5-2 2-3 4-3s3.500 1 4 3M3 7h3M3 12h3M3 17h3"/></svg><span>Contatti</span></button>
   <button role="tab" data-t="consegne"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Consegne</span></button>
   <button role="tab" data-t="conti"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Conti</span></button>
 </nav>
@@ -1035,7 +1036,7 @@ function chrome(){
   document.documentElement.lang=UI==='zh'?'zh-CN':UI;
 $('shipEdit').textContent=t('edit');$('shipNew').setAttribute('aria-label',t('newShip'));$('shipNew').title=t('newShip');
   $('shipSel').setAttribute('aria-label',t('ship'));$('langSel').setAttribute('aria-label',t('lang'));$('hlpBtn').href=helpUrl(UI);$('hlpBtn').title=t('help');$('hlpBtn').setAttribute('aria-label',t('help'));$('langSel').value=LMODE;
-  const tabs={qr:'tQr',mag:'tMag',carico:'tCarico',pacchi:'tPacchi',clienti:'tClienti',consegne:'tConsegne',conti:'tConti'};
+  const tabs={qr:'tQr',mag:'tMag',carico:'tCarico',pacchi:'tPacchi',clienti:'tClienti',rub:'ruT',consegne:'tConsegne',conti:'tConti'};
   document.querySelectorAll('.bnav [data-t]').forEach(b=>{b.querySelector('span').textContent=t(tabs[b.dataset.t]);b.setAttribute('aria-selected',b.dataset.t===TAB);if(b.dataset.t==='conti')b.hidden=!OWNER});
   if(TAB==='conti'&&!OWNER)TAB='carico';
   $('shipSel').innerHTML=ships().map(s=>`<option value="${esc(s.id)}"${s.id===S.cur?' selected':''}>${esc(s.nome||t('noName'))}</option>`).join('');
@@ -1044,10 +1045,10 @@ function render(){
   chrome();
   const sh=cur();
   const al=allAlerts(),nA=al.filter(a=>a.lv>1).length;$('alCnt').textContent=nA||'';$('alBtn').setAttribute('aria-label',t('alT'));$('alBtn').title=t('alT');
-  $('main').innerHTML=(nA?`<div class="alband" data-act="alerts" role="button" tabindex="0"><span><b style="color:var(--red)">${t('alN',nA)}</b> · ${esc(al.find(a=>a.lv>1).title)}</span><span aria-hidden="true">›</span></div>`:'')+({qr:vQr,mag:vMag,carico:vCarico,pacchi:vPacchi,clienti:vClienti,consegne:vConsegne,conti:vConti})[TAB](sh);
+  $('main').innerHTML=(nA?`<div class="alband" data-act="alerts" role="button" tabindex="0"><span><b style="color:var(--red)">${t('alN',nA)}</b> · ${esc(al.find(a=>a.lv>1).title)}</span><span aria-hidden="true">›</span></div>`:'')+({qr:vQr,mag:vMag,carico:vCarico,pacchi:vPacchi,clienti:vClienti,rub:vRub,consegne:vConsegne,conti:vConti})[TAB](sh);
   if(TAB==='carico')requestAnimationFrame(draw);
   if(TAB==='mag')mgAfter();
-  if(TAB==='clienti'&&CV==='r')rubFilter();
+  if(TAB==='rub')rubFilter();
   if(TAB==='qr')qrFill(sh);
   hydrate();
 }
@@ -1243,18 +1244,17 @@ function vPacchi(sh){
 
 /* ================= CONTATTI =================
    Clienti di tutti i container + dipendenti + rubrica propria: WH().rub = mappa id -> {nome,tel,email,g,t}; x = eliminato */
-let CV='c',RQ='',RG='',RSEL=new Map();   // RSEL: 'p|numero' o 'e|email' -> {nome,wa} o {nome,email}
+let RQ='',RG='',RSEL=new Map();   // RSEL: 'p|numero' o 'e|email' -> {nome,wa} o {nome,email}
 const telN=x=>String(x||'').replace(/[^\d+]/g,''),okTel=x=>telN(x).replace('+','').length>5,okMail=x=>/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(String(x||'').trim());
 function rubL(){const rl=S.list.filter(s=>!s.sample),o=bcCli(rl.some(s=>s.clients.length)?rl:S.list).map(c=>({nome:c.nome,g:'c',tels:[...new Set([c.wa,c.tel].filter(okTel).map(telN))],mails:okMail(c.email)?[c.email.trim()]:[]}));
   for(const e of OWNER?TEAM.staff||[]:[])if(okMail(e))o.push({nome:e.split('@')[0],g:'d',tels:[],mails:[e]});
   for(const[id,c]of Object.entries(WH().rub||{}))if(c&&!c.x)o.push({id,nome:c.nome,g:c.g||'a',tels:okTel(c.tel)?[telN(c.tel)]:[],mails:okMail(c.email)?[c.email]:[]});
   return o.sort((a,b)=>String(a.nome).localeCompare(String(b.nome)))}
-const segC=()=>`<div class="ctab" role="tablist"><button role="tab" data-cv="c" aria-selected="${CV==='c'}">${t('ruC')}</button><button role="tab" data-cv="r" aria-selected="${CV==='r'}">${t('ruT')}</button></div>`;
 const rubB=()=>{let n=0,m=0;for(const k of RSEL.keys())k[0]==='p'?n++:m++;return`<span><b>${t('ruSel',n,m)}</b></span><button data-ru="clr" aria-label="${t('ruClr')}" title="${t('ruClr')}">✕</button><button class="p" data-ru="msg" style="flex:1 1 100%">${t('ruW')}</button>`};
 function vRub(){const l=rubL(),ks=new Set(l.flatMap(c=>[...c.tels.map(x=>'p|'+x),...c.mails.map(x=>'e|'+x)]));for(const k of RSEL.keys())if(!ks.has(k))RSEL.delete(k);
   const gs=['c','f','d','a'].filter(g=>l.some(c=>c.g===g));if(RG&&!gs.includes(RG))RG='';
   const ck=(k,v,ic)=>`<label class="rck"><input type="checkbox" class="ck" data-rk="${esc(k)}"${RSEL.has(k)?' checked':''}><span>${ic} ${esc(v)}</span></label>`;
-  return`${segC()}<div class="tools" style="margin-top:0"><button class="p" data-ru="add">${t('ruA')}</button>${navigator.contacts?.select?`<button data-ru="tel">${t('ruTel')}</button>`:''}</div>
+  return`<div class="tools" style="margin-top:0"><button class="p" data-ru="add">${t('ruA')}</button>${navigator.contacts?.select?`<button data-ru="tel">${t('ruTel')}</button>`:''}</div>
   ${l.length?`<input id="ruQ" type="search" placeholder="${esc(t('ruF'))}" aria-label="${esc(t('ruF'))}" value="${esc(RQ)}" style="margin-bottom:10px">
   ${gs.length>1?`<div class="ctab" style="flex-wrap:wrap">${['',...gs].map(g=>`<button data-rg="${g}" aria-selected="${RG===g}">${t(g?'ruG_'+g:'ruAll')}</button>`).join('')}</div>`:''}
   <div class="tools" style="margin-top:0"><button data-ru="allp">${t('ruN')}</button><button data-ru="alle">${t('ruM')}</button></div><p class="small mut" style="margin:0 0 10px">${t('ruH')}</p>
@@ -1290,9 +1290,8 @@ function rubMsg(){const L=ML(ship()),l=[...RSEL.values()],msg=i=>[tr(L,'m'+i),si
     $('rmL').onclick=e=>{const b=e.target.closest('[data-rs]');if(!b)return;if(!am()){toast(t('bcE'));$('allMsg').focus();return}const c=l[+b.dataset.rs],x=c.nome+',\n'+am();
       if(c.wa){const u=waLink(c.wa,x);if(!window.open(u,'_blank'))location.href=u}else location.href='mailto:'+encodeURIComponent(c.email)+'?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(x);if(!b.textContent.endsWith('✓'))b.textContent+=' ✓'}})}
 function vClienti(sh){
-  if(CV==='r')return vRub();
   const c=EDITCLI?sh.clients.find(x=>x.id===EDITCLI):null;
-  return `${segC()}
+  return `
   <div class="grid2">
   <form class="form" id="cliForm">
     <h3 class="full">${c?t('editCli'):t('newCli')}</h3>
@@ -2476,15 +2475,18 @@ async function labels(sh,cid){
   if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
   const L=ML(sh),l=k=>tr(L,k),mode=QM(sh),seqOf={},NU=nums(sh),co=CO();if(mode==='box'&&!sh.wh)plan(sh).P.forEach(p=>seqOf[p.it.key]=p.n);
   const items=[];sh.boxes.filter(b=>!cid||b.cli===cid).forEach(b=>{const q=Math.max(1,Math.round(num(b.q)));for(let i=1;i<=q;i++)items.push({b,i,key:b.id+'#'+i,nr:NU.st[b.id]+i-1,tt:NU.tot[b.cli]})});
+  /* in grande il nome del cliente; le etichette dello stesso cliente restano vicine */
+  const nmC=id=>String(cliOf(sh,id)?.nome||''),tit=c=>`<div class="cod">${esc(c.nome||t('noName'))}</div>${markT(c)?`<p><b>${esc(markT(c))}</b></p>`:''}`,srt=(l,f)=>l.sort((a,b)=>nmC(f(a)).localeCompare(nmC(f(b))));srt(items,x=>x.b.cli);
   const one=mode!=='box',cliQr=(id,c,tt)=>qrCliT(sh,c,tt);
   const lab=it=>{const c=cliOf(sh,it.b.cli)||{},nn=tr(L,'nOf',it.nr,it.tt);
     const svg=qrBoxT(sh,it.b,it.i,NU);
-    return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(nn)}</div><p><b>${esc(c.nome||'')}${markT(c)?' ['+esc(markT(c))+']':''}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')} · ${esc(it.b.cod)}</p><p>${esc(it.b.cont)}${num(it.b.pz)?' · '+num(it.b.pz)+' '+l('pz'):''}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm${it.b.od?' ('+esc(tr(L,'rdTag',dimT(it.b.od)))+')':''}</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
+    return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p>${tit(c)}<p style="font-size:1.25em"><b>${esc(nn)}</b> · ${esc(it.b.cod)}</p><p>${[c.tel||c.wa,sh.dest].filter(Boolean).map(esc).join(' · ')}</p><p>${esc(it.b.cont)}${num(it.b.pz)?' · '+num(it.b.pz)+' '+l('pz'):''}</p><p>${num(it.b.kg)} kg · ${esc(it.b.l)}×${esc(it.b.w)}×${esc(it.b.h)} cm${it.b.od?' ('+esc(tr(L,'rdTag',dimT(it.b.od)))+')':''}</p><p>${seqOf[it.key]?l('lStep')+' '+seqOf[it.key]:''}${it.b.fr?' · <b style="color:#e4002b">'+esc(l('fragile').toUpperCase())+'</b>':''}${it.b.up?' · ↑ '+l('up'):''}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${svg}</div>`};
   /* stesso QR per cliente: una sola etichetta a cliente, senza numero né dati del singolo collo */
-  const labC=(id,tt)=>{const c=cliOf(sh,id)||{};return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(c.nome||'')}</div>${markT(c)?`<p><b>${esc(markT(c))}</b></p>`:''}<p>${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')}</p><p><b>${esc(tr(L,'qrSum',tt))}</b></p><p>${esc(sh.nome)}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${cliQr(id,c,tt)}</div>`};
+  const labC=(id,tt)=>{const c=cliOf(sh,id)||{};return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p>${tit(c)}<p>${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')}</p><p><b>${esc(tr(L,'qrSum',tt))}</b></p><p>${esc(sh.nome)}</p><p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${cliQr(id,c,tt)}</div>`};
   /* stesso QR per articolo: una etichetta per articolo */
-  const labA=(b,g)=>{const c=cliOf(sh,b.cli)||{},cs=g?[...new Set(g.l.map(y=>y.cod))]:[b.cod];return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p><div class="cod">${esc(cs[0])}${cs.length>1?' +'+(cs.length-1):''}</div>${cs.length>1?`<p>${esc(cs.join(', '))}</p>`:''}<p><b>${esc(c.nome||'')}${markT(c)?' ['+esc(markT(c))+']':''}</b> · ${esc(c.tel||c.wa||'')}</p><p>${esc(sh.dest||'')}</p><p>${esc(b.cont)}${num(b.pz)?' · '+num(b.pz)+' '+l('pz'):''}</p><p><b>${esc(g?tr(L,'qrSumG',g.n):tr(L,'qrSumA',qn(b)))}</b></p><p>${num(b.kg)} kg · ${esc(b.l)}×${esc(b.w)}×${esc(b.h)} cm${b.od?' ('+esc(tr(L,'rdTag',dimT(b.od)))+')':''}</p>${b.fr?`<p><b style="color:#e4002b">${esc(l('fragile').toUpperCase())}</b></p>`:''}<p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${g?qrCarT(sh,g):qrArtT(sh,b)}</div>`};
-  const perC=mode==='cli'?[...new Map(items.map(i=>[i.b.cli,i.tt]))].map(([id,tt])=>({h:labC(id,tt),n:items.filter(i=>i.b.cli===id).length})):mode==='art'?sh.boxes.filter(b=>!cid||b.cli===cid).map(b=>({h:labA(b),n:qn(b)})):mode==='car'?[...new Set(sh.boxes.map(b=>b.cli))].filter(x=>!cid||x===cid).flatMap(x=>cars(sh,sh.boxes.filter(b=>b.cli===x))).map(g=>({h:labA(g.b,g),n:g.n})):[];
+  const labA=(b,g)=>{const c=cliOf(sh,b.cli)||{},cs=g?[...new Set(g.l.map(y=>y.cod))]:[b.cod];return`<div class="lbl"><div><p style="font-weight:800;color:#0a4fa6">${esc(co.nome)}</p>${tit(c)}<p style="font-size:1.25em"><b>${esc(cs.join(', '))}</b></p><p>${[c.tel||c.wa,sh.dest].filter(Boolean).map(esc).join(' · ')}</p><p>${esc(b.cont)}${num(b.pz)?' · '+num(b.pz)+' '+l('pz'):''}</p><p><b>${esc(g?tr(L,'qrSumG',g.n):tr(L,'qrSumA',qn(b)))}</b></p><p>${num(b.kg)} kg · ${esc(b.l)}×${esc(b.w)}×${esc(b.h)} cm${b.od?' ('+esc(tr(L,'rdTag',dimT(b.od)))+')':''}</p>${b.fr?`<p><b style="color:#e4002b">${esc(l('fragile').toUpperCase())}</b></p>`:''}<p style="font-size:11px;color:#555">${esc(l('sender'))}: ${esc(sign())}</p></div>${g?qrCarT(sh,g):qrArtT(sh,b)}</div>`};
+  const perC=mode==='cli'?[...new Map(items.map(i=>[i.b.cli,i.tt]))].map(([id,tt])=>({h:labC(id,tt),n:items.filter(i=>i.b.cli===id).length})):mode==='art'?srt(sh.boxes.filter(b=>!cid||b.cli===cid),b=>b.cli).map(b=>({h:labA(b),n:qn(b)})):mode==='car'?srt([...new Set(sh.boxes.map(b=>b.cli))].filter(x=>!cid||x===cid),x=>x).flatMap(x=>cars(sh,sh.boxes.filter(b=>b.cli===x))).map(g=>({h:labA(g.b,g),n:g.n})):[];
+  const ttl=cid?nmC(cid)||sh.nome:sh.nome;   // nome del file e della stampa: il cliente, se si stampa per uno solo
   const body=one?perC.map(x=>x.h).join(''):items.map(lab).join('');
   openDlg(`<h3>${t('lblT',one?perC.length:items.length)}</h3><p class="small mut" style="margin-top:0">${t('lblTxt')}</p>
   <fieldset style="border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px;display:grid;gap:8px"><legend><b>${t('qrT')}</b></legend>
@@ -2492,7 +2494,7 @@ async function labels(sh,cid){
   ${one?`${mode==='cli'?`<p class="small" style="margin:0 0 10px">${t('qrOne')}</p>`:''}<label style="display:flex;gap:10px;align-items:center;margin:0 0 12px"><input type="checkbox" class="ck" id="lCop"><span class="small">${t('qrCop',fmt(items.length))}</span></label>`:''}<div class="row" style="margin-bottom:10px"><button class="p" id="lDl">${t('lblDl')}</button><button id="lX">${t('close')}</button></div><div class="lbls">${body}</div>`,()=>{
     $('lX').onclick=closeDlg;
     document.querySelectorAll('[name=qrm]').forEach(r=>r.onchange=()=>{const x=byId(sh.id);if(!x)return;setQM(x,r.value);if(TAB==='qr')render();labels(x,cid)});
-    $('lDl').onclick=()=>download('Etichette-'+safe(sh.nome)+'.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>B2A ${esc(sh.nome)}</title><style>body{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:10mm}.lbls{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm}.lbl{border:2px solid #111;padding:4mm;display:grid;grid-template-columns:1fr 34mm;gap:3mm;break-inside:avoid}.lbl svg{width:34mm;height:34mm}.cod{font-size:22pt;font-weight:900}p{margin:0;font-size:10pt}</style></head><body><div class="lbls">${$('lCop')?.checked?perC.map(x=>x.h.repeat(x.n)).join(''):body}</div><script>print()<\/script></body></html>`,'text/html').then(ok=>ok&&toast(t('lblDone')));
+    $('lDl').onclick=()=>download('QR-'+(ttl.replace(/[^\p{L}\p{N} _-]+/gu,'').trim().replace(/\s+/g,'-')||'B2A')+'.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>QR ${esc(ttl)}</title><style>body{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:10mm}.lbls{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm}.lbl{border:2px solid #111;padding:4mm;display:grid;grid-template-columns:1fr 34mm;gap:3mm;break-inside:avoid}.lbl svg{width:34mm;height:34mm}.lbl>div{min-width:0}.cod{font-size:20pt;font-weight:900;line-height:1.1;overflow-wrap:anywhere;margin:1mm 0}p{margin:0;font-size:10pt}</style></head><body><div class="lbls">${$('lCop')?.checked?perC.map(x=>x.h.repeat(x.n)).join(''):body}</div><script>print()<\/script></body></html>`,'text/html').then(ok=>ok&&toast(t('lblDone')));
   });
 }
 
@@ -2541,7 +2543,6 @@ m.addEventListener('click',e=>{
   if(el=x.closest('[data-crd]')){const id=el.dataset.crd;ask(t('crD'),'',t('del'),()=>{if(!finReady())return;const f=F(WH());f.old=(f.old||[]).filter(y=>y.id!==id);save(WH(),false);render()});return}
   if(el=x.closest('[data-pay]')){payDlg(sh,cliOf(sh,el.dataset.pay));return}
   if(el=x.closest('[data-inv]')){invDlg(sh,cliOf(sh,el.dataset.inv));return}
-  if(el=x.closest('[data-cv]')){CV=el.dataset.cv;EDITCLI=null;render();return}
   if(el=x.closest('[data-rg]')){RG=el.dataset.rg;render();return}
   if(el=x.closest('[data-red]')){rubDlg(el.dataset.red);return}
   if(el=x.closest('[data-rdl]')){const i=el.dataset.rdl;ask(t('ruDel'),esc(WH().rub?.[i]?.nome||''),t('del'),()=>{const w=WH();if(w.rub?.[i])w.rub[i]={x:1,t:Date.now()};save(w,false);render()});return}
