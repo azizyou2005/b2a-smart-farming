@@ -2,7 +2,7 @@
  "version": 1,
  "devise": "XOF",
  "pays": "Burkina Faso",
- "maj": "2026-12-26T05:49Z",
+ "maj": "2026-12-27T05:54Z",
  "produits": [
   {
    "id": "oeufs-plateau",
@@ -1139,6 +1139,78 @@
     "volaille",
     "poulet"
    ]
+  },
+  {
+   "id": "poulet-kg",
+   "cat": "animaux",
+   "unite": "kg (poids vif)",
+   "nom": {
+    "fr": "Poulet vivant (au kg)",
+    "en": "Live chicken (per kg)",
+    "it": "Pollo vivo (al kg)",
+    "es": "Pollo vivo (por kg)"
+   },
+   "mots": [
+    "poulet",
+    "vivant",
+    "kg",
+    "poids vif",
+    "volaille",
+    "poule"
+   ]
+  },
+  {
+   "id": "dinde-kg",
+   "cat": "animaux",
+   "unite": "kg (poids vif)",
+   "nom": {
+    "fr": "Dinde vivante (au kg)",
+    "en": "Live turkey (per kg)",
+    "it": "Tacchino vivo (al kg)",
+    "es": "Pavo vivo (por kg)"
+   },
+   "mots": [
+    "dinde",
+    "dindon",
+    "vivant",
+    "kg",
+    "poids vif",
+    "volaille"
+   ]
+  },
+  {
+   "id": "viande-poulet",
+   "cat": "viande",
+   "unite": "kg",
+   "nom": {
+    "fr": "Viande de poulet",
+    "en": "Chicken meat",
+    "it": "Carne di pollo",
+    "es": "Carne de pollo"
+   },
+   "mots": [
+    "viande",
+    "poulet",
+    "volaille",
+    "chair"
+   ]
+  },
+  {
+   "id": "karite",
+   "cat": "recoltes",
+   "unite": "kg",
+   "nom": {
+    "fr": "Noix de karité",
+    "en": "Shea nuts",
+    "it": "Noci di karité",
+    "es": "Nueces de karité"
+   },
+   "mots": [
+    "karite",
+    "noix",
+    "amande",
+    "beurre"
+   ]
   }
  ],
  "releves": [
@@ -1544,6 +1616,26 @@
    "date": "2026-11-07"
   },
   {
+   "produit": "dinde-kg",
+   "prix": 1315,
+   "source": "Selina Wamucii : prix de détail de la dinde vivante, bas de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/fr/connaissances/prix/burkina-faso/dindes-vivantes/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "bas"
+  },
+  {
+   "produit": "dinde-kg",
+   "prix": 2777,
+   "source": "Selina Wamucii : prix de détail de la dinde vivante, haut de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/fr/connaissances/prix/burkina-faso/dindes-vivantes/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "haut"
+  },
+  {
    "produit": "engrais",
    "prix": 17500,
    "source": "Sika Finance : prix de cession à crédit maintenu, sac de 50 kg (campagne cotonnière 2026-2027)",
@@ -1610,6 +1702,26 @@
    "type": "presse",
    "date": "2026-08-20",
    "variante": "bobo-sac100"
+  },
+  {
+   "produit": "karite",
+   "prix": 449,
+   "source": "Selina Wamucii : prix de détail des noix de karité, bas de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/shea-nuts/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "bas"
+  },
+  {
+   "produit": "karite",
+   "prix": 1312,
+   "source": "Selina Wamucii : prix de détail des noix de karité, haut de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/shea-nuts/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "haut"
   },
   {
    "produit": "lait",
@@ -2088,6 +2200,26 @@
    "variante": "haut"
   },
   {
+   "produit": "oignon",
+   "prix": 411,
+   "source": "Selina Wamucii : prix de détail de l'oignon, bas de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/onions/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "bas"
+  },
+  {
+   "produit": "oignon",
+   "prix": 1351,
+   "source": "Selina Wamucii : prix de détail de l'oignon, haut de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/onions/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "haut"
+  },
+  {
    "produit": "pierre-lecher",
    "prix": 2250,
    "source": "CoinAfrique",
@@ -2270,6 +2402,46 @@
    "ville": "Ouagadougou",
    "type": "annonce",
    "date": "2026-11-17"
+  },
+  {
+   "produit": "poulet-kg",
+   "prix": 1490,
+   "source": "Selina Wamucii : prix de détail du poulet vivant, bas de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/live-chicken/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "bas"
+  },
+  {
+   "produit": "poulet-kg",
+   "prix": 2980,
+   "source": "Selina Wamucii : prix de détail du poulet vivant, haut de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/live-chicken/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "haut"
+  },
+  {
+   "produit": "poulet-kg",
+   "prix": 1502,
+   "source": "Selina Wamucii : prix de détail du poulet vivant, bas de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/fr/connaissances/prix/burkina-faso/poulets-vivants/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "bas"
+  },
+  {
+   "produit": "poulet-kg",
+   "prix": 3004,
+   "source": "Selina Wamucii : prix de détail du poulet vivant, haut de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/fr/connaissances/prix/burkina-faso/poulets-vivants/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "haut"
   },
   {
    "produit": "poulet-local",
@@ -2930,6 +3102,26 @@
    "date": "2026-11-09"
   },
   {
+   "produit": "tomate",
+   "prix": 437,
+   "source": "Selina Wamucii : prix de détail de la tomate, bas de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/tomatoes/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "bas"
+  },
+  {
+   "produit": "tomate",
+   "prix": 1867,
+   "source": "Selina Wamucii : prix de détail de la tomate, haut de fourchette, le kg (déc. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/tomatoes/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-12-27",
+   "variante": "haut"
+  },
+  {
    "produit": "tourteau-coton",
    "prix": 17500,
    "source": "L'Économiste du Faso (sac de 50 kg passé de 3 000 à 17 500 F)",
@@ -3024,6 +3216,26 @@
    "type": "boutique",
    "date": "2026-12-26",
    "variante": "haut"
+  },
+  {
+   "produit": "viande-poulet",
+   "prix": 1319,
+   "source": "Selina Wamucii : prix de détail de la viande de poulet, bas de fourchette, le kg (oct. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/chicken-meat/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-10-12",
+   "variante": "bas"
+  },
+  {
+   "produit": "viande-poulet",
+   "prix": 3178,
+   "source": "Selina Wamucii : prix de détail de la viande de poulet, haut de fourchette, le kg (oct. 2026) – Ouagadougou et Bobo-Dioulasso",
+   "url": "https://www.selinawamucii.com/insights/prices/burkina-faso/chicken-meat/",
+   "ville": "Ouagadougou",
+   "type": "boutique",
+   "date": "2026-10-12",
+   "variante": "haut"
   }
  ],
  "historique": {
@@ -3110,6 +3322,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 3000,
+    "n": 10
+   },
+   {
+    "date": "2026-12-27",
     "med": 3000,
     "n": 10
    }
@@ -3199,6 +3416,11 @@
     "date": "2026-12-26",
     "med": 3500,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 3500,
+    "n": 1
    }
   ],
   "poulet-chair": [
@@ -3284,6 +3506,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 2500,
+    "n": 8
+   },
+   {
+    "date": "2026-12-27",
     "med": 2500,
     "n": 8
    }
@@ -3373,6 +3600,11 @@
     "date": "2026-12-26",
     "med": 3250,
     "n": 18
+   },
+   {
+    "date": "2026-12-27",
+    "med": 3250,
+    "n": 18
    }
   ],
   "dinde": [
@@ -3458,6 +3690,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 35000,
+    "n": 7
+   },
+   {
+    "date": "2026-12-27",
     "med": 35000,
     "n": 7
    }
@@ -3547,6 +3784,11 @@
     "date": "2026-12-26",
     "med": 6000,
     "n": 5
+   },
+   {
+    "date": "2026-12-27",
+    "med": 6000,
+    "n": 5
    }
   ],
   "mouton": [
@@ -3632,6 +3874,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 165000,
+    "n": 5
+   },
+   {
+    "date": "2026-12-27",
     "med": 165000,
     "n": 5
    }
@@ -3721,6 +3968,11 @@
     "date": "2026-12-26",
     "med": 42500,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 42500,
+    "n": 2
    }
   ],
   "boeuf": [
@@ -3806,6 +4058,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 400000,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 400000,
     "n": 1
    }
@@ -3895,6 +4152,11 @@
     "date": "2026-12-26",
     "med": 750,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 750,
+    "n": 2
    }
   ],
   "poussin-local": [
@@ -3980,6 +4242,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 750,
+    "n": 7
+   },
+   {
+    "date": "2026-12-27",
     "med": 750,
     "n": 7
    }
@@ -4069,6 +4336,11 @@
     "date": "2026-12-26",
     "med": 600,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 600,
+    "n": 2
    }
   ],
   "tilapia": [
@@ -4154,6 +4426,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 3700,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 3700,
     "n": 1
    }
@@ -4243,6 +4520,11 @@
     "date": "2026-12-26",
     "med": 4000,
     "n": 3
+   },
+   {
+    "date": "2026-12-27",
+    "med": 4000,
+    "n": 3
    }
   ],
   "lait": [
@@ -4328,6 +4610,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 1174,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 1174,
     "n": 1
    }
@@ -4417,6 +4704,11 @@
     "date": "2026-12-26",
     "med": 18300,
     "n": 7
+   },
+   {
+    "date": "2026-12-27",
+    "med": 18300,
+    "n": 7
    }
   ],
   "aliment-ponte": [
@@ -4502,6 +4794,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 18850,
+    "n": 4
+   },
+   {
+    "date": "2026-12-27",
     "med": 18850,
     "n": 4
    }
@@ -4591,6 +4888,11 @@
     "date": "2026-12-26",
     "med": 19000,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 19000,
+    "n": 1
    }
   ],
   "aliment-betail": [
@@ -4676,6 +4978,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 12500,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 12500,
     "n": 1
    }
@@ -4765,6 +5072,11 @@
     "date": "2026-12-26",
     "med": 7000,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 7000,
+    "n": 1
    }
   ],
   "couveuse": [
@@ -4850,6 +5162,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 82500,
+    "n": 8
+   },
+   {
+    "date": "2026-12-27",
     "med": 82500,
     "n": 8
    }
@@ -4939,6 +5256,11 @@
     "date": "2026-12-26",
     "med": 2500,
     "n": 7
+   },
+   {
+    "date": "2026-12-27",
+    "med": 2500,
+    "n": 7
    }
   ],
   "cage": [
@@ -5024,6 +5346,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 40000,
+    "n": 4
+   },
+   {
+    "date": "2026-12-27",
     "med": 40000,
     "n": 4
    }
@@ -5113,6 +5440,11 @@
     "date": "2026-12-26",
     "med": 15000,
     "n": 5
+   },
+   {
+    "date": "2026-12-27",
+    "med": 15000,
+    "n": 5
    }
   ],
   "plumeuse": [
@@ -5198,6 +5530,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 125000,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 125000,
     "n": 1
    }
@@ -5287,6 +5624,11 @@
     "date": "2026-12-26",
     "med": 2375,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 2375,
+    "n": 2
    }
   ],
   "mil": [
@@ -5362,6 +5704,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 31200,
+    "n": 4
+   },
+   {
+    "date": "2026-12-27",
     "med": 31200,
     "n": 4
    }
@@ -5441,6 +5788,11 @@
     "date": "2026-12-26",
     "med": 23700,
     "n": 3
+   },
+   {
+    "date": "2026-12-27",
+    "med": 23700,
+    "n": 3
    }
   ],
   "niebe": [
@@ -5516,6 +5868,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 426,
+    "n": 4
+   },
+   {
+    "date": "2026-12-27",
     "med": 426,
     "n": 4
    }
@@ -5595,6 +5952,11 @@
     "date": "2026-12-26",
     "med": 22418,
     "n": 15
+   },
+   {
+    "date": "2026-12-27",
+    "med": 22418,
+    "n": 15
    }
   ],
   "tourteau-soja": [
@@ -5670,6 +6032,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 16500,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 16500,
     "n": 1
    }
@@ -5749,6 +6116,11 @@
     "date": "2026-12-26",
     "med": 32500,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 32500,
+    "n": 1
    }
   ],
   "thermometre": [
@@ -5826,6 +6198,11 @@
     "date": "2026-12-26",
     "med": 9250,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 9250,
+    "n": 2
    }
   ],
   "arachide": [
@@ -5896,6 +6273,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 360,
+    "n": 2
+   },
+   {
+    "date": "2026-12-27",
     "med": 360,
     "n": 2
    }
@@ -5970,6 +6352,11 @@
     "date": "2026-12-26",
     "med": 450,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 450,
+    "n": 2
    }
   ],
   "oignon": [
@@ -6042,6 +6429,11 @@
     "date": "2026-12-26",
     "med": 750,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 750,
+    "n": 4
    }
   ],
   "tomate": [
@@ -6114,6 +6506,11 @@
     "date": "2026-12-26",
     "med": 2250,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 1867,
+    "n": 3
    }
   ],
   "miel": [
@@ -6184,6 +6581,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 7053,
+    "n": 2
+   },
+   {
+    "date": "2026-12-27",
     "med": 7053,
     "n": 2
    }
@@ -6258,6 +6660,11 @@
     "date": "2026-12-26",
     "med": 600,
     "n": 3
+   },
+   {
+    "date": "2026-12-27",
+    "med": 600,
+    "n": 3
    }
   ],
   "semence-riz": [
@@ -6328,6 +6735,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 600,
+    "n": 3
+   },
+   {
+    "date": "2026-12-27",
     "med": 600,
     "n": 3
    }
@@ -6402,6 +6814,11 @@
     "date": "2026-12-26",
     "med": 900,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 900,
+    "n": 1
    }
   ],
   "semence-mil": [
@@ -6472,6 +6889,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 900,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 900,
     "n": 1
    }
@@ -6546,6 +6968,11 @@
     "date": "2026-12-26",
     "med": 1400,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 1400,
+    "n": 1
    }
   ],
   "semence-sesame": [
@@ -6616,6 +7043,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 1500,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 1500,
     "n": 1
    }
@@ -6690,6 +7122,11 @@
     "date": "2026-12-26",
     "med": 1200,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 1200,
+    "n": 1
    }
   ],
   "soja": [
@@ -6755,6 +7192,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 325,
+    "n": 2
+   },
+   {
+    "date": "2026-12-27",
     "med": 325,
     "n": 2
    }
@@ -6824,6 +7266,11 @@
     "date": "2026-12-26",
     "med": 705,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 705,
+    "n": 1
    }
   ],
   "cajou": [
@@ -6889,6 +7336,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 385,
+    "n": 2
+   },
+   {
+    "date": "2026-12-27",
     "med": 385,
     "n": 2
    }
@@ -6958,6 +7410,11 @@
     "date": "2026-12-26",
     "med": 95,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 95,
+    "n": 2
    }
   ],
   "engrais": [
@@ -7025,6 +7482,11 @@
     "date": "2026-12-26",
     "med": 17500,
     "n": 3
+   },
+   {
+    "date": "2026-12-27",
+    "med": 17500,
+    "n": 3
    }
   ],
   "gingembre": [
@@ -7085,6 +7547,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 2250,
+    "n": 3
+   },
+   {
+    "date": "2026-12-27",
     "med": 2250,
     "n": 3
    }
@@ -7149,6 +7616,11 @@
     "date": "2026-12-26",
     "med": 13250,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 13250,
+    "n": 2
    }
   ],
   "pomme-de-terre": [
@@ -7204,6 +7676,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 918,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 918,
     "n": 1
    }
@@ -7263,6 +7740,11 @@
     "date": "2026-12-26",
     "med": 310,
     "n": 3
+   },
+   {
+    "date": "2026-12-27",
+    "med": 310,
+    "n": 3
    }
   ],
   "tourteau-coton": [
@@ -7315,6 +7797,11 @@
     "date": "2026-12-26",
     "med": 17500,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 17500,
+    "n": 1
    }
   ],
   "fumure-organique": [
@@ -7360,6 +7847,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 4000,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 4000,
     "n": 1
    }
@@ -7409,6 +7901,11 @@
     "date": "2026-12-26",
     "med": 2500,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 2500,
+    "n": 1
    }
   ],
   "tete-mouton": [
@@ -7451,6 +7948,11 @@
     "date": "2026-12-26",
     "med": 4000,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 4000,
+    "n": 2
    }
   ],
   "poussin-ponte": [
@@ -7486,6 +7988,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 1100,
+    "n": 1
+   },
+   {
+    "date": "2026-12-27",
     "med": 1100,
     "n": 1
    }
@@ -7525,6 +8032,11 @@
     "date": "2026-12-26",
     "med": 165,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 165,
+    "n": 1
    }
   ],
   "vaccin-newcastle": [
@@ -7562,6 +8074,11 @@
     "date": "2026-12-26",
     "med": 2500,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 2500,
+    "n": 1
    }
   ],
   "porc": [
@@ -7592,6 +8109,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 3374,
+    "n": 2
+   },
+   {
+    "date": "2026-12-27",
     "med": 3374,
     "n": 2
    }
@@ -7626,6 +8148,11 @@
     "date": "2026-12-26",
     "med": 3750,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 3750,
+    "n": 1
    }
   ],
   "poisson-chat": [
@@ -7636,6 +8163,11 @@
    },
    {
     "date": "2026-12-26",
+    "med": 2564,
+    "n": 2
+   },
+   {
+    "date": "2026-12-27",
     "med": 2564,
     "n": 2
    }
@@ -7650,11 +8182,21 @@
     "date": "2026-12-26",
     "med": 4180,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 4180,
+    "n": 2
    }
   ],
   "viande-pintade": [
    {
     "date": "2026-12-26",
+    "med": 4304,
+    "n": 2
+   },
+   {
+    "date": "2026-12-27",
     "med": 4304,
     "n": 2
    }
@@ -7664,6 +8206,11 @@
     "date": "2026-12-26",
     "med": 5412,
     "n": 2
+   },
+   {
+    "date": "2026-12-27",
+    "med": 5412,
+    "n": 2
    }
   ],
   "plumage-volaille": [
@@ -7671,6 +8218,39 @@
     "date": "2026-12-26",
     "med": 300,
     "n": 1
+   },
+   {
+    "date": "2026-12-27",
+    "med": 300,
+    "n": 1
+   }
+  ],
+  "poulet-kg": [
+   {
+    "date": "2026-12-27",
+    "med": 2241,
+    "n": 4
+   }
+  ],
+  "dinde-kg": [
+   {
+    "date": "2026-12-27",
+    "med": 2046,
+    "n": 2
+   }
+  ],
+  "viande-poulet": [
+   {
+    "date": "2026-12-27",
+    "med": 2248,
+    "n": 2
+   }
+  ],
+  "karite": [
+   {
+    "date": "2026-12-27",
+    "med": 880,
+    "n": 2
    }
   ]
  }
