@@ -70,9 +70,10 @@ header button{background:transparent;color:#fff!important;border-color:rgb(255 2
 </div></header>
 
 <style>
-main{padding-block:16px calc(160px + env(safe-area-inset-bottom))}
+/* #main: deve vincere su .wrap, altrimenti il menu in basso copre gli ultimi pulsanti */
+#main{padding-block:16px calc(160px + env(safe-area-inset-bottom))}
 #cliForm,#main form{scroll-margin-top:16px}
-@media(max-width:760px){header{position:static}}
+@media(max-width:760px){header{position:static}}@media(min-width:761px){#cliForm,#main form{scroll-margin-top:180px}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .stats div{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgb(10 79 166/.08)}
 .stats strong{display:block;font-family:var(--hd);font-size:clamp(24px,5.5vw,34px);font-weight:700;line-height:1.05;color:light-dark(var(--blue),#8fb8ff)}
