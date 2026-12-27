@@ -229,15 +229,15 @@ async function scanner(d){
   const close=()=>{stop=true;try{stream&&stream.getTracks().forEach(x=>x.stop())}catch(e){}ov.remove();document.body.style.overflow='';show(D)};
   ov.querySelector('#scX').onclick=close;
   const flash=(cls,ic,a,b)=>{R.className='res on '+cls;R.innerHTML=`<div><b>${ic}</b><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`;busy=true;setTimeout(()=>{R.className='res';busy=false},cls==='r'?2600:1600)};
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;await v.play()}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});v.srcObject=stream;await v.play()}
   catch(e){ov.querySelector('#scB').textContent=t('camErr');return}
   let det=null;
   try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
   if(!det){try{await lib('jsQR.js',()=>window.jsQR)}catch(e){ov.querySelector('#scB').textContent=t('err');return}}
   const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
-  const read=async()=>{
+  let rdN=false;const read=async()=>{
     if(det){const r=await det.detect(v);return r[0]?.rawValue||''}
-    const w=v.videoWidth,h=v.videoHeight;if(!w)return'';const sc=Math.min(1,720/Math.max(w,h));cv.width=w*sc;cv.height=h*sc;cx.drawImage(v,0,0,cv.width,cv.height);
+    const w=v.videoWidth,h=v.videoHeight;if(!w)return'';/* un giro tutta l'immagine, un giro solo il centro in piena definizione */const c=(rdN=!rdN)?1:.7,W=c<1?Math.min(w,h)*c:w,H=c<1?W:h,z=Math.min(1,(c<1?800:1000)/Math.max(W,H));cv.width=Math.round(W*z);cv.height=Math.round(H*z);cx.drawImage(v,(w-W)/2,(h-H)/2,W,H,0,0,cv.width,cv.height);
     const r=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});return r?.data||''};
   const isOk=c=>SC.has(c.k)||(D.ric?.colli||[]).includes('N° '+c.nr);
   const mark=c=>{SC.add(c.k);REF.collection('scan').doc(c.k.replace(/[^A-Za-z0-9_-]/g,'_')).set({k:c.k,nr:Number(c.nr)||0,t:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})};
