@@ -117,6 +117,9 @@ h3{font-size:18px;margin:0 0 6px}
 .lbl svg{width:110px;height:110px}
 .lbl .cod{font-size:24px;font-weight:800;line-height:1.1;overflow-wrap:anywhere;margin:4px 0}
 .lbl p{margin:0;font-size:15px;font-weight:700;color:#000}.lbl p.snd{font-size:13px}
+#lPrn{display:none}
+@media print{html:has(>body.lprn),body.lprn{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important}body.lprn>*:not(#lPrn){display:none!important}body.lprn>#lPrn{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+#lPrn .lbl{padding:4mm;grid-template-columns:1fr 34mm;gap:3mm;break-inside:avoid;border-radius:0}#lPrn .lbl>div{min-width:0;overflow-wrap:anywhere}#lPrn .lbl svg{width:34mm;height:34mm}#lPrn .cod{font-size:17pt}#lPrn .lbl p{font-size:11.5pt}#lPrn .lbl p.snd{font-size:10pt}}
 .empty{padding:30px;text-align:center;background:var(--card);border-radius:14px}
 .note{font-size:13px;color:var(--mut);margin:6px 0 0}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:12px}
@@ -669,6 +672,10 @@ Object.assign(D.fr,{"gvPh": "Auto : {0} (colonne I)", "gvIn": "{0} par colis", "
 Object.assign(D.en,{"gvPh": "Auto: {0} (column I)", "gvIn": "{0} per box", "gvT": "Value of the goods", "arF": "Future date: saved as the planned official arrival. The container is not marked as arrived yet."});
 Object.assign(D.zh,{"gvPh": "自动：{0}（I 列）", "gvIn": "每件 {0}", "gvT": "货物价值", "arF": "未来日期：已保存为预计正式到达日期，集装箱尚未标记为已到达。"});
 /* etichette PDF o immagine, contatti da file */
+Object.assign(D.it,{"lbPr": "Stampa", "lbSv": "Salva", "lbSh": "Condividi", "lbSvd": "File salvato nella cartella Download: {0}", "lbAg": "Pronto: tocca di nuovo «Condividi»", "lbShNo": "Qui non si può condividere: salva il file e invialo", "lbPrNo": "Qui non si può stampare: salva il PDF e stampalo"});
+Object.assign(D.fr,{"lbPr": "Imprimer", "lbSv": "Enregistrer", "lbSh": "Partager", "lbSvd": "Fichier enregistré dans Téléchargements : {0}", "lbAg": "Prêt : touchez encore « Partager »", "lbShNo": "Partage impossible ici : enregistrez le fichier, puis envoyez-le", "lbPrNo": "Impression impossible ici : enregistrez le PDF, puis imprimez-le"});
+Object.assign(D.en,{"lbPr": "Print", "lbSv": "Save", "lbSh": "Share", "lbSvd": "File saved in Downloads: {0}", "lbAg": "Ready: tap “Share” again", "lbShNo": "Sharing is not possible here: save the file, then send it", "lbPrNo": "Printing is not possible here: save the PDF, then print it"});
+Object.assign(D.zh,{"lbPr": "打印", "lbSv": "保存", "lbSh": "分享", "lbSvd": "文件已保存到“下载”：{0}", "lbAg": "已就绪：请再点一次“分享”", "lbShNo": "此处无法分享：请先保存文件再发送", "lbPrNo": "此处无法打印：请先保存 PDF 再打印"});
 Object.assign(D.it,{"lbFmt": "Formato", "lbPdf": "PDF (A4, da stampare)", "lbPng": "Immagine (PNG)", "lbPrep": "Preparazione {0} di {1}…", "lbSave": "Salva o condividi ({0})", "lbReady": "Etichette pronte", "lbMax": "Troppe pagine per le immagini ({0}). Scegli PDF.", "lbErr": "Etichette non create. Riprova, oppure stampa un cliente alla volta.", "ruFi": "Importa da un file", "ruFiT": "Contatti dal file", "ruFiH": "Si prende solo il nome. Chi è già nei contatti non viene salvato di nuovo.", "ruFiN": "Nuovi: {0} · Già presenti: {1}", "ruFiE": "Tutti i nomi del file sono già nei contatti.", "ruFi0": "Nessun nome trovato. Usa un file Excel, CSV, TXT o VCF con una colonna «Nome».", "ruFiS": "Salva i contatti ({0})", "ruDup": "Questo contatto esiste già: non è stato salvato di nuovo", "ruFill": "Contatto già presente: aggiunti solo i dati mancanti", "ruLive": "Nome preso dai container", "ruAt": "Allega un file", "ruAtB": "Invia messaggio e file", "ruAtN": "Scegli WhatsApp, WeChat o e-mail, poi i contatti. Il testo è anche copiato: incollalo se non appare.", "ruAtNo": "Questo telefono o browser non può condividere questo file. Invialo direttamente da WhatsApp."});
 Object.assign(D.fr,{"lbFmt": "Format", "lbPdf": "PDF (A4, à imprimer)", "lbPng": "Image (PNG)", "lbPrep": "Préparation {0} sur {1}…", "lbSave": "Enregistrer ou partager ({0})", "lbReady": "Étiquettes prêtes", "lbMax": "Trop de pages pour des images ({0}). Choisissez PDF.", "lbErr": "Étiquettes non créées. Réessayez, ou imprimez un client à la fois.", "ruFi": "Importer un fichier", "ruFiT": "Contacts du fichier", "ruFiH": "Seul le nom est pris. Un contact qui existe déjà n’est pas enregistré une deuxième fois.", "ruFiN": "Nouveaux : {0} · Déjà enregistrés : {1}", "ruFiE": "Tous les noms du fichier sont déjà dans les contacts.", "ruFi0": "Aucun nom trouvé. Utilisez un fichier Excel, CSV, TXT ou VCF avec une colonne « Nom ».", "ruFiS": "Enregistrer les contacts ({0})", "ruDup": "Ce contact existe déjà : il n’est pas enregistré une deuxième fois", "ruFill": "Contact déjà présent : seules les données manquantes sont ajoutées", "ruLive": "Nom pris dans les conteneurs", "ruAt": "Joindre un fichier", "ruAtB": "Envoyer le message et le fichier", "ruAtN": "Choisissez WhatsApp, WeChat ou e-mail, puis les contacts. Le texte est aussi copié : collez-le s’il n’apparaît pas.", "ruAtNo": "Ce téléphone ou navigateur ne peut pas partager ce fichier. Envoyez-le directement depuis WhatsApp."});
 Object.assign(D.en,{"lbFmt": "Format", "lbPdf": "PDF (A4, to print)", "lbPng": "Image (PNG)", "lbPrep": "Preparing {0} of {1}…", "lbSave": "Save or share ({0})", "lbReady": "Labels ready", "lbMax": "Too many pages for images ({0}). Choose PDF.", "lbErr": "Labels not created. Try again, or print one client at a time.", "ruFi": "Import a file", "ruFiT": "Contacts from the file", "ruFiH": "Only the name is taken. A contact that already exists is not saved again.", "ruFiN": "New: {0} · Already saved: {1}", "ruFiE": "All names in the file are already in your contacts.", "ruFi0": "No names found. Use an Excel, CSV, TXT or VCF file with a “Name” column.", "ruFiS": "Save the contacts ({0})", "ruDup": "This contact already exists: it was not saved again", "ruFill": "Contact already there: only the missing details were added", "ruLive": "Name taken from the containers", "ruAt": "Attach a file", "ruAtB": "Send message and file", "ruAtN": "Choose WhatsApp, WeChat or email, then the contacts. The text is also copied: paste it if it does not appear.", "ruAtNo": "This phone or browser cannot share this file. Send it directly from WhatsApp."});
@@ -2113,7 +2120,8 @@ const dlg=$('dlg');
 function openDlg(html,onOpen){$('dlgBody').innerHTML=html;$('dlgBody').onclick=null;try{if(!dlg.open)dlg.showModal()}catch(e){dlg.setAttribute('open','')}onOpen&&onOpen();hydrate()}
 function closeDlg(){try{dlg.close()}catch(e){dlg.removeAttribute('open')}}
 function ask(title,text,yes,cb){openDlg(`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="row"><button class="p" id="dYes">${esc(yes)}</button><button id="dNo">${t('cancel')}</button></div>`,()=>{$('dYes').onclick=()=>{closeDlg();cb()};$('dNo').onclick=closeDlg})}
-function toast(x,ms){const d=document.createElement('div');d.className='toast';d.textContent=x;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2600)}
+function toast(x,ms){const d=document.createElement('div');d.className='toast';d.textContent=x;/* sopra la finestra aperta, altrimenti resta nascosto dietro */(dlg.open?dlg:document.body).appendChild(d);setTimeout(()=>d.remove(),ms||2600)}
+dlg.addEventListener('close',()=>dlg.querySelectorAll('.toast').forEach(d=>document.body.appendChild(d)));
 
 function shipDlg(sh,isNew){
   const s=sh||{nome:'',dest:'',cont:'40HC',custom:{L:1203,W:235,H:269,kg:26500},lang:UI==='zh'?'fr':UI},fs=sh?F(sh):{cur:'XOF'};
@@ -2677,12 +2685,22 @@ const LBX=20;
 /* una pagina = un'immagine; l'ultima è tagliata dopo le etichette, una sola etichetta esce da sola */
 async function lbPng(list,step){const k=11.8,L=LBM,pg=lbLay(list,k);if(pg.length>LBX)throw Object.assign(new Error('max'),{n:pg.length});const o=[];
   for(const[i,p]of pg.entries()){step(i+1,pg.length);await new Promise(r=>setTimeout(r));const one=p.length===1,b=Math.max(...p.map(a=>a.y+a.h)),e=3,[c,g]=one?lbCv((L.w+2*e)*k,(p[0].h+2*e)*k):lbCv(L.W*k,(b+L.M)*k);lbDraw(g,p,k,true,one?p[0].x-e:0,one?p[0].y-e:0);o.push(await lbBlob(c,'image/png'));c.width=c.height=0}return o}
-async function lbGo(list,nm){const f=$('lFm').value,b=$('lDl'),st=$('lSt'),step=(i,n)=>{if($('lSt'))$('lSt').textContent=t('lbPrep',i,n)};if(b.disabled)return;b.disabled=true;$('lSv').hidden=true;
-  try{if(f==='pdf'){const x=await lbPdf(list,step);st.textContent=t('lbReady');if(await download(nm+'.pdf',x,'application/pdf'))toast(t('lblDone'))}
-    else{const l=await lbPng(list,step),fs=l.map((x,i)=>new File([x],nm+(l.length>1?'-'+(i+1):'')+'.png',{type:'image/png'}));st.textContent=t('lbReady');const v=$('lSv');v.hidden=false;v.textContent=t('lbSave',fs.length);
-      /* sul telefono la condivisione salva nelle foto o invia a WhatsApp; sul computer si scarica */
-      v.onclick=async()=>{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:fs})){try{await navigator.share({files:fs});return}catch(e){if(e?.name==='AbortError')return}}for(const x of fs){await download(x.name,x,'image/png');await new Promise(r=>setTimeout(r,400))}};v.focus()}}
-  catch(e){if(st)st.textContent=e?.n?t('lbMax',e.n):t('lbErr')}b.disabled=false}
+/* tre gesti: stampa subito, salva il file, condividi. I file pronti si tengono finché non cambia la scelta */
+let LBK=null;
+async function lbFiles(list,nm){const f=$('lFm').value,k=f+list.map(x=>x.n).join();if(LBK?.k===k)return LBK.fs;
+  const st=$('lSt'),step=(i,n)=>{if($('lSt')===st)st.textContent=t('lbPrep',i,n)},l=f==='pdf'?[await lbPdf(list,step)]:await lbPng(list,step),ty=f==='pdf'?'application/pdf':'image/png';
+  const fs=l.map((x,i)=>new File([x],nm+(l.length>1?'-'+(i+1):'')+'.'+f,{type:ty}));if($('lSt')===st)LBK={k,fs};return fs}
+async function lbGo(how,list,nm){const st=$('lSt'),bs=['lDl','lSh'].map($),say=x=>{st.textContent=x};if(bs[0].disabled)return;bs.forEach(b=>b.disabled=true);
+  try{const fs=await lbFiles(list,nm);
+    if(how==='save'){let ok=true;for(const x of fs){ok=await download(x.name,x,x.type)&&ok;if(fs.length>1)await new Promise(r=>setTimeout(r,400))}say(ok?t('lbSvd',fs.map(x=>x.name).join(', ')):t('dlCancel'))}
+    else if(!navigator.canShare?.({files:fs}))say(t('lbShNo'));
+    else{say(t('lbReady'));try{await navigator.share({files:fs})}catch(e){if(e?.name!=='AbortError')say(t(e?.name==='NotAllowedError'?'lbAg':'lbShNo'))}}}
+  catch(e){say(e?.n?t('lbMax',e.n):t('lbErr'))}bs.forEach(b=>b.disabled=false)}
+function lbPrint(list,nm){if(typeof window.print!=='function'){$('lSt').textContent=t('lbPrNo');return}
+  $('lPrn')?.remove();const d=document.createElement('div');d.id='lPrn';d.innerHTML=list.map(x=>x.h.repeat(x.n)).join('');document.body.appendChild(d);document.body.classList.add('lprn');
+  const tt=document.title;document.title=nm;const end=()=>{document.title=tt;document.body.classList.remove('lprn');d.remove()};
+  window.addEventListener('afterprint',()=>setTimeout(end,500),{once:true});
+  try{window.print()}catch(e){end();$('lSt').textContent=t('lbPrNo')}}
 async function labels(sh,cid){
   try{await lib(QRURL,()=>window.qrcode)}catch(e){toast(e.message);return}
   if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
@@ -2705,11 +2723,11 @@ async function labels(sh,cid){
   openDlg(`<h3>${t('lblT',one?perC.length:items.length)}</h3><p class="small mut" style="margin-top:0">${t('lblTxt')}</p>
   <fieldset style="border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px;display:grid;gap:8px"><legend><b>${t('qrT')}</b></legend>
   ${QTY.map(([v,a,n])=>`<label style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center"><input type="radio" class="ck" name="qrm" value="${v}"${mode===v?' checked':''}><b>${t(a)}</b><span></span><span class="small mut">${t(n)}</span></label>`).join('')}</fieldset>
-  ${one?`${mode==='cli'?`<p class="small" style="margin:0 0 10px">${t('qrOne')}</p>`:''}<label style="display:flex;gap:10px;align-items:center;margin:0 0 12px"><input type="checkbox" class="ck" id="lCop"><span class="small">${t('qrCop',fmt(items.length))}</span></label>`:''}<label style="display:block;margin:0 0 12px"><b>${t('lbFmt')}</b><select id="lFm" style="margin-top:6px"><option value="pdf">${t('lbPdf')}</option><option value="png"${lbF==='png'?' selected':''}>${t('lbPng')}</option></select></label><div class="row" style="margin-bottom:10px"><button class="p" id="lDl">${t('lblDl')}</button><button class="p" id="lSv" hidden></button><button id="lX">${t('close')}</button></div><p class="small mut" id="lSt" aria-live="polite" style="margin:0 0 10px"></p><div class="lbls">${body}</div>`,()=>{
+  ${one?`${mode==='cli'?`<p class="small" style="margin:0 0 10px">${t('qrOne')}</p>`:''}<label style="display:flex;gap:10px;align-items:center;margin:0 0 12px"><input type="checkbox" class="ck" id="lCop"><span class="small">${t('qrCop',fmt(items.length))}</span></label>`:''}<label style="display:block;margin:0 0 12px"><b>${t('lbFmt')}</b><select id="lFm" style="margin-top:6px"><option value="pdf">${t('lbPdf')}</option><option value="png"${lbF==='png'?' selected':''}>${t('lbPng')}</option></select></label><div class="row" style="margin-bottom:10px"><button class="p" id="lPr">${t('lbPr')}</button><button class="p" id="lDl">${t('lbSv')}</button><button class="p" id="lSh">${t('lbSh')}</button><button id="lX">${t('close')}</button></div><p class="small mut" id="lSt" aria-live="polite" style="margin:0 0 10px"></p><div class="lbls">${body}</div>`,()=>{
     $('lX').onclick=closeDlg;
     document.querySelectorAll('[name=qrm]').forEach(r=>r.onchange=()=>{const x=byId(sh.id);if(!x)return;setQM(x,r.value);if(TAB==='qr')render();labels(x,cid)});
-    $('lFm').onchange=()=>{try{localStorage.setItem('b2a-sc-lbf',$('lFm').value)}catch(e){}$('lSv').hidden=true;$('lSt').textContent=''};if($('lCop'))$('lCop').onchange=()=>{$('lSv').hidden=true;$('lSt').textContent=''};
-    $('lDl').onclick=()=>lbGo(one?perC.map(x=>({h:x.h,n:$('lCop')?.checked?x.n:1})):items.map(x=>({h:lab(x),n:1})),'QR-'+(ttl.replace(/[^\p{L}\p{N} _-]+/gu,'').trim().replace(/\s+/g,'-')||'B2A'));
+    $('lFm').onchange=()=>{try{localStorage.setItem('b2a-sc-lbf',$('lFm').value)}catch(e){}$('lSt').textContent=''};if($('lCop'))$('lCop').onchange=()=>{$('lSt').textContent=''};
+    LBK=null;const lst=()=>one?perC.map(x=>({h:x.h,n:$('lCop')?.checked?x.n:1})):items.map(x=>({h:lab(x),n:1})),nmF='QR-'+(ttl.replace(/[^\p{L}\p{N} _-]+/gu,'').trim().replace(/\s+/g,'-')||'B2A');$('lPr').onclick=()=>lbPrint(lst(),nmF);$('lDl').onclick=()=>lbGo('save',lst(),nmF);$('lSh').onclick=()=>lbGo('share',lst(),nmF);
   });
 }
 
