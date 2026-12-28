@@ -607,6 +607,37 @@
    "semDe": null,
    "semA": null,
    "publie": true
+  },
+  {
+   "id": "vache-saison-seche-video",
+   "type": "video",
+   "titre": "Vache laitière : nourrir en saison sèche",
+   "desc": "Faire des stocks de fourrage, améliorer la paille, compléter la ration et donner assez d'eau pour garder le lait jusqu'aux pluies.",
+   "duree": 2,
+   "taille": 2450929,
+   "url": "https://azizyou2005.github.io/b2a-smart-farming/formations/videos/vache-saison-seche.mp4",
+   "ordre": 6,
+   "especes": [
+    "vachelait"
+   ],
+   "semDe": null,
+   "semA": null,
+   "publie": true
+  },
+  {
+   "id": "vache-saison-seche-pdf",
+   "type": "pdf",
+   "titre": "Fiche : Vache laitière : nourrir en saison sèche",
+   "desc": "Faire des stocks de fourrage, améliorer la paille, compléter la ration et donner assez d'eau pour garder le lait jusqu'aux pluies.",
+   "taille": 67836,
+   "url": "https://azizyou2005.github.io/b2a-smart-farming/formations/pdf/vache-saison-seche.pdf",
+   "ordre": 7,
+   "especes": [
+    "vachelait"
+   ],
+   "semDe": null,
+   "semA": null,
+   "publie": true
   }
  ]
 }
