@@ -34,11 +34,20 @@ function isQuail(l){return /caille/i.test(l.espece||"")}
 function layAge(l){return isQuail(l)?6:18}
 function isCrop(l){return !!l&&l.type==="culture"}
 const CC=()=>window.B2A_CULT||null;
+/* heure de saisie, notée automatiquement : affichée à l'heure du téléphone qui a rempli la fiche (ferme), pas à celle de qui la regarde */
+const tzNow=()=>-new Date().getTimezoneOffset();
+function heureDe(ms,tz){if(!ms)return null;const d=new Date(ms+(tz!=null?tz:-new Date(ms).getTimezoneOffset())*6e4).toISOString();return {jour:d.slice(0,10),h:d.slice(11,16)}}
+function dateCell(r){const td=el("td",null,fdate(r.date));const add=(cls,...x)=>{const w=el("span","s-h"+cls);x.forEach(t=>w.append(t));td.append(w)};
+  const c=r.createdAt?heureDe(r.createdAt,r.tz):heureDe(r.updatedAt,r.updatedTz);if(!c)return td;
+  add("",...(c.jour!==r.date?[el("span",null,"saisi le "+fdate(c.jour))," "]:[]),notr(el("b",null,c.h)));
+  if(r.createdAt&&r.updatedAt-r.createdAt>=6e4){const m=heureDe(r.updatedAt,r.updatedTz);
+    add(" s-c",el("span",null,m.jour!==c.jour?"corrigé le "+fdate(m.jour):"corrigé")," ",notr(el("b",null,m.h)),...(r.createdBy&&r.by&&r.by!==r.createdBy?[" ",notr(el("span",null,names[r.by]||""))]:[]))}
+  return td}
 function stats(l){
   const rows=saisies.filter(s=>s.lotId===l.id).sort((a,b)=>a.date<b.date?-1:1);
   let alive=(Number(l.effectif)||0)-(Number(l.mortsAvant)||0);const out=[];
   for(const s of rows){const start=alive;const o=N(s.oeufs),m=N(s.morts)||0,a=N(s.alimentKg);
-    out.push({date:s.date,start,oeufs:o,morts:m,aliment:a,poids:N(s.poidsG),note:s.note,by:s.by,
+    out.push({date:s.date,start,oeufs:o,morts:m,aliment:a,poids:N(s.poidsG),note:s.note,by:s.by,createdAt:s.createdAt,createdBy:s.createdBy,tz:s.tz,updatedAt:s.updatedAt,updatedTz:s.updatedTz,
       ponte:o!=null&&start>0&&isLayer(l)?o/start*100:null,lait:o!=null&&start>0&&isDairy(l)?o/start:null,poidsD:N(s.poidsG)!=null?(big(l)?N(s.poidsG)/1000:N(s.poidsG)):null,gpj:a!=null&&a>0&&start>0?a*1000/start:null});alive-=m;}
   const res={rows:out,alive,last:out[out.length-1]||null,l};
   const mean=a=>{const v=a.filter(x=>x!=null);return v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
@@ -714,7 +723,7 @@ async function pdfLot(l){const s=stats(l),f=finance(l,s),base=project(l,s,f,1),l
     pdfP(P,r.fo.d,{size:9,color:MUTED});P.y+=2}
   const prog=programme(l).filter(p=>!p.done&&daysBetween(today(),p.date)<=60);if(prog.length){pdfH(P,"Soins en retard et à venir (60 jours)");
     pdfT(P,["Date","Soin","Type","Statut"],prog.map(p=>{const d=daysBetween(today(),p.date);return [fdLong(p.date),p.nom,p.type,d<0?`En retard (${-d} j)`:d===0?"Aujourd'hui":`Dans ${d} j`]}))}
-  if(s.rows.length){pdfH(P,"Dernières saisies");await loadNames([...new Set(s.rows.map(r=>r.by).filter(Boolean))]);
+  if(s.rows.length){pdfH(P,"Dernières saisies");await loadNames([...new Set(s.rows.flatMap(r=>[r.by,r.createdBy]).filter(Boolean))]);
     pdfT(P,["Date",hasProd(l)?(isDairy(l)?"Lait (L)":"Œufs"):"Poids","Morts","Aliment (kg)","Par","Remarque"],s.rows.slice(-21).reverse().map(r=>[fdLong(r.date),hasProd(l)?fmt(r.oeufs):fmtW(l,r.poids),fmt(r.morts),r.aliment!=null?fmt(r.aliment,1):"-",(names[r.by]||"").replace(" (vous)",""),r.note||""]))}
   await pdfSave(P,`B2A-${slug(l.nom)}-rapport-${today()}.pdf`)}
 async function pdfCal(l){const s=stats(l);const P=pdfNew("Calendrier sanitaire : "+l.nom,`${l.espece}${l.race?" · "+l.race:""}  ·  arrivé le ${fdLong(l.arrivee)}  ·  âge ≈ ${s.ageW} semaines`);
@@ -1265,7 +1274,7 @@ async function renderDetail(){
   $("home").hidden=!!(detailOpen&&l);
   if(!l||!detailOpen){D.hidden=true;return}
   if(isCrop(l)){D.hidden=false;D.innerHTML="";if(CC())CC().detail(D,l);return}
-  const s=stats(l);await loadNames([...new Set(s.rows.slice(-30).map(r=>r.by).filter(Boolean))]);if(my!==rt)return;
+  const s=stats(l);await loadNames([...new Set(s.rows.slice(-30).flatMap(r=>[r.by,r.createdBy]).filter(Boolean))]);if(my!==rt)return;
   D.hidden=false;D.innerHTML="";
   const H=el("div","detail-head");const bk=el("button","back","‹ Mes lots");bk.type="button";bk.onclick=closeLot;H.append(bk);
   const h=el("div","row between");const t=el("div");t.style.minWidth="0";t.append(notr(el("h2","sec",l.nom||"Lot")));
@@ -1334,8 +1343,8 @@ async function renderDetail(){
       const w=el("div","tablewrap");const tb=el("table","data");
       const hd=el("tr");[["Date"],[prodH,"n"],...(isLayer(l)?[["Ponte","n"]]:[]),["Morts","n"],["Aliment","n"],["Par",""],["Remarque",""]].forEach(([x,c])=>hd.append(el("th",c||null,x)));
       const th=el("thead");th.append(hd);tb.append(th);const body=el("tbody");
-      recent.forEach(r=>{const tr=el("tr");tr.append(el("td",null,fdate(r.date)),el("td","n",hasProd(l)?fmt(r.oeufs,isDairy(l)?1:0):fmtW(l,r.poids)));if(isLayer(l))tr.append(el("td","n",r.ponte!=null?fmt(r.ponte,1)+" %":"—"));
-        tr.append(el("td","n",fmt(r.morts)),el("td","n",r.aliment!=null?fmt(r.aliment,1)+" kg":"—"),el("td",null,(names[r.by]||"—")),el("td",null,r.note||""));
+      recent.forEach(r=>{const tr=el("tr");tr.append(dateCell(r),el("td","n",hasProd(l)?fmt(r.oeufs,isDairy(l)?1:0):fmtW(l,r.poids)));if(isLayer(l))tr.append(el("td","n",r.ponte!=null?fmt(r.ponte,1)+" %":"—"));
+        tr.append(el("td","n",fmt(r.morts)),el("td","n",r.aliment!=null?fmt(r.aliment,1)+" kg":"—"),el("td",null,(names[r.createdBy||r.by]||"—")),el("td",null,r.note||""));
         if(canWrite){tr.style.cursor="pointer";tr.onclick=()=>{show("saisie");$("s-lot").value=l.id;$("s-date").value=r.date;loadSaisie()}}body.append(tr)});
       tb.append(body);w.append(tb);D.append(w);
       if(canWrite)D.append(el("p","note","Erreur dans une fiche (morts, œufs, aliment…) ? Touchez la ligne pour la corriger ou la supprimer."))}
@@ -1417,6 +1426,9 @@ $("s-save").onclick=async()=>{
   const id=$("s-lot").value,d=$("s-date").value;if(!db||!id||!d)return;
   if(d>today()){sMsg("La date ne peut pas être dans le futur.","err");return}
   const body={lotId:id,date:d,oeufs:N($("s-oeufs").value),morts:N($("s-morts").value)||0,alimentKg:N($("s-aliment").value),alimentRecu:N($("s-recu").value),poidsG:(()=>{const v=N($("s-poids").value);const lS=lots.find(x=>x.id===id);return v==null?null:(lS&&big(lS)?v*1000:v)})(),note:$("s-note").value.trim(),by:me,updatedAt:Date.now()};
+  /* première saisie : heure et auteur gardés même si la fiche est corrigée plus tard */
+  {const o=saisies.find(x=>x.lotId===id&&x.date===d);body.updatedTz=tzNow();body.createdAt=o&&(o.createdAt||o.updatedAt)||body.updatedAt;body.createdBy=o&&(o.createdBy||o.by)||me;
+    const z=o?(o.createdAt?o.tz:o.updatedTz):body.updatedTz;if(z!=null)body.tz=z}
   $("s-save").disabled=true;sMsg("Enregistrement…");
   try{const r=await db.doc("saisies/"+id+"_"+d).set(body);sMsg(r==="local"?"Enregistré sur ce téléphone : envoi automatique au retour du réseau.":"Enregistré. Vous pouvez encore corriger cette fiche à tout moment.","good");$("s-del").hidden=!canWrite}
   catch(e){sMsg(errText(e),"err")}finally{$("s-save").disabled=false}};

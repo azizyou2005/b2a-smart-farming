@@ -1,6 +1,34 @@
 /* B2A Smart Farming : couvoir (couveuses, couvées, vente des poussins) */
 (function(){const D=window.B2A_DICT=window.B2A_DICT||{};const add=(l,o)=>{D[l]=Object.assign(D[l]||{},o)};
 const T={
+"Achetés":["Bought","Acquistate","Comprados"],"De ma ferme":["From my farm","Della mia fattoria","De mi granja"],"Mixte":["Mixed","Miste","Mixto"],
+"Œufs achetés":["Bought eggs","Uova acquistate","Huevos comprados"],"Œufs de ma ferme":["Eggs from my farm","Uova della mia fattoria","Huevos de mi granja"],
+"{0} achetés + {1} de ma ferme":["{0} bought + {1} from my farm","{0} acquistate + {1} della mia fattoria","{0} comprados + {1} de mi granja"],
+"Prix d'achat d'un œuf (FCFA)":["Purchase price per egg (FCFA)","Prezzo d'acquisto di un uovo (FCFA)","Precio de compra por huevo (FCFA)"],
+"Mettez {0} si les œufs sont donnés.":["Enter {0} if the eggs were given to you.","Metti {0} se le uova sono regalate.","Ponga {0} si los huevos son regalados."],
+"Valeur d'un œuf de ma ferme (FCFA)":["Value of an egg from my farm (FCFA)","Valore di un uovo della mia fattoria (FCFA)","Valor de un huevo de mi granja (FCFA)"],
+"Le prix auquel vous l'auriez vendu : ce n'est pas un achat, mais cela montre le vrai bénéfice.":["The price you would have sold it for: it is not a purchase, but it shows the true profit.","Il prezzo a cui l'avresti venduto: non è un acquisto, ma mostra l'utile reale.","El precio al que lo habría vendido: no es una compra, pero muestra el beneficio real."],
+"Fournisseur des œufs (facultatif)":["Egg supplier (optional)","Fornitore delle uova (facoltativo)","Proveedor de los huevos (opcional)"],"ex. nom de l'élevage, marché":["e.g. farm name, market","es. nome dell'allevamento, mercato","p. ej. nombre de la granja, mercado"],
+"Coût des œufs : {0} F":["Egg cost: {0} F","Costo delle uova: {0} F","Coste de los huevos: {0} F"],
+"{0} achetés × {1} F":["{0} bought × {1} F","{0} acquistate × {1} F","{0} comprados × {1} F"],"{0} de ma ferme × {1} F":["{0} from my farm × {1} F","{0} della mia fattoria × {1} F","{0} de mi granja × {1} F"],
+"{0} achetés × {1} F + {2} de ma ferme × {3} F":["{0} bought × {1} F + {2} from my farm × {3} F","{0} acquistate × {1} F + {2} della mia fattoria × {3} F","{0} comprados × {1} F + {2} de mi granja × {3} F"],
+"{0} œufs au total, soit {1} F par œuf":["{0} eggs in total, i.e. {1} F per egg","{0} uova in totale, cioè {1} F per uovo","{0} huevos en total, es decir {1} F por huevo"],
+"Seuls les œufs de poules élevées avec un coq sont fécondés et peuvent éclore.":["Only eggs from hens kept with a rooster are fertile and can hatch.","Solo le uova di galline allevate con un gallo sono fecondate e possono schiudersi.","Solo los huevos de gallinas criadas con un gallo son fértiles y pueden eclosionar."],
+"Couvée mixte : indiquez les œufs achetés et ceux de votre ferme.":["Mixed batch: enter both the bought eggs and those from your farm.","Covata mista: indica le uova acquistate e quelle della tua fattoria.","Incubación mixta: indique los huevos comprados y los de su granja."],
+"Achetés ou de ma ferme : lesquels coûtent le moins cher ?":["Bought or from my farm: which cost least?","Acquistate o della mia fattoria: quali costano meno?","Comprados o de mi granja: ¿cuáles cuestan menos?"],
+"ventes à noter":["sales to record","vendite da annotare","ventas por anotar"],"Provenance":["Source","Provenienza","Procedencia"],"Calculé sur les couvées terminées.":["Calculated on finished batches.","Calcolato sulle covate terminate.","Calculado con las incubaciones terminadas."],
+"Un poussin né d'un œuf de votre ferme vous coûte {0} F de moins.":["A chick from one of your farm's eggs costs you {0} F less.","Un pulcino nato da un uovo della tua fattoria ti costa {0} F in meno.","Un pollito nacido de un huevo de su granja le cuesta {0} F menos."],
+"Un poussin né d'un œuf acheté vous coûte {0} F de moins.":["A chick from a bought egg costs you {0} F less.","Un pulcino nato da un uovo acquistato ti costa {0} F in meno.","Un pollito nacido de un huevo comprado le cuesta {0} F menos."],
+"Dépenses de la couvée":["Batch expenses","Spese della covata","Gastos de la incubación"],"prix d'achat non saisi : touchez Modifier":["purchase price missing: tap Edit","prezzo d'acquisto mancante: tocca Modifica","falta el precio de compra: toque Modificar"],"valeur non saisie : touchez Modifier":["value missing: tap Edit","valore mancante: tocca Modifica","falta el valor: toque Modificar"],
+"valeur, pas un achat":["value, not a purchase","valore, non un acquisto","valor, no una compra"],
+"Argent dépensé":["Money spent","Denaro speso","Dinero gastado"],"achats, électricité et frais":["purchases, electricity and costs","acquisti, elettricità e spese","compras, electricidad y gastos"],"Coût total":["Total cost","Costo totale","Coste total"],"avec la valeur de vos œufs":["including the value of your eggs","con il valore delle tue uova","con el valor de sus huevos"],
+"Type de dépense":["Expense type","Tipo di spesa","Tipo de gasto"],"Montant (FCFA)":["Amount (FCFA)","Importo (FCFA)","Importe (FCFA)"],"+ Ajouter la dépense":["+ Add expense","+ Aggiungi la spesa","+ Añadir el gasto"],
+"Aliment de démarrage":["Starter feed","Mangime starter","Pienso de inicio"],"Désinfection et nettoyage":["Disinfection and cleaning","Disinfezione e pulizia","Desinfección y limpieza"],"Carburant du groupe":["Generator fuel","Carburante del generatore","Combustible del generador"],"Cartons et emballage":["Boxes and packaging","Scatole e imballaggio","Cajas y embalaje"],
+"Notez ici les dépenses de cette couvée, et pas une deuxième fois dans le cahier de caisse.":["Record this batch's expenses here, and not a second time in the cash book.","Annota qui le spese di questa covata, e non una seconda volta nel libro cassa.","Anote aquí los gastos de esta incubación, y no una segunda vez en el libro de caja."],
+"Sans compter la valeur de vos propres œufs, il vous reste {0} F en caisse.":["Not counting the value of your own eggs, you keep {0} F in cash.","Senza contare il valore delle tue uova, ti restano {0} F in cassa.","Sin contar el valor de sus propios huevos, le quedan {0} F en caja."],
+"Sans compter la valeur de vos propres œufs, il vous reste -{0} F en caisse.":["Not counting the value of your own eggs, you are {0} F short in cash.","Senza contare il valore delle tue uova, sei in perdita di {0} F in cassa.","Sin contar el valor de sus propios huevos, le faltan {0} F en caja."],
+"Éclos des œufs achetés":["Hatched from bought eggs","Nati dalle uova acquistate","Nacidos de huevos comprados"],"Éclos des œufs de ma ferme":["Hatched from my farm's eggs","Nati dalle uova della mia fattoria","Nacidos de huevos de mi granja"],"sur {0}":["out of {0}","su {0}","de {0}"],
+"Vérifiez les éclos : achetés + ma ferme doit donner le total, sans dépasser les œufs mis.":["Check the hatched chicks: bought + my farm must equal the total, without exceeding the eggs set.","Controlla i nati: acquistate + mia fattoria deve dare il totale, senza superare le uova messe.","Compruebe los nacidos: comprados + mi granja debe dar el total, sin superar los huevos puestos."],
 "Couvoir":["Hatchery","Incubatoio","Incubadora"],
 "À faire au couvoir":["Hatchery to-do","Da fare in incubatoio","Tareas de incubación"],
 "Couvées":["Batches","Covate","Incubaciones"],
@@ -187,14 +215,38 @@ function render(){
   if(openB)renderDetail();
 }
 
+/* ---------- provenance des œufs et dépenses ----------
+   source : "achat" | "ferme" | "mixte" ; oeufsAchat + oeufsFerme = oeufs ; coutOeuf = prix d'achat, valeurOeuf = valeur d'un œuf de la ferme.
+   Anciennes couvées (sans « source ») : oeufsPropres, sinon le texte d'origine ; coutOeuf y valait pour tous les œufs (voir lire()). */
+const SRC={achat:"Achetés",ferme:"De ma ferme",mixte:"Mixte"};
+function src(b){const o=Number(b.oeufs)||0;
+  if(b.source==="mixte"){const f=Math.min(o,N(b.oeufsFerme)||0);return {k:"mixte",a:o-f,f}}
+  const k=b.source==="ferme"||b.source==="achat"?b.source:b.oeufsPropres===true||(b.oeufsPropres==null&&/\b(mes|mon|ma|nos|notre)\b|ferme|maison|propre/i.test(b.origine||""))?"ferme":"achat";
+  return k==="ferme"?{k,a:0,f:o}:{k,a:o,f:0}}
+const lire=b=>!b.source&&src(b).k==="ferme"&&b.valeurOeuf==null?{...b,valeurOeuf:b.coutOeuf}:b;
+const srcTxt=b=>{const q=src(b);return q.k==="mixte"?fmt(q.a)+" achetés + "+fmt(q.f)+" de ma ferme":SRC[q.k]};
+const DCATS=[["transport","Transport"],["sante","Vaccins et médicaments"],["aliment","Aliment de démarrage"],["hygiene","Désinfection et nettoyage"],["carburant","Carburant du groupe"],["mo","Main-d'œuvre"],["emballage","Cartons et emballage"],["autre","Autre"]];
+const dcat=k=>(DCATS.find(x=>x[0]===k)||DCATS[DCATS.length-1])[1];
+/* « frais » garde toujours le total, pour les téléphones qui ont encore une ancienne version */
+function depsOf(b){if(Array.isArray(b.deps))return b.deps;const f=N(b.frais);return f?[{cat:"autre",montant:f,date:b.debut,note:""}]:[]}
+/* prix de vente d'un œuf dans les lots de pondeuses : proposé comme valeur d'un œuf de la ferme */
+function prixLot(){try{const A=window.B2A.app,v=A.lots().filter(l=>l.actif!==false&&A.isLayer(l)&&Number(l.prixOeuf)>0).map(l=>Number(l.prixOeuf));return v.length?Math.round(v.reduce((p,c)=>p+c,0)/v.length):null}catch(e){return null}}
+
 /* ---------- vente des poussins ---------- */
 function histTx(esp){const f=batches.filter(b=>b.espece===esp&&b.statut==="terminee"&&N(b.eclos)!=null&&Number(b.oeufs)>0);
   if(!f.length)return null;return f.reduce((p,b)=>p+Number(b.eclos),0)/f.reduce((p,b)=>p+Number(b.oeufs),0)*100}
 function txPrevu(b){const v=N(b.txPrevu);if(v!=null)return v;const h=histTx(b.espece);return h!=null?Math.round(h):(SP[b.espece]||SP.poule).tx}
 function costs(b){const s=SP[b.espece]||SP.poule,m=mach(b.couveuseId);const o=Number(b.oeufs)||0;
   const W=m?Number(m.W)||0:0,cap=m?Number(m.capacite)||0:0;const share=cap?Math.min(1,places(b)/cap):1;
-  const kw=W*0.5*24*s.d/1000*share;const oeufs=(N(b.coutOeuf)||0)*o,elec=kw*kwP(),frais=N(b.frais)||0;
-  return {kw,oeufs,elec,frais,total:oeufs+elec+frais}}
+  const kw=W*0.5*24*s.d/1000*share;const q=src(b),achat=q.a*(N(b.coutOeuf)||0),ferme=q.f*(N(b.valeurOeuf)||0),oeufs=achat+ferme,elec=kw*kwP(),frais=depsOf(b).reduce((p,d)=>p+(N(d.montant)||0),0);
+  return {kw,oeufs,achat,ferme,elec,frais,total:oeufs+elec+frais,sorti:achat+elec+frais}}
+/* comparaison achetés / ma ferme : couvées terminées dont les éclos sont connus par provenance */
+function bySource(){const R={achat:{n:0,e:0,c:0,b:0,p:0},ferme:{n:0,e:0,c:0,b:0,p:0}};
+  batches.filter(b=>!active(b)).forEach(b=>{const q=src(b),c=costs(b),x=sale(b),o=q.a+q.f;if(!o)return;
+    const add=(k,n,e,co)=>{if(!n||e==null)return;const r=R[k];r.n+=n;r.e+=e;r.c+=co+(c.elec+c.frais)*n/o};
+    const ea=q.k==="mixte"?N(b.eclosAchat):N(b.eclos),ef=q.k==="mixte"?N(b.eclosFerme):N(b.eclos);
+    add("achat",q.a,ea,c.achat);add("ferme",q.f,ef,c.ferme)});
+  return R}
 /* tx en %, pertes en % ; renvoie la prévision de vente */
 function sale(b,txOverride){const o=Number(b.oeufs)||0,ec=N(b.eclos),c=costs(b),prix=N(b.prixVente)||0,pertes=N(b.pertes)!=null?N(b.pertes):3;
   const tx=txOverride!=null?txOverride:txPrevu(b);const nes=txOverride==null&&ec!=null?ec:o*tx/100;
@@ -214,17 +266,26 @@ function renderSales(){const K=$("cv-skpis"),T=$("cv-stab");if(!K)return;K.inner
   kp("Recette prévue",fmt(rp)+" F",noPrix?noPrix+" couvée(s) sans prix de vente":"couvées en cours");
   kp("Bénéfice prévu",spx.length?fmt(bp)+" F":"—",npx?"soit "+fmt(bp/npx)+" F par poussin":act.length?"indiquez le prix de vente dans la couvée":"",spx.length?signCls(bp):"");
   kp("Bénéfice réalisé",real.length?fmt(br)+" F":"—",real.length?fmt(er)+" F encaissés · "+real.length+" couvée(s)":"saisissez les ventes dans une couvée terminée",real.length?signCls(br):"");
+  renderSrc();
   const rows=[...sa,...sf.slice().sort((a,b)=>a[0].debut<b[0].debut?1:-1).slice(0,8)];
   if(!rows.length){T.parentElement.hidden=true;return}T.parentElement.hidden=false;
-  const h=el("thead"),tr=el("tr");[["Couvée"],["Poussins","n"],["Recette","n"],["Coûts","n"],["Bénéfice","n"]].forEach(([x,c])=>tr.append(el("th",c||null,x)));h.append(tr);
+  const h=el("thead"),tr=el("tr");[["Couvée"],["Bénéfice","n"],["Poussins","n"],["Recette","n"],["Coûts","n"]].forEach(([x,c])=>tr.append(el("th",c||null,x)));h.append(tr);
   const bd=el("tbody");let tR=0,tC=0,tB=0,tN=0;
   rows.forEach(([b,x])=>{const s=SP[b.espece]||SP.poule;const done=!active(b)&&x.reel!=null;const rec=done?x.reel:x.recette,ben=done?x.benefReel:x.benef,nb=done&&x.vendus!=null?x.vendus:x.vendables;
     tR+=rec;tC+=x.c.total;if(x.prix||done)tB+=ben;tN+=nb;
-    const r=el("tr");const td0=el("td");td0.append(el("b",null,s.n+" · "+fmt(Number(b.oeufs))+" œufs"),el("br"),el("small",null,(active(b)?"prévu · éclosion le "+fdate(addDays(b.debut,s.d)):"réalisé")));
-    r.append(td0,el("td","n",fmt(nb)),el("td","n",x.prix||done?fmt(rec):"prix ?"),el("td","n",fmt(x.c.total)),el("td","n "+signCls(ben),x.prix||done?fmt(ben):"—"));
+    const r=el("tr");const td0=el("td");td0.append(el("b",null,s.n+" · "+fmt(Number(b.oeufs))+" œufs"),el("br"),el("small",null,(active(b)?"prévu · éclosion le "+fdate(addDays(b.debut,s.d)):done?"réalisé":"ventes à noter")));
+    r.append(td0,el("td","n "+(x.prix||done?signCls(ben):""),x.prix||done?fmt(ben):"—"),el("td","n",fmt(nb)),el("td","n",x.prix||done?fmt(rec):"prix ?"),el("td","n",fmt(x.c.total)));
     r.onclick=()=>openDetail(b.id);bd.append(r)});
-  const ft=el("tr","tot");ft.append(el("td",null,"Total"),el("td","n",fmt(tN)),el("td","n",fmt(tR)),el("td","n",fmt(tC)),el("td","n "+signCls(tB),fmt(tB)));bd.append(ft);
+  const ft=el("tr","tot");ft.append(el("td",null,"Total"),el("td","n "+signCls(tB),fmt(tB)),el("td","n",fmt(tN)),el("td","n",fmt(tR)),el("td","n",fmt(tC)));bd.append(ft);
   T.append(h,bd)}
+
+function renderSrc(){const B=$("cv-srccmp");if(!B)return;B.innerHTML="";const R=bySource();const L=[["Œufs achetés",R.achat],["Œufs de ma ferme",R.ferme]].filter(([,r])=>r.n);if(!L.length)return;
+  B.append(el("h3",null,"Achetés ou de ma ferme : lesquels coûtent le moins cher ?"));
+  const tb=el("table","data"),th=el("thead"),h=el("tr");[["Provenance"],["Œufs","n"],["Éclosion","n"],["Coût par poussin","n"]].forEach(([t,c])=>h.append(el("th",c||null,t)));th.append(h);const bd=el("tbody");
+  L.forEach(([t,r])=>{const tr=el("tr");tr.append(el("td",null,t),el("td","n",fmt(r.n)),el("td","n",fmt(r.e/r.n*100)+" %"),el("td","n",r.e?fmt(r.c/r.e)+" F":"—"));bd.append(tr)});tb.append(th,bd);const w=el("div","tablewrap");w.append(tb);B.append(w);
+  if(L.length===2&&R.achat.e&&R.ferme.e){const a=R.achat.c/R.achat.e,f=R.ferme.c/R.ferme.e,d=Math.round(Math.abs(a-f));
+    if(d)B.append(el("p","note",f<a?`Un poussin né d'un œuf de votre ferme vous coûte ${fmt(d)} F de moins.`:`Un poussin né d'un œuf acheté vous coûte ${fmt(d)} F de moins.`))}
+  B.append(el("p","note","Calculé sur les couvées terminées."))}
 
 function renderTodo(){const U=$("cv-todo");U.innerHTML="";const t0=today(),items=[];
   batches.filter(active).forEach(b=>events(b).forEach(e=>{const dd=daysBetween(t0,e.date);if(e.j>0&&dd>=-2&&dd<=7)items.push({b,e,dd})}));
@@ -281,7 +342,7 @@ function renderDetail(){const C=$("cv-bdetail");const b=batches.find(x=>x.id===o
   C.hidden=false;C.innerHTML="";const s=SP[b.espece]||SP.poule,m=mach(b.couveuseId),st=bStatus(b);
   const head=el("div","wiz-head");const bk=el("button","back","‹ Fermer");bk.type="button";bk.onclick=closeDetail;
   const rw=el("div","row between");rw.append(el("h2","sec",s.n+" · "+fmt(Number(b.oeufs))+" œufs"),el("span","pill "+st[1],st[0]));
-  head.append(bk,rw,el("small","msg",(m?m.nom:"Couveuse supprimée")+" · mis le "+fdate(b.debut)+(b.origine?" · "+b.origine:"")));C.append(head);
+  head.append(bk,rw,el("small","msg",(m?m.nom:"Couveuse supprimée")+" · mis le "+fdate(b.debut)+" · "+srcTxt(b)+(b.origine?" · "+b.origine:"")));C.append(head);
   if(active(b))C.append(progress(b));
 
   /* chiffres */
@@ -292,10 +353,33 @@ function renderDetail(){const C=$("cv-bdetail");const b=batches.find(x=>x.id===o
   kp("Éclos / fertiles",ec!=null&&fert>0?fmt(ec/fert*100)+" %":"—",ec!=null&&fert>0?(ec/fert>=0.85?"très bon":ec/fert>=0.7?"correct":"à améliorer"):"");
   /* coûts */
   const W=m?Number(m.W)||0:0,cap=m?Number(m.capacite)||0:0;const share=cap?Math.min(1,places(b)/cap):1;
-  const kw=W*0.5*24*s.d/1000*share;const ce=(N(b.coutOeuf)||0)*o,cel=kw*kwP();
+  const kw=W*0.5*24*s.d/1000*share;const ct=costs(b),cel=kw*kwP();
   kp("Électricité estimée",W?fmt(kw,1)+" kWh":"—",W?fmt(cel)+" FCFA à "+fmt(kwP())+" F/kWh":"puissance de la couveuse non saisie");
-  if(ce||cel)kp("Coût par poussin",ec?fmt((ce+cel)/ec)+" F":"—",fmt(ce+cel)+" FCFA au total");
+  if(ct.total)kp("Coût par poussin",ec?fmt(ct.total/ec)+" F":"—",fmt(ct.total)+" FCFA au total");
   C.append(K);
+
+  /* dépenses de la couvée */
+  let save=null;const deps=depsOf(b);
+  {const DB=el("div","cvsale");DB.append(el("h3",null,"Dépenses de la couvée"));const U=el("ul","cvdeps");
+    const auto=(t,v,sm)=>{const li=el("li"),w=el("div");w.append(el("span",null,t),el("small",null,sm));li.append(w,el("b",null,fmt(v)+" F"),el("span"));U.append(li)};
+    const q=src(b);if(q.a)auto("Œufs achetés",ct.achat,N(b.coutOeuf)!=null?fmt(q.a)+" × "+fmt(N(b.coutOeuf))+" F":"prix d'achat non saisi : touchez Modifier");
+    if(q.f)auto("Œufs de ma ferme",ct.ferme,N(b.valeurOeuf)!=null?fmt(q.f)+" × "+fmt(N(b.valeurOeuf))+" F · valeur, pas un achat":"valeur non saisie : touchez Modifier");
+    auto("Électricité estimée",ct.elec,fmt(ct.kw,1)+" kWh");
+    deps.forEach((d,i)=>{const li=el("li"),w=el("div");w.append(el("span",null,dcat(d.cat)));const sm=el("small");if(d.date)sm.append(el("span",null,fdate(d.date)));if(d.note){const n=el("span",null,(d.date?" · ":"")+d.note);n.setAttribute("data-notr","");sm.append(n)}w.append(sm);
+      li.append(w,el("b",null,fmt(N(d.montant)||0)+" F"));
+      if(canWrite&&db){const x=el("button","btn small ghost danger","Supprimer");x.type="button";x.onclick=async()=>{if(x.dataset.c!=="1"){x.dataset.c="1";x.textContent="Confirmer la suppression";return}x.disabled=true;if(save&&!await save({},deps.filter((_,j)=>j!==i)))x.disabled=false};li.append(x)}else li.append(el("span"));
+      U.append(li)});
+    DB.append(U);
+    const tt=el("div","kpis");[["Argent dépensé",ct.sorti,"achats, électricité et frais"],["Coût total",ct.total,ct.ferme?"avec la valeur de vos œufs":""]].forEach(([l,v,sm])=>{const k=el("div","kpi");k.append(el("span",null,l),el("b",null,fmt(v)+" F"));if(sm)k.append(el("small",null,sm));tt.append(k)});DB.append(tt);
+    if(canWrite&&db){const g=el("div","grid3");const f=(id,lb,i)=>{const w=el("div","field"),l=el("label",null,lb);l.htmlFor=id;i.id=id;w.append(l,i);g.append(w);return i};
+      const c=f("cv-dcat","Type de dépense",el("select"));DCATS.forEach(([k,t])=>{const o=el("option",null,t);o.value=k;c.append(o)});
+      const mt=el("input");mt.type="number";mt.min="0";mt.inputMode="decimal";mt.placeholder="ex. 5000";f("cv-dmt","Montant (FCFA)",mt);
+      const dt=el("input");dt.type="date";dt.value=today();f("cv-ddate","Date",dt);const nt2=el("input");nt2.type="text";nt2.maxLength=80;f("cv-dnote","Remarque (facultatif)",nt2);
+      const ad=el("button","btn small","+ Ajouter la dépense"),dm=el("span","msg");ad.type="button";
+      ad.onclick=async()=>{const v=N(mt.value);if(!(v>0)){dm.textContent="Indiquez un montant.";dm.className="msg err";return}ad.disabled=true;document.activeElement.blur();
+        if(!await save({},[...deps,{cat:c.value,montant:v,date:dt.value||today(),note:nt2.value.trim()}]))ad.disabled=false};
+      DB.append(g,ad,dm,el("p","note","Notez ici les dépenses de cette couvée, et pas une deuxième fois dans le cahier de caisse."))}
+    C.append(DB)}
 
   /* vente et bénéfice */
   const SB=el("div","cvsale");SB.append(el("h3",null,"Vente et bénéfice des poussins"));
@@ -304,11 +388,10 @@ function renderDetail(){const C=$("cv-bdetail");const b=batches.find(x=>x.id===o
   const sPrix=sfld("cv-sprix","Prix de vente d'un poussin (FCFA)",b.prixVente,"ex. 500");
   const sTx=sfld("cv-stx","Taux d'éclosion prévu (%)",b.txPrevu,String(txPrevu({...b,txPrevu:null})),ht!=null?"votre moyenne : "+fmt(ht)+" %":"valeur habituelle pour l'espèce");
   const sPer=sfld("cv-sper","Pertes avant la vente (%)",b.pertes,"3");
-  const sFr=sfld("cv-sfrais","Autres frais (FCFA)",b.frais,"0","vaccins, transport, aliment de démarrage");
   const sVd=sfld("cv-svend","Poussins vendus",b.vendus,"");
   const sEn=sfld("cv-senc","Montant encaissé (FCFA)",b.encaisse,"");
   SB.append(sg);const SR=el("div");SB.append(SR);C.append(SB);
-  const draft=()=>({...b,prixVente:N(sPrix.value),txPrevu:N(sTx.value),pertes:N(sPer.value),frais:N(sFr.value),vendus:N(sVd.value),encaisse:N(sEn.value)});
+  const draft=()=>({...b,prixVente:N(sPrix.value),txPrevu:N(sTx.value),pertes:N(sPer.value),vendus:N(sVd.value),encaisse:N(sEn.value)});
   const calcSale=()=>{SR.innerHTML="";const d=draft(),x=sale(d);const KK=el("div","kpis");
     const kk=(l,v,sm,cls)=>{const k=el("div","kpi");k.append(el("span",null,l),el("b",cls||null,v));if(sm)k.append(el("small",null,sm));KK.append(k)};
     kk(N(d.eclos)!=null?"Poussins à vendre":"Poussins prévus à vendre",fmt(x.vendables),N(d.eclos)!=null?fmt(N(d.eclos))+" éclos − "+fmt(x.pertes)+" % de pertes":fmt(Number(d.oeufs))+" œufs × "+fmt(x.tx)+" % − "+fmt(x.pertes)+" %");
@@ -318,11 +401,12 @@ function renderDetail(){const C=$("cv-bdetail");const b=batches.find(x=>x.id===o
     kk("Prix minimum",x.seuil!=null?fmt(Math.ceil(x.seuil))+" F":"—","par poussin pour ne pas perdre d'argent");
     if(x.reel!=null)kk("Bénéfice réalisé",fmt(x.benefReel)+" F",fmt(x.reel)+" F encaissés"+(x.vendus!=null?" · "+fmt(x.vendus)+" vendus":""),signCls(x.benefReel));
     SR.append(KK);
+    if(x.c.ferme&&(x.reel!=null||x.prix)){const cash=(x.reel!=null?x.reel:x.recette)-x.c.sorti;SR.append(el("p","note",`Sans compter la valeur de vos propres œufs, il vous reste ${fmt(cash)} F en caisse.`))}
     if(x.prix&&N(d.eclos)==null){const tb=el("table","data");const th=el("thead"),r0=el("tr");[["Scénario"],["Éclosion","n"],["Poussins","n"],["Recette","n"],["Bénéfice","n"]].forEach(([t,c])=>r0.append(el("th",c||null,t)));th.append(r0);
       const tbd=el("tbody");[["Prudent",Math.max(0,x.tx-15)],["Prévu",x.tx],["Favorable",Math.min(100,x.tx+8)]].forEach(([lb,t])=>{const y=sale(d,t);const r=el("tr");r.append(el("td",null,lb),el("td","n",fmt(t)+" %"),el("td","n",fmt(y.vendables)),el("td","n",fmt(y.recette)),el("td","n "+signCls(y.benef),fmt(y.benef)));tbd.append(r)});
       tb.append(th,tbd);const w=el("div","tablewrap");w.append(tb);SR.append(w)}
     if(kwh==null&&x.c.kw)SR.append(el("p","note","Électricité comptée au tarif SONABEL de "+KWH_DEF+" F/kWh hors taxes. Modifiez-le dans le guide des réglages si votre tarif est différent."))};
-  [sPrix,sTx,sPer,sFr,sVd,sEn].forEach(i=>i.addEventListener("input",calcSale));calcSale();
+  [sPrix,sTx,sPer,sVd,sEn].forEach(i=>i.addEventListener("input",calcSale));calcSale();
 
   /* calendrier */
   C.append(el("span","label","Calendrier de la couvée"));
@@ -336,12 +420,17 @@ function renderDetail(){const C=$("cv-bdetail");const b=batches.find(x=>x.id===o
   C.append(el("span","label","Résultats"));
   const g=el("div","grid3");const fld=(id,lb,val,ph)=>{const f=el("div","field");const l=el("label",null,lb);l.htmlFor=id;const i=el("input");i.type="number";i.id=id;i.min="0";i.inputMode="numeric";i.value=val==null?"":val;if(ph)i.placeholder=ph;f.append(l,i);g.append(f);return i};
   const i1=fld("cv-r1","Œufs clairs au 1er mirage",b.clairs1),i2=fld("cv-r2","Embryons morts au 2e mirage",b.clairs2),i3=fld("cv-r3","Poussins éclos",b.eclos);
+  const mix=src(b);let i4=null,i5=null;if(mix.k==="mixte"){i4=fld("cv-r4","Éclos des œufs achetés",b.eclosAchat,"sur "+mix.a);i5=fld("cv-r5","Éclos des œufs de ma ferme",b.eclosFerme,"sur "+mix.f);
+    const som=()=>{const x=N(i4.value),y=N(i5.value);if(x!=null&&y!=null)i3.value=x+y};i4.addEventListener("input",som);i5.addEventListener("input",som)}
   C.append(g);
   const nf=el("div","field");const nl=el("label",null,"Remarque");nl.htmlFor="cv-rnote";const nt=el("textarea");nt.id="cv-rnote";nt.value=b.note||"";nt.placeholder="ex. coupure de courant de 3 h à J10";nf.append(nl,nt);C.append(nf);
   const msg=el("span","msg");C.append(msg);
   if(canWrite&&db){const row=el("div","btnrow");
     const sv=el("button","btn small","Enregistrer");sv.type="button";
-    const save=async(extra)=>{const body={clairs1:N(i1.value),clairs2:N(i2.value),eclos:N(i3.value),note:nt.value.trim(),prixVente:N(sPrix.value),txPrevu:N(sTx.value),pertes:N(sPer.value),frais:N(sFr.value),vendus:N(sVd.value),encaisse:N(sEn.value),...extra};
+    save=async(extra,dl2)=>{const body={clairs1:N(i1.value),clairs2:N(i2.value),eclos:N(i3.value),note:nt.value.trim(),prixVente:N(sPrix.value),txPrevu:N(sTx.value),pertes:N(sPer.value),vendus:N(sVd.value),encaisse:N(sEn.value),...extra};
+      if(dl2){body.deps=dl2;body.frais=dl2.reduce((p,d)=>p+(N(d.montant)||0),0)}
+      if(i4){body.eclosAchat=N(i4.value);body.eclosFerme=N(i5.value);const ea=body.eclosAchat,ef=body.eclosFerme;
+        if((ea||0)>mix.a||(ef||0)>mix.f||(ea!=null&&ef!=null&&body.eclos!==ea+ef)){msg.textContent="Vérifiez les éclos : achetés + ma ferme doit donner le total, sans dépasser les œufs mis.";msg.className="msg err";msg.scrollIntoView({block:"center"});return false}}
       if(body.eclos!=null&&body.eclos>o){msg.textContent="Le nombre d'éclos dépasse le nombre d'œufs mis.";msg.className="msg err";return false}
       try{await db.doc("couvees/"+b.id).update(body);msg.textContent="Enregistré.";msg.className="msg good";return true}catch(e){msg.textContent=errText(e);msg.className="msg err";return false}};
     sv.onclick=async()=>{sv.disabled=true;document.activeElement.blur();await save({});sv.disabled=false};
@@ -355,29 +444,44 @@ function renderDetail(){const C=$("cv-bdetail");const b=batches.find(x=>x.id===o
 }
 
 /* ---------- formulaire couvée ---------- */
-function fillBSelects(sel){const M=$("cv-bmach");M.innerHTML="";machines.filter(m=>m.etat!=="panne"||m.id===sel).forEach(m=>{const o=el("option",null,m.nom+" ("+fmt(Number(m.capacite)||0)+" œufs)");o.value=m.id;M.append(o)});
+function fillBSelects(sel){const M=$("cv-bmach");M.innerHTML="";machines.filter(m=>m.etat!=="panne"||m.id===sel).forEach(m=>{const o=el("option",null,m.nom+" · "+fmt(Number(m.capacite)||0)+" œufs");o.value=m.id;M.append(o)});
   const E=$("cv-besp");if(!E.options.length)Object.entries(SP).forEach(([k,s])=>{const o=el("option",null,s.n+" · "+s.d+" jours");o.value=k;E.append(o)})}
 function openBForm(b){if(!machines.length){$("cv-newmach").click();return}
   editB=b||null;fillBSelects(b&&b.couveuseId);$("cv-btitle").textContent=b?"Modifier la couvée":"Nouvelle couvée";
   $("cv-bmach").value=b?b.couveuseId:(machines.find(m=>m.etat!=="panne")||machines[0]).id;$("cv-besp").value=b?b.espece:"poule";
-  $("cv-boeufs").value=b?b.oeufs:"";$("cv-bdate").value=b?b.debut:today();$("cv-borig").value=b?b.origine||"":"";$("cv-bprop").value=b&&b.oeufsPropres!=null?(b.oeufsPropres?"1":"0"):"";$("cv-bcout").value=b&&b.coutOeuf!=null?b.coutOeuf:"";
+  $("cv-boeufs").value=b?b.oeufs:"";$("cv-bdate").value=b?b.debut:today();$("cv-borig").value=b?b.origine||"":"";$("cv-bcout").value=b&&b.coutOeuf!=null?b.coutOeuf:"";
+  {const q=b?src(b):null;$("cv-bnach").value=q&&q.k==="mixte"?q.a:"";$("cv-bnfer").value=q&&q.k==="mixte"?q.f:"";$("cv-bval").value=b&&b.valeurOeuf!=null?b.valeurOeuf:"";
+    const last=batches.slice().sort((x,y)=>(y.createdAt||0)-(x.createdAt||0))[0];setSrc(q?q.k:last?src(last).k:"achat")}
   $("cv-bmsg").textContent="";$("cv-bdetail").hidden=true;$("cv-mform").hidden=true;$("cv-bform").hidden=false;bCheck();$("cv-bform").scrollIntoView({behavior:"smooth",block:"start"})}
 function closeBForm(){$("cv-bform").hidden=true;editB=null;if(openB)renderDetail()}
+let bSrc="achat";
+function setSrc(k){const o=bSrc;bSrc=k;document.querySelectorAll("#cv-bsrc button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===k));
+  document.querySelectorAll("#cv-bform [data-src]").forEach(f=>{f.hidden=!f.dataset.src.split(" ").includes(k)});
+  if(k!=="achat"&&$("cv-bval").value===""&&$("cv-besp").value==="poule"){const v=prixLot();if(v&&!(editB&&o===k))$("cv-bval").value=v}}
+/* œufs du formulaire : total, achetés, ferme */
+function bEggs(){const a=Math.round(N($("cv-bnach").value)||0),f=Math.round(N($("cv-bnfer").value)||0),n=Math.round(N($("cv-boeufs").value)||0);return bSrc==="mixte"?{n:a+f,a,f}:bSrc==="ferme"?{n,a:0,f:n}:{n,a:n,f:0}}
+document.querySelectorAll("#cv-bsrc button").forEach(x=>x.onclick=()=>{const e=bEggs(),k=x.dataset.s;if(k===bSrc)return;
+  if(k==="mixte"){$("cv-bnach").value=e.a||"";$("cv-bnfer").value=e.f||""}else if(bSrc==="mixte")$("cv-boeufs").value=e.n||"";setSrc(k);bCheck()});
 function bCheck(){const B=$("cv-bcheck");B.innerHTML="";const m=mach($("cv-bmach").value);if(!m)return;const s=SP[$("cv-besp").value]||SP.poule;
-  const cap=Number(m.capacite)||0,u=used(m.id,editB&&editB.id),freeEggs=Math.max(0,Math.floor((cap-u)*s.f)),n=N($("cv-boeufs").value)||0,d0=$("cv-bdate").value||today();
+  const cap=Number(m.capacite)||0,u=used(m.id,editB&&editB.id),freeEggs=Math.max(0,Math.floor((cap-u)*s.f)),E=bEggs(),n=E.n,d0=$("cv-bdate").value||today();
   const ok=n<=freeEggs;const p=el("div",ok?"priority":"priority cvbad");
   p.append(el("strong",null,ok?"Place disponible":"Couveuse trop pleine"),el("span",null,"Place libre pour "+fmt(freeEggs)+" œufs de "+s.n.toLowerCase().replace(" (commun)","")+" dans « "+m.nom+" »."+(ok?"":" Réduisez le nombre d'œufs ou choisissez une autre couveuse.")));
   B.append(p);
+  {const pa=N($("cv-bcout").value)||0,pf=N($("cv-bval").value)||0,t=E.a*pa+E.f*pf;
+    if(n&&(t||bSrc==="mixte")){const L=[];if(E.a)L.push(fmt(E.a)+" achetés × "+fmt(pa)+" F");if(E.f)L.push(fmt(E.f)+" de ma ferme × "+fmt(pf)+" F");
+      const c=el("div","priority");c.append(el("strong",null,"Coût des œufs : "+fmt(t)+" F"),el("span",null,L.join(" + ")),el("span",null,fmt(n)+" œufs au total, soit "+fmt(t/n)+" F par œuf"));B.append(c)}
+    if(bSrc!=="achat")B.append(el("p","note","Seuls les œufs de poules élevées avec un coq sont fécondés et peuvent éclore."))}
   if(m.mode==="manuelle")B.append(el("p","note","Couveuse manuelle : pensez à retourner les œufs 3 à 5 fois par jour jusqu'à J"+s.stop+"."));
   B.append(el("p","note","Éclosion prévue le "+fdate(addDays(d0,s.d))+" (J"+s.d+"). Mirages à J"+s.m[0]+" et J"+s.m[1]+", arrêt du retournement à J"+s.stop+"."))}
-["cv-bmach","cv-besp","cv-bdate"].forEach(id=>$(id).addEventListener("change",bCheck));$("cv-boeufs").addEventListener("input",bCheck);
+["cv-bmach","cv-besp","cv-bdate"].forEach(id=>$(id).addEventListener("change",bCheck));["cv-boeufs","cv-bnach","cv-bnfer","cv-bcout","cv-bval"].forEach(id=>$(id).addEventListener("input",bCheck));
 $("cv-newbatch").onclick=()=>openBForm(null);$("cv-bcancel").onclick=closeBForm;$("cv-bcancel2").onclick=closeBForm;
-$("cv-bsave").onclick=async()=>{const msg=$("cv-bmsg");const n=N($("cv-boeufs").value),d=$("cv-bdate").value,mid=$("cv-bmach").value;
+$("cv-bsave").onclick=async()=>{const msg=$("cv-bmsg");const E=bEggs(),n=E.n,d=$("cv-bdate").value,mid=$("cv-bmach").value;
   if(!mid){msg.textContent="Choisissez une couveuse.";msg.className="msg err";return}
   if(!n||n<1){msg.textContent="Indiquez le nombre d'œufs mis.";msg.className="msg err";return}
+  if(bSrc==="mixte"&&(!E.a||!E.f)){msg.textContent="Couvée mixte : indiquez les œufs achetés et ceux de votre ferme.";msg.className="msg err";return}
   if(!d){msg.textContent="Indiquez la date de mise en incubation.";msg.className="msg err";return}
   if(!db||!canWrite){msg.textContent="Accès en lecture seule : enregistrement impossible.";msg.className="msg err";return}
-  const body={couveuseId:mid,espece:$("cv-besp").value,oeufs:Math.round(n),debut:d,origine:$("cv-borig").value.trim(),oeufsPropres:$("cv-bprop").value===""?null:$("cv-bprop").value==="1",coutOeuf:N($("cv-bcout").value),
+  const body={couveuseId:mid,espece:$("cv-besp").value,oeufs:Math.round(n),debut:d,origine:bSrc==="ferme"?"":$("cv-borig").value.trim(),source:bSrc,oeufsAchat:E.a,oeufsFerme:E.f,oeufsPropres:bSrc==="ferme",coutOeuf:bSrc==="ferme"?null:N($("cv-bcout").value),valeurOeuf:bSrc==="achat"?null:N($("cv-bval").value),
     statut:editB?editB.statut||"encours":"encours",createdAt:editB?editB.createdAt||Date.now():Date.now()};
   $("cv-bsave").disabled=true;
   try{if(editB)await db.doc("couvees/"+editB.id).update(body);else{const ref=db.collection("couvees").doc();await ref.set(body);openB=ref.id}
@@ -427,7 +531,7 @@ let kwhT=null;$("cv-kwh").addEventListener("input",()=>{kwh=N($("cv-kwh").value)
 
 window.renderCouvoir=render;
 /* pour le bilan annuel (bilan.js) */
-window.B2A_COUV={batches:()=>batches,sale:b=>sale(b),sp:()=>SP};
+window.B2A_COUV={batches:()=>batches,sale:b=>sale(b),src:b=>src(b),sp:()=>SP};
 /* l'onglet marche seul, même si le téléphone garde encore une ancienne copie de app.js */
 function openTab(){const v=$("v-couvoir");if(!v)return;
   document.querySelectorAll('.wrap > .view[id^="v-"]').forEach(x=>{x.hidden=x!==v});
@@ -445,7 +549,7 @@ render();
   const vis=()=>!$("v-couvoir").hidden;
   const busy=()=>!$("cv-bform").hidden||!$("cv-mform").hidden;
   db.collection("couveuses").onSnapshot(s=>{machines=s.docs.map(d=>({id:d.id,...d.data()}));if(vis()&&!busy())render();else if(!busy())render()},()=>{});
-  db.collection("couvees").onSnapshot(s=>{batches=s.docs.map(d=>({id:d.id,...d.data()}));if(!busy())render()},()=>{});
+  db.collection("couvees").onSnapshot(s=>{batches=s.docs.map(d=>lire({id:d.id,...d.data()}));if(!busy())render()},()=>{});
   db.doc("reglages/couvoir").onSnapshot(d=>{const v=d.exists?d.data():{};kwh=N(v.kwh);if(document.activeElement!==$("cv-kwh"))$("cv-kwh").value=kwh==null?"":kwh;if(!busy())render()},()=>{});
 })();
 })();

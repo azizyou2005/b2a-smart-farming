@@ -165,6 +165,7 @@ table.data th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform
 table.data td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 table.data td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 table.data th.n{text-align:right}
+table.data .s-h{display:block;font-size:12px;line-height:1.35;color:var(--muted)}table.data .s-h b{font:500 12px var(--mono);white-space:nowrap}table.data .s-c{color:var(--warn,var(--muted))}
 details.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 details.box summary{cursor:pointer;font-weight:700}
 details.box[open] summary{margin-bottom:12px}
@@ -481,6 +482,8 @@ nav.tabs button{font-size:10px}
 .cvsale .kpi{background:var(--surface)}
 #cv-stab tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 #cv-stab tbody tr{cursor:pointer}
+.cvsale .kpis{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.cvdeps{list-style:none;margin:0;padding:0;display:grid}.cvdeps li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.cvdeps small{display:block;color:var(--muted)}
 /* ===== fond bleu B2A (couleur du logo) sur toutes les pages ===== */
 html:root{--logo-bg:#1b2e4c;--page-muted:#c3cee0;--hero:#25416b}
 html,html body{background:var(--logo-bg);background-image:none}
@@ -840,6 +843,7 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px}
       <h2 class="sec">Vente des poussins</h2>
       <div class="kpis" id="cv-skpis"></div>
       <div class="tablewrap"><table class="data" id="cv-stab"></table></div>
+      <div id="cv-srccmp"></div>
       <p class="note">Prévision = œufs mis × taux d'éclosion prévu, moins les pertes avant la vente. Coûts = œufs, électricité et autres frais saisis dans chaque couvée.</p>
     </section>
 
@@ -854,11 +858,17 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px}
       <div class="grid2">
         <div class="field"><label for="cv-bmach">Couveuse</label><select id="cv-bmach"></select></div>
         <div class="field"><label for="cv-besp">Espèce</label><select id="cv-besp"></select></div>
-        <div class="field"><label for="cv-boeufs">Nombre d'œufs mis</label><input type="number" id="cv-boeufs" min="1" inputmode="numeric" placeholder="ex. 112"></div>
         <div class="field"><label for="cv-bdate">Date de mise en incubation</label><input type="date" id="cv-bdate"></div>
-        <div class="field"><label for="cv-bprop">D'où viennent les œufs ?</label><select id="cv-bprop"><option value="">Choisir…</option><option value="1">De mes poules (ma ferme)</option><option value="0">Achetés ou donnés</option></select><small>Sert au bilan annuel : les œufs de vos poules ne sont pas comptés comme un achat.</small></div>
-        <div class="field"><label for="cv-borig">Origine des œufs (facultatif)</label><input type="text" id="cv-borig" placeholder="ex. Mes pondeuses, achetés au marché"></div>
-        <div class="field"><label for="cv-bcout">Prix d'un œuf (FCFA, facultatif)</label><input type="number" id="cv-bcout" min="0" inputmode="decimal" placeholder="ex. 150"></div>
+      </div>
+      <div class="field"><span class="label" id="cv-bsrcl">D'où viennent les œufs ?</span>
+        <div class="chips" id="cv-bsrc" role="group" aria-labelledby="cv-bsrcl"><button class="chip" type="button" data-s="achat">Achetés</button><button class="chip" type="button" data-s="ferme">De ma ferme</button><button class="chip" type="button" data-s="mixte">Mixte</button></div></div>
+      <div class="grid2">
+        <div class="field" data-src="achat ferme"><label for="cv-boeufs">Nombre d'œufs mis</label><input type="number" id="cv-boeufs" min="1" inputmode="numeric" placeholder="ex. 112"></div>
+        <div class="field" data-src="mixte"><label for="cv-bnach">Œufs achetés</label><input type="number" id="cv-bnach" min="0" inputmode="numeric" placeholder="ex. 500"></div>
+        <div class="field" data-src="mixte"><label for="cv-bnfer">Œufs de ma ferme</label><input type="number" id="cv-bnfer" min="0" inputmode="numeric" placeholder="ex. 200"></div>
+        <div class="field" data-src="achat mixte"><label for="cv-bcout">Prix d'achat d'un œuf (FCFA)</label><input type="number" id="cv-bcout" min="0" inputmode="decimal" placeholder="ex. 300"><small>Mettez 0 si les œufs sont donnés.</small></div>
+        <div class="field" data-src="ferme mixte"><label for="cv-bval">Valeur d'un œuf de ma ferme (FCFA)</label><input type="number" id="cv-bval" min="0" inputmode="decimal" placeholder="ex. 85"><small>Le prix auquel vous l'auriez vendu : ce n'est pas un achat, mais cela montre le vrai bénéfice.</small></div>
+        <div class="field" data-src="achat mixte"><label for="cv-borig">Fournisseur des œufs (facultatif)</label><input type="text" id="cv-borig" placeholder="ex. nom de l'élevage, marché"></div>
       </div>
       <div id="cv-bcheck"></div>
       <span class="msg" id="cv-bmsg"></span>
@@ -962,35 +972,35 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px}
   <footer class="foot"><img src="icons/b2a-logo.png" alt="">B2A · Smart Building · Smart Farming<span class="own" data-notr>© 2026 B2A-HIGH-TECHNOLOGY-AUTOMATION · Bayere Abdoul Aziz</span></footer>
 </div>
 
-<script src="config.js?v=60.42"></script>
-<script src="shim.js?v=60.42"></script>
-<script src="erreurs.js?v=60.42"></script>
-<script src="noms.js?v=60.42"></script>
-<script src="acces.js?v=60.42"></script>
-<script src="app.js?v=60.42"></script>
-<script src="guide.js?v=60.42"></script>
-<script src="extra.js?v=60.42"></script>
-<script src="langue.js?v=60.42"></script>
-<script src="couvoir.js?v=60.42"></script>
-<script src="plus.js?v=60.42"></script>
-<script src="poulailler.js?v=60.42"></script>
-<script src="cameras.js?v=60.42"></script>
-<script src="bilan.js?v=60.42"></script>
-<script src="rh.js?v=60.42"></script>
-<script src="culture.js?v=60.42"></script>
-<script src="geo.js?v=60.42"></script>
-<script src="marche-cgu.js?v=60.42"></script>
-<script src="signaler.js?v=60.42"></script>
-<script src="marche.js?v=60.42"></script>
-<script src="services.js?v=60.42"></script>
-<script src="pro.js?v=60.42"></script>
-<script src="vitrine.js?v=60.42"></script>
-<script src="simulation.js?v=60.42"></script>
-<script src="statnat.js?v=60.42"></script>
-<script src="alertes.js?v=60.42"></script>
-<script src="nav.js?v=60.42"></script>
-<script src="droits.js?v=60.42"></script>
-<script src="i18n.js?v=60.42"></script>
+<script src="config.js?v=60.43"></script>
+<script src="shim.js?v=60.43"></script>
+<script src="erreurs.js?v=60.43"></script>
+<script src="noms.js?v=60.43"></script>
+<script src="acces.js?v=60.43"></script>
+<script src="app.js?v=60.43"></script>
+<script src="guide.js?v=60.43"></script>
+<script src="extra.js?v=60.43"></script>
+<script src="langue.js?v=60.43"></script>
+<script src="couvoir.js?v=60.43"></script>
+<script src="plus.js?v=60.43"></script>
+<script src="poulailler.js?v=60.43"></script>
+<script src="cameras.js?v=60.43"></script>
+<script src="bilan.js?v=60.43"></script>
+<script src="rh.js?v=60.43"></script>
+<script src="culture.js?v=60.43"></script>
+<script src="geo.js?v=60.43"></script>
+<script src="marche-cgu.js?v=60.43"></script>
+<script src="signaler.js?v=60.43"></script>
+<script src="marche.js?v=60.43"></script>
+<script src="services.js?v=60.43"></script>
+<script src="pro.js?v=60.43"></script>
+<script src="vitrine.js?v=60.43"></script>
+<script src="simulation.js?v=60.43"></script>
+<script src="statnat.js?v=60.43"></script>
+<script src="alertes.js?v=60.43"></script>
+<script src="nav.js?v=60.43"></script>
+<script src="droits.js?v=60.43"></script>
+<script src="i18n.js?v=60.43"></script>
 
 
 </body>

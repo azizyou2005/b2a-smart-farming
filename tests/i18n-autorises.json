@@ -41,6 +41,7 @@
   "limite {0} ppm",
   "ppm",
   "{0}",
+  "{0} kWh",
   "{0} ppm",
   "{0}.",
   "© {0} B{1}A-HIGH-TECHNOLOGY-AUTOMATION"
@@ -110,6 +111,7 @@
   "hectares (ha)",
   "litre",
   "ppm",
+  "{0} kWh",
   "{0} ppm",
   "© {0} B{1}A-HIGH-TECHNOLOGY-AUTOMATION"
  ],
@@ -126,6 +128,7 @@
   "Cedi (GH₵)",
   "Cobb {0}",
   "Euro (€)",
+  "Favorable",
   "Fonio",
   "Gallus gallus domesticus",
   "Grande",
@@ -153,6 +156,7 @@
   "Wave",
   "WhatsApp",
   "ppm",
+  "{0} kWh",
   "{0} ppm",
   "{0} sem.",
   "{0} urgentes",

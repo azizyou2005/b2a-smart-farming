@@ -105,6 +105,8 @@ export async function visitAll(page) {
   await click("#cam-wrap .cam-row2 .btn >> nth=0", 2500); await W(1000);
   await page.evaluate(() => { try { localStorage.removeItem("b2a-cameras"); } catch {} window.B2A_CAMS && window.B2A_CAMS.close(); }); await W(300);
   await tab("couvoir"); await click("#v-couvoir >> text=/couveuse|incubator|incubatrice|incubadora/i", 700);
+  for (const s of ["achat", "ferme", "mixte"]) { await click("#cv-newbatch", 400); await click(`#cv-bsrc [data-s=${s}]`, 300); await page.evaluate(() => { for (const [i, v] of [["cv-boeufs", 300], ["cv-bnach", 200], ["cv-bnfer", 100], ["cv-bcout", 300]]) { const e = document.getElementById(i); e.value = v; e.dispatchEvent(new Event("input")); } }); await W(200); }
+  await click("#cv-bcancel", 400); await click("#cv-batches .lot", 600); await click("#cv-bfilter [data-f=terminee]", 400); await click("#cv-batches .lot", 600);
   await tab("poulailler"); await W(3500);
   for (const p of ["chaleur", "eau", "sonde"]) await click(`#pc-simbox [data-panne=${p}]`, 1500);
   await W(20000); await click("#pc-acq", 1500); await click("#pc-seg-sante [data-v='1']", 1500);

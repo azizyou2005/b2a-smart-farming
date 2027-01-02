@@ -150,10 +150,10 @@ function compute(Y){
      - œufs de ses propres poules : simple transfert interne, ni vente d'œufs ni achat pour le couvoir */
   let couvEnc=0,ownPoule=0;const C=window.B2A_COUV,elecCaisse=!!cats.energie;
   if(C)(C.batches()||[]).forEach(b=>{if(yearOf(b.debut)!==Y)return;nb++;let s=null;try{s=C.sale(b)}catch(e){}
-    if(!s)return;const c=s.c||{};const own=b.oeufsPropres===true||(b.oeufsPropres==null&&/\b(mes|mon|ma|nos|notre)\b|ferme|maison|propre/i.test(b.origine||""));
-    const cd=(own?0:c.oeufs||0)+(elecCaisse?0:c.elec||0)+(c.frais||0);G(COUV).d+=cd;
+    if(!s)return;const c=s.c||{};const q=C.src(b);
+    const cd=(c.achat||0)+(elecCaisse?0:c.elec||0)+(c.frais||0);G(COUV).d+=cd;
     add("Couvoir (œufs, électricité, frais)",(b.oeufs||0)+" œufs · "+(b.debut||""),"",cd);
-    if(own&&(b.espece||"poule")==="poule")ownPoule+=Number(b.oeufs)||0;
+    if(q.f&&(b.espece||"poule")==="poule")ownPoule+=q.f;
     if(s.reel!=null)couvEnc+=s.reel});
   G(COUV).v+=Math.max(poussFact,couvEnc);if(couvEnc>poussFact)enc+=couvEnc-poussPaye;
   /* les œufs mis en couveuse n'ont pas été vendus : on les retire des ventes d'œufs estimées */
