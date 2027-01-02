@@ -16,6 +16,6 @@ const couveuses={M1:{nom:"B2A 1",mode:"auto",capacite:3250,plateaux:37,W:800,ene
 const couvees={B1:{couveuseId:"M1",espece:"poule",oeufs:700,debut:iso(5),source:"mixte",oeufsAchat:500,oeufsFerme:200,oeufsPropres:false,coutOeuf:300,valeurOeuf:87,prixVente:800,deps:[{cat:"transport",montant:5000,date:iso(5),note:""}],frais:5000,statut:"encours",createdAt:3},
  B2:{couveuseId:"M1",espece:"poule",oeufs:1000,debut:iso(40),source:"mixte",oeufsAchat:600,oeufsFerme:400,oeufsPropres:false,coutOeuf:300,valeurOeuf:87,prixVente:800,clairs1:80,clairs2:20,eclos:800,eclosAchat:500,eclosFerme:300,vendus:780,encaisse:624000,statut:"terminee",createdAt:2},
  B3:{couveuseId:"M1",espece:"poule",oeufs:100,debut:iso(70),origine:"Mes pondeuses",oeufsPropres:true,coutOeuf:80,frais:2000,prixVente:700,eclos:70,statut:"terminee",createdAt:1}};
-localStorage.setItem("b2a-farm-data-v1",JSON.stringify({couveuses,couvees,lots,saisies,contacts,personnel,rh_contrats,presences,taches,paies,evaluations}));
+localStorage.setItem("b2a-farm-data-v1",JSON.stringify({depenses:{G1:{activite:"couvoir",poste:"couveuse",invest:true,cat:"materiel",montant:1200000,date:iso(50),note:"",createdAt:1},G2:{activite:"couvoir",poste:"lieu",invest:true,cat:"materiel",montant:300000,date:iso(48),note:"",createdAt:2},G3:{activite:"couvoir",poste:"perso",invest:false,cat:"mo",montant:60000,date:iso(10),note:"",createdAt:3}},couveuses,couvees,lots,saisies,contacts,personnel,rh_contrats,presences,taches,paies,evaluations}));
 localStorage.setItem("b2a-my-name","Aziz");
 })();

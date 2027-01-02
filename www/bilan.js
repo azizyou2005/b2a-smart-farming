@@ -135,7 +135,7 @@ function compute(Y){
   /* dépenses : cahier de caisse */
   /* catégories déjà notées dans la caisse, par espèce ; une dépense sans lot couvre toutes les espèces */
   const cats={};const has=(c,g)=>!!(cats[c]&&(cats[c].has(g)||cats[c].has(COMMUN)));
-  depenses.forEach(d=>{if(yearOf(d.date)!==Y)return;nb++;const l=d.lotId&&byId[d.lotId],g=l?grpOf(l):COMMUN;
+  depenses.forEach(d=>{if(d.invest||yearOf(d.date)!==Y)return;/* invest : amorti plus bas */nb++;const l=d.lotId&&byId[d.lotId],g=d.activite==="couvoir"?COUV:l?grpOf(l):COMMUN;
     (cats[d.cat]||(cats[d.cat]=new Set())).add(g);G(g).d+=Number(d.montant)||0;
     const k=d.cat+"|"+g,c=caisseAgg[k]||(caisseAgg[k]={cat:d.cat,g,n:0,v:0});c.n++;c.v+=Number(d.montant)||0});
   Object.values(caisseAgg).forEach(c=>add("Caisse : "+(CATN[c.cat]||"Autre"),c.g,c.n+" dépense(s)",c.v));
@@ -148,7 +148,7 @@ function compute(Y){
   /* couvoir : coûts des couvées et poussins encaissés (toutes espèces couvées)
      - électricité des couveuses : déjà dans la caisse si « Eau et électricité » y est notée
      - œufs de ses propres poules : simple transfert interne, ni vente d'œufs ni achat pour le couvoir */
-  let couvEnc=0,ownPoule=0;const C=window.B2A_COUV,elecCaisse=!!cats.energie;
+  let couvEnc=0,ownPoule=0;const C=window.B2A_COUV,elecCaisse=has("energie",COUV);
   if(C)(C.batches()||[]).forEach(b=>{if(yearOf(b.debut)!==Y)return;nb++;let s=null;try{s=C.sale(b)}catch(e){}
     if(!s)return;const c=s.c||{};const q=C.src(b);
     const cd=(c.achat||0)+(elecCaisse?0:c.elec||0)+(c.frais||0);G(COUV).d+=cd;
@@ -182,6 +182,7 @@ function compute(Y){
     if(v>0)add("Amortissement",who,fmt(inv)+" F ÷ "+d+" ans · "+fmt(Math.round(days(a1,b1)))+" jours en "+Y,v)};
   /* même durée que dans la rentabilité du lot quand elle y est indiquée */
   lots.forEach(l=>{const dl=N(l.dureeInvest);am(Number(l.investissement)||0,pd(l.arrivee),dl>0?Math.max(1,Math.round(dl)):null,lotName(l))});
+  depenses.forEach(d=>{if(d.invest)am(Number(d.montant)||0,pd(d.date),null,COUV+" · "+(window.B2A_COUV&&window.B2A_COUV.poste?window.B2A_COUV.poste(d):"")+(d.note?" · "+d.note:""))});
   {const ya=Math.round(N(R.invest)?N(R.investAn)||0:0);if(ya)am(N(R.invest)||0,new Date(ya,0,1,12),null,"Réglages du bilan")}
   const rows=order.filter(g=>acts[g].v||acts[g].d).map(g=>[g,acts[g]]);
   const ca=rows.reduce((p,[,a])=>p+a.v,0),dep=rows.reduce((p,[,a])=>p+a.d,0);
@@ -240,6 +241,7 @@ $("b-save").onclick=async()=>{const m=$("b-msg");
   R={impot:N($("b-impot").value),duree:N($("b-duree").value),invest:N($("b-invest").value),investAn:N($("b-investan").value)};render();
   if(!db||!canWrite){m.textContent="Échec de l'enregistrement.";m.className="msg err";return}
   try{await db.doc("reglages/bilan").set(R);m.textContent="Enregistré.";m.className="msg good"}catch(e){m.textContent="Échec de l'enregistrement.";m.className="msg err"}};
+window.B2A_BILAN={compute};
 addEventListener("b2a-factures",rerender);addEventListener("b2a-data",rerender);
 {const t=$("tab-ventes");if(t)t.addEventListener("click",rerender)}
 fillSet();render();

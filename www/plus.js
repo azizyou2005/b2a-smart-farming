@@ -419,7 +419,7 @@ function renderCaisse(){
   const lots=A.lots();
   S.dep.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0)).forEach(d=>{const li=el("li");
     li.append(el("span",null,catName(d.cat)),el("b",null,fmt(Number(d.montant)||0)+" F"));
-    const lot=lots.find(x=>x.id===d.lotId);const info=[new Date(d.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"}),lot&&lot.nom,d.note].filter(Boolean).join(" · ");
+    const lot=lots.find(x=>x.id===d.lotId);const info=[new Date(d.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"}),lot&&lot.nom,d.activite==="couvoir"?tr("Couvoir"):null,d.note].filter(Boolean).join(" · ");
     li.append(el("small",null,info));
     if(A.can()){const x=el("button","btn small ghost danger x",dDel===d.id?"Confirmer la suppression":"Supprimer");x.type="button";
       x.onclick=async()=>{if(dDel!==d.id){dDel=d.id;renderCaisse();return}dDel=null;try{await db.doc("depenses/"+d.id).delete()}catch(e){}};li.append(x)}
@@ -428,12 +428,13 @@ function renderCaisse(){
 $("p-mprev").onclick=()=>{dMonth=addMonth(dMonth,-1);renderCaisse()};
 $("p-mnext").onclick=()=>{if(dMonth<today().slice(0,7)){dMonth=addMonth(dMonth,1);renderCaisse()}};
 function openDForm(){const F=$("p-dform");F.hidden=false;$("p-ddate").value=dMonth===today().slice(0,7)?today():dMonth+"-01";$("p-dmt").value="";$("p-dnote").value="";$("p-dmsg").textContent="";
-  const S=$("p-dlot");S.innerHTML="";const o=el("option",null,"Aucun lot");o.value="";S.append(o);A.lots().forEach(l=>{const x=el("option",null,l.nom||"Lot");x.value=l.id;x.setAttribute("data-notr","");S.append(x)});
+  const S=$("p-dlot");S.innerHTML="";const o=el("option",null,"Aucun lot");o.value="";S.append(o);{const c=el("option",null,"Couvoir");c.value="__couvoir";S.append(c)}A.lots().forEach(l=>{const x=el("option",null,l.nom||"Lot");x.value=l.id;x.setAttribute("data-notr","");S.append(x)});
   $("p-dmt").focus()}
 $("p-dadd").onclick=openDForm;$("p-dcancel").onclick=()=>{$("p-dform").hidden=true};
 $("p-dsave").onclick=async()=>{const mt=Number(String($("p-dmt").value).replace(",","."));const m=$("p-dmsg");
   if(!(mt>0)){m.textContent="Indiquez un montant.";m.className="msg err";return}
   const d={date:$("p-ddate").value||today(),cat:$("p-dcat").value,montant:mt,lotId:$("p-dlot").value||null,note:$("p-dnote").value.trim(),by:B.me,createdAt:Date.now()};
+  if(d.lotId==="__couvoir"){d.lotId=null;d.activite="couvoir"}
   try{await db.collection("depenses").doc().set(d);$("p-dform").hidden=true;dMonth=d.date.slice(0,7);m.textContent="";renderCaisse()}catch(e){m.textContent="Échec";m.className="msg err"}};
 $("p-dshare").onclick=()=>{const S=monthSums(dMonth);const L=["B2A Smart Farming",tr(`Bilan de caisse – « ${monthLbl(dMonth)} »`),"",
   tr(`Entrées : ${fmt(S.enc)} F`),tr(`Dépenses : ${fmt(S.out)} F`),tr(`Reste : ${(S.solde<0?"−":"")+fmt(Math.abs(S.solde))} F`)];

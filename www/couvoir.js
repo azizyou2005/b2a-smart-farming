@@ -1,6 +1,43 @@
 /* B2A Smart Farming : couvoir (couveuses, couvées, vente des poussins) */
 (function(){const D=window.B2A_DICT=window.B2A_DICT||{};const add=(l,o)=>{D[l]=Object.assign(D[l]||{},o)};
 const T={
+"Dépenses et bilan du couvoir":["Hatchery costs and results", "Spese e bilancio dell'incubatoio", "Gastos y balance de la incubadora"],
+"+ Noter une dépense":["+ Record an expense", "+ Annota una spesa", "+ Anotar un gasto"],
+"Enregistrer la dépense":["Save expense", "Salva la spesa", "Guardar el gasto"],
+"Notez ici tout ce que vous payez en dehors des couvées : achat des couveuses, aménagement du lieu, personnel, loyer, réparations…":["Record here everything you pay outside the batches: incubator purchase, fitting out the premises, staff, rent, repairs…", "Annota qui tutto ciò che paghi al di fuori delle covate: acquisto delle incubatrici, allestimento del locale, personale, affitto, riparazioni…", "Anote aquí todo lo que paga fuera de las incubaciones: compra de incubadoras, acondicionamiento del local, personal, alquiler, reparaciones…"],
+"ex. salaire de janvier":["e.g. January salary", "es. stipendio di gennaio", "p. ej. salario de enero"],
+"ex. {0}":["e.g. {0}", "es. {0}", "p. ej. {0}"],
+"Achat de couveuse":["Incubator purchase", "Acquisto di incubatrice", "Compra de incubadora"],
+"Transport et douane des couveuses":["Incubator shipping and customs", "Trasporto e dogana delle incubatrici", "Transporte y aduana de las incubadoras"],
+"Aménagement du lieu":["Fitting out the premises", "Allestimento del locale", "Acondicionamiento del local"],
+"Groupe, solaire et batteries":["Generator, solar and batteries", "Generatore, solare e batterie", "Generador, solar y baterías"],
+"Autre matériel durable":["Other durable equipment", "Altra attrezzatura durevole", "Otro equipo duradero"],
+"Paiement du personnel":["Staff pay", "Pagamento del personale", "Pago del personal"],
+"Loyer":["Rent", "Affitto", "Alquiler"],
+"Réparation et entretien":["Repairs and upkeep", "Riparazione e manutenzione", "Reparación y mantenimiento"],
+"Autre dépense":["Other expense", "Altra spesa", "Otro gasto"],
+"Aucune dépense notée pour le moment.":["No expense recorded yet.", "Nessuna spesa annotata per ora.", "Ningún gasto anotado por ahora."],
+"Poussins encaissés":["Chick income received", "Incassi dei pulcini", "Cobros de pollitos"],
+"montants saisis dans les couvées":["amounts entered in the batches", "importi inseriti nelle covate", "importes anotados en las incubaciones"],
+"Coût des couvées":["Batch costs", "Costo delle covate", "Coste de las incubaciones"],
+"œufs achetés, électricité et frais":["bought eggs, electricity and costs", "uova acquistate, elettricità e spese", "huevos comprados, electricidad y gastos"],
+"Personnel, loyer et autres charges":["Staff, rent and other running costs", "Personale, affitto e altre spese", "Personal, alquiler y otros gastos"],
+"Résultat avant investissements":["Result before investments", "Risultato prima degli investimenti", "Resultado antes de inversiones"],
+"Investissements":["Investments", "Investimenti", "Inversiones"],
+"couveuses, aménagement et matériel":["incubators, fitting out and equipment", "incubatrici, allestimento e attrezzatura", "incubadoras, acondicionamiento y equipo"],
+"Résultat du couvoir depuis le début":["Hatchery result since the start", "Risultato dell'incubatoio dall'inizio", "Resultado de la incubadora desde el inicio"],
+"Investissement récupéré : {0} %":["Investment recovered: {0}%", "Investimento recuperato: {0} %", "Inversión recuperada: {0} %"],
+"Votre investissement est entièrement récupéré.":["Your investment is fully recovered.", "Il tuo investimento è interamente recuperato.", "Su inversión está totalmente recuperada."],
+"Le temps de remboursement s'affichera après la première couvée clôturée et vendue.":["The payback time will appear after the first batch is closed and sold.", "Il tempo di recupero apparirà dopo la prima covata chiusa e venduta.", "El tiempo de recuperación aparecerá tras la primera incubación cerrada y vendida."],
+"Il reste {0} F à récupérer : environ {1} couvée(s) au même rythme.":["{0} F still to recover: about {1} batch(es) at the same pace.", "Restano {0} F da recuperare: circa {1} covata/e allo stesso ritmo.", "Quedan {0} F por recuperar: unas {1} incubación(es) al mismo ritmo."],
+"Il reste {0} F à récupérer, mais vos couvées ne couvrent pas encore les charges.":["{0} F still to recover, but your batches do not yet cover the running costs.", "Restano {0} F da recuperare, ma le tue covate non coprono ancora le spese.", "Quedan {0} F por recuperar, pero sus incubaciones aún no cubren los gastos."],
+"Attention : un montant est aussi noté dans Ventes > Réglages du bilan (autres investissements). Si ce sont les mêmes couveuses, effacez-le là-bas pour ne pas les compter deux fois.":["Warning: an amount is also entered in Sales > Results settings (other investments). If these are the same incubators, delete it there so they are not counted twice.", "Attenzione: un importo è annotato anche in Vendite > Impostazioni del bilancio (altri investimenti). Se sono le stesse incubatrici, cancellalo lì per non contarle due volte.", "Atención: también hay un importe en Ventas > Ajustes del balance (otras inversiones). Si son las mismas incubadoras, bórrelo allí para no contarlas dos veces."],
+"Dépenses notées":["Recorded expenses", "Spese annotate", "Gastos anotados"],
+"Voir toutes les dépenses":["See all expenses", "Vedi tutte le spese", "Ver todos los gastos"],
+"Voir moins":["See less", "Vedi meno", "Ver menos"],
+"Ces dépenses sont déjà dans le cahier de caisse et dans le bilan de l'année : ne les notez pas une deuxième fois. Un salaire déjà payé dans « {q0} » n'est pas à remettre ici.":["These expenses are already in the cash book and the yearly results: do not record them a second time. A salary already paid in « {q0} » must not be entered here again.", "Queste spese sono già nel libro cassa e nel bilancio dell'anno: non annotarle una seconda volta. Uno stipendio già pagato in « {q0} » non va rimesso qui.", "Estos gastos ya están en el libro de caja y en el balance del año: no los anote una segunda vez. Un salario ya pagado en « {q0} » no debe ponerse aquí."],
+"Investissement : étalé sur plusieurs années dans le bilan de l'année.":["Investment: spread over several years in the yearly results.", "Investimento: ripartito su più anni nel bilancio dell'anno.", "Inversión: repartida en varios años en el balance del año."],
+"Charge courante : comptée à sa date.":["Running cost: counted on its date.", "Spesa corrente: contata alla sua data.", "Gasto corriente: contado en su fecha."],
 "Achetés":["Bought","Acquistate","Comprados"],"De ma ferme":["From my farm","Della mia fattoria","De mi granja"],"Mixte":["Mixed","Miste","Mixto"],
 "Œufs achetés":["Bought eggs","Uova acquistate","Huevos comprados"],"Œufs de ma ferme":["Eggs from my farm","Uova della mia fattoria","Huevos de mi granja"],
 "{0} achetés + {1} de ma ferme":["{0} bought + {1} from my farm","{0} acquistate + {1} della mia fattoria","{0} comprados + {1} de mi granja"],
@@ -211,7 +248,7 @@ function render(){
     tile("Places occupées",capTot?fmt(occ/capTot*100)+" %":"—",fmt(occ)+" / "+fmt(capTot)+" œufs de poule",capTot&&occ>capTot?"bad":null),
     tile("Éclosions sous 7 jours",String(soon.reduce((p,b)=>p+(Number(b.oeufs)||0),0)),soon.length?soon.length+" couvée(s)":"aucune prévue"),
     tile("Taux d'éclosion",taux==null?"—":fmt(taux)+" %",fin.length?"sur "+fin.length+" couvée(s) terminée(s)":"après la première couvée",taux==null?null:taux>=75?"ok":taux>=60?"warn":"bad"));
-  renderTodo();renderSales();renderBatches();renderMachines();renderGuide();
+  renderTodo();renderGen();renderSales();renderBatches();renderMachines();renderGuide();
   if(openB)renderDetail();
 }
 
@@ -231,6 +268,55 @@ const dcat=k=>(DCATS.find(x=>x[0]===k)||DCATS[DCATS.length-1])[1];
 function depsOf(b){if(Array.isArray(b.deps))return b.deps;const f=N(b.frais);return f?[{cat:"autre",montant:f,date:b.debut,note:""}]:[]}
 /* prix de vente d'un œuf dans les lots de pondeuses : proposé comme valeur d'un œuf de la ferme */
 function prixLot(){try{const A=window.B2A.app,v=A.lots().filter(l=>l.actif!==false&&A.isLayer(l)&&Number(l.prixOeuf)>0).map(l=>Number(l.prixOeuf));return v.length?Math.round(v.reduce((p,c)=>p+c,0)/v.length):null}catch(e){return null}}
+
+/* ---------- dépenses générales et bilan du couvoir ----------
+   Rangées dans le cahier de caisse (collection « depenses », réservée au droit « argent ») avec activite:"couvoir" :
+   une seule saisie, comptée une seule fois dans la caisse, ici et dans le bilan de l'année.
+   invest:true = achat durable, étalé sur la durée d'amortissement dans le bilan de l'année. */
+const POSTES=[["couveuse","Achat de couveuse","materiel",1],["import","Transport et douane des couveuses","transport",1],["lieu","Aménagement du lieu","materiel",1],["energie","Groupe, solaire et batteries","materiel",1],["equip","Autre matériel durable","materiel",1],
+  ["perso","Paiement du personnel","mo",0],["loyer","Loyer","autre",0],["rep","Réparation et entretien","materiel",0],["autre","Autre dépense","autre",0]];
+const poste=d=>POSTES.find(p=>p[0]===d.poste)||POSTES.find(p=>p[0]===(d.cat==="mo"?"perso":d.cat==="materiel"?"rep":"autre"));
+const argentOk=()=>!window.B2A||!window.B2A.can||window.B2A.can("argent");
+let gen=[],gEdit=null,gAll=false,bilanInvest=0;
+function bilanCouvoir(){const S=(f)=>gen.filter(f).reduce((p,d)=>p+(N(d.montant)||0),0);
+  const invest=S(d=>d.invest),courant=S(d=>!d.invest);let enc=0,couv=0,finNet=0,nf=0;
+  batches.forEach(b=>{const x=sale(b);couv+=x.c.sorti;if(x.reel!=null){enc+=x.reel;if(!active(b)){finNet+=x.reel-x.c.sorti;nf++}}});
+  const exploit=enc-couv-courant,parCouvee=nf?(finNet-courant)/nf:null;
+  return {invest,courant,enc,couv,exploit,total:exploit-invest,nf,parCouvee,reste:Math.max(0,invest-exploit),pct:invest?Math.max(0,Math.min(100,exploit/invest*100)):null}}
+function renderGen(){const K=$("cv-gen-card");if(!K)return;K.hidden=!argentOk();const B=$("cv-gbilan");B.innerHTML="";if(K.hidden)return;$("cv-gadd").hidden=!canWrite||!db;
+  if(!gen.length&&!batches.length){B.append(el("p","note","Aucune dépense notée pour le moment."));return}
+  const R=bilanCouvoir(),m=v=>(v<0?"−":"")+fmt(Math.abs(Math.round(v)))+" F";
+  const U=el("ul","cvdeps");const ln=(t,v,sm,strong)=>{const li=el("li"),w=el("div");w.append(el(strong?"b":"span",null,t));if(sm)w.append(el("small",null,sm));li.append(w,el("b",strong?signCls(v):null,m(v)),el("span"));U.append(li)};
+  ln("Poussins encaissés",R.enc,"montants saisis dans les couvées");ln("Coût des couvées",-R.couv,"œufs achetés, électricité et frais");ln("Personnel, loyer et autres charges",-R.courant);
+  ln("Résultat avant investissements",R.exploit,null,true);ln("Investissements",-R.invest,"couveuses, aménagement et matériel");ln("Résultat du couvoir depuis le début",R.total,null,true);B.append(U);
+  if(R.invest){const w=el("div","cvprog"),bar=el("div","bar"),i=el("i");i.style.width=R.pct+"%";i.style.background="var(--brand-green)";bar.append(i);w.append(bar,el("small",null,"Investissement récupéré : "+fmt(R.pct)+" %"));B.append(w);
+    B.append(el("p","note",!R.reste?"Votre investissement est entièrement récupéré.":!R.nf?"Le temps de remboursement s'affichera après la première couvée clôturée et vendue.":R.parCouvee>0?`Il reste ${fmt(R.reste)} F à récupérer : environ ${fmt(Math.ceil(R.reste/R.parCouvee))} couvée(s) au même rythme.`:`Il reste ${fmt(R.reste)} F à récupérer, mais vos couvées ne couvrent pas encore les charges.`))}
+  if(bilanInvest>0&&R.invest)B.append(el("p","note","Attention : un montant est aussi noté dans Ventes > Réglages du bilan (autres investissements). Si ce sont les mêmes couveuses, effacez-le là-bas pour ne pas les compter deux fois."));
+  if(!gen.length)return;
+  const list=gen.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0));
+  B.append(el("h3",null,"Dépenses notées"));const L=el("ul","cvdeps");L.id="cv-glist";
+  (gAll?list:list.slice(0,6)).forEach(d=>{const li=el("li"),w=el("div");w.append(el("span",null,poste(d)[1]));const sm=el("small");sm.append(el("span",null,new Date(d.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})));
+    if(d.note){const n=el("span",null," · "+d.note);n.setAttribute("data-notr","");sm.append(n)}w.append(sm);li.append(w,el("b",null,fmt(N(d.montant)||0)+" F"));
+    if(canWrite&&db){const e=el("button","btn small ghost","Modifier");e.type="button";e.onclick=()=>openG(d);li.append(e)}else li.append(el("span"));L.append(li)});
+  B.append(L);
+  if(list.length>6){const a=el("button","btn small ghost",gAll?"Voir moins":"Voir toutes les dépenses");a.type="button";a.onclick=()=>{gAll=!gAll;renderGen()};B.append(a)}
+  B.append(el("p","note","Ces dépenses sont déjà dans le cahier de caisse et dans le bilan de l'année : ne les notez pas une deuxième fois. Un salaire déjà payé dans « Personnel » n'est pas à remettre ici."))}
+function gHelp(){const p=POSTES.find(x=>x[0]===$("cv-gposte").value);$("cv-ghelp").textContent=p[3]?"Investissement : étalé sur plusieurs années dans le bilan de l'année.":"Charge courante : comptée à sa date."}
+function openG(d){gEdit=d||null;$("cv-gposte").value=d?poste(d)[0]:"couveuse";$("cv-gmt").value=d?d.montant:"";$("cv-gdate").value=d?d.date:today();$("cv-gnote").value=d?d.note||"":"";$("cv-gmsg").textContent="";
+  const x=$("cv-gdel");x.hidden=!d;x.dataset.c="";x.textContent="Supprimer";gHelp();$("cv-gform").hidden=false;$("cv-gen-card").scrollIntoView({behavior:"smooth",block:"start"})}
+function closeG(){$("cv-gform").hidden=true;gEdit=null}
+POSTES.forEach(([k,t])=>{const o=el("option",null,t);o.value=k;$("cv-gposte").append(o)});$("cv-gposte").onchange=gHelp;
+{const x=el("button","btn small ghost danger","Supprimer");x.type="button";x.id="cv-gdel";x.hidden=true;$("cv-gcancel").after(x);
+  x.onclick=async()=>{if(!gEdit)return;if(x.dataset.c!=="1"){x.dataset.c="1";x.textContent="Confirmer la suppression";return}
+    try{await db.doc("depenses/"+gEdit.id).delete();closeG()}catch(e){$("cv-gmsg").textContent=errText(e);$("cv-gmsg").className="msg err"}}}
+$("cv-gadd").onclick=()=>openG(null);$("cv-gcancel").onclick=closeG;
+$("cv-gsave").onclick=async()=>{const g=$("cv-gmsg"),v=N($("cv-gmt").value),p=POSTES.find(x=>x[0]===$("cv-gposte").value);
+  if(!(v>0)){g.textContent="Indiquez un montant.";g.className="msg err";return}
+  if(!db||!canWrite){g.textContent="Accès en lecture seule : enregistrement impossible.";g.className="msg err";return}
+  const body={activite:"couvoir",poste:p[0],invest:!!p[3],cat:p[2],montant:v,date:$("cv-gdate").value||today(),note:$("cv-gnote").value.trim(),lotId:null};
+  $("cv-gsave").disabled=true;
+  try{if(gEdit)await db.doc("depenses/"+gEdit.id).update(body);else await db.collection("depenses").doc().set({...body,by:window.B2A&&window.B2A.me||null,createdAt:Date.now()});closeG()}
+  catch(e){g.textContent=errText(e);g.className="msg err"}finally{$("cv-gsave").disabled=false}};
 
 /* ---------- vente des poussins ---------- */
 function histTx(esp){const f=batches.filter(b=>b.espece===esp&&b.statut==="terminee"&&N(b.eclos)!=null&&Number(b.oeufs)>0);
@@ -531,7 +617,7 @@ let kwhT=null;$("cv-kwh").addEventListener("input",()=>{kwh=N($("cv-kwh").value)
 
 window.renderCouvoir=render;
 /* pour le bilan annuel (bilan.js) */
-window.B2A_COUV={batches:()=>batches,sale:b=>sale(b),src:b=>src(b),sp:()=>SP};
+window.B2A_COUV={batches:()=>batches,sale:b=>sale(b),src:b=>src(b),bilan:()=>bilanCouvoir(),poste:d=>poste(d)[1],sp:()=>SP};
 /* l'onglet marche seul, même si le téléphone garde encore une ancienne copie de app.js */
 function openTab(){const v=$("v-couvoir");if(!v)return;
   document.querySelectorAll('.wrap > .view[id^="v-"]').forEach(x=>{x.hidden=x!==v});
@@ -550,6 +636,8 @@ render();
   const busy=()=>!$("cv-bform").hidden||!$("cv-mform").hidden;
   db.collection("couveuses").onSnapshot(s=>{machines=s.docs.map(d=>({id:d.id,...d.data()}));if(vis()&&!busy())render();else if(!busy())render()},()=>{});
   db.collection("couvees").onSnapshot(s=>{batches=s.docs.map(d=>lire({id:d.id,...d.data()}));if(!busy())render()},()=>{});
+  db.collection("depenses").onSnapshot(s=>{gen=s.docs.map(d=>({id:d.id,...d.data()})).filter(d=>d.activite==="couvoir");renderGen()},()=>{});
+  db.doc("reglages/bilan").onSnapshot(d=>{bilanInvest=N((d.exists?d.data():{}).invest)||0;renderGen()},()=>{});
   db.doc("reglages/couvoir").onSnapshot(d=>{const v=d.exists?d.data():{};kwh=N(v.kwh);if(document.activeElement!==$("cv-kwh"))$("cv-kwh").value=kwh==null?"":kwh;if(!busy())render()},()=>{});
 })();
 })();
