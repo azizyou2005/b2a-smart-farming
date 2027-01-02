@@ -720,6 +720,11 @@ Object.assign(D.it,{"hzA": "Azienda", "hzE": "Seconda azienda: {0}", "hzD": "Il 
 Object.assign(D.fr,{"hzA": "Entreprise", "hzE": "Deuxième entreprise : {0}", "hzD": "Le nom et le logo s’affichent en haut à droite de l’app, aussi pour vos employés.", "hzI": "Afficher aussi sur les factures"});
 Object.assign(D.en,{"hzA": "Company", "hzE": "Second company: {0}", "hzD": "The name and logo appear at the top right of the app, for your staff too.", "hzI": "Show on invoices too"});
 Object.assign(D.zh,{"hzA": "公司", "hzE": "第二家公司：{0}", "hzD": "名称和标志显示在应用右上角，员工也能看到。", "hzI": "发票上也显示"});
+/* fattura in PDF: stampa, file, WhatsApp, e-mail */
+Object.assign(D.it,{"fqP": "🖨 Stampa", "fqD": "⬇ Salva il PDF", "fqS": "📤 Invia al cliente", "fqW": "WhatsApp", "fqM": "E-mail", "fqF": "Condividi il file PDF", "fqG": "Preparazione della fattura…", "fqR": "Fattura pronta. Scegli come inviarla a {0}:", "fqH": "WhatsApp ed e-mail aprono il messaggio già scritto, con il link per vedere e scaricare il PDF. «Condividi il file PDF» allega il file: scegli tu il contatto.", "fqC": "numero non salvato, scegli il contatto", "fqE": "indirizzo da scrivere", "fqN": "Il link non è stato creato (connessione assente?). Riprova, oppure condividi il file PDF.", "fqL": "Fattura in PDF:", "fqX": "Non è stato possibile creare il PDF. Riprova.", "fqO": "Fattura {0}"});
+Object.assign(D.fr,{"fqP": "🖨 Imprimer", "fqD": "⬇ Enregistrer le PDF", "fqS": "📤 Envoyer au client", "fqW": "WhatsApp", "fqM": "E-mail", "fqF": "Partager le fichier PDF", "fqG": "Préparation de la facture…", "fqR": "Facture prête. Choisissez comment l’envoyer à {0} :", "fqH": "WhatsApp et e-mail ouvrent le message déjà écrit, avec le lien pour voir et télécharger le PDF. « Partager le fichier PDF » joint le fichier : vous choisissez le contact.", "fqC": "numéro non enregistré, choisissez le contact", "fqE": "adresse à écrire", "fqN": "Le lien n’a pas été créé (pas de connexion ?). Réessayez, ou partagez le fichier PDF.", "fqL": "Facture en PDF :", "fqX": "Impossible de créer le PDF. Réessayez.", "fqO": "Facture {0}"});
+Object.assign(D.en,{"fqP": "🖨 Print", "fqD": "⬇ Save the PDF", "fqS": "📤 Send to client", "fqW": "WhatsApp", "fqM": "Email", "fqF": "Share the PDF file", "fqG": "Preparing the invoice…", "fqR": "Invoice ready. Choose how to send it to {0}:", "fqH": "WhatsApp and email open the message already written, with the link to view and download the PDF. “Share the PDF file” attaches the file: you choose the contact.", "fqC": "number not saved, choose the contact", "fqE": "type the address", "fqN": "The link was not created (no connection?). Try again, or share the PDF file.", "fqL": "Invoice in PDF:", "fqX": "The PDF could not be created. Try again.", "fqO": "Invoice {0}"});
+Object.assign(D.zh,{"fqP": "🖨 打印", "fqD": "⬇ 保存 PDF", "fqS": "📤 发送给客户", "fqW": "WhatsApp", "fqM": "电子邮件", "fqF": "分享 PDF 文件", "fqG": "正在准备发票…", "fqR": "发票已准备好。请选择发送给 {0} 的方式：", "fqH": "WhatsApp 和电子邮件会打开已写好的消息，并附上查看和下载 PDF 的链接。“分享 PDF 文件”会附上文件，由您选择联系人。", "fqC": "未保存号码，请选择联系人", "fqE": "请填写地址", "fqN": "链接未创建（没有网络？）。请重试，或分享 PDF 文件。", "fqL": "PDF 发票：", "fqX": "无法生成 PDF，请重试。", "fqO": "发票 {0}"});
 /* importo in lettere */
 const WORDS={
 fr(n){const U='zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf'.split(' '),T=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
@@ -1566,7 +1571,7 @@ function splDlg(sh,c){const l=supsOf(sh,c.id);
     <div class="acts"><button class="p" type="submit">${t('spA')}</button><button type="button" id="spX">${t('close')}</button></div></form>`,()=>{
     $('spX').onclick=()=>{closeDlg();render()};
     $('dlgBody').onclick=e=>{let b=e.target.closest('[data-si]');const s=byId(sh.id);if(!s)return;if(b){const x=supsOf(s,c.id).find(y=>y.id===b.dataset.si);if(x)invDlg(s,c,x);return}
-      if(b=e.target.closest('[data-sd]')){const id=b.dataset.sd;ask(t('spQ'),'',t('del'),()=>{const z=byId(sh.id);if(!z)return;F(z).sup[c.id]=supsOf(z,c.id).filter(y=>y.id!==id);save(z,false);render()})}};
+      if(b=e.target.closest('[data-sd]')){const id=b.dataset.sd;ask(t('spQ'),'',t('del'),()=>{const z=byId(sh.id);if(!z)return;const k=supsOf(z,c.id).find(y=>y.id===id)?.tok;if(k&&db)db.doc('sc_portale/'+k).delete().catch(()=>{});F(z).sup[c.id]=supsOf(z,c.id).filter(y=>y.id!==id);save(z,false);render()})}};
     $('spForm').onsubmit=e=>{e.preventDefault();const v=num($('spImp').value),mot=$('spMot').value.trim(),s=byId(sh.id);if(!s)return closeDlg();if(!(v>0)||!mot)return;
       const f=F(s),iv=invOf(s,c);f.sup=f.sup||{};const a=f.sup[c.id]=f.sup[c.id]||[],n=Math.max(0,num(iv.sn),...a.map(x=>num(String(x.num).split('-C').pop())))+1;iv.sn=n;
       const x={id:uid(),num:iv.num+'-C'+n,data:$('spDt').value||today(),imp:v,mot};a.push(x);save(s,false);render();toast(t(f.rate?.[c.id]?.length?'spRt':'spOk'),f.rate?.[c.id]?.length?6000:0);invDlg(s,c,x)}})}
@@ -1675,18 +1680,62 @@ function invHtml(sh,c,det,sp){
   <div style="border-top:3px solid ${Y};margin-top:20px;padding-top:12px;text-align:center;font-size:12.5px;color:#999;break-inside:avoid">${[l('ivG1'),l('ivG2',Math.round(num(co.gg))||14),l('ivG3')].map(esc).join('<br>')}</div></div>`;
 }
 let INVDET=false;
+/* la fattura HTML diventa pagine A4: si legge la pagina già disposta dal browser e si ridisegna, così il PDF è uguale all'anteprima */
+async function invPages(html,lang){
+  const W=794,PH=1123,M=40,H=PH-2*M,ho=document.createElement('div');ho.lang=lang;ho.style.cssText='position:fixed;left:0;top:0;width:'+(W-2*M)+'px;opacity:0;pointer-events:none;z-index:-1;background:#fff';ho.innerHTML=html;document.body.appendChild(ho);
+  try{await Promise.all([...ho.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+    const o=ho.getBoundingClientRect(),X=v=>v-o.left,Y=v=>v-o.top,ops=[],vis=c=>c&&c!=='transparent'&&!/, ?0\)$/.test(c),
+      rr=(g,x,y,w,h,r)=>{g.beginPath();const q=r.map(v=>Math.min(v,w/2,h/2));g.moveTo(x+q[0],y);g.arcTo(x+w,y,x+w,y+h,q[1]);g.arcTo(x+w,y+h,x,y+h,q[2]);g.arcTo(x,y+h,x,y,q[3]);g.arcTo(x,y,x+w,y,q[0]);g.closePath()},mc=document.createElement('canvas').getContext('2d');
+    const walk=(el,clip)=>{const c=getComputedStyle(el),b=el.getBoundingClientRect(),x=X(b.left),y=Y(b.top),w=b.width,h=b.height,rad=['TopLeft','TopRight','BottomRight','BottomLeft'].map(k=>parseFloat(c['border'+k+'Radius'])||0),add=(y0,y1,d)=>ops.push({y0,y1,clip,d});if(c.display==='none')return;
+      if(vis(c.backgroundColor)){const f=c.backgroundColor;add(y,y+h,g=>{g.fillStyle=f;if(rad.some(v=>v)){rr(g,x,y,w,h,rad);g.fill()}else g.fillRect(x-.3,y,w+.6,h)})}
+      const B=['Top','Right','Bottom','Left'].map(k=>({w:c['border'+k+'Style']==='none'?0:parseFloat(c['border'+k+'Width'])||0,s:c['border'+k+'Style'],c:c['border'+k+'Color']})),ln=(g,z)=>{g.strokeStyle=z.c;g.lineWidth=z.w;g.setLineDash(z.s==='dashed'?[4,3]:[])};
+      if(B[0].w&&B.every(z=>z.w===B[0].w&&z.c===B[0].c)&&w>0)add(y,y+h,g=>{const k=B[0].w/2;ln(g,B[0]);rr(g,x+k,y+k,w-2*k,h-2*k,rad);g.stroke();g.setLineDash([])});
+      else B.forEach((z,i)=>{if(!z.w||!vis(z.c))return;const k=z.w/2,p=[[x,y+k,x+w,y+k],[x+w-k,y,x+w-k,y+h],[x,y+h-k,x+w,y+h-k],[x+k,y,x+k,y+h]][i];add(y,y+h,g=>{ln(g,z);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[2],p[3]);g.stroke();g.setLineDash([])})});
+      if(el.tagName==='IMG'){if(el.naturalWidth)add(y,y+h,g=>g.drawImage(el,x,y,w,h));return}
+      const cl=c.overflow!=='visible'&&rad.some(v=>v)?{x,y,w,h,rad}:clip;
+      for(const n of el.childNodes){if(n.nodeType===1){walk(n,cl);continue}if(n.nodeType!==3||!n.data.trim())continue;
+        const f=`${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`,sp=parseFloat(c.letterSpacing)||0,up=c.textTransform==='uppercase',col=c.color,r=document.createRange();mc.font=f;const mt=mc.measureText('Hg'),as=mt.fontBoundingBoxAscent,ds=mt.fontBoundingBoxDescent;
+        const put=(a,z)=>{r.setStart(n,a);r.setEnd(n,z);const q=[...r.getClientRects()].filter(v=>v.width>0);if(!q.length)return;if((q.length>1||sp)&&z-a>1){let i=a;while(i<z){const k=n.data.codePointAt(i)>65535?2:1;put(i,i+k);i+=k}return}
+          const v=q[0],tx=X(v.left),tp=Y(v.top),tb=tp+(v.height-as-ds)/2+as;let st=n.data.slice(a,z);if(up)st=st.toUpperCase();ops.push({y0:tp,y1:tp+v.height,clip:cl,d:g=>{g.font=f;g.fillStyle=col;g.textAlign='left';g.textBaseline='alphabetic';g.fillText(st,tx,tb)}})};
+        for(const w of n.data.matchAll(/\S+/g))put(w.index,w.index+w[0].length)}};
+    const inv=ho.firstElementChild;walk(inv,null);
+    /* si cambia pagina solo tra una riga e l'altra; l'intestazione della tabella si ripete */
+    const bk=[...inv.children].flatMap(e=>e.tagName==='TABLE'?[...e.rows]:[e]).map(e=>{const b=e.getBoundingClientRect();return{y:Y(b.top),z:Y(b.bottom),e}}),th=inv.querySelector(':scope>table>thead'),tb=inv.querySelector(':scope>table'),hb=th.getBoundingClientRect(),TY=Y(hb.top),TH=hb.height,TZ=Y(tb.getBoundingClientRect().bottom),tot=Y(inv.getBoundingClientRect().bottom),pg=[];
+    for(let y=0;y<tot-1;){const hd=pg.length&&y>TY+1&&y<TZ-1?TH:0,lim=y+H-hd;let z=tot;if(tot>lim){const cut=bk.find(k=>k.y>y+1&&k.z>lim+.5);z=cut&&cut.y<=lim?cut.y:lim;if(z<=TY+TH+1&&z>TY)z=TY>y+1?TY:lim}pg.push({y,z,hd});y=z}
+    return{n:pg.length,async jpg(k,q){const o=[],cv=document.createElement('canvas');cv.width=Math.round(W*k);cv.height=Math.round(PH*k);const g=cv.getContext('2d');
+      const part=(a,z,top)=>{g.save();g.translate(M,top-a);g.beginPath();g.rect(-M,a,W,z-a);g.clip();for(const p of ops){if(p.y1<=a||p.y0>=z)continue;if(p.clip){g.save();const c=p.clip;rr(g,c.x,c.y,c.w,c.h,c.rad);g.clip();p.d(g);g.restore()}else p.d(g)}g.restore()};
+      for(const[i,p]of pg.entries()){g.setTransform(k,0,0,k,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,PH);if(p.hd)part(TY,TY+TH,M);part(p.y,p.z,M+p.hd);if(pg.length>1){g.font='11px Arial,sans-serif';g.fillStyle='#777';g.textAlign='right';g.textBaseline='alphabetic';g.fillText((i+1)+' / '+pg.length,W-M,PH-18)}
+        o.push(new Uint8Array(await(await lbBlob(cv,'image/jpeg',q)).arrayBuffer()))}const r={p:o,W:cv.width,H:cv.height};cv.width=cv.height=0;return r}}}
+  finally{ho.remove()}}
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+/* link privato della fattura: un documento a parte, con un codice segreto proprio; lo stesso link si aggiorna a ogni invio */
+async function invLink(sh,c,sp,pgs){if(!db||!OWNER)return'';const iv=sp||invOf(sh,c);if(!iv.tok){const a=new Uint8Array(16);crypto.getRandomValues(a);iv.tok=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');save(sh,false)}
+  let pg;for(const[k,q]of[[2,.85],[1.6,.8],[1.3,.7],[1.1,.55],[1,.4]]){const j=await pgs.jpg(k,q);pg=j.p.map(b64);if(pg.reduce((a,x)=>a+x.length,0)<9e5){pg={p:pg,W:j.W,H:j.H};break}pg=null}if(!pg)return'';
+  const ok=await Promise.race([db.doc('sc_portale/'+iv.tok).set({aid:AID,upd:Date.now(),lang:ML(sh),fat:{num:iv.num,co:CO().nome||'',cli:c.nome||'',...pg}}).then(()=>true,()=>false),new Promise(r=>setTimeout(()=>r(false),20000))]);
+  return ok?PORTAL()+'?k='+iv.tok:''}
+function invPrint(j,nm){$('lPrn')?.remove();const d=document.createElement('div');d.id='lPrn';const us=j.p.map(x=>URL.createObjectURL(new Blob([x],{type:'image/jpeg'})));
+  d.innerHTML='<style>@page{size:210mm 297mm;margin:0}#lPrn img{display:block;width:210mm;height:296.6mm;break-after:page}#lPrn img:last-child{break-after:auto}</style>'+us.map(u=>`<img src="${u}" alt="">`).join('');document.body.appendChild(d);
+  const tt=document.title,end=()=>{document.title=tt;document.body.classList.remove('lprn');d.remove();us.forEach(u=>URL.revokeObjectURL(u))};
+  return Promise.all([...d.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{document.body.classList.add('lprn');document.title=nm;window.addEventListener('afterprint',()=>setTimeout(end,500),{once:true});try{window.print()}catch(e){end();throw e}})}
 const msgCpl=(sh,c,x)=>{const L=ML(sh),iv=invOf(sh,c),cu=F(sh).cur;return tr(L,'mSup',c.nome,x.num,dDay(L,x.data),iv.num,sh.nome,x.mot,fmtML(L,num(x.imp),cu),fmtML(L,Math.max(0,cliTot(sh,c.id)-cliPaid(sh,c.id)),cu),sign())};
 function invDlg(sh,c,sp){
   const iv=sp||invOf(sh,c);
-  openDlg(`<div id="iBox" style="background:#fff;border-radius:8px;overflow:hidden;position:relative"><div id="iIn" style="box-sizing:border-box;width:794px;padding:44px;transform-origin:0 0;position:absolute;left:0;top:0"></div></div>${sp?'<div style="height:12px"></div>':`<label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" class="ck" id="iDet"${INVDET?' checked':''}><span>${t('ivDet')}</span></label>`}<div class="row"><button class="p" id="iDl">${t('invDl')}</button>${c.wa?`<a href="${esc(waLink(c.wa,sp?msgCpl(sh,c,sp):msgFattura(sh,c)))}" target="_blank" rel="noopener"><button tabindex="-1">${t('invWa')}</button></a>`:''}<button id="iCo">${t('coInv')}</button><button id="iX">${t('close')}</button></div>`,()=>{
+  openDlg(`<div id="iBox" style="background:#fff;border-radius:8px;overflow:hidden;position:relative"><div id="iIn" style="box-sizing:border-box;width:794px;padding:44px;transform-origin:0 0;position:absolute;left:0;top:0"></div></div>${sp?'<div style="height:12px"></div>':`<label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" class="ck" id="iDet"${INVDET?' checked':''}><span>${t('ivDet')}</span></label>`}<div class="row"><button class="p" id="iSn">${t('fqS')}</button><button id="iDl">${t('fqD')}</button><button id="iPr">${t('fqP')}</button><button id="iCo">${t('coInv')}</button><button id="iX">${t('close')}</button></div><div id="iSt" aria-live="polite"></div>`,()=>{
     /* il foglio A4 si rimpicciolisce per stare nello schermo */
     const draw=()=>{$('iIn').innerHTML=invHtml(sh,c,INVDET,sp);fit()};
     const fit=()=>{const b=$('iBox'),i=$('iIn');if(!b||!i)return;const k=Math.min(1,b.clientWidth/794);i.style.transform=`scale(${k})`;b.style.height=Math.ceil(i.offsetHeight*k)+'px'};draw();
     const ro='ResizeObserver'in window?new ResizeObserver(()=>{if(!$('iBox'))ro.disconnect();else fit()}):null;if(ro){ro.observe($('iBox'));ro.observe($('iIn'))}
-    if($('iDet'))$('iDet').onchange=e=>{INVDET=e.target.checked;draw()};
+    if($('iDet'))$('iDet').onchange=e=>{INVDET=e.target.checked;draw();$('iSt').innerHTML=''};
     $('iCo').onclick=()=>coDlg(()=>invDlg(sh,c,sp));
     $('iX').onclick=()=>{closeDlg();render()};
-    $('iDl').onclick=()=>download('Fattura-'+safe(iv.num)+'-'+safe(c.nome)+'.html',`<!DOCTYPE html><html lang="${ML(sh)}"><head><meta charset="utf-8"><meta name="viewport" content="width=794"><title>${esc(iv.num)}</title><style>@page{size:A4;margin:11mm}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0 auto;max-width:720px}@media screen{body{padding:36px}}</style></head><body>${invHtml(sh,c,INVDET,sp)}<script>print()<\/script></body></html>`,'text/html').then(ok=>ok&&toast(t('invDone')));
+const nm='Facture-'+(iv.num+' '+c.nome).replace(/[^\p{L}\p{N} _-]+/gu,'').trim().replace(/\s+/g,'-'),st=$('iSt'),bs=['iSn','iDl','iPr'].map($);let CP=null;
+    const pages=async()=>{const h=invHtml(sh,c,INVDET,sp);if(CP?.h!==h)CP={h,p:await invPages(h,ML(sh))};return CP.p},full=async()=>{const p=await pages();return CP.j=CP.j||await p.jpg(2.2,.88)},file=async()=>{const j=await full();return new File([pdfJ(j.p,j.W,j.H)],nm+'.pdf',{type:'application/pdf'})};
+    const run=f=>async()=>{if(bs[0].disabled)return;bs.forEach(b=>b.disabled=true);st.innerHTML=`<p class="note">${t('fqG')}</p>`;try{await f()}catch(e){st.innerHTML=`<div class="warnbox">${t('fqX')}</div>`}bs.forEach(b=>b.disabled=false)};
+    $('iDl').onclick=run(async()=>{const f=await file(),ok=await download(f.name,f,f.type);st.innerHTML=`<p class="note">${esc(ok?t('lbSvd',f.name):t('dlCancel'))}</p>`});
+    $('iPr').onclick=run(async()=>{const j=await full();st.innerHTML='';if(typeof window.print!=='function'){st.innerHTML=`<p class="note">${t('lbPrNo')}</p>`;return}await invPrint(j,nm)});
+    $('iSn').onclick=run(async()=>{const f=await file(),u=await invLink(sh,c,sp,await pages()),L=ML(sh),x=(sp?msgCpl(sh,c,sp):msgFattura(sh,c))+(u?'\n\n'+tr(L,'fqL')+' '+u:''),wa=c.wa||c.tel||'',ph=String(wa).replace(/[^\d+]/g,'');if($('iSt')!==st)return;
+      st.innerHTML=`<div class="panel" style="margin-top:12px">${u?'':`<div class="warnbox">${t('fqN')}</div>`}<b>${t('fqR',esc(c.nome))}</b><div class="row" style="margin-top:10px"><a id="iWa" href="${esc(ph?waLink(wa,x):'https://wa.me/?text='+encodeURIComponent(x))}" target="_blank" rel="noopener"><button class="p" tabindex="-1">${t('fqW')} · ${ph?esc(wa):t('fqC')}</button></a><a id="iMa" href="${esc('mailto:'+encodeURIComponent(c.email||'')+'?subject='+encodeURIComponent(tr(L,'fqO',iv.num)+(CO().nome?' · '+CO().nome:''))+'&body='+encodeURIComponent(x))}"><button class="p" tabindex="-1">${t('fqM')} · ${esc(c.email||t('fqE'))}</button></a>${navigator.canShare?.({files:[f]})?`<button id="iSf">${t('fqF')}</button>`:''}</div><p class="small mut" style="margin:10px 0 0">${t('fqH')}</p></div>`;
+      if($('iSf'))$('iSf').onclick=()=>navigator.share({files:[f]}).catch(e=>{if(e?.name!=='AbortError')toast(t('lbShNo'),5000)});st.scrollIntoView({block:'nearest',behavior:'smooth'})});
   });
 }
 

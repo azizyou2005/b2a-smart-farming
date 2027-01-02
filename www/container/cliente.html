@@ -94,6 +94,7 @@ boxes:'您的包裹（{0}）',got:'已提',call:'打电话',wa:'WhatsApp',upd:'�
 Object.assign(T.fr,{blT:'Votre solde',blAll:'Total à payer',blC:'Ce conteneur',blUn:'Impayé',blOld:'Anciens crédits et autres conteneurs',blCr:'Ancien crédit',blPay:'Vos paiements',blNt:'Le montant du transport n’est pas encore fixé.',stP:'Payé',stH:'Payé en partie',stN:'Non payé',cash:'Espèces',bank:'Virement',other:'Autre'});
 Object.assign(T.it,{blT:'Il suo saldo',blAll:'Totale da pagare',blC:'Questo container',blUn:'Non pagato',blOld:'Crediti precedenti e altri container',blCr:'Vecchio credito',blPay:'I suoi pagamenti',blNt:'L’importo del trasporto non è ancora stabilito.',stP:'Pagato',stH:'Pagato in parte',stN:'Non pagato',cash:'Contanti',bank:'Bonifico',other:'Altro'});
 Object.assign(T.it,{"cbO": "Indirizzo ufficio", "cbW": "Indirizzo magazzino", "cbG": "Indirizzo Ouagadougou"});Object.assign(T.fr,{"cbO": "Adresse bureau", "cbW": "Adresse entrepôt", "cbG": "Adresse Ouagadougou"});Object.assign(T.en,{"cbO": "Office address", "cbW": "Warehouse address", "cbG": "Ouagadougou address"});Object.assign(T.zh,{"cbO": "办公室地址", "cbW": "仓库地址", "cbG": "瓦加杜古地址"});
+Object.assign(T.it,{"fqT": "Fattura N° {0}", "fqD": "Scarica il PDF"});Object.assign(T.fr,{"fqT": "Facture N° {0}", "fqD": "Télécharger le PDF"});Object.assign(T.en,{"fqT": "Invoice No. {0}", "fqD": "Download the PDF"});Object.assign(T.zh,{"fqT": "发票 {0}", "fqD": "下载 PDF"});
 T.it.blSp='Di cui complemento';T.fr.blSp='Dont complément';T.en.blSp='Including supplement';T.zh.blSp='其中补收款';
 Object.assign(T.en,{blT:'Your balance',blAll:'Total to pay',blC:'This container',blUn:'Unpaid',blOld:'Earlier credit and other containers',blCr:'Old credit',blPay:'Your payments',blNt:'The shipping amount has not been set yet.',stP:'Paid',stH:'Partly paid',stN:'Unpaid',cash:'Cash',bank:'Bank transfer',other:'Other'});
 Object.assign(T.zh,{blT:'您的账目',blAll:'应付总额',blC:'本集装箱',blUn:'未付',blOld:'以前欠款和其他集装箱',blCr:'旧欠款',blPay:'您的付款记录',blNt:'运费金额尚未确定。',stP:'已付清',stH:'部分付款',stN:'未付款',cash:'现金',bank:'银行转账',other:'其他'});
@@ -126,11 +127,19 @@ else{
   // in tempo reale: la pagina si aggiorna da sola quando cambia una tappa o un controllo
   REF.onSnapshot(s=>{
     if(!s.exists){if(!s.metadata.fromCache)say(t('nf'));else if(!D)say(t('err'));return}
-    D=s.data();if(!document.querySelector('.scan'))show(D);
+    D=s.data();if(D.fat){showF(D);return}if(!document.querySelector('.scan'))show(D);
     if(!first)return;first=false;
     REF.collection('scan').onSnapshot(sn=>{let ch=false;for(const x of sn.docs){const v=x.data();if(v.k&&!SC.has(v.k)){SC.add(v.k);ch=true}}if(ch&&!document.querySelector('.scan'))show(D)},()=>{});
   },()=>{if(!D)say(t('err'))});
 }
+function pdfJ(pg,W,H){const te=new TextEncoder(),parts=[],off=[];let n=0;const put=x=>{const b=typeof x==='string'?te.encode(x):x;parts.push(b);n+=b.length},obj=(i,h,b)=>{off[i]=n;put(i+' 0 obj\n'+h+'\n');if(b){put('stream\n');put(b);put('\nendstream\n')}put('endobj\n')};
+  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${pg.length}/Kids[${pg.map((_,i)=>(3+i*3)+' 0 R').join(' ')}]>>`);
+  pg.forEach((j,i)=>{const k=3+i*3,c='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${k+1} 0 R>>>>/Contents ${k+2} 0 R>>`);
+    obj(k+1,`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>`,j);obj(k+2,`<</Length ${c.length}>>`,te.encode(c))});
+  const x=n,m=3+pg.length*3;put(`xref\n0 ${m}\n0000000000 65535 f \n`);for(let i=1;i<m;i++)put(String(off[i]).padStart(10,'0')+' 00000 n \n');put(`trailer\n<</Size ${m}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+/* fattura mandata dall'azienda: pagine da vedere e PDF da scaricare */
+function showF(d){const f=d.fat;if(!dev()&&T[d.lang])L=d.lang;document.documentElement.lang=L;document.title=t('fqT',f.num);const by=f.p.map(x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0))),u=URL.createObjectURL(pdfJ(by,f.W,f.H)),nm='Facture-'+String(f.num+' '+f.cli).replace(/[^\p{L}\p{N} _-]+/gu,'').trim().replace(/\s+/g,'-')+'.pdf';
+  m.innerHTML=`<div class="card"><h3>${esc(t('fqT',f.num))}</h3><p class="small mut" style="margin:4px 0 12px">${esc([f.co,f.cli].filter(Boolean).join(' → '))}</p><div class="row"><a class="btn" id="fD" href="${u}" download="${esc(nm)}">${esc(t('fqD'))}</a></div></div>`+by.map((x,i)=>`<img src="${URL.createObjectURL(new Blob([x],{type:'image/jpeg'}))}" alt="${esc(t('fqT',f.num))} ${i+1}/${by.length}" style="display:block;width:100%;height:auto;border-radius:10px;margin:0 0 12px;background:#fff">`).join('')}
 const STG=['wh','load','port','sea','trans','disc','cust','road','arr'];
 const safeU=u=>/^https:\/\//.test(u||'')?u:'';
 /* link di tracking già compilati col numero del container (stessa tabella in index.html e cliente.html); d = il sito apre da solo il risultato */
